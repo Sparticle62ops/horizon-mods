@@ -1,7 +1,7 @@
 id = "3dskinlayers"
 kind = "native-mod"
 name = "3dskinlayers"
-summary = "A Horizon port of 3D Skin Layers (1.0.0 ships the second-layer geometry and policy logic only; no skin-textured 3D layer is drawn in game yet - the faithful render waits on the client skin-read API)."
+summary = "A Horizon port of 3D Skin Layers (MIT): the second-layer geometry and policy logic ship with tests; the textured 3D layer waits on the client skin API."
 description = """Behavioral clean-room port of [3D Skin Layers](https://modrinth.com/mod/3dskinlayers) by tr7zw for [Horizon](https://github.com/horizon-rust/horizon). Upstream is licensed under LicenseRef-tr7zw-Protective-License, so this port contains **no upstream code or assets**; it reimplements the observable behavior and is released under CC0-1.0. Ported by sparticle.
 
 ## What 1.0.0 ships
