@@ -1,7 +1,7 @@
 id = "shield_statuses"
 kind = "native-mod"
 name = "shield_statuses"
-summary = "A Horizon port of Walksy's Shield Statuses (MIT). 1.0.0 ships the cooldown/tint logic only; the tint is not visible in game yet (integration planned).""
+summary = "A Horizon port of Walksy's Shield Statuses (MIT). 1.0.0 ships the cooldown/tint logic only; the tint is not visible in game yet (integration planned)."
 description = """A Rust port of [Walksy's Shield Statuses](https://github.com/Walksy/ShieldStatus)
 (MIT). The mod's design: tints players' shields by whether the shield is
 disabled, so you can see at a glance whether a shield is live or axe-disabled,
