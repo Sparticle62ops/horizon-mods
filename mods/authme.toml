@@ -1,40 +1,39 @@
 id = "authme"
 kind = "native-mod"
 name = "authme"
-summary = "A Horizon port of Auth Me."
+summary = "A Horizon port of Auth Me: the startup registration and the 1:1 token chain ship with tests; the five auth screens, the multiplayer auth button and the in-game sign-in calls wait on screen-widget and outbound-IO hooks the mod API does not have."
 description = """Exact 1:1 Rust translation of [Auth Me](https://github.com/axieum/authme)
-(upstream Java, MIT, v9.3.0+26.3, master @78db0f5), by axieum.
+(upstream Java, MIT, v9.3.0+26.3, master @78db0f5) by axieum, ported for
+the Horizon client by sparticle (MIT).
 
-Ported for the Horizon client by sparticle. Upstream credit: axieum (MIT).
+## What 1.0.0 runs
 
-- The fabric entrypoint `AuthMeFabric` maps to the carrier's client-init hook
-  (`authme::on_initialize`): old `config/authme.json5` migration, then
-  `AuthMe::init()`.
-- The Mojang/Fabric auth chain (`MicrosoftUtils`: browser auth-code login with
-  a local callback server, the Microsoft -> Xbox -> XSTS -> Minecraft token
-  chain, profile fetch) is carried 1:1 with HTTP host seams.
-- GUI: the five auth screens (`AuthScreen` base, `OfflineAuthScreen`,
-  `AuthMethodScreen`, `MicrosoftAuthScreen`) plus the draggable
-  `AuthButtonWidget` on the multiplayer screen, ported 1:1 with host seams.
-- Mixins: the five accessors (`JoinMultiplayerScreen`, `ReportingContext`,
-  `SplashManager`, `RealmsAvailability`, `RealmsClient`, `Minecraft`
-  offline-developer-mode), the relogin buttons on the Realms generic-error and
-  disconnected screens (upstream's user-related key classifiers verbatim), and
-  the multiplayer-screen auth button, all carried 1:1.
-- The ModMenu/resourcefulconfig config screen joins the config-screen batch
-  later, as with the other ports.
+The startup registration runs on the current SDK (Horizon f00125f, mixins
+e59da909, mod API 0.2): the old config/authme.json5 migration and
+AuthMe#init run 1:1 in client_setup, the authme settings register on the
+Options > Mods page (auth button position and draggable flag, the
+Microsoft OAuth callback port; the toggles are read through the bare
+setting operation, which Setup allows), and the stored account's token
+chain (Microsoft -> Xbox -> XSTS -> Minecraft, profile fetch, the MD5
+device check) is carried 1:1 with tests.
 
-Build: `cargo test` (25 tests). Package: `tools/package.py` (source-only
-`.hnmod`, pinned to Horizon revision 3fb4c3138e0c5d8fdd2fdb555cf31368e8897497).
+## What 1.0.0 does not do yet
 
-Source-only .hmod built on the current SDK (Horizon f00125f61f, mixins e59da909, mod API 0.2)
+The five auth screens (AuthScreen, OfflineAuthScreen, AuthMethodScreen,
+MicrosoftAuthScreen) and the draggable AuthButtonWidget on the
+multiplayer screen are host seams: the mod API has no hook to draw
+widgets on vanilla or title screens, and a mod's own screen cannot open
+over the title, so no login UI opens in game yet (the port carries them
+1:1 in screens/widget/mixins, ready for the seam; asked on
+horizon-rust/horizon #24843). The token chain's HTTP calls also wait on
+the outbound-IO carrier hook the mod API does not have, so the in-game
+sign-in flow cannot complete its network calls yet. This listing states
+only what the published build provides.
 
-- Mod API wiring: the original's config fields as settings on Horizon's
-  Options > Mods page (auth button position and draggable flag, the
-  Microsoft OAuth callback port), same defaults as the annotated statics;
-  `client_setup` runs the fabric entrypoint 1:1 with AuthMeFabric.onInitialize
-  (the old config/authme.json5 migration, then AuthMe#init), then syncs the
-  settings into the live config cells the mixins and screens read.
+## Packaging
+
+Source-only .hmod built from main; cargo build and cargo test pass on
+the pinned SDK.
 
 Licence: MIT. Source: https://github.com/Sparticle62ops/horizon-auth-me
 """
@@ -52,5 +51,5 @@ version = "1.0.0"
 published = "2026-11-19"
 game = "26.3"
 file = "authme-1.0.0.hmod"
-sha256 = "509979405c12dd45b42e4c288abe01e62bbd91eb9b79196120cd90e0b5b7d04c"
-changelog = "Initial registry submission"
+sha256 = "afdeb28d137edc9bacf362d00ac60a13c95a7e6148539a38be0375732f3e9c68"
+changelog = "Rebuilt from main (f25b162): Setup-safe setting reads (the bare setting op; the SDK marks setting_bool/setting_f64 WorldOnly), the stale [[native.module]] row dropped, the manifest description written; listing states that the auth screens, the multiplayer button and the sign-in HTTP calls wait on the screen-widget and outbound-IO seams (horizon #24843)"
