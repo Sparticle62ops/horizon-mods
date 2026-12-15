@@ -1,7 +1,7 @@
 id = "auto_lectern"
 kind = "native-mod"
 name = "auto_lectern"
-summary = "A Horizon port of Auto Lectern."
+summary = "A Horizon port of Auto Lectern: the 1:1 state machine, command grammar and config ship with tests; nothing happens in game yet because the client tick does not expose the live game state the action needs (merchant, lectern, dig progress - horizon #24844)."
 description = """An exact 1:1 Rust port of [Auto Lectern](https://github.com/capthehacker99/AutoLectern)
 (capthehacker99, CC-BY-NC-SA-4.0) for [Horizon](https://github.com/horizon-rust/horizon),
 which cycles librarian trades by breaking and replacing lecterns until an
@@ -28,7 +28,22 @@ this port; see LICENSE.
   full trade pipeline: findCheapestTrade, checkTrades, attemptLockTrade,
   determineTrades).
 
-Source-only .hmod built on the current SDK (Horizon f00125f)
+## Honest status: nothing happens in game yet
+
+The /autolec command tree registers and the client tick hook runs the
+state machine every tick, but through an empty seam: the API's client
+tick does not expose the live player, level, packet, villager or
+keyboard state the action needs, so no lectern is ever touched. What the
+pinned SDK already provides is mapped in the seam plan (serverbound
+packet sends, key mappings, crosshair target, hotbar selection); what is
+missing (client-side merchant and lectern reads, dig-progress
+rendering, client system messages) is asked on horizon-rust/horizon
+#24844, and the port wires the real game state when it lands.
+
+## Packaging
+
+Source-only .hmod built on the current SDK (Horizon f00125f); cargo
+build and cargo test pass on the pinned SDK.
 
 Licence: CC-BY-NC-SA-4.0. Source: https://github.com/Sparticle62ops/horizon-auto-lectern
 """
@@ -47,4 +62,4 @@ published = "2026-11-19"
 game = "26.3"
 file = "auto_lectern-1.0.0.hmod"
 sha256 = "156cf7abfdd5f84c9b3a9e034109e3e48803fb17fcd9e92c92d0f7c54411570b"
-changelog = "Rebuilt on the f00125f native-mod API: the /autolec command tree and the tick hook wired through the seams, autolec.txt config load 1:1, full source package; description tail repaired"
+changelog = "Listing accuracy: the tick hook runs through an empty seam (the client tick exposes no live game state yet: client-side merchant and lectern reads, dig progress, client system messages - asked on horizon #24844), so the lectern cycling does nothing in game yet; the 1:1 state machine, command grammar and config load ship with tests"
