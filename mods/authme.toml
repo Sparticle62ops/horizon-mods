@@ -1,7 +1,7 @@
 id = "authme"
 kind = "native-mod"
 name = "authme"
-summary = "A Horizon port of Auth Me: the startup registration and the 1:1 token chain ship with tests; the five auth screens, the multiplayer auth button and the in-game sign-in calls wait on screen-widget and outbound-IO hooks the mod API does not have."
+summary = "A Horizon port of Auth Me (MIT): startup registration and the 1:1 token chain ship with tests; the auth screens and in-game sign-in wait on the screen API."
 description = """Exact 1:1 Rust translation of [Auth Me](https://github.com/axieum/authme)
 (upstream Java, MIT, v9.3.0+26.3, master @78db0f5) by axieum, ported for
 the Horizon client by sparticle (MIT).
