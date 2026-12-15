@@ -21,7 +21,7 @@ The logic upstream uses to render the skin's **second layer as an extruded 3D sh
 
 Source-only .hmod built on the current SDK (Horizon f00125f).
 
-Package: 3dskinlayers-1.0.0.hmod, 2588 B, SHA-256 fdd441d49291370f286fd6a8072efdc62992f0e1ad24d0fa3f547fe06173fb07, direct release asset: https://github.com/Sparticle62ops/horizon-3dskinlayers/releases/download/v1.0.0/3dskinlayers-1.0.0.hmod
+Package: 3dskinlayers-1.0.0.hmod, 8107 B, SHA-256 672d402b9077fd03be311de99008c2e443aa685dee2732af16d035bbfdb015ec, direct release asset: https://github.com/Sparticle62ops/horizon-3dskinlayers/releases/download/v1.0.0/3dskinlayers-1.0.0.hmod
 
 Upstream licence: LicenseRef-tr7zw-Protective-License (Modrinth); port licence as stated in the source repo: CC0-1.0. Source: https://github.com/Sparticle62ops/horizon-3dskinlayers
 """
@@ -39,5 +39,5 @@ version = "1.0.0"
 published = "2026-11-19"
 game = "26.3"
 file = "3dskinlayers-1.0.0.hmod"
-sha256 = "fdd441d49291370f286fd6a8072efdc62992f0e1ad24d0fa3f547fe06173fb07"
-changelog = "Listing accuracy: 1.0.0 ships the second-layer geometry and policy logic only; the extruded shell is not drawn in game yet (the entity-layer render seam exists per horizon #6257, the client skin-read API is open as horizon #19506); direct release asset linked"
+sha256 = "672d402b9077fd03be311de99008c2e443aa685dee2732af16d035bbfdb015ec"
+changelog = "Rebuilt from main with the manifest added (source revision af694ba): listing accuracy (1.0.0 ships the second-layer geometry and policy logic only; the extruded shell is not drawn in game yet - the entity-layer render seam exists per horizon #6257, the client skin-read API is open as horizon #19506) and the direct release asset linked"
