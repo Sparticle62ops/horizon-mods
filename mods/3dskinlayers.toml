@@ -21,7 +21,7 @@ The logic upstream uses to render the skin's **second layer as an extruded 3D sh
 
 Source-only .hmod built on the current SDK (Horizon f00125f).
 
-Package: 3dskinlayers-1.0.0.hmod, 8107 B, SHA-256 672d402b9077fd03be311de99008c2e443aa685dee2732af16d035bbfdb015ec, direct release asset: https://github.com/Sparticle62ops/horizon-3dskinlayers/releases/download/v1.0.0/3dskinlayers-1.0.0.hmod
+Package: 3dskinlayers-1.0.0.hmod, 13,581 B, SHA-256 d2c8566077a50b0708bf7b66f24a819f767d5ddd7877a78ef8fde82a7b825c28, direct release asset: https://github.com/Sparticle62ops/horizon-3dskinlayers/releases/download/v1.0.0/3dskinlayers-1.0.0.hmod
 
 Upstream licence: LicenseRef-tr7zw-Protective-License (Modrinth); port licence as stated in the source repo: CC0-1.0. Source: https://github.com/Sparticle62ops/horizon-3dskinlayers
 """
@@ -40,4 +40,4 @@ published = "2026-11-19"
 game = "26.3"
 file = "3dskinlayers-1.0.0.hmod"
 sha256 = "672d402b9077fd03be311de99008c2e443aa685dee2732af16d035bbfdb015ec"
-changelog = "Rebuilt from main with the manifest added (source revision af694ba): listing accuracy (1.0.0 ships the second-layer geometry and policy logic only; the extruded shell is not drawn in game yet - the entity-layer render seam exists per horizon #6257, the client skin-read API is open as horizon #19506) and the direct release asset linked"
+changelog = "r4: original registry icon drawn for this port (the old file copied upstream artwork); mod API entry point added (#[mod_api::horizon_mod] impl Hooks + horizon-mod-api dep); package rebuilt with the CC0 licence text, sha d2c85660 (13,581 B), asset replaced at v1.0.0; RECEIPT.md + notes.md ladder added; real cargo build/test log (16/16 green) posted on the PR"
