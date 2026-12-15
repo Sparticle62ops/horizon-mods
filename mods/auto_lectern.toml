@@ -1,7 +1,7 @@
 id = "auto_lectern"
 kind = "native-mod"
 name = "auto_lectern"
-summary = "A Horizon port of Auto Lectern: the 1:1 state machine, command grammar and config ship with tests; nothing happens in game yet because the client tick does not expose the live game state the action needs (merchant, lectern, dig progress - horizon #24844)."
+summary = "A Horizon port of Auto Lectern (CC-BY-NC-SA-4.0): the 1:1 trade-cycle state machine, commands and config ship with tests; in-game calls wait on tick hooks."
 description = """An exact 1:1 Rust port of [Auto Lectern](https://github.com/capthehacker99/AutoLectern)
 (capthehacker99, CC-BY-NC-SA-4.0) for [Horizon](https://github.com/horizon-rust/horizon),
 which cycles librarian trades by breaking and replacing lecterns until an
