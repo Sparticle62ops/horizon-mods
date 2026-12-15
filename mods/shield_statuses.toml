@@ -1,7 +1,7 @@
 id = "shield_statuses"
 kind = "native-mod"
 name = "shield_statuses"
-summary = "A Horizon port of Walksy's Shield Statuses (1.0.0 ships the cooldown/tint logic only; the shield tint is not visible in game yet - packet registration and the held-item render hook are planned integration)."
+summary = "A Horizon port of Walksy's Shield Statuses (MIT). 1.0.0 ships the cooldown/tint logic only; the tint is not visible in game yet (integration planned).""
 description = """A Rust port of [Walksy's Shield Statuses](https://github.com/Walksy/ShieldStatus)
 (MIT). The mod's design: tints players' shields by whether the shield is
 disabled, so you can see at a glance whether a shield is live or axe-disabled,
@@ -62,4 +62,4 @@ published = "2026-11-19"
 game = "26.3"
 file = "shield_statuses-1.0.0.hmod"
 sha256 = "bfda9862c3eb23c37c897bbc12c10b5d3211385e3b1b30738aca5ae3e3ffc25a"
-changelog = "Listing accuracy r3: summary, description and changelog now say 1.0.0 ships the cooldown and tint logic only and that the keybind, packet registration and on-screen tint are planned integration (the tint is not visible yet). Package unchanged: shield_statuses-1.0.0.hmod, sha256 bfda9862... (full digest above). Native build proof for this exact package posted on the pull request: cargo build + cargo test against the exact pinned SDK (Horizon f00125f, mod api 0.2), Rust 1.99.1 (the SDK's pinned toolchain), 7 tests green."
+changelog = "r4: summary shortened to the 160-char registry limit (the sole check error); RECEIPT.md + notes.md build ladder added to the source repo; fresh cargo build/test log for package bfda9862 (7/7 tests green) posted on the PR. Package unchanged: shield_statuses-1.0.0.hmod, sha256 bfda9862..."
