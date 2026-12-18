@@ -59,3 +59,4 @@ capabilities = ["registries"]
 game = "26.3"
 horizon = "f00125f61f794aaa3d4e950d301f353b35b6ee3d"
 mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+sha256 = "c351aec8d68b232a70db9d34d2f019e7cc7ad3bcbcf73fdbba6b93e2bd7f5860"
