@@ -18,8 +18,8 @@ autocomplete, selector and keybinds are the tracked seams: the pinned mod API (a
 font, dynamic-texture or chat-GUI hook yet, so installing the package leaves chat unchanged
 until one lands; the scan and registry logic ships tested behind those seams.
 
-Listed under a fresh id: the upstream \`emojiful\` id is a live registry entry owned by another
-publisher (their 0.4.0 record stands), so this port lists under \`emojiful_port\`; the package
+Listed under a fresh id: the upstream `emojiful` id is a live registry entry owned by another
+publisher (their 0.4.0 record stands), so this port lists under `emojiful_port`; the package
 id carries it so the mod's settings scope to the installed package.
 
 Source-only .hmod built on the current SDK (Horizon f00125f61f794aaa3d4e950d301f353b35b6ee3d,
