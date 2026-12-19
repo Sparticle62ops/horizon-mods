@@ -20,7 +20,6 @@ source = "https://github.com/Sparticle62ops/horizon-smooth-scroll"
 icon = "icons/smooth_scroll.png"
 categories = ["utility"]
 tags = ["port", "horizon"]
-side = "client"
 
 [[versions]]
 version = "1.0.0"
