@@ -1,6 +1,6 @@
 id = "redstonepen"
 kind = "native-mod"
-name = "redstonepen"
+name = "Redstone Pen"
 summary = "A Horizon port of redstonepen."
 description = """
 A port of [Redstone Pen](https://github.com/stfwi/redstonepen) by Stefan Wilhelm (wile) for Horizon — the bins, the relays and one track per block.
@@ -30,9 +30,142 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.27"
+published = "2026-12-25"
+game = "26.4.1"
+file = "redstonepen.hmod"
+sha256 = "3b31f0e26579ff3b66ba4903866b5176c8ca0306d1d5e6a2a0e8afa2fc1724d4"
+changelog = """The basic gauge is carried: it shows the strongest neighbouring signal in its power state 0..15, seeded at placement and re-solved on neighbour changes, with upstream's 16 power textures, shaped recipe, loot and pickaxe tag. It is a display, not a signal source. The track's block definition now sets redstone_conductor false like upstream's thin track, so a gauge beside a 9-power track reads 9 instead of the previous cell's conducted 10. Every earlier family is unchanged. Package redstonepen.hmod 141,022 B sha256 3b31f0e26579ff3b66ba4903866b5176c8ca0306d1d5e6a2a0e8afa2fc1724d4; hosted proof run 51684558294 (fmt EXIT:0, 92 unit tests passed, clippy 0 warnings, package built twice byte-identical, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST_GAUGE EXIT:1, SHOT_GATE=PASS with 9 frames), pin ee172b7 / game 26.4.1."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-24"
+game = "26.4.1"
+file = "redstonepen.hmod"
+sha256 = "4daa646ce05d19e4d2bd17711a32ba0f452e6483e9c50133c97a5ae81b9a6a89"
+changelog = """redstonepen 0.2.26: ee172b7 re-cut and the one-arm stub contract — neighbor_changed migrates to the ee172b7 LevelTicksHost signature, a new unit test plus in-game one-arm phase proves a pen sneak click narrows a powered straight track to redstonepen:track[axis=x,bend=west,power=15] carrying its source at 15, breaking the stub drops exactly one redstone, SELFTEST_ONE_ARM inverts the erasure assertion, and every earlier family stays green. Hosted green run 51615443667 (GitHub ubuntu-24.04, head 33f570f3): 91 tests, package 124,873 B sha256 4daa646ce05d19e4d2bd17711a32ba0f452e6483e9c50133c97a5ae81b9a6a89, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 7 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-23"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "dd76c55db3d062100f4b1c1f75a7666bd0579a215899334c2bc620fa48e23ccc"
+changelog = """redstonepen 0.2.25: support rule's piston/hopper exceptions from upstream canBePlacedOnFace (RedstoneTrack.java:346-355) — pure FaceSupport (Sturdy, Piston{facing}, MovingPiston, Hopper) + supported() in runtime.rs; neighbour classification by block id/facing in support_faces (support.rs); e2e support-exception phase + SELFTEST_SUPPORT_EXCEPTION=1 alias. Hosted green run 51449093674 (GitHub ubuntu-24.04): 90 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 124,745 B sha256 dd76c55db3d062100f4b1c1f75a7666bd0579a215899334c2bc620fa48e23ccc, CHECK/FITS EXIT:0, default e2e PASS EXIT:0 (hopper top supports, other faces not; piston base all but extending face; chest differential removed), inverted leg FAIL EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS; red 51434375346 (88 passed/2 failed).
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-23"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "95f7bd17462d96a16ec56da8ddb34aeb30475f6423b4543b8a17d1e613fbe82f"
+changelog = """Track explosion drop when the carried loot list is empty: runtime DustDrop Raise/Add + dust_drop(shape,carried) now adds the missing redstone ItemDrop when an explosion emptied the track's carried list; TNT explosion phase + SELFTEST_TRACK_EXPLOSION inversion; c666da0 re-cut (neighbor_changed LevelWriteHost, PlacementSource look/yaw). Hosted green run 51356864681 (GitHub): 88 tests, fmt/clippy clean, package built twice byte-identical 123,459 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST_TRACK_EXPLOSION FAIL EXIT:1, 5 frames read-open/deleted, SHOT_GATE=PASS. In game a blasted track drops 1 redstone (selftest expects 2 and fails). Package sha256 95f7bd17462d96a16ec56da8ddb34aeb30475f6423b4543b8a17d1e613fbe82f.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-22"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "4dee13aa0c38516e5d5684114e74e7be9f8c834d20d08941f7fd5006b01cef4a"
+changelog = """Track dynamic drop count (0.2.23): runtime drop_count(shape) one redstone per wire; support REDSTONE_KEY + block_drops hook raises a track's redstone stack to the wire count and leaves every other block alone; e2e survival exact counts straight 2, corner 2, T 3, cross 4, stub 1 from break reply and inventory pickup, stone differential (cobblestone), SELFTEST_TRACK_DROPS; 87 tests (+1, red 51015548236 5 E0425, intermediates 51016532352/51020218005, green 51029730879 GitHub; fmt/clippy/package x2 121,391 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 4dee13aa0c38516e5d5684114e74e7be9f8c834d20d08941f7fd5006b01cef4a."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-22"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "8be77e556713bf0016bb3bbb62df2ebe50e7599d84d33589d912517333732f86"
+changelog = """Pen draw charge per added wire (0.2.22): added_wires, draw_charge, pen_can_pay, pen_wear, material_value arm count; pen_click charges added wires (straight 2, bend 0, widen 1, stub 1); harness per-wire wear, two-step erase repair, dust return, quill spend; 86 tests (+5, red 51007135269 81 passed/5 failed, earlier fmt reds 50999675711/51001477579), green 51008476329 GitHub (fmt/clippy/package x2 119,543 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST_DRAW_COST EXIT:1, 4 frames read-open/deleted). Package sha256 8be77e556713bf0016bb3bbb62df2ebe50e7599d84d33589d912517333732f86.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-22"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "4b4e682ec95ac299dc3970ad874e0f43b77b0aecb382f92b9dca754c776ac77e"
+changelog = """Empty-hand track remove (0.2.20): runtime hand_remove(shape,face) clicking a track arm removes clicked arm / whole two-arm track with dust returned, only when click stack is None (guard proved necessary by run 50937599133); 84 tests; red 50934300080 (E0425 EXIT:101); green 50970058137 GitHub (fmt/clippy EXIT:0, 84 passed, 0 warnings, package x2 identical 115,264 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST_TRACK_HAND_REMOVE FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 4b4e682ec95ac299dc3970ad874e0f43b77b0aecb382f92b9dca754c776ac77e.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-22"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "ef650662306d84cae8f1f6036426a743c1906853b0b15cfc74585cc5f16e400c"
+changelog = """The relay recipe back (0.2.19): data/redstonepen/recipe/relay_back.json (extended shapeless bridge_relay -> relay), runtime relay-back test, craft_check/e2e case + pulse differential + SELFTEST_RELAY_BACK, manifests 0.2.19. In game: bridge relay back crafted 1 redstonepen:relay; inverted SELFTEST_RELAY_BACK FAIL EXIT:1 naming the recipe result. Red 50851515267 (include_str! could not read relay_back.json EXIT:101); green 50855212846 (83 passed 0 failed, clippy 0 warnings, package x2 identical 113,504 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted leg EXIT:1, 3 frames read-open/deleted). Package sha256 ef650662306d84cae8f1f6036426a743c1906853b0b15cfc74585cc5f16e400c."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-22"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "c784064ae5dfbae8b494fee76240c5e6544047c3e312ae2bff54ce6f875204e5"
+changelog = """Pen recipe upstream's eight redstone blocks + feather again (data/redstonepen/recipe/pen.json); grid match moved from glue into unit-tested pure runtime::shapeless_matches (support.rs scan_craft delegates); harness crafts pen from eight blocks, proves seven blocks make nothing, inverts control with SELFTEST_PEN_RECIPE_INGREDIENTS=1 (SELFTEST=1 aliases). Red hosted 50811145962 (unit E0425 shapeless_matches EXIT:101); green 50821644535 (82 passed 0 failed, clippy 0 warnings, package x2 identical 112,904 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted leg EXIT:1, 3 frames read-open/deleted). Package sha256 c784064ae5dfbae8b494fee76240c5e6544047c3e312ae2bff54ce6f875204e5."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-21"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "9d33b7b1955bea0267cb62604dcba458b178efa271c3272f0b85802b07acedf3"
+changelog = """Carried advancement files: the jar's three advancement files contributed via the pin's Hooks::data_pack_files route under upstream ids (pen_recipe/quill_recipe adapted to redstonepen:pen/quill, recipe_unlocked key adapted to 26.3 recipes key, display advancement keeps icon/toast/hidden/lang keys); in-game /advancement reads assert the carried advancements are granted by their crafts with baseline revoke-all control. Red hosted 50765224478 (E0425 missing advancement_files; fmt-red attempts 50750878028/50762492496/50775990724); green 50790875583 (81 passed 0 failed, clippy 0 warnings, package x2 identical 112,169 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST_ADVANCEMENT FAIL EXIT:1, SHOT_GATE=PASS 3 frames read-open/deleted). Package sha256 9d33b7b1955bea0267cb62604dcba458b178efa271c3272f0b85802b07acedf3."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-21"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "3fe7413291e5b802987a51a8d8824abdacf9fa53aeea6bddb554713ab6d11344"
+changelog = """Crafted pen initial wear: ExtendedShapelessRecipe.assemble starts the crafted pen at max_damage - initial_durability = 256 - 72 = 184 damage (durability_left 72); runtime initial_damage + test; support crafting kind decodes Repair and Craft shapes (cell-wise shapeless match, pen at damage 184); pen recipe carries aspects.initial_durability 72; 80 tests, 0 warnings; hosted red 50733081235 (5 E0425), green 50742801421 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (pen damage 184 durability_left 72 max_damage 256 slot 200) and SELFTEST_PEN_INITIAL_WEAR EXIT:1 (expected result damage 0, got 184). Package built twice byte-identical (109,602 B, sha256 3fe7413291e5b802987a51a8d8824abdacf9fa53aeea6bddb554713ab6d11344), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-21"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "3113b883a99ba0b9c212e1824c2ddf5a7f3984da9446845b5685a9d54d1bcfd6"
+changelog = """Pen repair recipes: redstonepen:crafting_extended_shapeless kind reads the pen in the grid and returns the same stack with reduced damage; one dust repairs 1 point (200->199), one redstone block repairs 9 (200->191), pristine pen has no result, repaired stack keeps components max 256; 79 tests, 0 warnings; hosted red 50716275239 (17 errors), green 50728093253 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST_PEN_REPAIR EXIT:1 (expected pen damage 200, got 199). Package built twice byte-identical (107,973 B, sha256 3113b883a99ba0b9c212e1824c2ddf5a7f3984da9446845b5685a9d54d1bcfd6), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-19"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "1a3fcff1f8dfdde430a358c6af580cf42d45bbc4f2a34d91c8518d23b363df05"
+changelog = """Quill item: second RedstonePenItem with durability 0, pays from inventory dust via PenWear::None; runtime is_pen_family and pen_attack plus test; support quill spend one dust / no dust no draw; content quill item json recipe creative tab items model lang; 78 tests. In game quill spent one dust 2 -> 1, no dust no draw minecraft:air; default PASS + EXIT:0, inverted SELFTEST_QUILL EXIT:1 naming expected dust 2 after draw got 1. Red 50485561405 E0425 is_pen_family + E0061 pen_attack new test EXIT:101; green 50494424801: 78 passed, clippy 0 warnings, package x2 byte-identical 103,040 B sha256 1a3fcff1f8dfdde430a358c6af580cf42d45bbc4f2a34d91c8518d23b363df05, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-17"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "04c48edac5bced4e48b5b35da08b13113e05afe24fe627d4c02b5fa5890c4808"
+changelog = """RedstonePen 0.2.8 bridge front 15-output relay @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.4 (0.2.7+0.2.6+0.2.5+0.2.4 on PR #2708): upstream CircuitComponents.java:72-108 377-399 458-465 631-739 relay half answers POWERED?15:0 on getOutputFacing since hook face is redstone_side.opposite() so rotation side input side; POWERED RelayBlock.isPowered every side except front and side opposite mount with 2-tick scheduled fall rechecks at delivery. Code bridge_signal(power,powered,output,input,travel) answers both halves bridge_powered_sides bridge_delayed_off bridge block gained powered property 768 declared states 384 variants every state bound solve latches POWERED extends scheduled-tick map with bridge target. TDD red run 50023246446 unit EXIT:101 11x E0061 + E0425 bridge_powered_sides/bridge_delayed_off; green run 50066868639 fmt/clippy/unit 70 passed EXIT:0 package x2 BUILD_CMP=identical check/fits0 e2e PASS EXIT:0 768 bridge states inverted SELFTEST EXIT:1 at front lamp. CI: backend=sengi (ROUTE_DECISION backend=sengi kind=full override=--backend); single backend: no other backend tried as a fallback. Visual: screenshots read-open 2 frame(s) sha256 c27f14a4 c04d5ec5 verdict recorded PNGs deleted. Package 90,996 B sha 04c48edac5bced4e48b5b35da08b13113e05afe24fe627d4c02b5fa5890c4808 0.2.8 deployed from hosted hmod-package-50066868639 artifact by mirror; gates slice e2e skills notes vision ci verify-sdk all0; pipeline note hosted prepare carries only code/content subset package packs author README synced port README to deployed archive port text in evidence so verify-sdk archive-equals-tree passes. Next pen wear durability gaps 5 gate first pin item stack damage component write else comparator read for neighbouring blocks gap9; in-game draw until pen damage maximal read back ctl inventory SELFTEST_PEN_WEAR=1 inversion."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-16"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "62436a4b98e9527c92d1be437b383fd322ab98b18446aeacaf6cbb6e80572894"
+changelog = """RedstonePen 0.2.4 bridge relay pass @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49822209114 SUCCESS route github override (route circle spend-first remaining27728, Circle failed checkout zero-length key publickey recorded GH same branch; RED49812794016 26x E0425 bridge_* EXIT101): gate notes-tail Next slice bridge relay verbatim not pin-gated all hooks carried stamped at pin per-side read rebuilt from state 0.2.2 repair nothing blocked licence0 dispatch0 manifest at pin no recut delivered81005B d08f892b PR #2570 0.2.3 OPEN main0.2.2 0.2.4 unused repo test branch last49803811463 0.2.3 success nothing in flight. Evidence fmt0 63 unit (58+5) clippy -D warnings0 package0 native f4c0ec17e9800 e2e PASS EXIT0 bridge power=13 from15 source output lamp lit both reverse lamps dark rotation1 power=0 reverse source power=0 accepted384 bridge states inverted SELFTEST_BRIDGE FAIL expected lamp dark got lit=true EXIT1. Binding offline PASS every state binds bridge384/384 track2304/50 relays 12/12 12/12 24/24 24/24. Package86019B 62436a4b version0.2.4 inside pin x2 cmp-identical deployed root check0 fits --build0. Gates slice strict ok e2e9 logs ok skills strict PASS. Cleanup target88K tmp hmods scratch logs deleted hosted-only. Next support rule track loses arms whose supporting face gone ctl block assertion SELFTEST_SUPPORT=1 inversion."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "redstonepen.hmod"
+sha256 = "d08f892b4f72eb83e59287a3907c93740bc2675944e94a7b081a3c0d48065299"
+changelog = """RedstonePen 0.2.3 recut + fourth arm cross junction @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49803811463 SUCCESS route github (baseline hosted49788656847 green53 after recut): gate no Next-slice section first workable gap row no fourth arm cross/4-way refused re-gated REPIN-AUDIT §2.2 2^20 limit 2304 states legal licence0 dispatch0 0.2.3 unused main no open PR repo resolved manifest0b14f8a retired recut repin-port --bump patch 0.2.3 at pin no pin breakage. Fourth arm Shape four arms CROSS_NAMES 15 quadruples 2304 states/50 variants/144 shape entries/15 new models pen widens fully wired T into cross sneak click narrows back TDD RED hosted49792148935 cannot find CROSS_NAMES EXIT101 -> green58/58. Evidence ladder EXIT0 fmt clippy 58 tests e2e PASS EXIT0 cross rig 15,14,13,13,13 cut-arm differentials pen widen/narrow accepted240 cross states inverted SELFTEST_X FAIL expected lamp dark got lit=true EXIT1 SELFTEST=1 inverts cross old 20-line inversion SELFTEST_BASE=1. Package81005B d08f892b x2 cmp-identical deployed root 0.2.3 check0 fits0. Gates slice strict0 e2e7/7 ok skills PASS verify1of1. Cleanup target802M scratch removed. Next bridge relay in notes with SELFTEST_BRIDGE=1. Report var/migration/slice-redstone_pen-topup.md evidence repin-7ec3f5b."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-11-10"
 game = "26.3"
 file = "redstonepen.hmod"
 sha256 = "414eecfbb5fa0a5aba07172db06dd47d9ea676f8519b088172c7f56cb61077e2"
-changelog = "First release"
+changelog = """First release"""

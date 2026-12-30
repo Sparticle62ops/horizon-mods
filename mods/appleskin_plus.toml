@@ -1,0 +1,100 @@
+id = "appleskin_plus"
+kind = "mod"
+name = "AppleSkin +"
+summary = "The full AppleSkin HUD: saturation, exhaustion, held-food preview, estimated health, tooltips, F3."
+description = """
+https://github.com/Xileon-exe/appleskin_horizon
+Original mod: https://github.com/squeek502/AppleSkin
+
+AppleSkin + is the complete AppleSkin experience for Horizon: the food numbers vanilla keeps hidden, drawn on the HUD and in tooltips.
+
+Vanilla shows twenty hunger points and says nothing about saturation, exhaustion, the food in your hand or what it will do for your health. This port follows AppleSkin's own logic for all of it. The registry already lists `appleskin_hzn`, which draws the saturation overlay and the food values in tooltips; this port goes further: the exhaustion underlay, the held-food preview with its estimated health, the F3 entry, the original's ten settings with their tooltips and translated labels, and an optional channel that carries the server's own numbers.
+
+- Saturation over the hunger bar, half an icon per point, filling right to left as the hunger icons do.
+- Exhaustion as the original's dithered underlay behind the hunger bar.
+- What the food in your hand (the off hand when the main hand holds nothing edible) would restore: hunger, saturation and the estimated health, flashing as in the original and shaking with vanilla's animation.
+- Food tooltips: hunger, saturation and the effect, with the atlas icons, always or with SHIFT held.
+- An F3 entry with hunger, saturation and exhaustion.
+- Estimated health follows the world's rules and the difficulty when the server sends them.
+- Ten settings with the original's names and defaults: food values in tooltips, the same always, saturation overlay, hunger restored from held food, the same for the off hand, exhaustion underlay, estimated health, vanilla animations, F3 info, and the flashing icons' maximum alpha. Each one has its tooltip and its translated label.
+- Twenty-five languages ship in the package.
+
+Multiplayer: an optional payload channel (`appleskin:food_sync`) brings the server's exhaustion, saturation and the two rules the estimate needs. Without it, exhaustion shows only where the client knows the value, and food a server has customised shows the default values. Some servers may disallow HUD mods, and this mod may trigger their anticheat: check the server's rules before you play in multiplayer.
+
+The package is WebAssembly: drop the `.hmod` into the mods folder, with no native-code approval and no recompilation.
+
+An unofficial port, not affiliated with squeek502. Original: https://github.com/squeek502/AppleSkin (The Unlicense). The port is released under The Unlicense too, keeps the original's `icons.png` artwork, and credits the original in `NOTICE.md`.
+"""
+
+authors = ["squeek502", "Xileon-exe"]
+owners = ["Xileon-exe"]
+owner_ids = [193354266]
+license = "Unlicense"
+source = "https://github.com/Xileon-exe/appleskin_horizon"
+icon = "icons/appleskin_plus.png"
+categories = ["food", "utility"]
+tags = ["hud", "food", "saturation", "exhaustion", "hunger", "tooltip", "port"]
+
+[[versions]]
+version = "2.0.4"
+published = "2026-12-28"
+game = "26.4.1"
+file = "appleskin_plus.hmod"
+sha256 = "e97c480583681d9f9b0269be6ac7242bd1704801f4513be00e50dbc65f5de918"
+changelog = "Rebuilt for Horizon Nightly 2026-12-28 (`0ee5716`). No behaviour, setting or translation change since 2.0.3."
+
+[[versions]]
+version = "2.0.3"
+published = "2026-12-28"
+game = "26.4.1"
+file = "appleskin_plus.hmod"
+sha256 = "e0d65f1d8dfc8ec388ad8e0732d67691636b7438046b2978a6b6516c175650d5"
+changelog = "Rebuilt for Horizon Nightly 2026-12-27 (`32847fd`). No behaviour, setting or translation change since 2.0.2."
+
+[[versions]]
+version = "2.0.2"
+published = "2026-12-27"
+game = "26.4.1"
+file = "appleskin_plus.hmod"
+sha256 = "d0f495823731adf75676096436d148aa1d2d219d5085f880e89c6e5442d41629"
+changelog = "Rebuilt for Horizon Nightly 2026-12-27 (`050b304`). No behaviour, setting or translation change since 2.0.1."
+
+[[versions]]
+version = "2.0.1"
+published = "2026-12-24"
+game = "26.4.1"
+file = "appleskin_plus.hmod"
+sha256 = "cd1d5bc41d320e9494b0274a0fdfdf5e24d76985eafa7d42527ebabc08d1ba67"
+changelog = "Rebuilt for Horizon Nightly 2026-12-23 (`4d72ee1`). No behaviour, setting or translation change since 2.0.0."
+
+[[versions]]
+version = "2.0.0"
+published = "2026-12-22"
+game = "26.3"
+file = "appleskin_plus.hmod"
+sha256 = "d8466bfc34e19cc6a5bda6b873ed988e08e94499cf43e2493e44266f52a54565"
+changelog = "Reads food values changed by mods and data packs, shows negative hunger and saturation with their sign, and reads the creative screen's inventory and hotbar slots. Built for Horizon Nightly 2026-12-20 (`c666da0`)."
+
+[[versions]]
+version = "1.1.5"
+published = "2026-12-20"
+game = "26.3"
+file = "appleskin_plus.hmod"
+sha256 = "60a395a1636c9dabce433d4d3490436a8d50d3226e0f6a6fc01b772d19ef2258"
+changelog = "Rebuilt for Horizon Nightly 2026-12-20 (`c666da0`) from `main`. No behaviour, setting or translation change since 1.1.4."
+
+[[versions]]
+version = "1.1.4"
+published = "2026-12-14"
+game = "26.3"
+file = "appleskin_plus.hmod"
+sha256 = "6335112819a1769923dd900cda98cb35885519e33fa9e93998ad63c0951b23ae"
+changelog = "Rebuilt for the Nightly 2026-12-13: the tooltip and the held-food preview now read the values of the stack in front of you, not only the item's default values. Ten settings, twenty-five languages."
+
+[[versions]]
+version = "1.1.0"
+published = "2026-12-10"
+game = "26.3"
+file = "appleskin_plus.hmod"
+sha256 = "e7b1b28da5f2fe8f09960ae85cbbc22593550fc5e75dc0f97531c7cc1f727705"
+changelog = "First published Horizon version: saturation and exhaustion on the hunger bar, the held-food preview with estimated health, food values in tooltips, the F3 screen, server synchronisation and the original's ten settings."

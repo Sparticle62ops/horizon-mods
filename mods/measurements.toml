@@ -1,0 +1,89 @@
+id = "measurements"
+kind = "native-mod"
+name = "Measurements"
+summary = "A Horizon port of measurements."
+description = """
+A port of [Measurements](https://github.com/Mrbysco/Measurements) for Horizon.
+
+**Implemented so far**
+
+- The item `measurements:tape_measure`: right-click a block to place point A, right-click again to place point B and finish the measurement. The action bar shows `Distance: <d> blocks (X: <dx>, Y: <dy>, Z: <dz>)`.
+- The distance is Euclidean over the coordinate differences, printed with one decimal (`5.0`, `7.1`, `0.0`), with the deltas as integers.
+- The next click starts a new point A; shift-right-click removes the latest measurement (`Measurement undone (N left)`, or `Measurement cleared`).
+- The same block twice reports `Distance: 0.0 blocks (X: 0, Y: 0, Z: 0)`.
+- A session is dropped when the tape leaves the main hand, when the player changes dimension, and one tick after a player leaves.
+
+**Not yet ported**
+
+- **Delivery is the action bar, not an in-world box.** Upstream is a client-only renderer (`MeasurementBox` draws an AABB and three axis labels); it has no chat/action-bar readout and no Euclidean distance. The pin has no client render hook usable in the headless harness, so the port reports through `native_action_bar`. Deferred: the drawn box, its colours, text size, line width and the live crosshair preview.
+- **The port prints the Euclidean distance (one decimal) and coordinate differences**, where upstream's labels are inclusive block counts (`|Δ|+1`): the same 0→5 measurement reads 5 here and 6 in upstream's label.
+- One process-wide client list upstream becomes per-player sessions here, pruned one tick after a player leaves (the pin has no quit hook).
+- The "still holding" reset checks the main hand only; an off-hand-only tape can start a measurement and is cleared on the next player tick.
+- The recipe is accepted by `horizon-mod check` with the supplied `#c:ingots/iron` tag, but the harness did not craft it in game.
+
+MIT: the original copyright and licence travel inside the bundle, not only in the source repository. Pinned to Horizon 1d63e0a and horizon-mixins 5a64af93.
+"""
+authors = ["Mrbysco", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/measurements"
+icon = "icons/measurements.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "measurements.hmod"
+sha256 = "817cd7d1b7ebcc2a7d84d9c5da27e59d004f7524b20643095d9ee463dfba5e09"
+changelog = """Measurements 0.2.9 recut at 7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49771604935 SUCCESS route github (Circle suspended): gate notes-tail Next slice standing re-verification at pin move 0.2.8 merged #2038 licence0 dispatch0 manifest11cd443 retired recut repin-port --bump patch 0.2.9 at pin SDK restaged no source pin-breakage check198 items made for 7ec3f5b. Two hosted-layout harness fixes CLONE fallback repo root EVIDENCE<-SHOT_DIR earlier failed runs cited. Evidence ladder48 clippy/fmt0 native5ffa4a3421880 e2e PASS preview yellow1457 finished box yellow2383 recipe3/1/2 tape_measure x1 swapped-cell control empty EXIT0 SELFTEST=1 FAIL no box colour EXIT1. Package33681B 817cd7d1 lock-free rebuild after verify flagged packed Cargo.lock (superseded 36343B d70e94cf recorded) x2 cmp identical no packed lock deployed root version0.2.9 check0 fits made-for0 gates slice0 e2e98strict0 verify1of1 skills PASS cleanup debug438M wasm32 75M target trees tmp mirrored PNGs hashes deleted. Gap no CONFIGURED=2 leg hosted no workflow knob dimension legs covered 11cd443 evidence. Report var/migration/slice-measurements-topup.md."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-13"
+game = "26.3"
+file = "measurements.hmod"
+sha256 = "f040b5e187433043ff6602dd0f3d0ab9ca96b775f06b9f89f532e521c26954a6"
+changelog = """Measurements 0.2.8 description rewrite (text-only publishing slice): horizon-mod.toml version 0.2.7 to 0.2.8, description rewritten (no reports-as-text claim; verified absent) stating A/B right-click points, live box preview following crosshair from A, finished drawn box with per-axis labels, action-bar Euclidean distance + deltas, shift-click removes latest, drawn only in its own dimension (no-click return shows again; click in another dimension starts new measurement there), carried draw config in config/measurements-client.toml yellow by default, recipe gray wool / iron ingot / yellow wool. id/name/native untouched. No src change (lib.rs and runtime.rs hashes identical before/after). Ladder BUILD_LOCAL unset forwarded unit/clippy/fmt and all e2e legs; BUILD_LOCAL=1 scoped package build/check/fits only with HORIZON_SDK_BASE sdk/11cd443/channel: 48 unit passed, clippy clean, fmt clean, package built twice byte-identical, check Made for 11cd443 35992 bytes, fits Made for, verify-sdk-package exit 1 on one PRE-EXISTING item only (packed Cargo.lock 19 entries, shape shipped since 0.2.0 incl 0.2.7 already on PR #1992; neither introduced nor worsened here — orchestrator publishes on the 0.2.7 precedent, check-slice strict green). Proved unchanged behaviour CONFIGURED=2: default PASS EXIT:0 Point A 100 64 100 to Distance 5.0 blocks X5 Y0 Z0, near RANDOM light_blue box 2968px, recipe crafted parsed tape_measure x1 (3 gray wool 1 iron 2 yellow consumed grid empty swapped-cell control empty); SELFTEST=1 FAIL EXIT:1 dimpreview draw skipped every frame cyan 0 (two discarded brown held-tape pose trap attempts kept outside evidence, no assertion weakened); default config PASS EXIT:0 drawn yellow box finished yellow 2379 preview yellow 1189 recipe parsed. Vision all four copied frames opened recounts reproduce log counts exactly (2379/1189 PASS, 0/0 SELFTEST). Gates check-slice exit 0 e2e logs 96/96 exit 0 skills exit 0 (pre-existing empty recipe-selftest log regenerated genuinely FAIL EXIT:1)."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-11"
+game = "26.3"
+file = "measurements.hmod"
+sha256 = "e7041d0ea2541b368a5cc852f1fcd47200398cb600c0537f104152dea11a8581"
+changelog = """Fixes finished boxes drawing in the wrong dimension (found by the dimension-reset slice's successor measurement). Stale derivation stated before playing: the same run's finished Nether frame carried cyan 1113; teleporting to the End at the same coords before any click would draw cyan at least 40 stale without the fix, and exactly 0 with it. Root cause: the client mirror completed boxes across dimensions and submit_custom_geometry drew them in whatever dimension the player stood in. Fix: ClientBoxes now carries a dimension tag, a pure draws_in filter gates submission, and submit_custom_geometry compares the tag against host.dimension() (src/lib.rs). TDD red first (47 passed 1 failed, exit 101), then green 48 passed. Proved in game on the exact bytes: in the End at the Nether box coords before any click every saturated family reads 0 (cyan 0, stale frame shows the dark End void with no box — vision opened and agrees with parsed counts); after a fresh End A click the frame is still cyan 0 with the stale box gone; dimreset (1105/1113), nether (1233/1127) and all prior legs plus the recipe leg re-proven green in the same run; SELFTEST=1 ends FAIL/EXIT:1 with every dimbox frame cyan 0. Ladder at Horizon 11cd443: 48 unit tests pass, clippy/fmt clean (forwarded), check + fits green, package built twice byte-identical. Finish note: predecessor work was verified current by timestamps (sources predate package, game, and runs) and adopted; this respawn regenerated the empty recipe-selftest log genuinely (RECIPE_SELFTEST=1 FAIL/EXIT:1), replaced a mislabeled clippy log, and finished notes/report/gates. Standing publishing item recorded by the agent: the manifest description still says "reports as text instead" — flagged for a future slice, not changed here."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-11"
+game = "26.3"
+file = "measurements.hmod"
+sha256 = "8e0a0169117d768bd8bb65cdf522d7b4a448a23306f9709e564762316568a6a1"
+changelog = """Fixes a measured dimension-change defect found while proving the session reset. Stale derivation stated before playing: End A (100,64,100) committed only, then teleport to the Nether arena without clearing and click NA (-100,1,-100) would read Distance 289.8 blocks (X 200, Y 63, Z 200) if the reset were broken. Attempt 1 measured: the server reset held (fresh Point A bar, no stale Distance) but preview cyan was 0 and finished drew 617 magenta pixels with FAIL/EXIT:1 — src/lib.rs cleared only the server session on dimension mismatch, so the client mirror completed the stale End A to NA box (centre [0.5, 33.0, 0.5]) and drew it in the Nether; vision agreed (no preview box, one magenta edge finished). TDD fix: extracted State::apply_click with test a_click_in_another_dimension_starts_both_sessions_clean (red 46 passed 1 failed with the stale centre, exit 101); the client mirror now clears on dimension change (3 lines). Proved in game on the exact bytes: with only End A committed, teleporting to the Nether without clearing and clicking NA reads fresh Point A -100 1 -100 with the stale 289.8 distance asserted absent by name; aiming NB shows cyan preview 1094 with only-A bar; clicking NB reads Distance 7.3 blocks (X 5, Y 2, Z 5) with finished cyan 1113 and labels 6/3/6; dimension asserted from ctl state at entry, read-backs, before the NA click and in the finished frame; SELFTEST=1 ends FAIL/EXIT:1 with every frame 0; all prior legs green in the same run including the Nether cyan box. Ladder at Horizon 11cd443: 47 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical. This is a genuine behaviour fix, so it publishes as 0.2.6 rather than an evidence-only note."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-10"
+game = "26.3"
+file = "measurements.hmod"
+sha256 = "f6265c814435e34206e0befb25f878676bf1c26a47e8f7dca7dcb78e57d359bf"
+changelog = """Proves far-width and RANDOM line colour in game at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be, and fixes a real defect found by the new test: RANDOM resolution used DrawBox seed low bits, which are near-constant for positive coordinates, so virtually every box resolved to GRAY (16 boxes -> only [Gray]); the seed now mixes centre/length bytes with FNV-1a + Murmur3 fmix64 avalanche. With lineWidth=2/lineWidthMax=10 and lineColor=RANDOM: near (10.5 blocks) thin light_blue 3008 px, mid (44.1) thin light_blue 490 px, far (52.1) thick light_blue 1305 px with every other saturated family 0 (far/near ratio 2.7x; a stuck width-2 far leg lands ~0.85x); preview resolves PINK. SELFTEST and FARWIDTH_SELFTEST both invert to FAIL/EXIT:1; default and configured regressions stay green. Screenshots opened and compared with parsed counts on both legs. Ladder: 46 unit tests pass (red-first), clippy/fmt clean, check + fits green."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-10"
+game = "26.3"
+file = "measurements.hmod"
+sha256 = "bb6c9738f1e5903396d5740f79023741acd87b15edecbb0bed743a76d2ef23fc"
+changelog = """Upstream config parity for the drawn box at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be: the port now registers config/measurements-client.toml (lineColor/textColor/textSize/lineWidth/lineWidthMax with upstream defaults yellow/yellow/0.02/2/2), parses on load and live-reloads, and draws the configured colour/width per box plus three world-text axis labels (XYZRGB = X red, Y green, Z blue). Default appearance changes to upstream parity (yellow lines/labels replace the port-invented axis colours). Proved in game on the exact bytes with screenshots opened and compared to parsed counts: default yellow 2064/3022 px red 0; configured MAGENTA width 6 XYZRGB textSize 0.05 gives magenta 5463/7523 px, yellow ~0, red/green/blue 6/1/1 labels; SELFTEST inverting the draw ends FAIL/EXIT:1. Ladder: 45 unit tests pass (red-first), clippy/fmt clean, check + fits green."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "measurements.hmod"
+sha256 = "adc0487e0a4ef466b181c39724c4bb94773ef5d01cf38d3dff07d0968356fd54"
+changelog = """First release"""

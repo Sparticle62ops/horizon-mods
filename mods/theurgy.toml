@@ -1,0 +1,243 @@
+id = "theurgy"
+kind = "native-mod"
+name = "Theurgy"
+summary = "A Horizon port of theurgy."
+description = """
+A port of [Theurgy](https://github.com/klikli-dev/theurgy) (MIT for the code, CC-BY-SA-4.0 for the assets — by klikli-dev) for Horizon. This first slice is the **calcination** chain: the pyromantic brazier, the calcination oven and the alchemical salts they produce.
+
+**Implemented so far**
+
+- `theurgy:pyromantic_brazier` (the `minecraft:copper_block` template, declaring `lit`): one fuel slot, ticking exactly as upstream's `PyromanticBrazierBlockEntity.tickServer` — burn down first (`remainingLitTime -= 1`), then, only when out, load the next item's burn time and consume one item (a crafting remainder such as a lava bucket's bucket replaces it). `lit = remaining > 0`, written to the block state only when it changes. One coal or charcoal is **1,600 ticks, 16 calcination crafts**.
+- `theurgy:calcination_oven` (the same template, declaring `lit`): input slot 0, output slot 1; the heat source is the block **below** being a lit brazier, sampled every tick.
+- The calcination recipes the jar ships for the carried items, with their alchemical salt outputs, plus the carried models, textures, language, recipes and loot inside the one `.hmod`.
+- `/theurgy` readout commands for the harness.
+
+**Not yet ported**
+
+- The other nine processes: distillation (mercury shards, 45 recipes), liquefaction (sulfurs, 358, needing the sal ammoniac fluid), fermentation (286), digestion (31), incubation (287), reformation (631), accumulation (4) and catalysation (2) — with their machines, fluids and menus.
+- The other items: 287 alchemical sulfurs, 19 niters, the mercury shard and crystal, purified gold, jars, divination rods (4 tiers × 4 attunements), filters and ceramic jars.
+- The apparatus not carried: distiller, liquefaction cauldron, fermentation vat and the rest; and the guide book.
+
+**Licence allocation** (upstream's own `REUSE.toml` split): the code, and this port's Rust rewrite of its behaviour, is **MIT** (`LICENSE`, `LICENSE-MIT`); the carried assets — models, textures, lang and data — are **CC-BY-SA-4.0**, © 2024 klikli-dev (`LICENSE-CC-BY-SA-4.0`). Both notices, and the allocation table in `LICENSE-NOTICE.md`, travel inside the archive.
+"""
+authors = ["Kli Kli", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT AND CC-BY-SA-4.0"
+source = "https://github.com/AdLf0208/theurgy"
+icon = "icons/theurgy.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-22"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "53023e927d3f59fd167925a3eb12abed144475a216f6d3c5b5070ae49a7aa377"
+changelog = """List filter menu (0.2.35): ListFilterPart menu with 18 ghost slots, dye buttons 2/1/1/2, shift-click fill, deny-list click, applied deny [stone] filter keeps stone while dirt crosses; 180 tests (+3); red 50939776562 (177 passed, 3 failed EXIT:101); green 50967108369 on GitHub (fmt/clippy EXIT:0, 180 passed, 0 warnings, package x2 identical 690,349 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 phase AL, SELFTEST FAIL EXIT:1, 7 frames read-open/deleted). Package sha256 53023e927d3f59fd167925a3eb12abed144475a216f6d3c5b5070ae49a7aa377.
+"""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-21"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "edc93d162a99cf7952c00f53f8671604cffd24d7f99e812c475371371cbab7b6"
+changelog = """Filter menu mode buttons: AttributeFilterScreen's three mode buttons + indicators mapped to chest-menu slots (lime/yellow/red, active mode count 2), click writes the mode onto the held filter and refreshes, open/refresh read the held mode; mode constants 21/22/23 + MENU_MODE_SLOTS + mode_click + mode_button_counts + unit test; phase AK in game (attribute deny_list [#minecraft:dirt], stone crossed, dirt stayed, both ends parsed). Red hosted 50786723048 (176 passed 1 failed EXIT:101; fmt-only 50781289699); green 50797355146 (177 passed 0 failed, clippy 0 warnings, package x2 identical 686,547 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 6 frames read-open/deleted). Package sha256 edc93d162a99cf7952c00f53f8671604cffd24d7f99e812c475371371cbab7b6.
+"""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "655cd09d8f5f2dc476802fa5fe313e5323e199e6328b3e1fe758a5580a3a14f4"
+changelog = """Attribute filter menu plus air-click guard: the 0.2.32 menu code (Add / Add-inverted / Clear; ghost reference; 2 ghost slots upstream) was finished, proved in game, and the defect the proof exposed fixed: the item release a ctl click delivers with its block press opened the menu and left a chest screen open so the next interact refused; 0.2.33 carries the same-tick guard. 176 tests, 0 clippy warnings; hosted red 50487405054 (5 menu tests failed at todo!() EXIT:101) and 50751618806 (a_block_click_swallows_the_item_use_that_follows_it 175 passed 1 failed EXIT:101), green 50765335731 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (AJ filter menu: added_by from the ghost reference; far chest theurgy:mercury_shard x1, source keeps minecraft:stone x1 both ends parsed), inverted SELFTEST=1 FAIL EXIT:1 (first inversion phase E). Package built twice byte-identical (685,503 B, sha256 655cd09d8f5f2dc476802fa5fe313e5323e199e6328b3e1fe758a5580a3a14f4), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-19"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "3002c6f08f70c9e02ef5a8227c862031819e2947bb0bd5657a4a58e84f905167"
+changelog = """AddedBy attribute filter class: AttributeKind::AddedBy(String), item_namespace predicate, mode-table arm, added_by[mod] summary, unit test; saved-test kind 4, /theurgy filter addedby|addedbyinv|addedbyremove commands and saved read-back test; filter readout parser accepts nested bracket; phase AI e2e; 170 tests. In game addedby theurgy far chest gets theurgy:mercury_shard while source keeps minecraft:stone; addedby minecraft gets minecraft:stone while source keeps mercury_shard; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50454614671 new test not yet implemented 169 passed 1 failed EXIT:101; green 50456106650: 170 passed, clippy 0 warnings, package x2 byte-identical 677,313 B sha256 3002c6f08f70c9e02ef5a8227c862031819e2947bb0bd5657a4a58e84f905167, check/fits EXIT:0; 4 frames read-open."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-17"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "71f1f0533d323a561ec02470b378efddb0cbda1ec2ec560117173ac79d1fb278"
+changelog = """Add the jar's remaining crafting-table conversions: crystallized lava/water with a bucket into lava/water buckets and the logistics inserter/extractor conversions between each other.
+
+Proven hosted in run 50198113967 at 7ec3f5b: 161 unit tests pass, fmt/clippy/native-build clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (including AF bucket conversions, lone-bucket control and extractor->inserter) and inverted SELFTEST FAIL/EXIT:1. Package 669,233 B sha256 71f1f0533d323a561ec02470b378efddb0cbda1ec2ec560117173ac79d1fb278."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-17"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "b1928fd2326a8e80cb8f6b5182f9d0eefb4bfc75b4c2234cbb87ca4602ba3f72"
+changelog = """- Slice: mercury crystal reverse recipe — jar `crafting/shapeless/mercury_shard.json` = 1 `theurgy:mercury_crystal` -> 4 `theurgy:mercury_shard`; carried as `data/theurgy/recipe/mercury_shard.json` (26.3 dialect, assemble_content --check 1114 files).
+- Hosted TDD red run 50149175949 (backend=github): AE failed on previous package `FAIL: one mercury crystal crafted 'empty', expected theurgy:mercury_shard x4` EXIT:1.
+- Green run 50159543338 (`backend=groundbox kind=full runner_label=groundbox-2vcpu-ubuntu-2404`): 161 passed, fmt/clippy/native-build EXIT:0, package x2 BUILD_CMP=identical 668,429 B, check/fits EXIT:0; e2e PASS EXIT:0 with control grid no result -> one crystal result theurgy:mercury_shard x4 -> craft taken crystal consumed 4 shards grid emptied; SELFTEST FAIL EXIT:1.
+- Package 0.2.27: 668,429 B, sha256 b1928fd2326a8e80cb8f6b5182f9d0eefb4bfc75b4c2234cbb87ca4602ba3f72, check/fits 0; gates check-slice strict0, e2e 115/115, skills notes/vision/ci, verify-sdk-package 1/1; 3 frames read-open, verdict recorded, PNGs deleted.
+- Next slice: remaining crafting-table conversions (crystallized_lava/water + bucket, logistics_item_inserter_from_extractor/extractor_from_inserter pair); in-game craft + one-bucket control + SELFTEST inversion EXIT:1."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-17"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "c29d55128f31f3a9b09b73954d0e3d4f0b40956245393b1acd9fbb74a9b05787"
+changelog = """- Mercury crystal shapeless compression recipe carried: `tools/assemble_content.py` now writes the jar's `crafting/shapeless/mercury_crystal.json` as `data/theurgy/recipe/mercury_crystal.json` in the 26.3 dialect (`assemble_content.py --check` 1113 files); version 0.2.26, no Rust change (`src/runtime.rs` `0d88a37d…`).
+- Hosted TDD red run 50121274677 reached phase AD on package without recipe: `four mercury shards crafted 'empty', expected theurgy:mercury_crystal x1` + `EXIT:1`.
+- Hosted green run 50138710769 (`ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04`): 161 tests, fmt/clippy `EXIT:0`, native-build `EXIT:0`, package x2 identical 668,099 B, check/fits `EXIT:0`; e2e PASS `EXIT:0` (`control grid (3 shards + 1 stone): no result` → `four shards: result slot theurgy:mercury_crystal x1` → `craft taken: four shards consumed, 1 crystal(s), grid emptied`); inverted `SELFTEST=1` FAIL `EXIT:1`.
+- Delivered package 0.2.26: 668,099 B, sha256 `c29d55128f31f3a9b09b73954d0e3d4f0b40956245393b1acd9fbb74a9b05787`, verify-sdk-package 1/1; all gates exit 0.
+- Docs on test branch only; no PR touched. Next slice: mercury crystal reverse shapeless recipe (1 crystal → 4 shards)."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-17"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "390f7fa6fa29247ad5f2d6b4b6fb61aaa89835cf11ef66c231da307d7d03fd38"
+changelog = """Theurgy 0.2.25 nine advancements data carry @7ec3f5b MIT? rank0 dispatch0 OURS-on-main Update main0.2.19 PR #2648 branch head 0.2.24 (0.2.24+0.2.23+... on PR #2648): all nine jar advancements use only vanilla triggers minecraft:tick for book_root minecraft:inventory_changed for other eight with 10 criteria -> no blocked trigger; no has_t1_rod file (t1 criterion of has_basic_rod) no display so no chat line proof reads saved progress file after ctl save; tools/assemble_content.py carries nine files byte-for-byte under data/theurgy/advancement 1112 content files --check green refuses advancement naming unregistered item; phase AC added to tools/e2e.sh all nine earned tick+inventory_changed has_t3_rod revoked with rod cleared then re-granted by obtaining rod again while has_t4_rod stays done zero advancement load errors SELFTEST inverts re-grant expectation phase E fails first by design. Hosted red-first run 50043988290 FAIL theurgy:book_root is not done after ticks tick trigger did not fire EXIT:1; green run 50098303991 493390c exact final bytes ROUTE_DECISION backend=github kind=full override=--backend ladder green 161 passed fmt/clippy0 hosted package x2 identical 667,791 B sha 390f7fa6fa29247ad5f2d6b4b6fb61aaa89835cf11ef66c231da307d7d03fd38 check/fits0 default e2e PASS EXIT:0 inverted SELFTEST FAIL EXIT:1; Sengi attempt 50068980344 failed pre-existing-phase timing flakes recorded. CI: backend=github (ROUTE_DECISION backend=github kind=full override=--backend run=50098303991); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 849b9092 7013243b verdict recorded PNGs deleted. Package 667,791 B 1137 entries 0.2.25 verify-sdk1/1; gates slice strict0 e2e115/115 strict skills notes vision ci 0. Next mercury crystal shapeless compression recipe gap 0.2.5 section Not ported mercury_crystal and two shapeless compression recipes item registered since 0.2.9 jar crafting/shapeless/mercury_crystal.json 4 mercury shards -> 1 crystal absent 0.2.25 package; data carry no code; in-game give 4 theurgy:mercury_shard craft crafting table result slot theurgy:mercury_crystal x1 grid emptied 4 shards consumed 3-shards+1-stone control empty SELFTEST inverts expected crystal count EXIT:1."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-16"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "b8905319932d2c959363d85326dbce73d8b5adc9592029641ade0c33f2d11329"
+changelog = """Theurgy 0.2.19 recut evidence + absent-direction fix @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49798200936 SUCCESS route github (probe Circle suspended; branch 8d19665; prior49564103436 unit146 fmt/native green clippy EXIT101 2 wildcard errors e2e FAIL dir down where harness expects none): gate notes-tail Next slice verbatim licence0 dispatch0 manifest0.2.19 at pin no recut PR #2343 0.2.18 merged main0.2.18 0.2.19 unused repo resolves. Fix leaf_config_of reads absent/-1 direction as no override regression test an_absent_direction_reads_as_none + two match arms. Evidence fmt0 clippy0 unit147 native0 e2e default PASS EXIT0 phase W wire control x5 frequency mismatch refused both ends matched x5 loss=gain disabled extractor nothing then x10 re-enabled direction none->up->north SELFTEST FAIL one packed ice gave x9 expected 8 strata salts EXIT1 no frames no visual claim. Package652544B b8905319 x2 byte-identical deployed root 0.2.19 check0 native-1/pin/mixins fits made-for verify1of1. Gates slice strict0 e2e115/115 strict0 skills strict PASS. Next leaf facing logistics nodes 0.2.14 fixed-face-order deviation ctl assertion clicked-face target + wand override. Cleanup target/horizon-mod640KiB tmp copy deleted."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-15"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "0c6494f0c7e282adeec46cd77b115cba2fca68fc5bbfa9b5cb80f4384f775fa0"
+changelog = """Theurgy 0.2.18 attribute-filter configuration + jars blocked-legs completion @7ec3f5b MIT rank0 hosted run49553532914 success released0.2.110 direct (8 prior timing attempts kept fixed): gate tail quoted licence0 dispatch0 manifest0.2.17@7ec3f5b pkg641330B 71d63ac1 adoption attempt8 A-T+U verified not redone water-fill/attribute/SELFTEST resumed proven verdicts blocked legs implement 0.2.110 calls-tolerant InTag present Tags::is_in_tag config+modes command GUI deferred deviation non-InTag traits blocked(no-pin-helper-verified) upstream AttributeFilter33-98 InTagAttribute32-41 FilterMode. Landed InTag tests incl inverted + accept_or/accept_and/deny_list pure filters.rs upstream test table exact BE/stack storage support.rs extractor both-ends tagged tests /theurgy filter tagadd|tagaddinv|tagremove|attror|attrand|attrdeny harness phaseV race fixes wired-tank counting click settle bounded retries cell/lane clearing no assertion weakened runtime byte-identical. Evidence TDD red101 28errors GREEN139 clippy/fmt0 generators jar-match buildx2 identical check/fits0 default PASS EXIT0 iron_ore found[280,101,0] dist0 through allow water1000 drained through accept_or InTag dirt far chest dirt x5 drained loss=gain untagged stone refused both ends deny+inverted SELFTEST FAIL packed ice x9 expected8 EXIT1 logs mirrored probes/theurgy/run-49553532914 headless no screenshots local attempts kept inputs race diagnosed gates slice0 e2e115strict0 verify1of1 skills PASS gen_tag_members-check unfinished disclosed inputs unchanged cleanup clone9.5M+export281M deleted branch clean1147files 0jar/hmod/ogg main unchanged package644279B 0c6494f0 1121entries report var/migration/slice-theurgy-nextslice.md publishable yes Update (predecessor state checked at publish manual gh)."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-14"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "fc0116b41b64368911b516bb85118c0b344d085a0dc828267c63664517fc6947"
+changelog = """Theurgy 0.2.16 divination rods finish-only adoption: marker verdict re-derived distances41/42/43 in no log only0/5/8 attempts33-88 probe-marker1 proves dispatch/scan/Found readout pin tick_mod_use+consumable countdown sound 88 attempts failed harness defects not engine. Adopted log-verified jar gate/plan TDD red divination.rs+10 tests generated content attune glue0.2.16 bump consumable-duration candidate redone marker verdict all T search legs craft leg never reached predecessor SELFTEST notes. Harness defects fixed rod_line tail-1 vs ctl messages newest-first now head-1 gold ore needs_iron_tool t1 correctly refuses removed/out-of-range redesigned coal ore craft pattern row1 RG R@104/G@105 isolated axe+tag probes menus headless no-open craft relaunch offscreen product fixes searching-bucket preset8 was5 boolean clippy rewrite gen_divination rustfmt-stable table identical. Evidence127 tests clippy/fmt forwarded scoped-local package step only logged forwarded fits failure bytes identical buildx2 identical check/fits0 verify1/1 in game e2e-default PASS EXIT:0 attune iron diamond tier-refusal Found iron_ore distance0 components parsed coal removed/98-block distance7 no Found unlinked+pre-attuned refusals abundant rod crafted sulfur-1 glass-2 Found sal_ammoniac_ore distance0 SELFTEST=1 FAIL EXIT:1 gates check-slice0 e2e104 strict0 skills PASS package618056B fc0116b4 version0.2.16 pin11cd443 in-flight ruling."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-12"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "37ee34dc2201ccd68268dca0b8dbdd4f475a69bb8918d5255039d84f89e26521"
+changelog = """Theurgy 0.2.15 sal ammoniac ores (both, in full, no blocked parts, worldgen included): jar-first cited — DropExperienceBlock 2-5 XP, strength 3.0/4.5, correct-tool; loot alternatives (silk -> ore block; else crystal with fortune ore_drops + explosion decay); tags c:ores/sal_ammoniac, c:ores_in_ground/*, c:ores nesting, appended mineable/pickaxe + needs_stone_tool; configured size 9 / placed count 20 trapezoid -64..200 features + neoforge:add_features over #minecraft:is_overworld. Gate verdict per part: block/item/loot/tags present (shipped shape); worldgen configured/placed/biome present at 11cd443 (26.3 worldgen/feature shape + silentgems precedent), proven in generated terrain; XP has no content property, shipped via BlockPart::exp_drop (present in surface.json). One dialect correction engine-verified: object tool/can_silk_touch predicate fails closed; shipped jar inline match_tool predicate instead (checker green, silk leg proves it). Proved in game on exact bytes (same run A-R regressions): stone ore +1 crystal xp total 0->4, deepslate +1 crystal, bare hand 306 ticks drops nothing, silk-touch iron pickaxe drops ore block, find-block in fresh overworld = 1113 generated ore blocks nearest 8.4. Default PASS EXIT:0; SELFTEST FAIL EXIT:1. Ladder at pin 11cd443: 117 unit tests pass (red-first 114 passed 3 ore failures exit 101), clippy/fmt clean, generators --check green, assemble --check 984 files, dialect 53 files ok tree+package, package built twice byte-identical (lock-free build), check and fits green, verify-package 1/1. BUILD_LOCAL=1 scoped only unit/clippy/fmt/package/check; launcher e2e legs unset. Six harness-only e2e attempts kept (fluid-filled cell, void falls, missed orb poll, lost silk selection; no product defect)."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-12"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "0866544f3ffa20d90f6b31b84fda4d1cfc4ccc4dab8446be1a4023166597f8a1"
+changelog = """Theurgy 0.2.14 logistics nodes + copper wire: jar derivation finds FIVE logistics blocks, not six (logistics_connector_node, logistics_item_extractor, logistics_item_inserter, logistics_fluid_extractor, logistics_fluid_inserter) plus copper_wire (WireItem, Manhattan 32). Wire = undirected graph edges; leaf sub-networks key by (capability, frequency=0); extractors move every 20 ticks, fluid at most 5000 mB simulate-then-execute, items at most 64 from first matching slot, round-robin. No node/wire recipe names a sal ammoniac ore — ores not pulled in. Surface verdict present at pin 11cd443, nothing blocked (FLUIDS/ITEMS capabilities, BE types/Parts, data/merge_data, game_time grepped first). Shipped: pure src/logistics.rs (9 tests, TDD red first, 7 failures), five declared BEs with extractor ticks, copper-wire click joining/removing with spend/refund, /theurgy info arms, carried models/recipes/loot (958 content files). Deviations recorded: connector gains a BE; leaf target = first adjacent handler not placement-facing; pending endpoint session-scoped and spent in creative; frequency/filters/wand/wire-rendering/break-refund not ported. Defect found and fixed in game: first full run wired correctly but moved nothing — tick seeded BFS from block_entity(self), empty during its own tick; seeded from tick event NBT instead (probes document it, probe4 shows whole 1000 mB crossing). Proved in game on delivered bytes: Q bucket-filled tank 160 ticks disconnected control empty, wired via connector far tank parsed sal_ammoniac x1000 source drained; R 5 stone chest-to-chest over one wire; A-P regressions green same run; default PASS EXIT:0; SELFTEST FAIL EXIT:1. Ladder at pin 11cd443: 113 unit tests pass (104+9), clippy/fmt clean, generators --check green, dialect 51 files ok tree and package, package built twice byte-identical, check and fits green, verify-package 1/1. BUILD_LOCAL=1 scoped only to unit/clippy/fmt/package/check; launcher legs unset."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-11"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "694b7f01688aabd26a0f873e24eb80be595677fdedd3f4b61ae64b670de55474"
+changelog = """Adds the Caloric Flux Emitter (remote heat), closing the "Heat beyond the brazier" gap. Jar/surface derivation: store 1000 flux, 100 per push every 20 ticks, 120 hot ticks, book range 8 (inclusive ruling over upstream strict less-than-8, recorded), redstone-off gate, one linked target, consumers sample hotUntil. All surfaces present at Horizon 11cd443; nothing blocked. Proved in game on the exact bytes: fed emitter 8 blocks from a stone-backed oven (not under it) reads parsed heatCache 1 at progress 79/100 and completes one strata salt; redstone gate off/on proven; unfed cold control stays progress 0 with heatCache 0; retargeted emitter heats the distiller to one mercury shard; phases A-O regressions green in the same run; SELFTEST ends FAIL/EXIT:1. Ladder: 104 unit tests pass, clippy/fmt clean, all generators check green (907 content files, dialect clean on tree and package), check + fits green, package built twice byte-identical, runtime.rs untouched. Respawn note: a predecessor had landed the implementation and package but its in-game leg never passed (nine FAIL attempts); the respawn adopted the verified code/package unchanged and redid only the phase-P harness (fresh PX=240 column, loaded-chunk floor fill, enabled-pattern parser fix, redstone leg reordered to wait out the residual 120-tick hot window), the SELFTEST leg, notes and report."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-11"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "53f33a8b0e13f9c47bcff8fe9956ddc118413d3d0a01fc75ab29521f2aaddd00"
+changelog = """Adds the Sal Ammoniac Tank topology. Jar inventory (2165c808, upstream tag 95c01bbb): the tank theurgy:sal_ammoniac_tank is Tank(BUCKET_VOLUME*2, any fluid) = 2000 mB, no tick and no inventory; the accumulator with no fluid handler below returns before ticking (progress freezes, does not reset); canCraft requires the output below to accept the whole result else processing stops and resets; the push happens once at craft completion (fill output, spend solute, drain evaporant); bucket clicks go through the shared whole-transfer handler (sneak-empty voids). Measured jar behaviour wins over the previous port shape: the 0.2.11 in-tank conversion has no upstream fallback and is removed (recorded deviation fix). Surface measured present at the pin (block_fluids/ModFluidTanks, capability FLUIDS from below with Up face, ResourceHandler insert/capacity, no-tick Part, parsed tank readout), so no blocked rows. Proved in game on the exact bytes: tank below reads fluid theurgy:sal_ammoniac x1000 in the parsed info line, accumulator evaporant drained and crystal spent; empty bucket draws a bucket out of the tank (inventory 0 to 1); water-alone rig reads tank x100; the tankless control per jar reads crystal+water on stone frozen at progress 0/180; phases A-N regressions green; SELFTEST=1 ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 94 unit tests pass (red-first 4 failed), clippy/fmt clean, runtime.rs byte-identical, generators and dialect green, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-11"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "5efbe97e79579a25c0e64e7c7ad515d3284684b840fefdb09dd885fbd5b4a583"
+changelog = """Adds Accumulation, the last process family: the sal ammoniac accumulator (one solute slot, one 10-bucket tank, no heat) with all 4 jar recipes generated from the jar (water 1000 mB alone -> sal ammoniac 100 mB; water + sal ammoniac crystal -> sal ammoniac 1000 mB; crystallized water -> water 1000 mB; crystallized lava -> lava 1000 mB; all 100 ticks) in a new pure src/accumulation.rs module; runtime.rs frozen byte-identical. The three solutes are registered items upstream, so they are registered here with carried models/textures, lang names and shapeless crafting recipes; the jar's c:gems/sal_ammoniac tag and #c:rods/wooden now resolve (which also makes one incubation tag-result live, count 111 -> 112). Recorded deviation from the brief's one-tank shape: upstream pushes the result into a Sal Ammoniac Tank below (2 buckets) and never ticks without one; this port converts inside the accumulator's own tank — the tank block + tank-below topology is the next slice. Proved in game on the exact bytes: dry control (crystal, no evaporant water) sits 180 ticks at progress 0 with the crystal kept; bucket-click fill reads back fluid minecraft:water x1000; parsed /theurgy info then reads solute empty, fluid theurgy:sal_ammoniac x1000 with the crystal spent; water alone at a second accumulator reads x100; SELFTEST ends FAIL/EXIT:1; calcination/distillation/liquefaction/fermentation/digestion/incubation/reformation regressions green in the same run. Ladder at Horizon 11cd443: 91 unit tests pass (red-first 9 accumulation failures), clippy/fmt clean, generators --check green (892 content files), check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-11"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "d7a3d595519b677d25ce091a74832faf5494d604bb08df0cbaed50b3bb41cce1"
+changelog = """Adds Reformation: all 631 jar recipes (time 100, item targets/results, flux 50/100/150/200 by recipe) in a new pure src/reformation.rs module generated from the jar, with sulfuric flux emitters (1000 store, range-16 links) driving source/target/result pedestals and a mercury catalyst feeding flux into linked emitters (its 2 catalysation recipes shipped too) — the brief's "three pedestals" corrected by the jar inventory: without emitter + catalyst no flux ever exists. runtime.rs byte-identical (frozen). Proved in game on the exact bytes: dry control sits 180 ticks at progress 0/flux 0 with the source kept; catalyst converts one mercury shard and pushes (720 -> 0 dry); then parsed /theurgy info reads output theurgy:alchemical_sulfur_quartz x1 with the source consumed, target kept, emitter settled at exactly 700 flux (800 - 100), taken by empty hand; SELFTEST ends FAIL/EXIT:1; calcination/distillation/liquefaction/fermentation/digestion/incubation regressions green in the same run. Two harness defects root-caused and kept as attempt logs (flowing sal ammoniac in the target cell; a conversion-timing assertion); one assignment bug (re-picked used pedestal) found by the green run and fixed with its test. Ladder at Horizon 11cd443: 81 unit tests pass (red-first 6 failed), clippy/fmt clean, generators --check green (86+45+358+286+31+287+631 recipes), check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-11"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "d9a1863ea288be223e28dbff9bdf230c4a78b6b4af50e2c623616c38f24038c4"
+changelog = """Adds Incubation: the incubator beside a lit brazier (20-tick heat sample) converts a mercury shard + one typed salt + one sulfur into its output over 100 heated ticks — all 287 jar recipes carried (time 100, count 1, no fluid/heat/light fields in recipes; mercury is always theurgy:mercury_shard, salt one of 4 typed salts plant 153/mineral 53/strata 42/creature 39, sulfur 287 distinct items; results 99 item / 188 tag with tag-empty inert when unresolved) in a new pure src/incubation.rs module generated from the jar; runtime.rs byte-identical. Proved in game on the exact bytes: cold control 250 ticks at progress 0 with inputs kept, heated missing-mercury-vessel control at progress 0, then parsed /theurgy info reads output minecraft:slime_ball x1 with all three vessels emptied (shard + creature salt + slime sulfur, 100 heated ticks), taken by empty hand; SELFTEST ends FAIL/EXIT:1; calcination/distillation/liquefaction/fermentation/digestion regressions unchanged. One harness root cause fixed in game (phase G oven occluding the due-south take-click sightline; take now clicks from the south-east diagonal — the earlier split-second tap theorizing was wrong, instrumented capture proved occlusion). Ladder at Horizon 11cd443: 70 unit tests pass (red-first 5 failed), clippy/fmt clean, generators --check green (86+45+358+286+31+287 recipes), check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "bd0db9f5d338b363e37562e61f3071f14d132b0197ba09bfa3f06d3a4ad9c22c"
+changelog = """Adds Digestion: the digestion vat (one 10-bucket tank, open lid only — no heat upstream) carrying all 31 jar recipes (times 200/400; sal_ammoniac 10/15/50 mB on 30 recipes, water 1000 mB for purified_gold over gold ingots + alchemical salts; 15 single sized inputs and 16 upgrade pairs always +1 purified_gold) in a new pure src/digestion.rs module with the vat Part/tick/clicks/readout mirroring the fermentation vat; runtime.rs byte-identical. One test expectation corrected on evidence (4 common niters alone match the abundant downgrade). Proved in game on the exact bytes: open/dry 250 ticks at progress 0 with inputs kept, dry sneak-close refused, sal bucket fills tank to 1000 mB, closed 400 ticks yields parsed output alchemical_niter_metals_rare x1 with solvent sal_ammoniac x985 and both inputs consumed, vat reopened and rare taken; SELFTEST ends FAIL/EXIT:1; calcination/distillation/liquefaction/fermentation regressions unchanged. Ladder at Horizon 11cd443: 62 unit tests pass (red-first 5 failed), clippy/fmt clean, generators --check green, check + fits green, package built twice byte-identical. Recorded absences (not faked): redstone auto-close/output, GeckoLib rendering/tooltips, modded #c:ingots/gold members."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "8b542ae3559afa2e78c7dec959bafd94a4565b21faf5b2d086fb55f450e2f585"
+changelog = """Adds Fermentation: the vat processes only while closed (upstream tickServer(!isOpen, hasInput) — no heat), carrying all 286 jar recipes (time 200; water 125/250/500/1000 mB and sal_ammoniac 100 mB starters; outputs x1/x2/x4/x20 over 24 ids) in a new pure src/fermentation.rs module with the vat Part/tick/clicks/readout mirroring the cauldron in our style; runtime.rs byte-identical. One measured correction to the brief: there is no heat and no open-vat processing upstream, so the controls are the vat's own open state plus the dry sneak-close refusal. Proved in game on the exact bytes: 250 ticks open/dry at progress 0, dry sneak-close refused with inputs kept (sneak now truly held across the interact — the earlier split-second tap let the vat take an item instead of toggling), water bucket fills to 1000 mB, sneak-close, parsed /theurgy info reads output alchemical_niter_metals_common x1 with solvent water x750, vat reopened and niter taken; SELFTEST ends FAIL/EXIT:1; oven/distiller/liquefaction regressions unchanged. Ladder at Horizon 11cd443: 54 unit tests pass (red-first 5 failed), clippy/fmt clean, generators --check green (86+45+358+286 recipes), check + fits green, package built twice byte-identical. Recorded absent parts (not faked): redstone auto-close/output, GeckoLib rendering."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "52c6d6a42790500537b032b72a4c2287009e4d6756bad3d2dee4989a9c07e9d1"
+changelog = """Adds Liquefaction, the mod's first fluid: sal ammoniac declared as a world fluid, a cauldron block entity (2,000 mB solvent tank) on a lit brazier, and all 358 jar recipes generated (93 item + 265 tag, 100 ticks, 10-100 mB solvent drained per craft) producing 284 sulfurs. Measured limit recorded: the generated bucket has no item fluid handler at this pin, so the bucket click drives the tank capability directly with a hand swap (FluidUtil kept as fallback). Proved in game on the exact bytes: cold+dry and hot+dry controls keep the apple at progress 0, bucket fills the tank to 1000 mB, parsed /theurgy info reads output theurgy:alchemical_sulfur_apple x1 with solvent sal_ammoniac x990 after one apple craft; SELFTEST ends FAIL/EXIT:1; oven/distiller regressions unchanged. Ladder at Horizon 11cd443: 44 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. runtime.rs untouched."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "6fdf922b094aea5fc2d1b02030c4037ec256d10b52da3ea33736f33c7667bee9"
+changelog = """Adds Distillation: the distiller apparatus converts inputs to theurgy:mercury_shard over 100 heated ticks (a shard is the output, not the input). All 45 jar recipes carried from data/theurgy/recipe/distillation/*.json — 13 item recipes (bread, raw/cooked foods), 17 bulk-tag recipes (crops/flowers/saplings/seeds/dyes 3, logs 2, leaves 5, planks 8, dirt 25, stone-family 10, gravel/sand 15, wool 1) and 15 tier-tag recipes (gems/metals/etc 1->1/5/10, ores 1->5/25/50); three tier tags that resolve empty in vanilla stay inert as upstream leaves them. Pure distillation table in src/distillation.rs (generated from the jar); runtime.rs byte-identical. Proved in game on the exact bytes: cold control keeps bread 150 ticks with no shard and progress 0; coal heat then yields output theurgy:mercury_shard x1 read back from the parsed /theurgy info reply, taken by empty hand, and 25 dirt through the tag becomes one shard; SELFTEST=1 ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 33 unit tests pass (red-first 6 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "78689a8154d4aeba1c23f89b578ad4568200be1d1dbf186c9c5bdb350f8378a9"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be (0a875da retired: its SDK assets answer 404). Adopts one sound delta from Mininaut's full-port PR triage: per-state light for theurgy's pyromantic brazier (`state_light` lit=true -> 14, default 0), closing slice-1 deviation 2. No Rust behaviour change (runtime unchanged); e2e harness now repeats its verdict before EXIT so the slice gate can read it. Ladder at the pin: 25 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical; in-game default PASS/EXIT:0 and SELFTEST FAIL/EXIT:1 on the exact bytes."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-11-21"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "9e2d1543215a32116a2ecc7f435da10390498f2c986657ce030ddeb849f33805"
+changelog = """Carry-dialect repair: two recipes were in the 1.21.1 object ingredient form 26.3 rejects, and two loot pools carried `bonus_rolls` with `1.0` rolls. Converted. Proven in game: `calcination_oven` crafts with its copper block consumed and the grid emptied; the loot conditions were already singular and are untouched."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-10"
+game = "26.3"
+file = "theurgy.hmod"
+sha256 = "5fe7edbdcb7cc45065727761656a261d646282c8155c8587d3a5d94d588cbc7a"
+changelog = """First release"""

@@ -1,6 +1,6 @@
 id = "naturesaura"
 kind = "native-mod"
-name = "naturesaura"
+name = "Nature's Aura"
 summary = "A Horizon port of naturesaura."
 description = """
 A port of [Nature's Aura](https://github.com/Ellpeck/NaturesAura) for Horizon.
@@ -35,9 +35,264 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-26"
+game = "26.4.1"
+file = "naturesaura.hmod"
+sha256 = "4c96c8fa9333180656b427594d53ecdbad9fe82ed8b6226809fde47c1357c225"
+changelog = """PR #4024 second texture round: two more jar textures replaced with our own drawings in tools/gen_textures.py (7 own textures now, --check exit 0) — block/nether_grass_top.png (old 1d057bd1da84a003ccd3211922a8cb145d4100aa68434482e464e99a62da0588 -> new 001f8c16a7f06d95f77c137e395c5c38dd6b929df9f9f91829ae077ebf6b3d26, was vanilla block/grass_block_top.png recoloured pixel for pixel) and item/bottle_two_the_rebottling.png (old 071812f21968490ec8a5cadbcf51b6e4b9dee033cb7b09a6823ce1b0536ecd15 -> new b45f62cfb6c5c37016917eb505630bb4c433ec03b1cfd95634fdfa8541b0d96e, was vanilla item/glass_bottle.png shifted 3 px with the cork removed). tools/assemble_content.py excludes both from the jar carry; the whole-assets scan of all 32 textures against 4,010 vanilla 26.4.1 textures (exact, ±8 px shifts, affine/functional recolour, crop NCC) found no other derivative, both new textures have zero exact colour overlap with vanilla, and the registry texture_review.py scanner on the delivered .hmod reports No matching Minecraft textures found. (exit 0). Per the review, the 0.2.41 and 0.2.42 version records were removed from the entry because both packages contain the replaced textures; versions are now 0.2.43, 0.2.39, ... Pin unchanged at Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, game 26.4.1, launcher 0.2.123. Hosted green run 51960942882 (GitHub ubuntu-24.04): 135 tests, fmt/clippy EXIT:0 0 warnings, package built twice byte-identical 203,988 B sha256 4c96c8fa9333180656b427594d53ecdbad9fe82ed8b6226809fde47c1357c225, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST=bottletint FAIL EXIT:1, 8 frames read-open/deleted, SHOT_GATE=PASS."""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-23"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "ff1c2a4e5185d6ecd9e17aa27dc26857fc1057602948492657036ac82b10d3fd"
+changelog = """Wire's gold tint at c666da0: tint leg parsed gold=1328 stone=324656 strongest=(243,202,67) (r/g 1.203, g/b 3.015) with inverted SELFTEST=goldtint; c666da0 re-cut fixes (neighbor_changed LevelWriteHost, ModContainer facing None) and golden_leaves loot upgraded to 26.3 match_block/blocks/state in assemble_content.py; phase-V wolf anger harness accepts either account or reference UUID representation while refusing both in baseline. Hosted green run 51362981063 (GitHub ubuntu-24.04): 132 tests, fmt/clippy EXIT:0 0 warnings, package built twice byte-identical 200,755 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=goldtint EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 ff1c2a4e5185d6ecd9e17aa27dc26857fc1057602948492657036ac82b10d3fd.
+"""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-22"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "97272fca8eedb0c59a1caf042d5484388bfb115ef6eef962d87bc08ef692b01a"
+changelog = """Gold powder wire (0.2.38): naturesaura:gold_powder redstone-wire block with carried blockstate byte-identical to the jar and 81-entry shape table (3^4, 0 mismatches vs reconstructed Java SHAPES), BlockPart placement/update_shape/neighbor_changed + set_block_property; 131 tests (+4, 0 clippy warnings; red history 50926266784 E0422/E0425 and 50946786191 129 passed/1 failed, green 51023661714 Sengi + SELFTEST=1 FAIL EXIT:1, package x2 byte-identical 199,113 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, 5 frames read-open/deleted). Package sha256 97272fca8eedb0c59a1caf042d5484388bfb115ef6eef962d87bc08ef692b01a. Gaps: SELFTEST=goldpowder inversion not green (hang flake), gold tint not registered."""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-21"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "8df842cfa99d1735604fae2925e3029b706bae9a35c5684649051bf5c9d4a81f"
+changelog = """ItemGoldFiber.useOn -> BlockGoldenLeaves.convert: runtime GoldFiberUse/gold_fiber_use (leaf rule, copied distance/persistent, one fiber) + unit test; lib.rs GoldFiberPart on naturesaura:gold_fiber writes golden-leaves state and extracts one fiber in one transaction; e2e phase AQ (survival conversion, fiber 2->1, stone control, one frame). In game naturesaura:golden_leaves[distance=7,persistent=true,stage=0,waterlogged=false], fiber count 2->1, stone control kept both fibers; inverted SELFTEST=goldfiber FAIL EXIT:1. Red hosted 50789123664 (127 tests 1 failed EXIT:101); green 50830302871 (127 passed 0 failed, clippy 0 warnings, package x2 identical 191,756 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 4 frames read-open/deleted). Package sha256 8df842cfa99d1735604fae2925e3029b706bae9a35c5684649051bf5c9d4a81f. Deviations: creative hand extraction does not shrink stack (upstream shrink(1)); vanilla LeavesBlock tick recalculates distance to 7 right after write so copy pinned by unit test."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-21"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "044efdc6dbf06729b0a3a90beb0df84dc8d677efebc1a01f06f0f98d9385bb5f"
+changelog = """Gold powder recipe and golden leaves: runtime GOLDEN_LEAVES_HIGHEST_STAGE, UNIT_OFFSETS, golden_leaves_next_stage/converts/distance/persistent/direction + 2 tests; GoldenLeavesPart random-tick stage step + neighbour conversion; golden leaves carried (models/texture/loot/stage 0..3), gold powder recipe, multi-condition loot all_of, both leaves tags; craft_check gold powder + two-leaf control; e2e phase AP. Fixed upstream write-back that resurrects decayed cells; direction draw position-seeded; instanceof LeavesBlock -> merged minecraft:leaves tag + exclusions. 126 tests, 0 clippy warnings; hosted red 50730878245 (19 E0425 EXIT:101), green 50748897955 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (golden leaves at 4260,200,40 drove stage 0 -> 3 and converted 1 oak-leaf neighbour; stage 3: 8 gold leaf in 10 breaks; stage 0: 0 gold leaf; gold powder: one gold leaf crafts two powder; two leaves in grid -> null), inverted SELFTEST=1 FAIL EXIT:1 (area + container 1134960 expected 1134961). Package built twice byte-identical (190,257 B, sha256 044efdc6dbf06729b0a3a90beb0df84dc8d677efebc1a01f06f0f98d9385bb5f), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-21"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "aa3191975fc647ea83c2016fdcc71b3de2cc3a55a114f4d69a85340af978e39c"
+changelog = """Altar breath family: AURA_BOTTLE_ITEM, AltarInput aura_type/altar_input, breath row turns an end-typed aura bottle into dragon breath for exactly 20,000 aura (80 x 250) while an overworld-typed bottle in the same place is left untouched; aura bottle carried; e2e phase AN plus screenshot capture; 124 tests, 0 warnings; hosted red 50467514954 (7 errors), green 50717811069 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST=altar-breath EXIT:1. Package built twice byte-identical (185,049 B, sha256 aa3191975fc647ea83c2016fdcc71b3de2cc3a55a114f4d69a85340af978e39c), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-17"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "a53cb0c283d4205f0ce3ce703e03f181bff76aa7ef21cce22e024161bc70c1f0"
+changelog = """Gold leaf item and altar gold_powder row: carry naturesaura:gold_leaf item (4 generated content files + creative tab), altar crushing-catalyst row makes gold_powder x4 for 2,000 aura over 20 ticks (container 10,000 -> 8000), plain stone differential leaves leaf and 10,000-aura container untouched; new unit family-rule test; 122 tests. In game phase AM gold leaf -> gold_powder x4 at exact aura cost 2,000 and untouched differential; default PASS + EXIT:0, family SELFTEST=altar-goldleaf EXIT:1 naming output gold_powder x4 vs expected leaf x1. Red 50441240165 e2e failed Unknown item naturesaura:gold_leaf then empty slot EXIT:1 (ladder green 122); green 50459234335: 122 tests, clippy 0 warnings, package x2 byte-identical 182,101 B sha256 a53cb0c283d4205f0ce3ce703e03f181bff76aa7ef21cce22e024161bc70c1f0, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-17"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "f987431f08ff87abda9a8b0cb873ad05e7140f47e370ed7fa8494999c6f9a356"
+changelog = """Add the altar's last two recipes (iron block -> naturesaura:infused_iron_block; gold block -> naturesaura:tainted_gold_block) with exact aura drain (200,000->64,900 = 700x193=135,100; 100,000->71,125 = 2,625x11=28,875) and dirt control left at 50,000 untouched.\n\nProven hosted: red 50273711297 118 passed/exactly 3 new tests failed EXIT:101; green 50301644199 at 7ec3f5b 121 tests fmt/clippy clean (0 warnings), package built twice byte-identical check/fits exit 0, default e2e PASS/EXIT:0; family inversion run 50310010289 FAIL/EXIT:1 (infused_iron_block x1 vs expected iron_block x1). Package 180,181 B sha256 f987431f08ff87abda9a8b0cb873ad05e7140f47e370ed7fa8494999c6f9a356."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-17"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "972f1bf928bfc7a997a28678301f4691b961495384607ec10dc39fe7ec93968e"
+changelog = """Add the two remaining altar catalyst recipes carried by the jar: bone -> bone meal x6 (3,000 aura) and apple -> egg (5,000 aura), with their container outputs and exact aura falls.
+
+Proven hosted at 7ec3f5b (run 50192950337): 118 tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 with the plain-stone control untouched, and the inverted family SELFTEST leg FAIL/EXIT:1. Package: 172,523 B, sha256 972f1bf928bfc7a997a28678301f4691b961495384607ec10dc39fe7ec93968e.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-17"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "965d17377960362fd4c4f15e899af3c24b35d69e1c193a2aa6c4d6400cbb50d7"
+changelog = """- Aura cache recharge family (`ItemAuraCache.inventoryTick` at tag 41.10): a sneaking player's aura cache repairs one carried rechargeable item by one damage point for exactly 300 aura, once per tick. Re-reading artefact corrected the brief's "second container": no aura container implements `IAuraRecharge`; capability is on mod's own armour (any slot) and tools (selected slot). No rechargeable item was carried, so `naturesaura:infused_iron_pickaxe` was carried as target (recipe needs uncarried `ancient_stick`, so no recipe).
+- Blocked families re-checked at `7ec3f5b`: all three stay blocked (0 BushBlock hits; no love setter; ctl attacks mobs only) — evidence `blocked-recheck-7ec3f5b.log`.
+- Hosted TDD: red run 50080623278 (`EXIT:101`, 31 errors missing `CACHE_RECHARGE_COST` etc); green run 50099235380 default PASS `EXIT:0` (phase AJ cache 600→0, pickaxe damage 10→8 while sneaking+selected; untouched with shift released and tool unselected); family `SELFTEST=cache-item` FAIL `the repaired tool is 8, expected 10` `EXIT:1`; 110 unit tests, fmt/clippy0. Final run on final bytes 50126003229 same legs green; package mirrored/deployed.
+- Delivered package 0.2.31: 163,822 B, sha256 `965d17377960362fd4c4f15e899af3c24b35d69e1c193a2aa6c4d6400cbb50d7`, BUILD_CMP identical, check/fits `EXIT:0`, verify-sdk-package 1/1; all gates exit 0.
+- Next slice: altar catalyst recipes (31 altar recipes matching catalyst block against four non-gold pillars at altar ± (2,0,±2)), carrying `crushing_catalyst` and `conversion_catalyst`."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-17"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "06ca777c879686ff911cf1ae86c4ded38fba07584ca405035eb6f9d05abb26ba"
+changelog = """NaturesAura 0.2.30 — the altar's aura-container fill. Three blocked families re-checked at 7ec3f5b and stay blocked (bush target set: 0 BushBlock hits; breed handle: 0 set_in_love; player attack targeting: pin ctl cannot expose mob attack target). Carried the altar aura-container branch: upstream BlockEntityNatureAltar.tick drains 1,000/tick from its own container into a slot's IAuraContainer item, else runs the recipe; runtime::fill_container + ALTAR_FILL_PER_TICK/AURA_CACHE_MAX, altar_tick fills aura_cache and skips recipe tick. Red-first compile fail -> 107 tests passed; hosted run 50034934716 green: default PASS EXIT:0 phase AI 401000 -> 1000 slot=naturesaura:aura_cache x1 area=-210800, family leg FAIL 1000 expected 401000 EXIT:1 (attempt 3; prior two flaked on unrelated races, AD race now bounded poll). Package 159,278 B sha256 06ca777c879686ff911cf1ae86c4ded38fba07584ca405035eb6f9d05abb26ba, 148 entries, x2 byte-identical, check/fits green. Gates: check-slice strict, e2e 33/33+16/16, skills notes/vision/ci, verify-sdk-package 1/1. Note given brief predates hosted-only lint and fails check-skills --brief (reported, not rewritten).
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-16"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "8d8c94fde85b17ad4dd4d39dee3d13b8691bec0cc725a42cb98d3c737229a168"
+changelog = """NatureAura 0.2.29 ancient leaves empty-container random tick @7ec3f5b hosted run49733893734 SUCCESS route github released0.2.110: container drained 2000->0 by replenishing polls, ancient_leaves -> decayed_leaves at poll4 random_tick_speed100, full twin stayed ancient at 2000, unit104, default PASS EXIT:0, SELFTEST generic altar inversion FAIL EXIT:1 recorded gap pipeline hardwired SELFTEST=1. Package158332B 8d8c94fd 148entries x2 cmp identical no packed Cargo.lock deployed root 0.2.29 check/fits0 gates slice0 e2e15strict0 check-skills PASS verify1of1 104 tests clippy0 skills PASS cleanup own tmp files listed report notes.md 0.2.29 section."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-15"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "3d3f5939ecf2311445185b5e1120f087e610c3bb95bc3e757fbc4b93e13c41ec"
+changelog = """NaturesAura 0.2.28 decayed leaves + recut already @7ec3f5b: gate ndecayed-gate.log decayed EXPRESSIBLE picked BlockDecayedLeaves15/20-24 unconditional server randomTick->air pin hook:random_tick surface45544 random_ticks flag118582 load-bearing stone template direct LevelWriteHost::set_block ancient EXPRESSIBLE-BUT-DEFERRED BlockAncientLeaves71-82 container-empty->decayed BE aura read drain + replenishing rig + template super-tick audit owed recorded Next. Evidence A-AG PASS EXIT0 same-run AE poll1 AF held16-16-15 decay cell loaded speed0 620ticks then poll1 air window60pollsx5ticks300ticks speed1000 at(-5000,120,40) twin(-3400,120,40) decayed_leaves SELFTEST FAIL poll0 air expected decayed EXIT1 CONTROL attempts1-3 kept ctl/AC-capture/Z-radius widened12to60 attempt4 PASS EXIT0 launcher forwarded released EXIT7 fresh scoped-local released0.2.110 native-282923490033 override unused cleanup local export275M deleted native absent remote none. Package157328B 3d3f5939 148entries 0.2.28 unused verified ladder red101 GREEN102 clippy fmt carry diff data_shape0 buildx2 check/fits7ec3f5b verify1of1 gates slice0 e2e14+31strict0 skills PASS report var/migration/slice-naturesaura-decayedleaves.md publishable yes (0.2.27/#2268 untouched publisher appends)."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-15"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "2fd6b30a8280125b5df3b42e4d65bbebb9f7fc9f032ced0bb39d45f003fb20a3"
+changelog = """NaturesAura 0.2.27 nether-grass bonemeal spread @7ec3f5b released0.2.110-no-override: gate upstream BlockNetherGrass40-47 validity above-is-air success always true 50-84 128-attempt walk attempt0 deterministic above source placement only air over dirt tag nether grass never converted; pin BlockPart bonemeal methods surface60381/60277/60578 LevelRef::bone_meal collision_boxes level-random copy/store-back consumption growth39-84 survival-1 creative none refusal kept no blocked. Exact AF default A-AF PASS EXIT:0 same-run AE decay poll1 netherrack held bone meal16->16 covered refused nothing spread ->15 open use1 grass_block above source(-4200,121,40)+neighbour-above(-4199,121,40) after use1 window <=3 uses 20-tick settle both nether grass unchanged SELFTEST=block-nethergrass-bonemeal FAIL is grass_block expected air EXIT:1 CONTROL unmodded refusals PASS EXIT:0 held16->16->15 again launcher forwarded released EXIT:7 fresh scoped-local released0.2.110 EXIT:0 native-7ec3f5b-405081cce020 override not used any leg. Ladder TDD red101 green101 passed clippy/fmt clean data_shape0 tree+package buildx2 cmp-identical check/fits 7ec3f5b-made-for verify1/1 gates check-slice0 e2e13+30 strict0 skills PASS package156728B 2fd6b30a 148 entries version0.2.27 verified unused report var/migration/slice-naturesaura-nethergrassbonemeal.md gate nbonemeal-gate.log publishable yes 0.2.26/#2239 untouched Tier R compiles forwarded."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-15"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "36d0407095b124174da170ed2e9fd630e2dc6c483737e8c2d869ef443e0a7702"
+changelog = """NaturesAura 0.2.26 nether-grass decay @7ec3f5b: adopted STOPPED re-verified logs recut0.2.25 95 forwarded runtime identical decay gate EXPRESSIBLE recut default PASS+SELFTEST FAIL; redone recut CONTROL PASS TDD red exit101 impl AE proof. Gate ndecay-gate.log hook random_tick surface45544 BlockPart::random_tick60683 BlockProperties.random_ticks118582 JSON random_ticks true load-bearing netherrack template LevelRef block_face_sturdy95715 slice25-proven; upstream BlockNetherGrass tag41.10 above-cell face-sturdy-down->netherrack; bonemeal surface present separately explicitly not ported this slice. Exact final default A-AE PASS EXIT:0 canonical evidence/naturesaura-e2e/e2e-launcher.log gamerule random_tick_speed1000 readback set1000 poll1 covered minecraft:netherrack window60pollsx5t=300t@1000 open twin naturesaura:nether_grass stayed; SELFTEST=block-nethergrass-decay FAIL is netherrack expected nether_grass EXIT:1; CONTROL unmodded refusals PASS EXIT:0 AE poll1 again; no configreload leg harness grep-verified A-AE same run. Ladder forwarded97 passed clippy/fmt clean buildx2 cmp-identical check/fits 7ec3f5b-made-for data_shape0 tree+package verify1/1 launcher forwarded EXIT:7 override EXIT:0 native-7ec3f5b-ababc3a9c3ad. Package152862B 36d04070 148 entries gates check-slice0 e2e12+29 strict0 skills PASS notes recut+decay coverage0.2.24 decay deviation closed bonemeal not ported changelog0.2.26 report var/migration/slice-naturesaura-nethergrassdecay.md publishable yes Tier R compiles forwarded."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-14"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "3932a6b97d447489a697aa796f0539753bd567892cf3c24fd69d95a4e04a97d9"
+changelog = """Nature's Aura 0.2.25 nether-grass growth effect slice (finish-only adoption): gate derivation adopted nethergrow-derivation.log face-sturdy PRESENT LevelRef::block_face_sturdy mod_api_generated_host.rs:1989 adopter re-grepped all other parts c:netherracks tag read carried tag file radius-30 area radius-25 highest-spot drain machinery inhibiting powder polarity Nether-only present breed blocked(no-set-in-love-handle) retrieval blocked(no-player-attack-targeting-for-general-entities) stand not retried. Adopted re-verified sources05:31 package05:34 launcher game06:39:55 log06:40 exit0 native-11cd443-9b73852a gate log manifests0.2.25 TDD red exit101 implementation runtime/lib untouched respawn green lint95 passed buildx2 CMP_IDENTICAL forwarded check/fits forwarded fits exit2 scoped-local leased 11cd443 made for launcher forwarded exit10 ALSA/libudev scoped-local leased exit0 no orphan lease. Adopter redone all in-game legs none existed three harness sequencing fixes canonical-log restore notes gates forwarded e2e first EXIT:1 missing GAME probe scoped-local leased absolute paths queue5/5 pin moved7ec3f5b mid-slice finished11cd443 ruling HORIZON_SDK_PIN_SHORT=11cd443. Attempts kept values never changed attempt0 EXIT127 path attempt1 AB red new grow pass converted AB open target pre-read covered until powder AB spawned quartz drain8000 attempt2 pin-refused env attempt3 AD red tick34040 boundary converted open target AD covered-until-armed attempt4 egg load flake unchanged rerun passed. In game phases A-AD one run default PASS EXIT:0 AD spot600000 radius30 area1600000 count1 open netherrack->naturesaura:nether_grass poll2 one40-tick boundary spot599500 area1599500 exactly500 drained covered+powdered cells stayed netherrack no drain spot0 control100 east stayed netherrack SELFTEST FAIL grown block is nether_grass expected netherrack EXIT:1 control unmodded refuses aura+bowl then A-AD PASS EXIT:0. Ladder verify-sdk-package1/1 stale-pulled logs restored95 data_shape0 check-slice0 e2e9+28 strict0 skills PASS package150787B 3932a6b9 version0.2.25."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-14"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "60a56e5a25ccc5d14377e07587fc3bd755507d2bf7692c8005f5affb048965b3"
+changelog = """Nature's Aura 0.2.24 grass-death nether-grass branch: gate first nethergrass-derivation.log upstream GrassDieEffect.update order Leaves->GrassBlock->Bush->block==NETHER_GRASS->NETHERRACK BlockNetherGrass extends BlockImpl ofFullCopy(NETHERRACK).randomTicks() single "" variant arm id-exact pin netherrack-template registration present grass_die_at read/write present overworld-or-nether gate present no blocked symbol breed blocked(no-set-in-love-handle) retrieval blocked(no-player-attack-targeting-for-general-entities) stand not retried slot status first no orphan leases. TDD red->green forwarded red exit101 only new test green91 passed fmt/clippy clean one id row grass_die_replacement before leaves-tag test carried block 9 new files blockstate item def 2 models side+top textures declaration minecraft:netherrack template0.4/0.4 alternatives loot silk->itself else netherrack dirt tag pickaxe tag+creative tab gained it every other carried file byte-identical carry fix entry-level loot conditions upgraded recursively data_shape.py fails raw jar form EXIT:1 passes tree+package. Ladder forwarded first BUILD_LOCAL unset fmt/clippy/test forwarded91 passed packagex2 cmp-identical check+fits forwarded exit0 11cd443 made for verify-package1/1 data_shape tree+package exit0 forwarded launcher failed exit10 remote lacks ALSA/libudev dev forwarded e2e probe failed exit1 missing-GAME orenether precedent both legs scoped-local leased absolute+offscreen launcher tag native-11cd443-acb51114fe9b all game legs local leased. Proved in game phase AC A-AB green same run drained Nether spot -2500000 per drain reply drained2500000,-2500000 left area-1500000 -700000 after one spread fill converted nether_grass->minecraft:netherrack within one effect second off-spot target cell parsed exact minecraft:netherrack spot cell chained terminal soul sand same-second nether-decay deterministic spot-first interaction documented notes spot-0 control stayed naturesaura:nether_grass H/I16 items11 blocks plain pickaxe->netherrack silk->itself SELFTEST=effect-nethergrass FAIL drained nether grass selftest must fail is minecraft:netherrack expected naturesaura:nether_grass EXIT:1 CONTROL=1 unmodded refusals then A-AC pass EXIT:0. Gates check-slice exit0 e2e9/9+27/27 exit0 skills PASS package147890B 60a56e5a 147 entries no packed lock."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-14"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "c4830540fdfbbd04d987bdf27b798136f85a2f14f1a5b0a63fde0aa6f4f6cf7c"
+changelog = """Nature's Aura 0.2.23 ore-spawn nether branch: gate first orenether-derivation.log OreSpawnEffect.java:87-93 else arm netherrack+NETHER_ORES appliesHere:154-157 makes else exactly nether calcValues:48-60 40t cadence drain formula dimension-independent membership ModRecipes.java:46-95 c:+name quartz8000 pin surfaces all present netherrack read/write same LevelRef calls tag enumeration host.tags().key+blocks membership block_in_tag dimension selection in_nether via minecraft:the_nether no blocked symbol breed blocked(no-set-in-love-handle) retrieval blocked(no-player-attack-targeting-for-general-entities) untouched. Change NETHER_ORES 18 registrations + ore_branch runtime.rs dimension arm ore_spawn_at 9 carried nether c:ores tags ores/nether/{coal,iron,gold,diamond,lapis,redstone,emerald,copper}+ores/quartz every other carried file byte-identical. TDD red forwarded exit101 9 errors orenether-red.log green90 passed fmt/clippy/test exit0 buildx2 cmp-identical check+fits forwarded exit0 11cd443 made for verify-package1/1 data_shape exit0 routing BUILD_LOCAL unset forwarded first launcher forwarded probe127 relative-path trap scoped local leased tag native-11cd443-3b8f3b3aff26 e2e forwarded-first absolute exited1 missing GAME remote orenether-e2e-forwarded-probe.log all game legs local leased absolute+offscreen. Proved in game phase AB A-AA green same run local leased area2200000 count3 parsed Nether powder-free boundary netherrack stays spot600000 poll0 minecraft:nether_quartz_ore first member carried quartz.json weight8000 drain8000 spot600000->592000 area2200000->2192000 spot-0 control stays netherrack SELFTEST=effect-ore-nether FAIL expected minecraft:netherrack EXIT:1 default PASS EXIT:0 control PASS EXIT:0 harness attempts kept red1 fill-limit aim obstruction red2/red3 double-drain off scatter-box netherrack +8000 each red4 air-pit reach passing attempt5 identical binary. Gates check-slice exit0 e2e logs na-e2e26/26 and na9/9 exit0 skills PASS."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-13"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "c113cfd82c9cfc75735ff3ef833f3a114a57aa8016afcd7c38f820a156253264"
+changelog = """NaturesAura 0.2.22 ore-spawn effect re-gate landed: gate first orespawn-derivation.log OreSpawnEffect.java spot>0 radius-30 area>2000000 strict :49-54 40-tick cadence :80-81 overworld stone/OVERWORLD_ORES :87-93 enabling powder polarity :96-99 weighted first-tag-member placement :114-141 drain (20000-2w)*2 :143-145. Pin surfaces block read/write present tag enumeration Tags::blocks membership present powder_active_at(ore_spawn) enabling verified. blocked(no-carried-naturesaura-ore) WITHDRAWN misread outcome c:ores/* tag member no naturesaura ore upstream prepared root zero c: tags port now carries 8 vanilla c:ores files. Breed blocked(no-set-in-love-handle) retrieval blocked(no-player-attack-targeting-for-general-entities) stand untouched. TDD red exit101 40 errors to green88 tests (83+5). Routing forwarded first check/fits forwarded exit0 Made for 11cd443 buildsx2 cmp-identical verify-package1/1 e2e forwarded probe127 relative-path trap local leased legs. Proved in game phase AA A-Z green same run tuned area2200000/count3 parsed stone stayed stone powder-free boundary spot600000 under powder became minecraft:coal_ore poll1 first member carried coal.json weight5000 drain20000 spot->580000 area->2180000 stable spot-0 control stayed minecraft:stone SELFTEST=effect-ore FAIL is coal_ore expected stone EXIT:1 control refusals shown then A-AA PASS EXIT:0 load flakes phases W/T/Z/V races default3 attempts control5 same binary recorded honestly notes. Gates check-slice exit0 e2e logs9/9 and25/25 exit0 skills PASS."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-13"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "fe3f5d9c75b24b4bd222ba413fe317bfa5274aa82d0f81f7783aa8366819cadc"
+changelog = """NaturesAura 0.2.21 animal effect hatch branch: gate first animalhatch-derivation.log +2 probes green every hatch part AnimalEffect.java:77-104 re-read full strictly positive spot signed radius-30 area>=1500000 dist=clamp(area/150000,5,35) 200-tick cadence 200-animal cap powder gate item block position EggItem+age>=lifespan/2 (pin despawns6000 -> >=3000) consume/shrink chicken setAge(-24000) exactly2000 highest spot radius35 item. Pin surfaces present landed0.2.20 powder store (powder_active_at enabling polarity) item_entity stack/age/set_stack/discard spawn_mob+set_baby(true) (pin chicken age exactly-24000 finalize.rs:1093-1099) entity_type_is_animal. No blocked hatch. Breed blocked(no-set-in-love-handle) ore blocked(no-carried-naturesaura-ore) retrieval blocked(no-player-attack-targeting-for-general-entities) stand untouched. One honest refinement spawned age exactly-24000 pin code no readback parses exactly-24000 ageing+1/tick probe summoned-24000 reads-23995 after2 ticks phase Z asserts just-hatched band[-24000,-23900]+baby:true breathless-band precedent values verbatim log. TDD red exit101 34 errors animalhatch-red.log to green83 tests fmt/clippy/test forwarded BUILD_LOCAL unset. Routing fits forwarded exit0 this slice Made for 11cd443 no scoped-local pair needed e2e forwarded-first stayed local leased step e2e absolute paths/offscreen probe forwarded attempt127 recorded. Proved in game phase Z same run A-Y green egg Age3017 parsed count2 through powder-free200-tick boundary count2 no chicken No entity found spot600000 held animal powderx30 parsed poll1 chicken Age-23996 baby chickens1 spot598000 radius-30 area1598000 exactly2000 drained egg2->1 control egg east kept1 spot0. SELFTEST=effect-animal FAIL hatched chicken age selftest must fail -23995 expected0 EXIT:1 CONTROL=1 unmodded refuses A-Z PASS EXIT:0. Flakes recorded Z harness quote bug run1 phase V wolf-wander poll exhaustion run2 same binary passed poll13 run1 V poll now re-centres wolf setup only. Gates check-slice exit0 e2e logs9/9 and24/24 exit0 skills PASS verify-package1/1 83 passed after canonical restore."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-13"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "79a21ae7ffc0347fbfd9fd737abd9dccb2920db86210413072d02fed40cccadd"
+changelog = """NaturesAura 0.2.20 effect powder placement+inhibition retrieval blocked: gate refreshed animal slice blocked(no-plain-entity-type-registration) was grep miss - at pin 11cd443 general entity types exist end to end (declare_general_entity tick dispatch no motion EntityPartState saved with row summon). One quirk general records refuse summon compound without UUID (mob loads generate one) port mints one. Landed TDD red first exit101 to 80 passed: effect_powder item + effect_powder_data {effect} component whole-stack use_on placement (count=range hit+1y) inhibitor general-entity carrier tick-synced per-level store (Holder::Level upsert by uuid) plant-boost inhibition per plant cache-recharge inhibition per player. Upstream defect fixed effect-less/unknown-effect placement crashes upstream (null colour unbox) port refuses. Blocked retrieval by hitting carrier blocked(no-player-attack-targeting-for-general-entities) (local crosshair/targeting lists exclude general rows agent attack mobs-only guest path empty kind). attack_entity retrieval (exact stack drop+discard+cancel) implemented for when pin targets general rows; phase Y asserts swing no-op in game. Proved in game phase Y A-Y green same run: held stack parsed effect_powder_data effect plant_boost count30 west sapling under powder stayed oak_sapling spot exactly600000 while equal sapling 100 east grew oak_log drained586000 (4x3500); swing broke sacrificial stone dropped nothing. SELFTEST=effect-powder FAIL is oak_sapling expected oak_log EXIT:1; CONTROL=1 unmodded refuses then A-Y PASS EXIT:0. Routing BUILD_LOCAL unset forwarded first test/build/check forwarded passed; fits forwarded exit2 (channel env not forwarded) scoped local pair Made for 11cd443; e2e forwarded-first stayed local leased (absolute paths offscreen). Load flakes (phase W race x2 step-out hardening phase V once phase Y creative-break once) recorded notes canonical logs restored re-read. Gates check-slice exit0 e2e logs9/9 and23/23 exit0 skills PASS verify-package 1/1."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-13"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "f4eb6e32979b06d0ba8f19cddf75e829d405857a47e2917c27ccc2b52fc8fc24"
+changelog = """Natures Aura 0.2.19 cache-recharge effect: gate first (cacherecharge-derivation.log) CacheRecharge 41.10 semantics cited in full (spot at least 100,000; radius-20 area at least 1,500,000 with spot count; dist=clamp(area/3500,3,15); amount=ceil(area/250/count); every effect second registered 8th; carrier first equipped aura-container stack via auraPlayerInteraction stored in naturesaura:aura_data component cache max 400,000). Pin parts: threshold/box/amount present, player box scan present (entities_in + server_players), player-aura insertion/read present (inventory_slots/update_inventory_slot stack Component get/set component_types registration ironjetpacks precedent), aura_cache carry present (model/texture/recipe/declaration max_stack_size 1). Absent recorded per part: blocked(no-carried-naturesaura:aura_trove); powder inhibition config gate isActiveHere Curios-first lookup fake players not ported (no such pin surfaces). Upstream defect fixed: nearly full cache destroys aura upstream (simulate needs actual>0 spot drains full offered amount); port drains exactly what was stored unit-pinned (399,900+6,400 gives 100 moved). Build scoping per 2026-12-13 tightening BUILD_LOCAL unset forwarded first per step; forwarded check AND fits both passed Made for 11cd443 so no local pair needed/run; e2e legs local through leased step e2e. Canonical sdk/e2e logs restored/re-read after every leg (pull-back trap handled). TDD red exit 101 (30 errors missing cache API) to green 77 passed (was 74) fmt/clippy clean. Package x2 cmp-identical forwarded check/fits verify 1/1 data-shape tree+package exit 0 13 files game build native-11cd443. Proved in game phase X same run A-W: spot 600,000 (area-20 1,600,000) to 593,600; cache absent to components naturesaura:aura_data aura_amount 6400 parsed via data get entity; player 100 east spot 0 gained nothing (empty cache spot unchanged); default PASS EXIT:0 A-X. SELFTEST=effect-cacherecharge FAIL EXIT:1 (cache aura 6400 expected 0); SELFTEST=1 conservation FAIL EXIT:1; CONTROL=1 unmodded refuses command/block then PASS EXIT:0. Gates check-slice exit 0 e2e logs 9/9 and 22/22 exit 0 skills PASS."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-13"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "889b2bbd54d511409fc88e1819a97ee472a15f77c1bea77969b840925936cbb1"
+changelog = """Natures Aura 0.2.18 replenishing drain-spot effect: gate first (replenishing-derivation.log), carried on explosion/anger shape. Every second at a negative Overworld spot, nearest ancient-leaves passive container within radius 25 drains min(500, -spot, stored) and aura stored back into spot aimForZero. No part blocked; one deterministic deviation. Upstream 41.10: sphere distSqr <= 25^2, nextInt(6)+1 random picks (anger skim up-to-7 corrected), passive min(500,-spot,stored), storeAura aim-for-zero, Overworld-only type accept, no config gate, registered 3rd. Only ISpotDrainable construction: BlockEntityAncientLeaves NaturalAuraContainer(TYPE_OVERWORLD, 2000, 500), saved key aura. Carry present (jar blockstate/models/texture/silk-touch loot 7 new files, oak_leaves template, empty-variant binds proven in game). Enumeration LevelRef::block_entities present. Read/write/initial Parts idiom aura 2000 no tick present. Store/type gate present. Deviation: one deterministic pick per second on nearest drainable candidate (upstream 1-6 random picks with replacement) — full container rises spot exactly 500/s here vs upstream random 500-2000. Empty-container random tick to decayed leaves, client colour/particles not ported. Three harness fixes red-first no asserted value changed: template decay to persistent=true placements (probe measures default-state decay within 2000 ticks); arena fill edge death floor to AX+20; F -144000 recipient inside H ancient radius 25 so H/I ancient cell remote at AX+50. One phase-V control-wolf ambient flake passed re-run untouched. Build scoping per 2026-12-13 tightening: BUILD_LOCAL unset forwarded first unit/lint/build/check; forwarded fits failed logged (no SDK release for build starting 11cd443) so BUILD_LOCAL=1 only scoped local check/fits pair that step (11cd443 made for); e2e legs local leased step e2e. TDD red exit 101 missing API to green 74 passed (was 72) fmt/clippy clean. Package x2 cmp-identical check exit 0 forwarded+local fits local verify 1/1 data-shape tree+package exit 0 game build native-11cd443. Proved in game phase W same run A-W: twenty 80000 partner spots inside radius 25 hold area exactly 100000 after -2500000 drain; poll0 debt spot -2500000 to -2499500; ancient aura 2000 to 1500 parsed data get block; control 100 east aura 2000 spot 0 area +500 after. Default PASS EXIT:0 A-W; SELFTEST=effect-replenishing FAIL EXIT:1 (debt spot -2499500 expected -2500000); SELFTEST=1 conservation FAIL EXIT:1; CONTROL=1 unmodded refusals then PASS EXIT:0. Canonical logs re-read after every leg (pull-back trap; sdk logs restored from replenish-lint before verify). Gates check-slice exit 0 e2e logs 9/9 and 21/21 exit 0 skills exit 0."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-13"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "b0ab984c6c193f65fd3ec25a96aa902ec455248fae9ba10fcf0d59bad6bf198e"
+changelog = """Natures Aura 0.2.17 anger drain-spot effect: gate re-derived at pin 11cd443 — AngerEffect 41.10 read in full (spot<0, radius-50 area at most 0, dist=min(|area|/50000,75) refused <10, 100 ticks, each NeutralMob in inflated box targets nearest player within 25). Pin surfaces present: MobRef::set_target (traced to pin Mob.setTarget side effects, creative/spectator refused), box scan, nearest-player manual via server_players(). instanceof NeutralMob = blocked(no-neutralmob-class-test) (no public symbol) — carried as six vanilla species by entity id (pin persistent_anger list + bee; oak-sapling precedent), recorded deviation. Two readback facts probed before asserting: save key is angry_at not AngryAt, and a Who::Player target saves as offline_uuid Player (ints -1608632253,-450807400,-1786055591,-2146546415 computed independently from MD5), not joined account UUID. BUILD_LOCAL=1 only scoped local check/fits pair as explosion slice; all other cargo forwarded; e2e legs local through leased step e2e. TDD red exit 101 (29 errors) to green 72 passed (was 68), fmt/clippy clean. Proved in game phase V same run A-V: wolf inside -2500000 spot box (area -1500000 dist 30) at poll 13 angry_at ints exactly -1608632253,-450807400,-1786055591,-2146546415; control wolf 100 east spot 0 Found no elements matching angry_at; area -1500000 conserved. Default PASS EXIT:0; SELFTEST=effect-anger FAIL EXIT:1; SELFTEST=1 FAIL EXIT:1; CONTROL=1 differential then PASS EXIT:0. First V run honestly red (v4 mob UUID at poll 35 kept) — probe identified player-reference value and wolf-goal race; harness-only fix, no asserted threshold changed. Canonical logs re-read after every leg (pull-back trap checked; canonical sdk logs restored from anger-lint and re-verified). Package built check/fits Made for 11cd443 verify 1/1. Gates check-slice exit 0 e2e logs 9/9 and 20/20 exit 0 skills exit 0 data-shape tree+package exit 0."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-12"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "76a32fefc3aba7b1ba026e7e9ab29f13b87e8ff5213b918fabe3f176c5b7058b"
+changelog = """Natures Aura 0.2.16 explosion effect (finished by adoption: prior spawn had not died instantly — left runtime/lib glue, derivation/red/lint/build/check-fits/launcher logs, a built package and a first e2e failing at phase L; audited, kept, gate re-verified independently, slice completed with no product code changed this session, package bytes unchanged, two harness-only defects in tools/e2e.sh fixed). Gate first: full tag-41.10 ExplosionEffect read upstream matches derivation (spot<0, radius-85 area at most -5000000, chance=140-|area|/200000 refusing unless nextInt(chance)==0 while chance>1, strength=min(|area|/5000000,5), dist=clamp(|area|/200000,25,100), DESTROY, 40-tick cadence). Pin: LevelRef::explode and surface_heights(WorldSurface) present, no part blocked. Recorded deviations: spot-column centre instead of gaussian, DESTROY-to-Block drop-decay mapping, splitmix chance coin, running-tick 40-gate. Harness fixes measured red first, no asserted value changed (phase L re-read moved before stone drain so blast cannot take phase K leaves first; phase U fills 5x5 patches in loaded chunks, control patch before drain). Proved in game: unit red exit 101 then 68 passed forwarded (BUILD_LOCAL=1 only scoped check/fits); package built twice cmp-identical, check/fits/verify 1/1 green; e2e local leased default PASS phases A-U EXIT:0 (poll 0 centre air, all 5 blast cells dirt to air parsed, area=-28000000 after blast, control spot 0 east all dirt); SELFTEST=effect-explosion FAIL EXIT:1; SELFTEST=1 conservation FAIL EXIT:1; CONTROL=1 unmodded refuses command/bloom then A-U pass EXIT:0. Gates fresh: check-slice exit 0, e2e logs 9/9 and 18/18 exit 0, skills exit 0."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-12"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "d4c49612cf4720dde30d6d648a2608ff5b93a7d953fe8435e80e78f944e31c38"
+changelog = """Nature's Aura 0.2.15 breathless drain-spot effect: gate per part — mob-effect registration present (content declaration harmful/colour 0 + icon carried); public apply helper present (LivingRef::add_effect, Registrar::effect_key, entities_in scan); tick hooks present; heal-quartering branch blocked(no-living-heal-effect-read) (living_heal context has no living/effect read); ctl entities/state carry no mob effects (absent there — substitute parsed surface /data get entity active_effects via ctl command, probed in game before asserting). Carried: every 100 ticks at a negative spot whose radius-50 area <= 0, living entities in box inflated by min(|area|/50000,75) gain 300 ticks of naturesaura:breathless at amp min(floor(|area|/2500000),3); tick hurt 1 magic on 200>>amp periods (splitmix coin deviation recorded; Java masked-shift quirk preserved and unit-tested). Proved in game on exact bytes (phase T, A-T one run): spot -2500000 (read -700000 after first spread fill; radius-50 area conserved -1500000, stated sequencing) at (1180,200,40), balance-proof (nearest >=100k spot 100 west, outside radius 80); inside NoAI cow gains breathless duration 282 show_icon id naturesaura:breathless (amp 0 duration in (200,300]); control cow 100 east no active_effects. Default PASS EXIT:0; SELFTEST=effect-breathless FAIL EXIT:1; SELFTEST=1 FAIL EXIT:1; CONTROL=1 unmodded refuses then A-T pass. Ladder at pin 11cd443: 65 unit tests pass (was 62; red-first exit 101, 29 errors), clippy/fmt clean, package built twice byte-identical, check and fits green (scoped local), verify-package 1/1, data_shape check. BUILD_LOCAL=1 only scoped check/fits; other cargo forwarded unset; all e2e legs local leased step-e2e. Canonical logs re-read/restored after forwarded runs. Standing blocks untouched."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-12"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "9d637b75fb07310c2c7c6a7972184eb1c87616e68371ad6d15450f81193c5ea5"
+changelog = """Nature's Aura 0.2.14 spread drain-spot effect: full tag-41.10 read carried — |spot| >= 500000 and radius-25 deviation >= 1000000 moves exactly 72% in perSide = toMove/6 installments (clamped remainder) to emptiest/fullest offset 15 out, propagating original_spread_pos (packed-long codec, absent = none), fizzle at >=150, every dimension. Two load-bearing findings: (1) a lone 600000 spot does not fire (deviation 600000 < 1000000); phase S pairs it with a 400000 partner at +14 (deviation exactly 1000000). (2) Upstream defect fixed: f32 ceil gives 432001 and the unclamped loop moves 504000 (84%) of a 600000 spot; port implements intended exact total (integer ceil, clamped last installment), phase S exact-432000 assertion is the fail-capable proof; zero-move loop bounded (break + cap). Balance-proof setup: nearest negative spot 160 blocks west of S patch, outside balance radius-80 reach of rich and partner at any boundary; polls make first changed read the one-pass outcome. Proved in game on exact bytes (phase S, offscreen parsed, same run A-R): rich 600000 -> 168000, Down +144000, Up/North/South/West +72000 each, East 0, radius-25 area 2000000 conserved, 400000 control untouched. Default PASS EXIT:0; SELFTEST=effect-spread FAIL EXIT:1; SELFTEST=1 FAIL EXIT:1; CONTROL=1 unmodded refuses then PASS. Harness hygiene recorded: J/K/L/Q poll-first-change under spread fill; phase M pre-existing balance-window tune race fixed (immediate-drain + zero-and-retry, exercised once in final default). Ladder at pin 11cd443: 62 unit tests pass (was 52; red-first exit 101, 67 errors), clippy/fmt clean, package built twice byte-identical, check and fits green (scoped local), verify-package 1/1, data_shape 22 files ok. BUILD_LOCAL=1 only for check/fits; other cargo forwarded unset; e2e local leased. Canonical logs re-read/restored after forwarded runs (pull-back trap handled). Standing blocks untouched.
+"""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-12"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "4694084d8117c9b8cb6761f82e87b30959a3cbbf1acafad2b75704913ab58e5d"
+changelog = """Nature's Aura 0.2.13 balance drain-spot effect: re-read at tag 41.10 — threshold spot < 100000 refuses; cadence gameTime % 200 != 0 refuses; searchRadius = min(45, spot/10000) with positive spots only summed (effect spot included, sum >= spot); radius = min(80, positiveAura/5000); lowest spot there with null default (getLowestAuraDrainSpot returns null when none or lowest >= 0, so target negative-only, exactly port existing lowest_in); amount spot/50 stored with aimForZero=true (capped at debt, returns capped value) then drained without it — area conserved. appliesHere unconditional, no config read. All pieces present at pin over existing helpers; nothing blocked by this slice. Deviations recorded: 200-tick gate rides port running-tick counter (same period, arbitrary phase — 20-tick driver could miss every absolute-phase boundary); balance now runs in every level (other effects keep gates); live spot re-read; standing deterministic tie-break. Standing blocks untouched: blocked(no-public-fire-helper), blocked(no-faithful-bush-target-set), blocked(no-carried-*). Two earlier setups made balance-proof without changing asserted areas (phase J drains arena bloom below floor; phase M tunes ten blooms drained to 99500 each, same areas/cap reads). Proved in game on exact bytes (phase R, same run A-Q, offscreen parsed): baseline rich 600000 poor -50000 radius-80 area 1550000 spots 550000; poll 3 rich 600000 -> 588000 (exactly 12000 = 600000/50), poor -50000 -> -38000 (risen exactly 12000), radius-80 area conserved 1550000, 99000 control untouched. Default PASS EXIT:0; SELFTEST=effect-balance FAIL EXIT:1; SELFTEST=1 conservation FAIL EXIT:1; CONTROL=1 unmodded refuses then A-R pass modded. Ladder at pin 11cd443: 52 unit tests pass (was 47; red-first exit 101, 30 errors), clippy/fmt clean, package built twice byte-identical, check and fits green (scoped local pair), verify-package 1/1, data_shape green tree and package, game build tag recorded. BUILD_LOCAL=1 scoped only to check/fits; other cargo forwarded; e2e local leased step-e2e runs. Pull-back trap handled and re-verified.
+"""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-12"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "72fce33888068e49b93a61ef2c1ca02a9d3019e60692a69766a8ed81308a12b7"
+changelog = """Nature's Aura 0.2.12 nether-decay drain-spot effect: re-read at tag 41.10 — calcValues spot<0, radius-50 area<0, amount=min(300,ceil(|aura|/50000/count)) refused at <=1, dist=clamp(|aura|/50000,5,75); 20-tick cadence; no aura drained. Map: glowstone to netherrack; nylium-tag/netherrack to soul_soil; soul_soil to soul_sand (+fire branch). Present: threshold arithmetic, degrade writes, runtime minecraft:nylium tag. Fire branch blocked(no-public-fire-helper) — zero matches in 11cd443 SDK for any fire handle (game crates have it, no public mod handle). Grass-die bush branch blocked(no-faithful-bush-target-set) — BushBlock spans crops/saplings/grasses/flowers/modded subclasses, no single tag/class test at pin. Ore-spawn/nether-grass remain blocked(no-carried-*). Port defect fixed: Nether gates used minecraft:nether; pin id is minecraft:the_nether — every Nether leg was dead, both sites fixed. Proved in game on exact bytes (phase Q, same run A-P, offscreen parsed only): spot -2500000 area -1500000 count 1; glowstone at drained spot degrades through chain to terminal soul_sand (poll1 drained block minecraft:netherrack, control minecraft:glowstone untouched), 5-tick polls (spot-first chaining restructured from first fixed-45-tick honest failure at soul_sand). Default A-Q PASS EXIT:0; SELFTEST=effect-netherdecay FAIL EXIT:1; SELFTEST=1 EXIT:1; CONTROL=1 differential then PASS. Ladder at pin 11cd443: 47 unit tests pass (was 43; red-first exit 101, 33 errors), clippy/fmt clean, package built twice byte-identical, check and fits green (scoped local pair), verify-package 1/1, data_shape green tree and package, game build tag recorded. BUILD_LOCAL=1 scoped only to check/fits; other cargo forwarded; e2e local leased step-e2e runs. Pull-back trap handled (canonical logs restored/re-verified).
+"""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-21"
+game = "26.3"
+file = "naturesaura.hmod"
+sha256 = "be31234c0485c8873071b0a4ff2f1568dc23bbc3a35a96a1140fe61d8d978143"
+changelog = """Slice 2, the two carried crafting recipes — and the 1.21.1 dialect they shipped in. `gold_brick` is a shapeless recipe, and the port's carry script upgraded a shaped recipe's `key` for both tag and item forms but left a shapeless `ingredients` list in the old `{"item": …}` form, so 26.3 rejected it at load and the recipe returned nothing. The shaped `gold_fiber` beside it crafted perfectly, which is why slice 1 never noticed the dead one. The script now upgrades both shapes through one helper, and regenerating the carry from the kept jar changes exactly one file of fifty-two. The port also gains the checks that would have caught it: a dialect check over the built package, a real-table craft check for both recipes with two wrong-ingredient controls, item and block read-backs, and the four carried loot tables proved by breaking them. Proven in game: both recipes craft with their ingredients consumed, two wrong patterns return nothing, the load log has zero `invalid ingredient` lines against six in the red run, and all four blocks drop themselves.
+"""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "naturesaura.hmod"
 sha256 = "7ff4203525ca1d9ff54cb42d324130d08b6ae2fb3a975a830dda5a2f9dbc3c0b"
-changelog = "First release"
+changelog = """First release
+"""

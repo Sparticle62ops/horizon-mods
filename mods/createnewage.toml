@@ -1,0 +1,99 @@
+id = "createnewage"
+kind = "native-mod"
+name = "Create New Age"
+summary = "Copper wire blocks and wires for Horizon, wired to create_reborn."
+description = """
+Create New Age for Horizon — a clean-room rewrite of the electricity add-on's
+wire content. First slice: the standalone copper wire family. `copper_wire_block` is a
+placeable block crafted 2x2 from four `copper_wire` items (and uncrafts back to four) with
+vanilla recipes; its wiring/energy behaviour is blocked on the parent Create port
+(create_reborn) surface. All textures, models and lang are regenerated procedurally from
+this port's own generator; zero bytes come from the upstream jar (upstream is BSD-3-Clause,
+which permits carrying assets, but this port regenerates them anyway).
+"""
+authors = ["antarcticgardens", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "BSD-3-Clause"
+source = "https://github.com/AdLf0208/createnewage"
+icon = "icons/createnewage.png"
+categories = ["utility"]
+
+[[versions]]
+version = "0.1.8"
+published = "2026-12-24"
+game = "26.4.1"
+file = "createnewage.hmod"
+sha256 = "be9ee20dfcabc8a085f1199fbb213e1351dc61e0c7cda387acf1f35b223a35e1"
+changelog = """createnewage 0.1.8: ee172b7 re-cut and the basic motor kinetic source on horizon:kinetic — the motor is registered as the port's own generating shaft node along its facing axis (16 rpm / 32 SU while its FE buffer > 0, 0.0 / 0 SU dry) with /createnewage motor charge|readout, new runtime motor math and four tests (63 total); the ee172b7 API adaptation updates BlockEntityPart: BlockPart, the 4-arg block_capability provider, and the 26.4.1 advancement-refusal wording. Hosted green run 51621310214 (GitHub ubuntu-24.04, head dad5348): 63 tests, package 66,304 B sha256 be9ee20dfcabc8a085f1199fbb213e1351dc61e0c7cda387acf1f35b223a35e1, default e2e PASS EXIT:0 (motor kinetic_speed_at=0.0 dry, 16.0 charged and on the driven lower motor), inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 1 frame read-open against parsed assertions, sha256 and verdict recorded, PNG deleted."""
+
+[[versions]]
+version = "0.1.7"
+published = "2026-12-23"
+game = "26.3"
+file = "createnewage.hmod"
+sha256 = "d574b2d612b58e66deb6aec6dcf67708fc485bebf155d9f715990081e52f74d3"
+changelog = """createnewage 0.1.7: re-cut to c666da0/4b21053b and basic_motor block half — recipe 6x iron nugget + magnetite_block + create_reborn:{andesite_casing,shaft} -> 1 basic_motor with pure rules/tests (54->59); place/readback facing=up and facing=north, pickaxe tag matches / axe does not, pickaxe loot 1 vs bare-hand drops {}, advancement grants and re-grants. Hosted green run 51446890655 (GitHub ubuntu-24.04): 59 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 62,699 B sha256 d574b2d612b58e66deb6aec6dcf67708fc485bebf155d9f715990081e52f74d3, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 1 frame read-open/deleted, SHOT_GATE=PASS; red 51430543125 (54 passed/5 failed). Kinetic half stays blocked(parent-surface: create_reborn:kinetic_network_join: 0 horizon:kinetic providers / 0 with_mod_block_entity).
+"""
+
+[[versions]]
+version = "0.1.6"
+published = "2026-12-23"
+game = "26.3"
+file = "createnewage.hmod"
+sha256 = "855d0ea887ee6fee6675fab639704efd1bb218dc7e178bfad6c45126535e242d"
+changelog = """Remaining magnet block halves (0.1.6): layered_magnet, fluxuated_magnetite, netherite_magnet registered with #createnewage:magnet block+item tags, #minecraft:mineable/pickaxe, self-drop loot, place/readback and magnetic-force values pinned in runtime; in game all three place/readback, stone control negative, diamond pickaxe drops exactly 1 of itself; 48 tests (+5, red 51039307734 43 passed/5 failed, green 51040496758 GitHub; fmt/clippy/package x2 57,584 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 855d0ea887ee6fee6675fab639704efd1bb218dc7e178bfad6c45126535e242d."""
+
+[[versions]]
+version = "0.1.5"
+published = "2026-12-22"
+game = "26.3"
+file = "createnewage.hmod"
+sha256 = "031e4ef89e271310ef80d0a118998ed5808085dd9954fe682870d48dbc3a9718"
+changelog = """Magnetite and thorium ore block halves (0.1.5): registration, #createnewage:magnet block+item tags, #minecraft:mineable/pickaxe, self-drop loot, ore matches #minecraft:needs_iron_tool, same-shape place/readback, dirt/magnetite controls negative, diamond pickaxe drops 1 magnetite and 1 thorium, silk-touch drops 1 thorium ore; 43 tests (+6, red 51025099723 37 passed/6 failed, superseded 51027283874 sengi pre-0.1.5 README, green 51032094539 GitHub; fmt/clippy/package x2 51,035 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 031e4ef89e271310ef80d0a118998ed5808085dd9954fe682870d48dbc3a9718. Worldgen stays blocked(placement-modifier: create:config_filter)."""
+
+[[versions]]
+version = "0.1.4"
+published = "2026-12-22"
+game = "26.3"
+file = "createnewage.hmod"
+sha256 = "7f778669f5adc6b36c47192c5ab47d8b963d25dc9d0ca3d451312701a0a2f8d9"
+changelog = """Carbon brushes and the basic energiser (0.1.4): createnewage:carbon_brushes crafts from 6 alloy + 2 coal + 1 shaft (5-alloy control empty) and createnewage:basic_energiser from casing + lightning rod in any order (lone casing empty); block readback carbon_brushes[facing=up] / basic_energiser[facing=north]; pickaxe-only vs pickaxe+axe tags; drops 1 brushes / 1 energiser collected; both advancements grant and refuse a second grant. 37 tests (+2); red 50946639454 (35 passed, 2 failed EXIT:101); green 50949166982 (fmt/clippy EXIT:0, 37 passed, 0 warnings, package x2 identical 45,126 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 7f778669f5adc6b36c47192c5ab47d8b963d25dc9d0ca3d451312701a0a2f8d9.
+"""
+
+[[versions]]
+version = "0.1.3"
+published = "2026-12-22"
+game = "26.3"
+file = "createnewage.hmod"
+sha256 = "7acdad473d2e762d7547422645a052fb4c27468a6df2aeb5601bc60d06ff33e6"
+changelog = """The electrical connector's block half + pure network rules (0.1.3): connector block JSON shapes fixed from model pixels to block units; runtime scanner + test connector_shape_boxes_are_block_units; e2e eye-level connector phases, parsed drop/collect, wire link paths=1 conductivity=1024 both directions with unlinked control paths=0. Red 50924168793 (27 passed 1 failed EXIT:101); green 50928060759 (28 passed 0 failed, clippy 0 warnings, package x2 identical 37,404 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 7acdad473d2e762d7547422645a052fb4c27468a6df2aeb5601bc60d06ff33e6.
+"""
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-21"
+game = "26.3"
+file = "createnewage.hmod"
+sha256 = "36a52856a7874615eb8c4fd83ec5014c3b0cabc2fe2174347a0f36dc041d54df"
+changelog = """Wire-block tool tags + recipe advancements: tags mineable/axe (new), mineable/pickaxe (+wire block), needs_stone_tool (new), c:dusts/redstone (new); three advancements createnewage:recipes/misc/{copper_wire_block,copper_wire,redstone_magnet} using the 26.3 `recipes` condition (upstream defect fixed: jar writes `recipe_unlocked` with `recipe`); runtime constants/path/json helpers + 5 tests (14 total); e2e tag + advancement phases with magnet + wire block placed in The End and screenshot restored. fmt/clippy EXIT:0 (0 warnings); hosted red 50756433895 (11 passed 3 failed EXIT:101; earlier compile red 50752021538), green 50776463489 (14 passed, BUILD_CMP=identical 17,041 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, inverted SELFTEST=1 FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 36a52856a7874615eb8c4fd83ec5014c3b0cabc2fe2174347a0f36dc041d54df.
+"""
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-17"
+game = "26.3"
+file = "createnewage.hmod"
+sha256 = "7c46abfacd318d164bdf2e049c33070f75414c176429f1f57e806b3f73441ff9"
+changelog = """Add the redstone magnet family: 8 redstone nuggets + 1 redstone block craft 2 magnets, with the ingot chain carried and tags/blockstates/models/loot/lang.
+
+Proven hosted in run 50206695160 at 7ec3f5b: 9 tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 (craft/consume, placement/readback, tags, pickaxe drop 1 and bare-hand no drop), inverted SELFTEST EXIT:1. Package: 13,326 B, sha256 7c46abfacd318d164bdf2e049c33070f75414c176429f1f57e806b3f73441ff9.
+"""
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-16"
+game = "26.3"
+file = "createnewage.hmod"
+sha256 = "4d66c359cd371fd71250d2496ba7e6564c38b8ab84639ee854b6787773df419e"
+changelog = """Create New Age first slice 0.1.0 @7ec3f5b BSD-3-Clause rank0 hosted/local-fallback proof (Tier G skipped no-repo at slice time; repo AdLf0208/createnewage created by owner ruling after landing): gate licence jar mods.toml BSD-3 + Modrinth FTeXqI9v no code/assets split BSD covers assets regenerated anyway 0 jar-derived bytes (3 generated PNGs vs 87 jar textures 0 identical provenance) jar sha a217ea21 licence-cache ledger added licence0 dispatch0 precheck3 honest (no audit row parent keyed upstream create) registry 404 both id guesses census 36 blocks 17 items 55 recipes (22 create-machine) parent create_reborn slice1 creative_motor/shaft/cogwheel only wiring create_reborn: ids only. Landed copper_wire_block + copper_wire upstream recipes 2x2 shapeless drop-self loot TDD red largest... unit5/5 clippy/fmt0 package x2 sha 4d66c359 check0 fits made-for. In-game PASS craft 4wire->block slot200 consumed place readback loot drop1 uncraft4 unknown refused SELFTEST FAIL naming observed block EXIT1 control unmodded PASS screenshot read-opened sha3bb8d615 verdict recorded PNG deleted. Package11914B 4d66c359 version0.1.0 gates slice0 (repin evidence assembled orchestrator-side from hosted mirror verdict excerpts) skills PASS cleanup export1006M native version target1.7G PNG deleted report var/migration/slice-createnewage-first.md. FIRST PUBLICATION kind native-mod (code will be needed for energy network)."""

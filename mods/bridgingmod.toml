@@ -1,0 +1,99 @@
+id = "bridgingmod"
+kind = "native-mod"
+name = "Bridging Mod"
+summary = """A port of Bridging Mod for Horizon: a right click in the air with a placeable block item fills the gap the player looks into, so a bridge can be built…"""
+description = """
+A Horizon port of Bridging Mod 2.7.0: right-click in the air with a placeable block item while looking into a gap over an edge, and the block lands in the gap instead of requiring a block to aim at. Upstream does this on the client, while this port computes the same target from the acting player's eye ray on the server, so it works in single player and on a server with no client mod. Upstream: https://github.com/squeeglii/BridgingMod — licence **MIT**.
+
+**Implemented so far**
+
+- A right click **in the air** walks the eye ray from 20 % of the reach to the reach, in vanilla's main-hand-then-off-hand order.
+- The first cell along that ray is taken when it is replaceable, outside the player's box, and next to a solid non-liquid block on a side the view points into.
+- The held block is placed there, one item is consumed (none in creative), the place sound and the `used` statistic fire, and a stack's `minecraft:block_entity_data` is applied only for a player who may use game-master blocks.
+- Every placement check runs before anything is written: build permission, item use at the position, the world border, a dedicated server's spawn protection, and an unobstructed destination.
+- Torches are skipped as upstream does, a cell inside the player's own body is skipped while the search continues, and anything the assist cannot place falls through to vanilla.
+- The package was proven in game at 0.2.2 with a control game that does not fill the gap and a selftest that inverts the assertion.
+
+**Not yet ported**
+
+- The placed state is the block's default state plus the item's `minecraft:block_state` component rather than vanilla's `getStateForPlacement` from a fake hit, because the pin has no query for one, so a bridged stair or log keeps its default facing and loses that much fidelity.
+- The state's own survival rule is not consulted, because no `canSurvive`-shaped query exists at this pin.
+- `minecraft:placed_block` never fires, because the SDK refuses `minecraft:` criteria, so advancement triggers do not see a bridged placement.
+- `EntityPlaceEvent` is not fired, so a mod that cancels placements does not see a bridged one.
+- On a LAN guest the crosshair check uses the server's eye ray rather than the guest's reported hit, since no forced-hit read is exposed.
+- The client effects, the keybind and config screen, and the slab and perspective alignment helpers are not ported, because they are client-only by design.
+- The special-item compatibility layer for DankStorage, BankStorage, PlaceableItem and Sable is not carried, and a refused placement is silent, since a native mod may not add a logging crate.
+
+Ported from the upstream mod (MIT); `LICENSE-NOTICE.md` records the credit and `LICENSE` the licence text.
+
+Pinned to Horizon 0b14f8a and horizon-mixins e59da90.
+"""
+authors = ["squeeglii", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/bridging_mod"
+icon = "icons/bridgingmod.png"
+categories = ["utility"]
+tags = ["port", "building"]
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-24"
+game = "26.4.1"
+file = "bridgingmod.hmod"
+sha256 = "27aabe2816f5d67898e32d9e73f71cabeda262abd19a4ce9932a2dfd1dd2d46b"
+changelog = """bridgingmod 0.2.9: ee172b7 re-cut and entity_place placement payload — src/support.rs now formats EntityPlaceEvent.placement with placement_text/placement_kind/cell_text/PlacementCell/PlacementText (placement=single, placement=multi cells=[x, y, z]=<state>;... or placement=unknown(<name>)) and payload_line appends it after placer, read via /bridgingmod payload; tools/e2e.sh phase 11 asserts the parsed placement field with a differential and SELFTEST=place-placement. Measured blocked(multi-placement announcement): bridged bed posts placement=single while vanilla posts multi, because the only mod-facing announcement path at ee172b7 always passes Placement::Single. Hosted green run 51608937042 (GitHub ubuntu-24.04): 31 tests, package 41,973 B sha256 27aabe2816f5d67898e32d9e73f71cabeda262abd19a4ce9932a2dfd1dd2d46b, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1 (observed placement=single), SHOT_GATE=PASS with 1 frame read-open against parsed assertions, sha256 and verdict recorded, PNG deleted."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-23"
+game = "26.3"
+file = "bridgingmod.hmod"
+sha256 = "93fbe2c842ca78385efd6504e96e7882c6d098e7ff8cef702f632409c0148f47"
+changelog = """bridgingmod 0.2.7: entity_place payload fidelity — listener records every payload (pos, state, placed_against, placer) as `place posted pos=[x,y,z] state=… against=… placer=player|none`, readable via new `/bridgingmod payload`; pure formatter payload_line + record_placement; cancel toggle unchanged; harness phase 10 asserts bridged-vs-vanilla differential (bridged dirt into stone-supported gap posts pos=[0,99,-1] state=minecraft:dirt against=minecraft:stone placer=player vs vanilla click at [2,100,0]) and SELFTEST=place-payload inversion. Hosted green run 51439935769 (GitHub ubuntu-24.04, selftest_name=place-payload): 29 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 40,562 B sha256 93fbe2c842ca78385efd6504e96e7882c6d098e7ff8cef702f632409c0148f47, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 1 frame read-open/deleted, SHOT_GATE=PASS; red 51426867930.
+"""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-23"
+game = "26.3"
+file = "bridgingmod.hmod"
+sha256 = "436bf331d3ddf3d613f1d549debf6f0dc36bd945385a64f10847b15f86aabab9"
+changelog = """Gap 4 entity_place notification via PlayerRef::place_canceled at c666da0: the bridged write posts EntityPlaceEvent after placement-state/survival/obstruction/rights checks and before the write, so a cancelled placement writes nothing and spends nothing; server-config key cancelBridgedPlacement (default false, marked not upstream), an ANNOUNCING cell scoping the synchronous dispatch, and the pure cancels_announced decision; Hooks::entity_place cancels only the announced placement while the toggle is on and continues otherwise. Phase 9: cancel on -> gap air, dirt 60/60, /bridgingmod last = place cancelled at [0, 99, -1]; cancel off -> gap dirt, 60/59; inverted SELFTEST=place-cancel fails EXIT:1. Red 51408543756; hosted green run 51412351629 (GitHub ubuntu-24.04, workflow_dispatch selftest_name=place-cancel): 27 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 39,608 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, frame read-open/deleted, SHOT_GATE=PASS. Package sha256 436bf331d3ddf3d613f1d549debf6f0dc36bd945385a64f10847b15f86aabab9.
+"""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-23"
+game = "26.3"
+file = "bridgingmod.hmod"
+sha256 = "f977368730cfe99114dbef553f28bf9715802d5c842c7f5b828e1e2f0ee016ac"
+changelog = """Bridgingmod 0.2.5 at c666da0 closes Gap 1 placed-state fidelity via LevelRef::state_for_placement and Gap 2 survival half via LevelRef::can_survive + is_unobstructed (replacing the entities_in approximation), with /bridgingmod probe, state <pos>, cansurvive <pos> <state:text>; in game the probe reads stone_slab bottom state with survives=true/unobstructed=true, torch survives on stone and not in air, cactus gap click refused (4/4) while dirt bridges (45/44); red run 51345797863, hosted green 51383377133 (GitHub workflow_dispatch selftest_name=survival): 25 tests, fmt/clippy EXIT:0, package built twice byte-identical 37,875 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted survival leg FAIL with selftest marker EXIT:1 (earlier green 51379774215 generic SELFTEST), 2 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 f977368730cfe99114dbef553f28bf9715802d5c842c7f5b828e1e2f0ee016ac.
+"""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-18"
+game = "26.3"
+file = "bridgingmod.hmod"
+sha256 = "20f7f757cbcda5d2f269179ff99c2277e4a88be462b9e33ea8c757452f3a7638"
+changelog = """Add crouch-conditioned bridging (onlyBridgeWhenCrouched + supportedBridgeAxesWhenCrouched) via EntityRef::is_shift_key_down.
+
+Proven hosted in runs 50203224983 (red) and 50236800489 (green) at 7ec3f5b: 23 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (standing leaves the gap air, sneaking fills it with dirt 30->29, vertical-only crouch skips the horizontal gap) and inverted SELFTEST EXIT:1. The slice-scoped bridgingmod-e2e audit passes 9/9; the port-wide audit retains three documented 0.1.0-era logs without EXIT lines. Package 32,204 B sha256 20f7f757cbcda5d2f269179ff99c2277e4a88be462b9e33ea8c757452f3a7638."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "bridgingmod.hmod"
+sha256 = "5b47d5cd2b36cf7751703ea0160c420424fcd1cbc672a04ff8fb702d59e421ed"
+changelog = """BridgingMod 0.2.3 recut + server config @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49667755083 SUCCESS route github/full GHcore97 Circle29631/30000 released0.2.110 (run49665272736 only SELFTEST step REGFILTER_SELFTEST workflow env re-prepared template kept): gate no Next heading tail0.2.2 scoped Deviations verbatim No keybind/toggle no config file config via native_config_dir later slice licence0 dispatch0 manifest0.2.2@0b14f8ac retired delivered28065B dd184f6b recut merge registry main0.2.2 ours no open PRs 0.2.3 unused repo AdLf0208/bridging_mod resume none. Recut repin-port.sh --bump patch --apply 7ec3f5b46c 0.2.3 zero pin-breakage baseline17 green new pin landed Server config config/bridgingmod-server.toml upstream keys/defaults enableBridgingAssist/minBridgeDistance/bridgingSnapStrength/supportedBridgeAxes/enableNonSolidReplace/skipTorchBridging/bridgingAdjacency=DISABLED-only runtime byte-identical fa82efe2 TDD red parse_assist_config101 ->21passed. Evidence fmt/clippy/native0 PASS air click filled gap beside platform consumed1dirt sky+block clicks placed nothing gap assist=false same click placed/spent nothing EXIT0 phase4 dirt30/30 gap air after config-off reload SELFTEST FAIL gap holds dirt expected air EXIT1 no e2e-shots headless blocked Gap1 state_for_placement Gap2 can_survive Gap3 trigger_criterion Gap4 fire entity_place Gap5 forced-hit reads per-part. Package31091B 5b47d5cd x2 identical deployed root version0.2.3 check/fits0 gates slice0 e2e5strict0 (3 pre-existing0.1.0 NO-EXIT untouched noted) verify1of1 skills PASS cleanup target876M Cargo.lock deleted report var/migration/slice-bridgingmod-topup.md publishable yes Update fresh manual gh (main head0.2.2 checked)."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-18"
+game = "26.3"
+file = "bridgingmod.hmod"
+sha256 = "dd184f6b2a392024d25aeeea9952ae9650acd5466a812ebfabb9e821dfb3b1bd"
+changelog = """First publication in the SDK format."""

@@ -1,6 +1,6 @@
 id = "artifacts"
 kind = "native-mod"
-name = "artifacts"
+name = "Artifacts"
 summary = "A Horizon port of artifacts."
 description = """
 A port of [Artifacts](https://github.com/ochotonida/artifacts) for Horizon.
@@ -19,7 +19,7 @@ A port of [Artifacts](https://github.com/ochotonida/artifacts) for Horizon.
 - **Upstream's own equipment slots** (and Curios) are not carried; the off-hand equip is the stand-in.
 - The other artifacts of the mod, their configs and the durability/repair behaviour are later slices.
 
-MIT: the original copyright (`Copyright (c) Wouter Pauwels`) and licence travel inside the bundle, not only in the source repository. Pinned to Horizon 1d63e0a and horizon-mixins 5a64af93.
+MIT: the original copyright (`Copyright (c) Wouter Pauwels`) and licence travel inside the bundle, not only in the source repository. Pinned to Horizon 0b14f8a and horizon-mixins e59da90.
 """
 authors = ["ochotonida", "AdLf0208"]
 owners = ["AdLf0208"]
@@ -31,9 +31,392 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.62"
+published = "2026-12-26"
+game = "26.4.1"
+file = "artifacts.hmod"
+sha256 = "b96a432120d2c06b921aed46449ff4006f80e4f5a26c9454e0978bda52d2d650"
+changelog = """artifacts 0.2.62: texture compliance fix for PR #4154 — the everlasting beef and eternal steak textures are now the port's own gold outline only on a transparent background (35 opaque pixels each, four-shade gold palette, drawn by tools/gen_textures.py; the 108/105 vanilla beef/cooked_beef pixels are gone), and the item models layer them over the game's own sprites (layer0 minecraft:item/beef and minecraft:item/cooked_beef, layer1 artifacts:item/everlasting_beef and artifacts:item/eternal_steak). Old -> new texture sha256: everlasting_beef.png e09c60e54059d7fa32cfb152f441acc200db60dd286b6c408f2832c300117650 -> 49b305de75d910f1ce5b1074a4ed6d25a7f031c3510e2c8e741c4ad64ab30d29; eternal_steak.png 9d831710b8d0bab5d1f84773adac83c4bb762acb862f5c27637949e7fdef4510 -> 39e1efd2ebd7678974751fbed2120f7efa8a5da4604b755ff528ad350877c612. Whole-tree scan of all 33 artifacts textures against 4,010 prepared 26.4.1 vanilla textures (exact, recolour, shift, overlay, 6,484,253 crop windows) reports zero vanilla-derived textures; registry texture_review.py on the delivered package prints "No matching Minecraft textures found." (exit 0); the old 0.2.61 package is flagged (2 partial matches, exit 42). The 0.2.61 [[versions]] record is removed from the PR entry because that package contains the replaced textures. Hosted green run 51981278948 (GitHub Actions ubuntu-24.04, head 25af9be, pin ee172b7 / game 26.4.1): 100 tests, 0 clippy warnings, fmt EXIT:0, package 175,160 B sha256 b96a432120d2c06b921aed46449ff4006f80e4f5a26c9454e0978bda52d2d650 (two builds byte-identical, CHECK_EXIT=0, FITS_EXIT=0), default e2e PASS EXIT:0 (new beef-steak-overlay frame shows both gold-outlined icons over the vanilla sprites), inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 30 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.60"
+published = "2026-12-25"
+game = "26.4.1"
+file = "artifacts.hmod"
+sha256 = "6ec077ce5faeedcfbac301fec75d5396d7ca59123ee017a5f4938ec76e39c882"
+changelog = """artifacts 0.2.60: the Superstitious Hat's per-kill wear — new Hooks::mob_died listener wears the killer's worn off-hand Superstitious Hat by 1 on every completed kill (KillBasedDurabilityCategory(300), damagePerKill 1), empties the slot at the break point (never a spent 300/300 stack) and leaves a merely carried hat untouched; runtime constants SUPERSTITIOUS_HAT_MAX_DAMAGE/DAMAGE_PER_KILL, damage/break helpers and superstitious_hat_wear_matches_upstream unit test; item content gains minecraft:max_damage 300 and minecraft:damage 0; e2e kills a summoned NoAI cow with an unenchanted iron sword to prove carried 0/300 untouched, worn 1/300 (durability_left 299, slot 564) and breakage at 299 emptying the off hand. Hosted green run 51683505865 (GitHub ubuntu-24.04, head d4152c6, pin ee172b7 / game 26.4.1): 99 tests, 0 clippy warnings, fmt EXIT:0, package 174,465 B sha256 6ec077ce5faeedcfbac301fec75d5396d7ca59123ee017a5f4938ec76e39c882 (two builds byte-identical, check EXIT:0, fits EXIT:0), default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 28 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.59"
+published = "2026-12-24"
+game = "26.4.1"
+file = "artifacts.hmod"
+sha256 = "1f6c1028d43d1b77efbaadda661ea9fbfe2c01347ecf3ad74c091524d4d325a0"
+changelog = """artifacts 0.2.59: the Rooted Boots' food-point wear — Hooks::player_tick_post's apply_rooted_boots branch now wears the worn off-hand Rooted Boots by 1 for every food point replenished on #artifacts:rooted_boots_grass (max damage 400, 1 per restored food point), empties the slot at the break point and leaves a carried pair untouched; new runtime constants/helpers and rooted_boots_wear_matches_upstream test; e2e covers carried untouched, worn boots damage 1/400 with food rising on grass, stone-floor control at 1/400, and breakage at 399 emptying the off hand. Hosted green run 51669314001 (GitHub ubuntu-24.04, head 13a52d7): 98 tests, 0 clippy warnings, package 173,555 B sha256 1f6c1028d43d1b77efbaadda661ea9fbfe2c01347ecf3ad74c091524d4d325a0 (two builds byte-identical, check EXIT:0, fits EXIT:0 at ee172b7 / game 26.4.1), default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 27 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.58"
+published = "2026-12-24"
+game = "26.4.1"
+file = "artifacts.hmod"
+sha256 = "877e4cbcf2a6afa6776d8968eb773411e9c509fcb00363e9a726df0e31e089a1"
+changelog = """artifacts 0.2.58: ee172b7 re-cut and the Pickaxe Heater's ore-mined wear — Hooks::break_block wears a worn off-hand Pickaxe Heater by 1 when the broken block is in #c:ores (max damage 256, 1 per ore mined), empties the slot at the break point and leaves a carried heater untouched; new runtime constants/helpers and pickaxe_heater_wear_matches_upstream test; e2e covers carried untouched, stone control, worn ore 1/256 with smelted iron ingot and break at 255. Hosted green run 51621165147 (GitHub ubuntu-24.04, head f157e1d): 97 tests, package 172,839 B sha256 877e4cbcf2a6afa6776d8968eb773411e9c509fcb00363e9a726df0e31e089a1, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 26 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.56"
+published = "2026-12-23"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "3d08ccbee6d7f4a8017048226d922b0554df344cc011d1218119f3bc4d577df2"
+changelog = """artifacts 0.2.56: Lucky Scarf wear — runtime LUCKY_SCARF_MAX_DAMAGE 256, LUCKY_SCARF_DAMAGE_PER_ORE_MINED 1, saturating lucky_scarf_damage_after_wear/lucky_scarf_breaks_after_wear + test; lib Hooks::break_block wears worn+enabled offhand scarf 1 point per state in #c:ores, empties slot at 256; data item JSON max_damage 256/damage 0; e2e scarf-wear phase (carried control, stone differential, ore wear, break edge at 255) + harness fixes (mode save/restore, natural_health_regeneration pinned off around Warp Drive exact health reads). Hosted green run 51448406848 (GitHub ubuntu-24.04): 96 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 172,439 B sha256 3d08ccbee6d7f4a8017048226d922b0554df344cc011d1218119f3bc4d577df2, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 25 frames read-open/deleted, SHOT_GATE=PASS; red 51430227799.
+"""
+
+[[versions]]
+version = "0.2.55"
+published = "2026-12-23"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "92687162d8f56bea03a4647fd78fb0d77aad03738f7b814f9b0c2868a29af9a5"
+changelog = """Withered Bracelet wear at c666da0: WITHERED_BRACELET_MAX_DAMAGE (450) and WITHERED_BRACELET_DAMAGE_PER_ACTIVATION (1) with saturating wear helpers and a unit test; the attack_entity withered-bracelet branch wears the worn offhand stack by one point per wither application after the effect and cooldown and empties the slot at the break point; item JSON carries minecraft:max_damage 450 and damage 0. In game offhand reads damage 1/450, carried bracelet untouched, and at 449 the next wither application empties the offhand slot. Red 51388924987; hosted green run 51410254297 (GitHub ubuntu-24.04): 95 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 171,258 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 24 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 92687162d8f56bea03a4647fd78fb0d77aad03738f7b814f9b0c2868a29af9a5.
+"""
+
+[[versions]]
+version = "0.2.54"
+published = "2026-12-23"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "ca242fee67bcb086bf64a1b52f4ce120265bf97adbc9dd34bf387da1a7832d8b"
+changelog = """Crystal Heart hurt wear (upstream durability 600) on every accepted hit, worn in the off-hand; re-cut to c666da0/mixins 4b21053b/launcher 0.2.114 and ctl off-hand slot expectations fixed for the new pin. Hosted green run 51344699259 (Sengi, c666da0): 94 tests, fmt/clippy clean, package built twice byte-identical 170,709 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 24 frames read-open/deleted; all strict gates incl --shots/--vision/--ci/verify-sdk-package exit 0. Package sha256 ca242fee67bcb086bf64a1b52f4ce120265bf97adbc9dd34bf387da1a7832d8b.
+"""
+
+[[versions]]
+version = "0.2.53"
+published = "2026-12-22"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "ffa3fe2c3d02990f44bf4ba0d6cf2fe45f6fad57a5a3640cefbc04f00da697d9"
+changelog = """Vampiric Glove wear (0.2.53): minecraft:max_damage 120 and damage per successful absorption 1 (vampiric_glove.json max_damage 120 + damage 0); carried glove stays 0/120, worn glove offhand damage 1/120 after one absorption and 2/120 after two, breaks/empties offhand at 120; 93 tests (+3, red 51022090776 9 designed E0425, fmt-only 51023714874, green 51026303806 GitHub; fmt/clippy/package x2 169,574 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 23 frames read-open/deleted). Package sha256 ffa3fe2c3d02990f44bf4ba0d6cf2fe45f6fad57a5a3640cefbc04f00da697d9. Deviations: off-hand-only wear (upstream hurts every equipped stack), creative wears too."""
+
+[[versions]]
+version = "0.2.52"
+published = "2026-12-22"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "e9bec93c3dee46fe13f3fdf1e6f9b6e799308e4e333047aceff590fb02345f47"
+changelog = """Panic Necklace wear (0.2.52): minecraft:max_damage 500 and damage per activation 1; the worn off-hand necklace wears on magic hits (0/500 carried untouched; worn offhand damage 1/500, durability_left 499) and breaks/empties at 500; 92 tests (+3); red 50948197935 (9 designed E0425 errors EXIT:101); green 50951122880 (fmt/clippy EXIT:0, 92 passed, 0 warnings, package x2 identical 168,972 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 22 frames read-open/deleted). Package sha256 e9bec93c3dee46fe13f3fdf1e6f9b6e799308e4e333047aceff590fb02345f47.
+"""
+
+[[versions]]
+version = "0.2.51"
+published = "2026-12-22"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "c6433a7060d5518bdd4514dd3d3eae81ce4b5cb34ee2426dd40c254da4dcf3f6"
+changelog = """The Obsidian Skull wear (0.2.51): runtime obsidian_skull_wear_matches_upstream test/constants, lib post-hit off-hand wear; obsidian_skull.json gains max_damage 60 + damage 0; e2e carried 0/60, worn gets fire resistance 591t, one fire hit offhand damage 1/60, activation at 59 empties offhand; SELFTEST inversion; 91 tests (+3). Red 50934348577 (9 designed E0425 EXIT:101); green 50937383422 (fmt/clippy EXIT:0, 91 passed, 0 warnings, package x2 identical 168,344 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, SELFTEST EXIT:1, 21 frames read-open/deleted). Package sha256 c6433a7060d5518bdd4514dd3d3eae81ce4b5cb34ee2426dd40c254da4dcf3f6.
+"""
+
+[[versions]]
+version = "0.2.50"
+published = "2026-12-22"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "21bb8960da083ee69a0c8464e664cfe01b863d953199182b11842ed6343f12a9"
+changelog = """Flame Pendant per-activation wear (0.2.50): FLAME_PENDANT_MAX_DAMAGE 120, FLAME_PENDANT_DAMAGE_PER_ACTIVATION 1, flame_pendant_damage_after_wear/flame_pendant_breaks_after_wear + flame_pendant_wear_matches_upstream test; lib.rs post-activation off-hand wear write; flame_pendant.json max_damage 120 + damage 0; e2e carried 0/120, worn 1/120, break at 119, SELFTEST inversion. In game: carried pendant after golem hit held damage 0/120; worn pendant after one activation offhand damage 1/120; activation at damage 119 leaves offhand empty. Red 50923869476 (9 designed E0425 EXIT:101); green 50926558600 (90 passed 0 failed, clippy 0 warnings, package x2 identical 167,662 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 20 frames read-open/deleted). Package sha256 21bb8960da083ee69a0c8464e664cfe01b863d953199182b11842ed6343f12a9."""
+
+[[versions]]
+version = "0.2.49"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "6bd7f2c8081bedef3b8fb65f45d8ff13a0b1c5784107969e73173a7c8c42ede3"
+changelog = """Thorn Pendant per-activation wear (0.2.49): ItemConfigs.ThornPendant durability 150 via RetaliationEffect hurtAndBreak path; thorn_pendant_wear_matches_upstream test; thorn_pendant.json wear. In game: carried golem health 100 (no retaliation), carried pendant after golem hit damage 0/150; worn golem health 100->96 (exactly 4 retaliation damage), worn pendant after one retaliation offhand damage 1/150; retaliation at damage 149 leaves offhand empty. Red hosted 50829502050 (9x E0425 EXIT:101), intermediate 50833209730 e2e red fixed; green 50850242485 (89 passed 0 failed, clippy 0 warnings, package x2 identical 167,179 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 18 frames read-open/deleted). Package sha256 6bd7f2c8081bedef3b8fb65f45d8ff13a0b1c5784107969e73173a7c8c42ede3."""
+
+[[versions]]
+version = "0.2.48"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "5043e414cd5fe499d4391ce1f3e5ece2bf57609774c87c82f448d3e98e13ee7f"
+changelog = """Fire Gauntlet per-attack wear: AttackBasedDurabilityCategory(1500) with damageOnMeleeAttack 1 per landed melee hit (ItemConfigs.java:504-515, ModItems.java:475-481, ArtifactHooks.damageItemsWhenAttacking:263-272); worn offhand stack only. In game: held gauntlet attack leaves held damage 0/1500; three worn attacks offhand damage 3/1500 (durability_left 1497, max_damage 1500, slot 504); attack at damage 1499 empties offhand (broken). Red hosted 50810872881 (9 designed E0425 EXIT:101); green 50813525340 (88 passed 0 failed, clippy 0 warnings, package x2 identical 166,410 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 17 frames read-open/deleted). Package sha256 5043e414cd5fe499d4391ce1f3e5ece2bf57609774c87c82f448d3e98e13ee7f."""
+
+[[versions]]
+version = "0.2.47"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "79a878c0645055b028daa2c08b6a0bd4dca9068ffc4a9de3737bc1c9dc512e19"
+changelog = """Warp Drive wear (warpdrivewear): 128 durability, 1 wear per kept ender pearl, broken at 128; worn drive offhand damage 1/128 (durability_left 127, max_damage 128, slot 504); throw at drive damage 127 empties offhand (broken); carried drive untouched 0/128. Red hosted 50783265834 (8 designed E0425 EXIT:101); intermediates 50784017529 fmt, 50788997899 E0382, 50790408945 break-edge food 0 harness fix; green 50800377306 (87 passed 0 failed, clippy 0 warnings, package x2 identical 165,491 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 16 frames read-open/deleted). Package sha256 79a878c0645055b028daa2c08b6a0bd4dca9068ffc4a9de3737bc1c9dc512e19."""
+
+[[versions]]
+version = "0.2.46"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "d2d0682f3235e0cceb02e34b0cc096540658f56f38774eac39c97c45ab3899a9"
+changelog = """Onion Ring wear: onion_ring.json gains minecraft:max_damage 640 + minecraft:damage 0; runtime ONION_RING_MAX_DAMAGE, ONION_RING_DAMAGE_PER_ACTIVATION, onion_ring_damage_after_wear, onion_ring_breaks_after_wear; use-finish glue wears the worn off-hand ring by 1 per haste application and empties the slot at 640. 86 tests, 0 clippy warnings; hosted red 50755359622 (8 E0425 EXIT:101), green 50763166724 SHOT_GATE=PASS frames=15 (read-open/deleted), default e2e PASS EXIT:0 (worn ring after the apple: offhand damage 1/640 slot 504; eat at ring damage 639: offhand item null, broken), inverted SELFTEST EXIT:1. Package built twice byte-identical (164,894 B, sha256 d2d0682f3235e0cceb02e34b0cc096540658f56f38774eac39c97c45ab3899a9), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.45"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "2c533718081567e9cb2eb9e4a61de9d78cfc6859a9a691a8059d2a6727380c9b"
+changelog = """Onion Ring (onionring): Artifact::OnionRing index 30, onion_ring_food_points_restored = min(nutrition, 20 - food).max(0), onion_ring_haste_ticks = perPoint*20*points + 19, amplifier level-1, applies when worn off-hand or eaten ring; reads eaten item prototype minecraft:food nutrition via item_default_component and adds haste with living_add_effect; 3 config keys; 85 tests, 0 warnings; hosted red 50721096981 (31 errors), green 50739908165 + packaging 50747027962 SHOT_GATE=PASS frames=15 (read-open/deleted), default e2e PASS EXIT:0 (plain apple food 7->11 no haste; onion ring food 6->8 haste amp 0 duration 226; worn apple haste amp 0 duration 468t) and SELFTEST EXIT:1. Package built twice byte-identical (164,160 B, sha256 2c533718081567e9cb2eb9e4a61de9d78cfc6859a9a691a8059d2a6727380c9b), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-21"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "ad95630694f2d6341d11537d62d5d63c7467dde329ab84b4b78ec4570d40eb4e"
+changelog = """Umbrella blocked-attack wear: ItemDamageFunction(3, damagePerBlockedAttackBase 1, factor 1), blocked hit wears floor(1+damage) nothing below 3; living_shield_block forces block, glue records wear and writes worn off-hand stack at next player_tick_post via set_equipment; 84 tests, 0 warnings; hosted red 50709278302 (13 designed E0425 errors), green 50711673726 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (stick control hurts, carried umbrella hurts, worn umbrella blocks hit, offhand damage 6/672 durability 666) and SELFTEST EXIT:1. Package built twice byte-identical (160,226 B, sha256 ad95630694f2d6341d11537d62d5d63c7467dde329ab84b4b78ec4570d40eb4e), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "00ff629fab2e5a95da9047b5ddff99e8c56fe0d1be78b634bb0a20f25a423e31"
+changelog = """Umbrella durability: umbrella item now carries minecraft:max_damage 672, minecraft:damage 0 (needed for engine wear), minecraft:weapon item_damage_per_attack 1; runtime UMBRELLA_MAX_DAMAGE/UMBRELLA_DAMAGE_PER_ATTACK/umbrella_damage_after_attacks/umbrella_breaks_after_attack + test; 83 tests, 0 warnings; hosted red 50671511653 (10 E0425), green 50686170981 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (stick control 0; three umbrella hits damage 3/672; hit at 671 leaves hand empty) and SELFTEST EXIT:1. Package built twice byte-identical (158,908 B, sha256 00ff629fab2e5a95da9047b5ddff99e8c56fe0d1be78b634bb0a20f25a423e31), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "e64e4c28ebe0dca551f3458fcdf5f87ee850bfe54d3c91474a4653b8cc74d9aa"
+changelog = """Umbrella spear components: add minecraft:attack_range (0/3.5, creative 0/5.5, margin 0.25, mob factor 0.5) and minecraft:damage_type minecraft:spear to umbrella, plus UmbrellaAttackRange::reaches runtime rule/test; spear attack animation and piercing weapon remain blocked(no attack_animation/piercing_weapon component read). 82 tests, 0 warnings; hosted red 50654890960 (two E0425), green 50665830122 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (cow 3.4 blocks: stick 10.0->10.0 no hit, umbrella 10.0->8.0 hit; hit motion 0.4 stick vs 0.0 spear-typed) and SELFTEST EXIT:1. Package built twice byte-identical (158,007 B, sha256 e64e4c28ebe0dca551f3458fcdf5f87ee850bfe54d3c91474a4653b8cc74d9aa), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "9e26280e438c4cfa112a794257604f64318194d983a2c9d78c416bb2d4f3e5f9"
+changelog = """Umbrella main-hand weapon half: ATTACK_DAMAGE +1.0 (stone bonus 4.0-3.0) and ATTACK_SPEED (1/0.75)-4 = -2.666666666666667 ADD_VALUE modifiers, UMBRELLA_ATTACK_DAMAGE_BONUS/UMBRELLA_ATTACK_SPEED_MODIFIER/umbrella_weapon_effects, apply_umbrella_weapon on player_tick_post + player_inventory_changed; 81 tests, 0 warnings; hosted red 50644315482 (5 E0425), green 50646825663 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (stick attack_damage 1.0 speed 4.0; held umbrella 2.0 and 1.333333333333333) and SELFTEST EXIT:1. Package built twice byte-identical (156,610 B, sha256 9e26280e438c4cfa112a794257604f64318194d983a2c9d78c416bb2d4f3e5f9), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "87b525d72454b3d03e17d94cb57ee4fc50b98d8d7b537a479ded666f7d098eb6"
+changelog = """Umbrella glide half: UmbrellaHelper.shouldGlide condition (airborne descending, no slow falling, not in water unless sinking component, umbrella held upright in hand not being used), player_tick_post glue entity_reset_fall_distance, umbrella_is_glider config; 80 tests, 0 warnings; hosted red 50637153179 (18 errors), green 50638666663 SHOT_GATE=PASS frames=11, default e2e PASS EXIT:0 (fall 10 blocks: health 13 no umbrella, 13 carried while stick held, 20 held umbrella, 13 stick control) and SELFTEST EXIT:1. Package built twice byte-identical (155,088 B, sha256 87b525d72454b3d03e17d94cb57ee4fc50b98d8d7b537a479ded666f7d098eb6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "65a20003a88c1c4cd397351c3ec9036921e718949d9e2634536d9c810968b45f"
+changelog = """Umbrella shield half: carried umbrella item + pure rule on living_shield_block forcing block while worn off-hand (port treats worn as raised); 79 tests, 0 warnings; hosted red 50624022408 (27 errors), green 50629857420 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (health 20 umbrella block baseline; 15 stick control; 15 carried umbrella; worn health 20) and SELFTEST EXIT:1. Package built twice byte-identical (152,938 B, sha256 65a20003a88c1c4cd397351c3ec9036921e718949d9e2634536d9c810968b45f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "f48588728251a3918585e3041ed345998736fcd2d5e060af8f4387837bd46732"
+changelog = """Warp Drive (29th artifact): thrown ender pearl kept while worn with min(20, hungerCost) food taken, drive enters cooldown, pearl teleport damage (minecraft:ender_pearl) cancelled while nullifyEnderPearlDamage on; 78 tests, 0 warnings; hosted red 50605384333 (39 errors), green 50618612036 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (pearl kept, hunger 5->3, /damage carried 15 vs worn 20, cooldown refused then allowed) and SELFTEST EXIT:1. Package built twice byte-identical (149,227 B, sha256 f48588728251a3918585e3041ed345998736fcd2d5e060af8f4387837bd46732), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "5239351a8c52c6bb153e6d8da07cfb9a75b4ba10c2af1344e09804d5715e9e37"
+changelog = """Superstitious Hat (28th artifact): looting level bonus rule/config/tooltip, enchanted_entity_loot branch adds Looting for wearer's kills; 77 tests, 0 warnings; hosted run 50597715620 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (carried max per roll 2 vs worn max 93 over 8 cow-table rolls) and SELFTEST EXIT:1. Package built twice byte-identical (144,445 B, sha256 5239351a8c52c6bb153e6d8da07cfb9a75b4ba10c2af1344e09804d5715e9e37), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "e65448d6553220f42b621411b9af947f7ba91546527a90b6281a075489a0bbc2"
+changelog = """Lucky Scarf (27th artifact): fortune level bonus rules (default/min/max 1/0/100), config fields, tooltip, enchanted_block_loot branch adds Fortune to block loot for wearer; 76 tests, 0 warnings; hosted run 50591847237 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (carried 12 gravel rolls -> flint 4/gravel 8; worn -> flint 12/gravel 0) and SELFTEST EXIT:1. Package built twice byte-identical (140,069 B, sha256 e65448d6553220f42b621411b9af947f7ba91546527a90b6281a075489a0bbc2), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "98a4b437593e324b4077539c32b9af9daa6887a2616482302e61d280d28c9ccb"
+changelog = """Withered bracelet (26th artifact): AttackEffect MobEffectProvider WITHER level 2 (amplifier 1) 8s duration 179 ticks behind witherChance 0.3 and cooldown 2s; 75 tests, 0 warnings; hosted run 50586073065 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (worn cow withered amplifier 1 duration 172t of 179 at hit; carried no wither) and SELFTEST EXIT:1. Package built twice byte-identical (136,426 B, sha256 98a4b437593e324b4077539c32b9af9daa6887a2616482302e61d280d28c9ccb), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "948bb80892697ed2a453011ba7b21ed1b108c28c5fca9c92c1c1c6423cd11125"
+changelog = """Thorn Pendant retaliation damage: 25th artifact slot, worn attackable attacker takes min+nextInt(max-min+1) thorns damage (4 observed at min/max 4); 74 tests, 0 warnings; hosted run 50578828443 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (carried golem health 100 no retaliation; worn golem 100->96 exactly 4) and SELFTEST EXIT:1. Package built twice byte-identical (133,000 B, sha256 948bb80892697ed2a453011ba7b21ed1b108c28c5fca9c92c1c1c6423cd11125), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "153e3666cb4f6c1b52a264f1914133d9b9a1652dd1d8bfa2ddd7f1c298f36c36"
+changelog = """Fire Gauntlet: 24th artifact slot, worn melee hit sets non-fire-immune victim remaining fire ticks to fireDuration (8s) via attack_entity; 73 tests, 0 warnings; hosted run 50572993200 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (carried cow Fire 0; worn cow ignited Fire 154t of 160; fire-immune blaze Fire 0) and SELFTEST EXIT:1. Package built twice byte-identical (129,002 B, sha256 153e3666cb4f6c1b52a264f1914133d9b9a1652dd1d8bfa2ddd7f1c298f36c36), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "038870660402410f2ee797966a21767ef04b34e320cf07826555168ab24afe27"
+changelog = """Strider Shoes: 23rd Artifact slot, is_hot_floor/strider_shoes_active rules using living_incoming_damage cancel, item/model/texture/lang/creative tab; 72 tests, 0 warnings; hosted run 50568029539 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (carried health 20->17 on hot floor, worn stayed 20, magic hit still hurts 20->17, worn on magma stayed 20) and SELFTEST EXIT:1. Package built twice byte-identical (125,978 B, sha256 038870660402410f2ee797966a21767ef04b34e320cf07826555168ab24afe27), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "34474f51ebdfdff5d157fa957231f1647b3c629c104f5d570cede30c20bd46a4"
+changelog = """Chorus Totem: 22nd artifact slot, equippable totem death protection with death cancel, clear effects, up to 16 random teleports diameter 32, heal restored default 9 (health 10), totem consume, config keys/tooltip/loot; 71 tests, 0 warnings; hosted run 50551189166 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (fatal hit saved at health 10.0 with effects cleared, position moved, totem consumed) and SELFTEST EXIT:1. Package built twice byte-identical (123,499 B, sha256 34474f51ebdfdff5d157fa957231f1647b3c629c104f5d570cede30c20bd46a4), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-19"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "d8c11281a6fc625de405d8cbff4a3d110fc8cdb7a4d470db0d109ffd109b93b5"
+changelog = """Rooted Boots: artifacts rooted boots item/Ticker with grass tag, texturing and wornTick replenishment (food +5, saturation +5 over 100 ticks on grass, full-stay and stone-floor controls); 70 tests, 0 warnings; hosted run 50538680586 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (118,770 B, sha256 d8c11281a6fc625de405d8cbff4a3d110fc8cdb7a4d470db0d109ffd109b93b5), check/fits EXIT:0; 1 frame read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-19"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "ffc53e29a8949ab6a96563670097602c1c4e9bea8cd0361c2cd483ded804318b"
+changelog = """Pickaxe Heater: artifacts:pickaxe_heater AUTO_SMELT enabled durability 256 1 per ore smelts a mined ores raw-material drop through the smelting recipe and multiplies count; runtime PickaxeHeater/smelted_drop/auto_smelted_count/pickaxe_heater_active/pickaxe_heater_enabled plus assets/items/models/textures/lang/item json/creative tab; 69 tests. In game carried raw_iron 1 iron_ingot 0 no smelting, worn raw_iron 0 iron_ingot 1 ore drop smelted, taken off raw_iron 1 no smelting without heater; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming feature chest asserted absent. Red 50474793188 22 designed errors new tests EXIT:101; green 50489767884: 69 passed, clippy 0 warnings, package x2 byte-identical 114,226 B sha256 ffc53e29a8949ab6a96563670097602c1c4e9bea8cd0361c2cd483ded804318b, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-17"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "8c28cd2002cdd9e4ef53e138dc3aae2413536a513e3f55462e3556c5fdb8ad22"
+changelog = """Add artifacts:snorkel (minecraft:water_breathing amplifier 0, 619-tick refresh while worn and air replenishing, ticking down under water; effect withdrawn only on unequip/disable); content assets/item/horizon item/lang/tab.
+
+Proven hosted: red 50311353317 unit EXIT:101 exact 22 errors; green 50313440580 at 7ec3f5b: 54 tests pass (51 runtime + 3 schema), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, in-game carried none / worn 618t / under water 612t / resurfaced 617t / off none with vanilla-give control, default e2e PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1. Package 89,366 B sha256 8c28cd2002cdd9e4ef53e138dc3aae2413536a513e3f55462e3556c5fdb8ad22."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-17"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "53c48032db394773be8e0c49df147f28c117585ca21c169924c1416f57a689c7"
+changelog = """Add the Scarf of Invisibility wearable artifact: worn in the off hand it grants invisibility (amplifier 0, duration 218t parsed) with the carried/taken-off differentials.
+
+Proven hosted in run 50167132167 and rebuilt in 50248548825 at 7ec3f5b: 53 unit tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 86,304 B sha256 53c48032db394773be8e0c49df147f28c117585ca21c169924c1416f57a689c7."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-17"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "bb04c6c9b796a0e5de9517ac53bcde7d920d0130bbc3b62e0726e5ddf5ee5c12"
+changelog = """Artifacts 0.2.21 Night Vision Goggles wearable @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.10 PR #2664 branch head 0.2.20 (0.2.20+0.2.19+... on PR #2664): jar 54 item models minus 12 ported items umbrella spawn egg leaves 35 items; 26.3 ModItems.java attribute census no remaining vanilla-attribute call all 11 ported wearables are every Attributes.* use rest ModAttributes.* or non-attribute; cleanest remaining single ctl-readable effect Night Vision Goggles minecraft:night_vision amplifier 0 219-tick refresh icon on particles off read through ctl effects. TDD hosted red run 50102296098 unit EXIT:101 designed errors 19 16xE0425 2xE0599 NightVisionGoggles 1xE0609 e2e EXIT:1 FAIL content mod did not provide artifacts:night_vision_goggles; intermediate 50106509082 failed harness selected minecraft:night_vision while vanilla effect ids bare night_vision fixed tools/e2e.sh plus vanilla-give read control no product change; green run 50108822187 success ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 (GH queued 56 active Cloudflare ineligible Sengi 10/8 Groundbox 4/4 BuildPulse probe 401 Circle token invalid) unit 52 passed fmt/clippy/native-build0 e2e PASS EXIT:0 carried none -> worn night_vision amplifier0 218t -> taken off none inverted SELFTEST EXIT:1 at campsite inversion naming observed chest. CI: backend=github (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04); single backend: no other backend tried. Visual: headless (e2e launches --headless no screenshot), no frames, no visual claim. Package built twice workflow BUILD_CMP=identical 83,399 B sha bb04c6c9b796a0e5de9517ac53bcde7d920d0130bbc3b62e0726e5ddf5ee5c12 check/fits0 mirrored deployed; verify-sdk 17/18 known README drift; gates slice strict0 e2e9/9 strict skills notes vision ci 0. Next next wearable artifact remaining ~35 items loaf? one item pure effect rule worn-slot path; in-game give/wear/read ctl attribute/effects/damage with carried differential SELFTEST=1 inverted EXIT:1; gate re-derive jar list attributes exhausted scarf_of_invisibility snorkel obsidian_skull antidote_vessel next clean reads."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-16"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "798882fac9982c758811be23a309ed37dd61d6e65cd0cebfa2ef12cd2f2d81e6"
+changelog = """Artifacts 0.2.10 rabbit hurt-sound rule in pure runtime (hurt_sound_for + BUNNY_HOPPERS_HURT_SOUND, unit-proved); sound glue not shipped: pin has no ctl sound readback route blocked(no ctl sound readback), no behaviour change. Hosted GREEN run 49735077138 (unit/clippy/fmt 0, baseline 31 intact); package 38,676 B sha 798882fa x2 byte-identical deployed, check/fits 0; gates slice strict 0, e2e strict green, skills PASS."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "03e137a0d5a6afce64a18d6c0c474c500269905f04fc51ca6601da3bb5c42624"
+changelog = """Artifacts 0.2.9 tooltip text generation (readback blocked) @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49729262261 SUCCESS route github/full (RED49726921299 E0425 EXIT101 baseline30; API rate-limit sparse retries) released0.2.110: gate Next-slice verbatim deviation8 licence0 dispatch0 manifest0.2.8 28daea85 PR #2503 OPEN main0.2.7 0.2.9 unused upstream lang337/342/345/351/365/398 brief correction tooltips per-stack display lines not worn-state generation PRESENT ItemPart::tooltip generated10785 readback BLOCKED(no ctl tooltip readback) no tooltip/hover verb screen_value/inventory_value no lines mouse-move turns view generation-only no glue no fake visual claim. Landed tooltip text generation fn unit-proved behaviour unchanged verify failed package-matches-tree on generation-only source rebuilt 0.2.9. Evidence unit31 fmt/clippy/native0 PASS prior legs green EXIT0 SELFTEST EXIT1 no shots. Package38296B 03e137a0 x2 identical deployed root 0.2.9 check/fits0 gates slice0 logs18strict0 verify1of1 skills PASS cleanup target/tmp deleted report var/migration/slice-artifacts-tooltips.md publishable yes appended retained #2503 state checked manual gh."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "28daea85ff1b272d09f88f5b976af9ac22f7e7a7bb2c5e6fe5da70586011fb24"
+changelog = """Artifacts 0.2.8 Shock Pendant retaliation strike @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49724130788 SUCCESS route github/full (RED49713403813 E0425x6 EXIT101 baseline29; intermediates fmt/compile kept) released0.2.110: gate Next-slice verbatim deviation5 licence0 dispatch0 manifest0.2.7 ff044391 34641B PR #2484 OPEN-at-gate merged-by-final-check main-entry rate-limited recorded 0.2.8 unused specs ItemConfigs880-903 strikeChance0.25 cooldown2s TriggerBased max50 damagePerActivation1 ModItems278-285 surfaces causing attacker id strike_lightning tick writeback present deviations can-see-sky not carried canBeDamaged/indestructible not carried chance not forced counted-hit assertion. Root causes evidence-found pin rejects /damage by numeric id (80 silent misses) knockback walked player out leftover golem blocked claws cow fixed harness type selector re-teleport per hit golem killed leg end cow refresh roll player_tick_post LevelRef::random server-authoritative. Evidence unit30 fmt/clippy/native0 PASS Applied1.0 damage Player94519 control golem health100 baseline100 activation1 hit6 pendant damage1/50 golem health95 activation2 hit12 gap97t golem73 2 activations damage2/50 EXIT0 SELFTEST FAIL observed1/320 EXIT1 no shots headless. Package37398B 28daea85 x2 identical deployed root 0.2.8 check/fits0 gates slice0 logs16strict0 verify1of1 skills PASS cleanup target/tmp/stash deleted report var/migration/slice-artifacts-pendant.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-16"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "ff044391a112f3091eef0f8fc9a79a84f6365ea547d03755f960da6829f81623"
+changelog = """Artifacts 0.2.7 Bunny Hoppers fall wear @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49706936522 SUCCESS route github/full (RED49704041441 E0425x5 EXIT101 baseline28; intermediates fmt-only kept) released0.2.110: gate Next-slice verbatim deviation3 remainder licence0 dispatch0 manifest0.2.6 f5a75c3a 32220B PR #2449 merged main0.2.5 PR #2462 OPEN-0.2.6-at-gate merged-by-publish 0.2.7 unused specs ItemConfigs172-190 super200 damagePerFallSurvived1 damagePerJump0 trigger ArtifactHooks339-344 ambiguity vanilla effectiveFallDistance not pin sources port measures distance-3.0 agrees harness falls dead-code alternative recorded canBeDamaged/indestructible deviations as claws surfaces living_fall record+tick resolve pin formula attribute_value 0.2.6 writeback present. Landed hopper fall-survived wear offhand. Evidence unit29 fmt/clippy/native0 PASS 3 survived falls offhand damage3/200 durability_left197 slot504 fall at199 -> offhand null held-not-worn0/200 EXIT0 SELFTEST FAIL observed1/320 EXIT1 no shots headless. Package34641B ff044391 x2 identical deployed root 0.2.7 check/fits0 gates slice0 counts logs14strict0 (artifacts-e2e) verify1of1 skills PASS cleanup target+tmp deleted report var/migration/slice-artifacts-hoppers.md publishable yes Update fresh manual gh (#2462 MERGED checked)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-16"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "f5a75c3a44630225b182eaaf4f47737b3b1a76c516f02e047b0b704f057a5d05"
+changelog = """Artifacts 0.2.6 Feral Claws wear + pendant audit-close @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49697552657 SUCCESS route github/full override (Circle401 x2 recorded, API rate-limit sparse backoff; RED49695305305 E0425x2 EXIT101 baseline27, intermediates fmt-fails kept) released0.2.110: gate divergence artefact wins brief upstream26.3 27bab878 pendant cancel DamageImmunity ALWAYS ModItems286-292 NO cancel cooldown 2s ItemConfigs890-892 gates retaliation strike deviation5 brief second-hit-hurts rejected cites pendant audit-closed by proof claws AttackBasedDurability1500 :497 damagePerAttack1 :1362-1368 licence0 dispatch0 PR #2449 OPEN-at-gate merged-by-publish main0.2.5 0.2.6 unused deviations canBeDamaged=false default + indestructible clamp-at-1499 not carried port wears enabled breaks1500. Landed claws per-attack wear offhand writeback breakage at max (0.2.5 edge). Evidence unit28 fmt/clippy/native0 pendant health20 cancels second immediate lightning (no cancel cooldown) claws held-not-worn0/1500 3 worn attacks offhand damage3/1500 durability_left1497 slot504 attack at1499 -> offhand null PASS EXIT0 SELFTEST FAIL observed damage1/320 EXIT1 no shots headless. Package32220B f5a75c3a x2 identical deployed root 0.2.6 check/fits0 gates slice0 counts logs12strict0 verify1of1 skills PASS cleanup target32K tmp deleted report var/migration/slice-artifacts-next.md publishable yes Update fresh manual gh (#2449 MERGED checked)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "ec2d05cd47ab4906f79c2487904dccbdeddfdf6192209cf1801c69045b396359"
+changelog = """Artifacts 0.2.5 breakage edge + beef eat proof @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted CIRCLE 039b4a54 SUCCESS route circle/full pipeline#7 (RED circle ladder b6bb2bfd unit EXIT101 E0425 breaks_after_eating missing; intermediate fmt-only): gate notes-tail Next slice verbatim deviation-3 remainder + beef coverage licence0 dispatch0 manifest already7ec3f5b 0.2.4 no recut delivered sha=main head 0.2.5 unused repo AdLf0208/artifacts resume last run49667673792 adopted baseline. Defect proved+fixed: formula damage_after_eating(319)=320 correct but glue wrote 320/320 stack back Some(result) engine filters count>0 only item_use.rs227 SDK accepts damage==max spent stack survived -> runtime breaks_after_eating + glue writes None at edge set-damage route give damage=319 readback asserted beef shares hook e2e-only leg no food-restore readback claimed creative. Evidence unit27 clippy/fmt/native0 ate everlasting_beef held damage1/320 second beef use refused15s cooldown setup eternal_steak damage319/320 ate worn held null inventory0 cooking200/100/600t worn4.0->5.2 green PASS EXIT0 SELFTEST FAIL observed damage1/320 EXIT1 no e2e-shots headless text. Package31180B ec2d05cd x2 identical deployed root version0.2.5 check/fits0 gates slice0 e2e10strict0 (artifacts-e2e form) verify1of1 skills PASS cleanup target32K tmp deleted report var/migration/slice-artifacts-topup.md publishable yes Update fresh manual gh (main head0.2.4 checked no open PR)."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "632878efe1207bb5e66ec0b5a324bb1fdbd2dd7645d20588b969247ca10b3624"
+changelog = """Artifacts 0.2.4 everlasting-food damage+cooldown @7ec3f5b MIT rank0 hosted run49667673792 SUCCESS route github/full released0.2.110 (RED49661262281 unit101 12xE0425 missing rules baseline26; intermediates49662694800 survival-drain never started->creative eat, 49663901953 clippy Host import, 49666218152 fmt kept): gate ModItems131-147 verbatim both foods durability(config) damageWhenConsumed(config.enabled,damageWhenConsumed) useCooldown(config.cooldown) INFINITE_CONSUMABLE configs defineCooldown15 damage1 super64*5=max320 landed0.2.3 max_damage320/max_stack1 vanilla-food-only consumed+wore-nothing per-part DAMAGE PRESENT Hooks::living_entity_use_item_finish event.result replaceable + ItemStack::set_damage bhc/theurgy precedent COOLDOWN PRESENT PlayerRef::set_item_cooldown(host,group,300)+item_cooldown_group pin use-path skips cooldown items theurgy precedent tooltip blocked(no ctl tooltip readback) distinct display-vs-gameplay stated merge #2410 OPEN-at-gate merged by publish main0.2.3 0.2.4 unused. Landed runtime rules 320/damage1/15s300ticks/cooldown-edge + finish-hook glue player-only both foods proves steak game. Evidence unit27 fmt/clippy/native0 ate eternal_steak held damage1/320 SELFTEST=0 components damage1 count1 durability_left319 max320 second immediate held1/320 15s-cooldown refuses cooking furnace200t smoker100t campfire600t worn4.0->5.2 green PASS EXIT0 SELFTEST FAIL damage asserted absent observed1/320 EXIT1 no e2e-shots headless. Package30911B 632878ef rm Cargo.lock x2 identical deployed root version0.2.4 check/fits0 gates slice0 e2e9strict0 verify1of1 skills PASS cleanup tmp30911 target32K deleted report var/migration/slice-artifacts-next12.md publishable yes Update fresh manual gh (#2410 merged checked; main head0.2.3)."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "70d09bbab61445668052bf5f7249538973806e0ac5270fadf1cf1001958f2f22"
+changelog = """Artifacts 0.2.3 eternal_steak cooking recipes @7ec3f5b MIT rank0 hosted run49657796167 SUCCESS route github/full GHcore95 Circle29631/30000 released0.2.110 (resume red49621568143 unit101 13xE0425/E0433 CookingKind/cooking_recipe/ETERNAL_STEAK_RECIPES Circle403x2 GitHub push fallback; green-attempt49630093953 everlasting_beef not inventory after give max_damage without max_stack_size1 upstream durability unstackable diagnosed harness-only smoker early-probe race x2 campfire creative-hand/ctl-container probes invalid pin fixed tools/e2e.sh): gate gap exact recipes-three-artifacts not ported upstream none loot-only jar+26.3 only eternal_steak three cooking jar census exactly3 everlasting_beef->eternal_steak xp0.35 campfire600t smelting200t smoking100t 26.3 same smelting xp0.1 carried furnace container PRESENT cooked200ticks input0 smoker same100ticks campfire tiab put route attempt1 inventory beef0 steak1 after600ticks landed before none tooltip/cooldown/custom-slot short stands PR#2369 MERGED main0.2.2 0.2.3 unused. Landed CookingKind/cooking_recipe/ETERNAL_STEAK_RECIPES table + everlasting_beef item max_stack interplay + 3 cooking legs. Evidence unit26 fmt/clippy/native0 PASS EXIT0 worn legs carried4.0 worn5.2 safe fall13 jump0.588 same run SELFTEST FAIL furnace output asserted absent observed eternal_steak EXIT1 no e2e-shots headless text only. Package29052B 70d09bba rm Cargo.lock x2 identical deployed root version0.2.3 check0 fits made-for gates slice0 e2e9strict0 verify1of1 skills PASS cleanup target32K tmp36K deleted report var/migration/slice-artifacts-next9.md publishable yes Update fresh manual gh (#2369 merged checked; main head0.2.2)."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-15"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "3488a85d2b184d59b5339d65236eb99bdb57873a5f2639684f6e4e6e829cd49e"
+changelog = """Artifacts 0.2.2 recut + player_inventory_changed @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49608745176 SUCCESS route github/full (Circle ladder route403 GH fallback49598281494 red101 E0425 worn_from_inventory_changed baseline24 intact; prior49602049107 ladder green e2e hosted path derivation fixed tools/e2e.sh layout +README pin text gh-slice subset excludes README local-only form noted): gate no Next heading scoped migration gap2 quoted player_inventory_changed cheaper hook not adopted obvious next needs in-game differential licence0 dispatch0 manifest0b14f8a retired recut registry main head0.2.1 9382fa0c=delivered 0.2.2 unused per-part inventory_changed present pin carried ADDITIONAL refresh tick retained respawn repair tooltip blocked(no ctl tooltip readback) cooldowns blocked(no upstream spec/no tick source damage) custom slots blocked(no custom slot registry). Recut repin-port.sh --bump patch --apply 7ec3f5b46c 0.2.2. Evidence unit25 clippy/fmt/native0 attack_speed4.0 carried ->5.2 worn PASS claws carried nothing worn offhand504 attack5.2 once hoppers safe fall13 jump0.588 pendant cancels lightning not fall EXIT0 SELFTEST FAIL expected attack_speed4.0 got5.2 EXIT1 no e2e-shots text only. Package24462B 3488a85d x2 identical after rm Cargo.lock stale-lock discarded deployed version-inside0.2.2 check0 fits made-for uses.json has player_inventory_changed gates slice0 e2e9strict0 verify1of1 skills PASS cleanup target24K stale build26801 deleted report var/migration/slice-artifacts-repop.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-20"
+game = "26.3"
+file = "artifacts.hmod"
+sha256 = "9382fa0cc62bddf15cf410c5811063a1e14c27489a7f355815b00ab5c5726442"
+changelog = """Slice 3: the off hand is now the only worn slot. Until this version any artifact anywhere in the inventory counted, so carrying one was the same as wearing it — the Feral Claws gave +30% attack speed from a backpack slot. Now only the off hand grants an effect, and a carried duplicate adds nothing. Equip path unchanged; the off hand is not replaced when occupied, and an unknown id is refused."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
 file = "artifacts.hmod"
 sha256 = "72ebd4a225639317da2e7defd95ec3018c8b207e961a2b1ba057f7ddf8ddcae3"
-changelog = "First release"
+changelog = """First release"""

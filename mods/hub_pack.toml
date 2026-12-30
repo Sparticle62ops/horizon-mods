@@ -1,0 +1,90 @@
+id = "hub_pack"
+kind = "modpack"
+name = "Progress: Server Pack"
+summary = "The client mods of the Progress server in one install: login check, keys and perk screens, stack sizes, building, schematics, Create, a map and an FPS profiler."
+description = """
+One install for players of the Progress server. It installs 9 mods, all from the Horizon registry, pinned by version and checksum (version 2.3.0, for Horizon 26.4.1):
+
+- **Progress: Login** (`hub_authme`): the server's access check;
+- **Progress: Keys** (`serverkeys`): keys and screens for the server's progression, storage and other mods;
+- **Progress: Stack Sizes** (`stackoptimized`): the server's stack sizes (every item to 64, tools stay at 1);
+- **Progress: Building** (`hub_effortless`): build modes, opened by the server per player;
+- **Horizonmatica+** (`horizonmatica_plus`, from keksi2k's Horizonmatica), with **Progress: Printer Gate** (`perkgate_horizonmatica`);
+- **Progress: Atlas** (`hub_atlas`): minimap and world map, surface only;
+- **FPS Profiler** (`fpsprof`): `/fps` measures FPS; once a minute it sends the server you play on a short summary (FPS, long frames, chunk count, ping, blocks put back, render distance; no coordinates, chat, inventory, hardware or IP). On by default, off with `/fps report off`; only a server that runs its server half gets anything;
+- **Create** (`create_rs`) by leanwrldd.
+
+The same set comes as the mod `progress`. Every mod is its own registry project, with its own page, source and licence. The only override turns Horizonmatica+'s selection stick off (its `tool` setting), as on the server.
+
+**Versions 2.x need Horizon 26.4.1** (Nightly 2026-12-24, `ee172b7`, or later) **and launcher 0.2.125 or newer**: older launchers can't build Create. Version 1.0.0 (then "Hub Server Pack") is the 26.3 set for Nightly 2026-12-06 (`11cd443`).
+
+Install the pack, press Build and confirm the native-code warning: native mods run with your account's permissions. Some of these mods only do something on a server that runs their server half. The full list is in the source repository.
+
+## Multiplayer warning
+
+The pack brings a minimap and world map, building helpers and a schematic printer. They are meant for the Progress server, where the server decides who may use them. Other servers may forbid such tools or flag them with their anticheat: check a server's rules before using them anywhere else.
+"""
+authors = ["roman25565"]
+owners = ["roman25565"]
+owner_ids = [94702486]
+license = "MIT"
+source = "https://github.com/roman25565/hub-pack-horizon"
+icon = "icons/hub_pack.png"
+categories = ["multiplayer"]
+tags = ["progress", "server", "survival", "building", "map", "create"]
+
+[[versions]]
+version = "2.3.1"
+published = "2026-12-29"
+game = "26.4.1"
+file = "hub_pack-2.3.1.hpack"
+sha256 = "52ae67f452b69ccd1406e4d64412019ee50e3f9b25099411a3ebd8aec1d9ce90"
+changelog = "Progress: Atlas 0.4.1-hub.5: the minimap no longer shows other players; the world map shows everyone in the same dimension, with names. The rest as 2.3.0."
+
+[[versions]]
+version = "2.3.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "hub_pack-2.3.0.hpack"
+sha256 = "718579d35c8fafbdcde15560e4d880e18beabdab1d83a7dcbd544c9a12a34094"
+changelog = "Adds FPS Profiler (fpsprof 0.3.0): a short FPS and ping summary for the server once a minute, off with /fps report off. The rest as 2.2.1."
+
+[[versions]]
+version = "2.2.1"
+published = "2026-12-26"
+game = "26.4.1"
+file = "hub_pack-2.2.1.hpack"
+sha256 = "3ad2a7bea448cd4dfe2a23df04a7ff0ff00d320e3f0d02f7dcbdc5a7c8ddbaf3"
+changelog = "serverkeys 0.14.7 (the advancements screen), the version the Progress server now runs; the rest as 2.2.0."
+
+[[versions]]
+version = "2.2.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "hub_pack-2.2.0.hpack"
+sha256 = "754b1f44ea9ba6d2c0a6ecf4d7035e4fcf0052c7ccde913dcd655fc92a81248e"
+changelog = "hub_effortless 0.4.3, Horizonmatica+ 0.6.3 and perkgate_horizonmatica 0.3.1, as the server now runs: without the server's grant or perk the build modes and Horizonmatica+ stay off."
+
+[[versions]]
+version = "2.1.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "hub_pack-2.1.0.hpack"
+sha256 = "4b7f8cff88c61afc356b8d8dfde7752b6eab9afdb5c8cbec4210b9d2e56b2700"
+changelog = "Progress: Stack Sizes 2.3.0 (every item to 64), as the server now runs."
+
+[[versions]]
+version = "2.0.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "hub_pack-2.0.0.hpack"
+sha256 = "299e3eff95583c686a897c6c606e42a090cb83a254cfbc267a038143b5ba5fe3"
+changelog = "The 26.4.1 set, renamed Progress: Server Pack: new versions of our mods, Horizonmatica+ 0.6.2 instead of keksi2k's Horizonmatica (26.3 only), create_rs 0.1.10. Needs launcher 0.2.125+."
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-22"
+game = "26.3"
+file = "hub_pack-1.0.0.hpack"
+sha256 = "25bc62dcb8195948c16954ff82e16185eb6bb418186326bca108a62ee61cded9"
+changelog = "First release: 8 registry mods for the Hub server on Horizon Nightly 2026-12-06 (11cd443)."

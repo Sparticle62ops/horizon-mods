@@ -1,0 +1,101 @@
+id = "musica"
+kind = "mod"
+name = "Show the Lyrics Horizon"
+summary = "Play your own songs in Minecraft with synced lyrics floating to the beat."
+description = """
+Show the Lyrics Horizon turns Minecraft into your music player. Place your songs into the "Mi Música" (My Music) resource pack, and the mod will play them while you play the game, displaying synchronized lyrics both on-screen and within the game world.
+
+• Lyrics synchronized to the rhythm of each song
+• Custom playlists: create them in the "Playlists" tab, add songs using the "+" button, and arrange them as you like
+• Fine-tune the lyrics' timing (delay)
+• Photo mode to capture the moment
+
+Controls:
+J – Open menu · M – Play/Pause · N – Next track · B – Previous track · K – Show/Hide lyrics · Comma and period keys – Adjust lyrics timing · Y – Switch playlist · O – Take a photo
+
+Requires the "Mi Música" resource pack (MiMusica-1.16.0.zip), which includes the tools needed to add your own songs and find their lyrics."""
+authors = ["redere1234"]
+owners = ["redere1234"]
+owner_ids = [50257986]
+license = "MIT"
+source = "https://github.com/redere1234/show-the-lyrics-horizon"
+icon = "icons/musica.png"
+categories = ["social", "utility", "adventure"]
+
+[[versions]]
+version = "1.26.2"
+published = "2026-12-26"
+game = "26.4.1"
+file = "musica-1.26.2.hmod"
+sha256 = "c1754593f9f71b63c6004e5303f33a26d6e8dca6e503305af9b8910367765dcc"
+changelog = """
+Version 1.26.2 Updates
+
+Server: A player without the mod (using standard Java Edition, or someone who has left) no longer interrupts the music. The wait time before each song and votes to skip now only account for connected players who have the mod and are listening together.
+
+Version 1.26.1 Updates
+
+Videos that cannot be embedded (error 150/101): Many official videos from record labels restrict playback to YouTube itself. The companion now searches for other uploads of the same song and tests them until it finds one that works.
+
+The companion now opens via `localhost` instead of `127.0.0.1`, which YouTube recognizes more reliably as a valid embedding source.
+Clearer error message for error 153 (page opened as a local file).
+
+Version 1.26.0 Updates
+
+YouTube and YouTube Music support via an optional companion (based on an idea and initial version from a fan, now integrated and improved): paste a link and press Enter in the 'J' menu search bar; lyrics from LRCLIB are automatically fetched and selected based on the video title and duration; playback delay settings are saved per video.
+
+YouTube lyrics now scroll smoothly (previously, they updated in 200ms jumps).
+
+Switching from YouTube to your own local tracks now takes ~1 second instead of 4 seconds, and ensures both sources never play simultaneously.
+
+YouTube playback automatically stops if the world is a server with shared music, preventing audio conflicts.
+
+The companion is available in Spanish and has minimal dependencies—it only requires Node.js.
+
+Now supports `m.youtube.com` links.
+Updated README and packages: The source README previously referenced version 1.20.0 / SDK 7ec3f5b.
+
+GitHub Actions now handles the compilation of both `.hmod` files (client and server), runs Rust and companion tests, and publishes everything to the Releases section. 
+
+Updates for versions 1.17.0 through 1.25.0
+
+1.25.0: Two .hmod files (for client and dedicated server) — join any server without being disconnected.
+
+1.24.0: Listen independently while on a server; your local world reverts to its original mode.
+
+1.23.x: In-game jukebox, player avatars, movable mini-player, and a more compact queue.
+
+1.22.0: Server-side music via a continuous audio stream (Horizon c666da0) with more precise synchronization.
+
+1.21.0: Support for songs lasting an hour or longer; ability to remove your own tracks from the queue.
+
+1.20.0: Simultaneous playback for everyone; MP3 support; ability to seek/scrub through a track for all users.
+
+1.17.0–1.19.x: Shared music on servers, including synchronization fixes.
+Full release notes can be found in docs/cambios/."""
+
+[[versions]]
+version = "1.16.0"
+published = "2026-12-15"
+game = "26.3"
+file = "musica-1.16.0.hmod"
+sha256 = "28a563fa5696af78ece8e5f92f58052fb5e0cb14f4715c47f1ecccff8a4d0cfb"
+changelog = """
+Follows your game language, English by default: the menu, now-playing box, messages and key names are in English, and switch to Spanish when Minecraft is set to Spanish (Spain or Mexico).
+Keys tab (⌨) in the menu: click a key and press the new one. Esc cancels, Shift/Ctrl/Alt combos work, it warns when another action already uses that key, and "Reset keys" puts them all back.
+Sparks and menu themes are back as settings (Options → Mods and the menu). Sparks are off by default and show on songs with a rhythm file; the theme defaults to purple, as before, with six more to choose from.
+The , / . lyric adjustment is saved per song between sessions. If you later save the offset in PREPARAR, the saved adjustment is dropped so it never counts twice. The message now shows the full number to type into PREPARAR.
+Songs with no name and no lyrics show as "Song N"; new unnamed playlists are "My list N".
+Resource pack: use MiMusica-1.16.0.zip from the repository (updated LEEME.txt; your songs don't change).
+
+Which file?
+
+musica-1.16.0.hmod → Horizon Nightly 2026-12-13 (7ec3f5b). SHA-256: 28a563fa5696af78ece8e5f92f58052fb5e0cb14f4715c47f1ecccff8a4d0cfb"""
+
+[[versions]]
+version = "1.14.4"
+published = "2026-12-11"
+game = "26.3"
+file = "musica-1.14.4.hmod"
+sha256 = "e78f4454c5d993d79f2536a1ef7669fbe4bd7da4db46b40a1a5b978af709d14f"
+changelog = "Actualizado a la última versión de Horizon (Nightly 2026-12-06, build 11cd443). Sin cambios de funciones respecto a 1.14.3."

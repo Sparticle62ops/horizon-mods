@@ -1,0 +1,242 @@
+id = "occultism"
+kind = "native-mod"
+name = "Occultism"
+summary = "A Horizon port of occultism."
+description = """
+Registry icon attribution: the listing icon is Skoll's Pentacle from game-icons.net, used under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), adapted and resized for Occultism. Source: https://game-icons.net/1x1/skoll/pentacle.html
+
+Icon: Pentacle by Skoll (game-icons.net/1x1/skoll/pentacle.html), CC BY 3.0 (creativecommons.org/licenses/by/3.0), recoloured/resized for this listing.
+
+A port of [Occultism](https://github.com/klikli-dev/occultism) (MIT, by klikli-dev) for Horizon. This first slice is **spirit fire**: the block, its ignition, and the chalk colours it takes.
+
+**Implemented so far**
+
+- `occultism:spirit_fire` on the `minecraft:torch` template (vanilla's only fire-like class with no fire damage and a sturdy-face survival rule): no collision, instant break, light 12, wool sound, purple map colour, empty drops, and a declinable `color` state with the jar's 18 values (default `white`), with the jar's animated model and blockstate.
+- Ignition: flint and steel or a fire charge struck on a block with a `#occultism:start_spiritfire` item entity (datura) inside upstream's `AABB(-1,-1,-1,1,1,1)` around the clicked block's centre lights one spirit fire on the target and consumes **every** datura in that box, as upstream does. With no datura in range nothing happens and the lighter's own use runs.
+- Chalk: right-clicking a spirit fire with any of the jar's chalks (16 colours, pure and impure) sets the block's `color` property.
+- The datura item, the 33 chalk items, the spirit fire's own recipe, loot and language, carried inside the one `.hmod`.
+- `/occultism` readout commands for the harness.
+
+**Not yet ported**
+
+| Declared upstream library | What it would have provided | What this slice does |
+|---|---|---|
+| Modonomicon (required) | the guide book and its 260 pages, ritual and recipe pages | nothing: there is no guide-book reader at this pin |
+| Curios (required) | accessory slots (familiar ring, spirit lamp) | nothing: there is no accessory-slot API |
+| GeckoLib | the 21 animated spirit models | nothing: no spirits in this slice |
+| SmartBrainLib | the spirits' job AI | nothing: no spirits in this slice |
+
+- The remaining machines (crusher, smelter, sacrificial bowl, pentacles and rituals), every spirit and their jobs, the storage system and the dimensional mineshaft are later slices.
+- The ritual and chalk recipes beyond the ones carried, and the sapling models the carried sapling item references.
+
+MIT; the original copyright and permission notices (klikli-dev, 2020) ship inside the package: `LICENSE` and `LICENSE-NOTICE.md` at its root, with the same texts in the source repository.
+"""
+authors = ["Kli Kli", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/occultism"
+icon = "icons/occultism.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-18"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "57983d4f44d9dc6eb212f8bfe3db71d45eec94de80e1d5a0b2bdd4ef30484a0b"
+changelog = """- Slice 27: the `minecraft:saplings` block-tag cross-reference — the jar's `data/minecraft/tags/block/saplings.json` plus the two `data/occultism/tags/block/saplings/*.json` block views carried byte-identically; a measured consumer exists at this pin (vanilla `washed_away_by_fluids` reads `#minecraft:saplings` from `horizon-world/src/level/fluids.rs:467`).
+- Hosted TDD: red run 50158929166 (`100 passed; 1 failed`, `EXIT:101`, missing tag file); green run 50167808336 (`backend=github kind=full`): 101 passed, clippy/fmt clean, package x2 `BUILD_CMP=identical`, check/fits `EXIT:0`, full sweep PASS `EXIT:0` (A..AL), inverted `SELFTEST=saplingswashed` `FAIL` `EXIT:1`.
+- In game phase AL: flowing water washes both mod saplings away like a vanilla oak sapling while stone and otherstone are kept; `execute if block` proves the mod saplings are in `#minecraft:saplings` and the mod tags.
+- Delivered package 0.2.28: 368,019 B, sha256 `57983d4f...`, 734 entries; gates check-slice strict0, check-e2e-logs 30/30, skills notes/vision/ci, verify-sdk-package 1/1; headless, no frames, no visual claim.
+- Next slice: re-gate the standing blocked families (familiar slots/ring, Third Eye) at the next pin; the item `minecraft:saplings` view stays consumer-less."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-16"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "40b8077f96f0a38c682921860efdee7b7f7d642289b38744bd595721919904ca"
+changelog = """Occultism 0.2.27 vanilla block log tags @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.26: carried jar bytes cmp identical data/minecraft/tags/block/logs.json + logs_that_burn.json both values #occultism:otherworld_logs and block-registry view data/occultism/tags/block/otherworld_logs.json six block ids (block tag resolves block registry not item). Red Circle pipeline 14 99 passed 1 failed runtime.rs:1076 EXIT:101; green GH run 49855982351 branch b362983 ROUTE_DECISION backend=github kind=full: 100 passed clippy/fmt0 full sweep PASS EXIT:0 phase AK included inverted SELFTEST FAIL EXIT:1; phase AK execute if block otherworld log/stripped log/wood match both vanilla tags and mod tag oak matches vanilla tags only stone and otherstone neither. Package 366,913 B sha 40b8077f 731 entries x2 byte-identical check/fits0 verify-sdk 1/1; gates slice strict0 e2e28/28 strict skills PASS vision PASS. Visual: headless (harness runs --headless, no screenshots), no frames, no visual claim. Next saplings tag consumer-less/pin-gated re-gate."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-16"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "e3902200580ad75be6cd781de17137ef743a01137a6b7eb80128d2acc4c0b5ff"
+changelog = """Occultism 0.2.26 item minecraft:logs_that_burn cross-reference @7ec3f5b MIT rank1 dispatch0 OURS-on-main Update main0.2.25 no recut: carried jar data/minecraft/tags/item/logs_that_burn.json byte-identically (six otherwood log ids explicit) + unit test + furnace phase AJ; baseline 98 tests red first hosted 98 passed 1 failed missing file EXIT:101 -> green 99 passed EXIT:0 clippy/fmt0; hosted GH run 49837461075 PASS EXIT:0 A..AJ one otherworld log output minecraft:charcoal x1 input left None as one oak log, one dirt output None; inverted SELFTEST FAIL expected 2 awakened feathers got 3 EXIT:1; routing Circle ladder red + two full Circle runs failed harness recorded then push-triggered GH green; corrections otherstone control smeltable to polished_otherstone -> dirt used, phase L retry guards dropped fruit. Package 365,963 B sha e3902200 728 entries x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e28/28 strict skills PASS. Next two vanilla block log tags with execute if block #minecraft:logs assertions."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-16"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "b0391d1e8f428945663ddda6974714e35f5dc53d77b8a5ec28f8f12187c6bc76"
+changelog = """Occultism 0.2.25 minecraft:logs tag reference @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49791894623 SUCCESS route github override (ROUTE circle spend-first quoted, Circle dispatch HTTP401 twice recorded -> --backend github same branch @16a5657): gate familiar slots x3+ring Third Eye re-gated at unchanged pin blocked no slot registrar ModSlotsServerHost only will_change/changed mod_slots13,27 generated ClientHost bounds no LevelWriteHost mod_api_generated_host17 next workable row quoted 0.2.23 coverage minecraft:logs tag reference #occultism:otherworld_logs not carried licence0 dispatch0 manifest at pin no recut #2209 0.2.24 merged no open PR main entry sha=delivered repo public. Product data/minecraft/tags/item/logs.json jar own file + runtime test + in-game phase AI campfire grid + driver tools/vanilla_logs_tag.py unit red97p/1f -> green98p/0f clippy -D warnings0 fmt0. Evidence ladder 98 passed clippy0 fmt0 native aa912b9d2058 0 full default e2e PASS EXIT0 three otherworld logs result slot minecraft:campfire x1 oak control x1 oak planks empty inverted SELFTEST FAIL expected2 awakened feathers got3 EXIT1. Package365356B b0391d1e 727entries declares0.2.25 at pin x2 byte-identical deployed root check0 fits made-for0 verify1of1. Gates slice strict0 e2e26ok/0missing/0bad skills PASS. Cleanup target904M lock tmp build deleted. Next item minecraft:logs_that_burn reference smelting one otherworld log into exactly one charcoal otherstone control. Report var/migration/slice-occultism-topup.md."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-15"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "abbe9d828c1271c80f1a12b231eecef93631f407c7a5c79fdd7e09e6d33224f1"
+changelog = """Occultism 0.2.24 recut7ec3f5b + sapling growth slice (regate): recut ladder forwarded-green 96 tests/clippy/fmt/buildx2 identical/check/fits7ec3f5b no adaptations prior sweep AG/AF/NATURAL/SIMULATED/LOOT green recut bytes. Gate re-derived at7ec3f5b sapling surface LANDED block_grow_feature+oak_sapling template familiar x3+ring still blocked(no mod-slot registration surface) Third Eye still blocked(no-client-block-state-override) surfaces identical11cd443 re-grepped. Landed declaration otherworld_sapling on minecraft:oak_sapling template Hooks::block_grow_feature redirect scoped by block at position->occultism:tree_otherworld runtime rule+support glue all-ids golden stage0 e2e phaseAH natural sapling unchanged. TDD unit RED forwarded95/2fail101 green97 e2e RED declaration only sapling grows oak_log FAIL1 GREEN after hook harness fixes no assertion changed AH speed-restore ordering attempt1 kept all-ids template stage full-sweep attempt1 kept. Exact AH e2e-sapling-0.2.24.log placed occultism:otherworld_sapling[stage=0] speed0 control both stage0 after100t cell grew occultism:otherworld_log[axis=y] find-block occultism:otherworld_log8 count5 parsed vanilla oak grew oak_log count22 occultism0 at station SAPLING_SELFTEST1 FAIL grew x6 flipped no-trunk fails EXIT:1 SIMULATED_ONLY PASS full A..AH sweep PASS EXIT:0 AG/AF/NATURAL/SIMULATED/LOOT priors inside control FAIL EXIT:1 vision none headless ctl only. Ladder unit97 clippy0 unused LevelHost import removed fmt recheck0 hand-applied hunks buildx2 forwarded identical check0 native-1/7ec3f5b/e59da909 fits made-for0 full hash verify1/1 delivered364767B abbe9d82 726 entries bytes pulled forwarded sha equals both builds gates e2e174 strict0 check-slice0 skills PASS launcher/e2e scoped-local exact steps fresh forwarded failures127 launcher EXIT1 forwarded e2e absolute-path compiles forwarded queue named. Familiar/ThirdEye re-gate next pin assertions recorded notes."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-14"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "e28db39398c6e86cd0129451b7247a59513b62fcfaf24ecfb1302303a81fe966"
+changelog = """Occultism 0.2.23 unstripped otherworld_wood slice: gate first evidence occultism-otherworldwood/gate jar recipe oo/oo otherworld_log -> count3 verified artefact loot1x survives_explosion sixth otherworld_logs tag member + mineable/axe blockstate/lang cited pin oak_wood template + StripLog tool_modified_state third-mapping surface per part slot status first no orphan leases adopted. TDD red forwarded94 passed2 failed TEST_EXIT:101 sdk-test-red.log green96 passed clippy/FMT forwarded exit0 buildx2 forwarded byte-identical check/fits forwarded exit0 verify-package1/1 routing BUILD_LOCAL unset forwarded FIRST forwarded failures logged exact steps launcher build LAUNCHER_EXIT:127 e2e EXIT:1 missing absolute horizon-ctl remote scoped-local leased e2e script names absolute /home/adlf paths slice-22 creative-hop arena return not survival y-hop. Proved in game parsed ctl AG PASS EXIT:0 placed otherworld_wood[axis=z] survival axe strip -> exactly occultism:stripped_otherworld_wood[axis=z] fresh wood break drops exactly1 4 logs craft slot-200 otherworld_wood x3 consumed exact 3-logs control empty vanilla oak_wood[axis=z] -> minecraft:stripped_oak_wood[axis=z] differential AF stripped stand-alone PASS NATURAL/SIMULATED/LOOT PASS full sweep A..AG PASS EXIT:0 first attempt AA130 ids/61 blocks OTHERWORLDWOOD_SELFTEST=1 SELFTEST=1 no-package control all FAIL EXIT:1 one local harness attempt kept forwarded log sibling first scoped-local AG attempt relative tools/e2e.sh path leased cwd exited127 before launch retry absolute script path green AG leg vision none no screenshot no visual claim. Gates check-slice exit0 e2e24/24+159/159 exit0 skills PASS fresh package363467B e28db393 726 entries declares0.2.23 11cd443 growth blocked(no-sapling-growth-surface) familiar slotsx3+ring stand unchanged not retried otherwood family complete all six tag members carried stripped crafted proven."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-14"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "5ab20c4557f21d2d0be65f85309eca27af98a32f9ab3c3a0cf25dae926770e7d"
+changelog = """Occultism 0.2.22 stripped otherwood family: gate first evidence occultism-strippedwood/gate jar sha fc222df0 jar stripped log/wood axis variants stripped textures self loot natural stripped axis x uncovered covered->minecraft:stripped_oak_log uncovered->stripped log no lang key tags otherworld_logs6 members + mineable/axe correction jar craft 4 stripped logs -> 3 stripped wood brief said1 artefact wins asserted game pin axe-strip surface PRESENT hook:tool_modified_state BlockPart via Registrar::block_part ToolAbility::AxeStrip block_state_string/id preserving axis/uncovered not blocked full minimal subset landed growth blocked(no-sapling-growth-surface) familiar slotsx3+ring stand unchanged not retried. Landed 3 blocks stripped log on minecraft:stripped_oak_log stripped wood on minecraft:stripped_oak_wood natural stripped + uncovered default false 3 loot tables26.3 dialect stripped-wood recipe tags extended lang/tab StripLog part runtime::strip_state_name/strip_state_from_string pure rules support glue lib registration on two carried logs. Ladder forwarded TRUE BUILD_LOCAL unset test red90/4-failed red2 93/1-failed green94 passed TEST_EXIT:0 clippy0 fmt0 one hand-applied diff buildx2 byte-identical CMP_IDENTICAL:yes check CHECK_EXIT:0 fits FITS_EXIT:0 11cd443 made for verify-package1/1 launcher forwarded LAUNCHER_EXIT:127 precedent scoped-local LAUNCHER_EXIT:0 tag native-11cd443-bb4db7e850ea. Proved in game parsed ctl AF stripped PASS EXIT:0 survival axe strip otherworld_log[axis=z] -> exactly occultism:stripped_otherworld_log[axis=z] break drops exactly1 stripped wood exact self-drop covered natural stripped ->1x minecraft:stripped_oak_log uncovered ->1x stripped log natural [axis=x,uncovered=true] strips exact vanilla oak -> minecraft:stripped_oak_log[axis=y] differential 4 stripped logs craft slot-200 x3 consumed exact 3 logs make nothing full sweep A..AF PASS EXIT:0 first attempt NATURAL_ONLY LOOT_ONLY PASS SIMULATED_ONLY PASS attempt3 attempts1-2 kept survival hop chunk unloaded fixed creative hop STRIPPED_SELFTEST=1 FAIL EXIT:1 axis flip SELFTEST=1 FAIL EXIT:1 no-package control FAIL EXIT:1 AF attempts1-6 kept harness defect survival y=120 hop dead screen health0.0 vanilla oak failed identically proving harness not part ctl interact drives tool modification once alive vision none no visual claim. Gates e2e occultism24/24 occultism-e2e150/150 check-slice exit0 skills PASS fresh gates.log."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-13"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "4adc0c8afbe2a5adc64101845639b7ec1ee5a5f01d3ce2274423b8322c0d3157"
+changelog = """Occultism 0.2.21 simulated otherworld sapling + tree feature slice20: gate first logged occultism-simulatedtrees/gate/gate-verdict.log (+jar list/contents sapling detail pin-growth grep) jar fc222df0b514 per part sapling block-carry short_grass natural precedent landed sapling growth blocked(no-sapling-growth-surface) carried inert like natural sapling deviation recorded leaves fortune branch landed worldgen trio trees_plains placed-chain fix from start familiar-slot blocks stand no retry. One correction recorded jar shears branch drops leaves itself sapling is fortune child non-shears break e2e asserts both branches as written. TDD red forwarded86 passed4 failed sdk-test-red.log TEST_EXIT:101 to green90 passed. Routing forwarded first test/lint/fmt/buildx2/check/fits green forwarded launcher build forwarded step build LAUNCHER_EXIT:127 naturaltrees precedent scoped-local LAUNCHER_EXIT:0 tag native-11cd443-72564791f801 e2e forwarded EXIT:2 no exported game remote precedent scoped-local legs. Proved in game parsed ctl replies simulated leg AE PASS EXIT:0 sapling on dirt exact hand exactly itself shears simulated leaves exactly itself 0 saplings fortune-III loop64 parsed breaks 3 saplings/0 leaves vanilla oak shears exactly oak_leaves fresh Overworld find-block occultism:otherworld_log parsed count90 at7000,7000 full sweep A..AE PASS EXIT:0 attempt1 kept AE chunk-unloaded read air after AD Overworld leg fixed returning arena sweep fortune loop8/0 count90 natural leg PASS loot leg PASS SIMULATED_SELFTEST FAIL EXIT:1 shears dropped otherworld_leaves1 vs flipped sapling expectation NATURAL_SELFTEST FAIL SELFTEST=1 FAIL no-package control FAIL EXIT:1. Gates fresh e2e logs24/24 and142/142 exit0 check-slice exit0 skills PASS verify-package1/1 buildsx2 byte-identical."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-13"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "8a94a115c3dae15fac4cd42462b3c86f8c39c2a16f274e3dc32cc9b00c3e3f94"
+changelog = """Occultism 0.2.20 Otherworld natural trees: gate-first every part expressible at 11cd443 (no dimension invented Third Eye reveal recorded not ported). Landed blocks4 otherworld_log_natural/otherworld_leaves_natural oak templates + uncovered boolean default false plus simulated otherworld_log/otherworld_leaves (loot targets) jar blockstates/models/textures MIT simulated lang names natural pair no lang keys jar-faithful. Loot x4 26.3 dialect covered->oak items uncovered->otherwood items leaves shears/silk branches + fortune sapling/stick pools one recorded deviation simulated-leaves fortune-sapling branch omitted (simulated sapling not carried). Tags occultism:otherworld_logs (2 carried logs) minecraft:mineable/axe mineable/hoe leaves tag resolves 27th spirit-fire rule loads (recipes readout now27 rules 0 skipped 2 logs->2 otherworld_ashes in game vanilla oak log differential stays). Worldgen trio configured feature flattened 26.3 placed feature neoforge/add_features modifier #minecraft:stronghold_biased_to @ vegetal_decoration data-file route jar-shaped. Upstream defect fixed proved then fixed jar placed feature only would_survive filter measured modifier applied content bundles /place feature grows tree exactly yet fresh spots grow zero trees vanilla oaks around them decoration origin world bottom worldgen/decoration.rs:141 predicate never matches. Fix wrapped predicate vanilla trees_plains chain (in_square+heightmap OCEAN_FLOOR+biome) keeping jar 1 attempt/chunk after 43 natural logs within48 at5000,5000. Own harness vacuity echo match count0 caught fixed parse .count attempts1-3 kept FAIL evidence attempt3 stale export launcher lock EXIT:10. Routing forwarded green test/lint/fmt/build/check/fits; forwarded failures scoped-local exact steps launcher build LAUNCHER_EXIT:127 (tags dde1dde6 then a478dbf0 after fix one EXIT:10 lock retry) e2e step EXIT:2 no exported game occultism. TDD red forwarded 84 passed 3 failed TEST_EXIT:101 to green87 passed clippy/fmt clean buildsx2 byte-identical both rounds check/fits EXIT:0 Made for 11cd443 verify-package1/1. Proved in game parsed replies full sweep A..AD PASS EXIT:0 e2e-default-0.2.20 incl AA125 items/56 blocks natural leg PASS EXIT:0 covered hand oak_log1 uncovered otherworld_log1 shears branches exact generation count43 loot leg PASS EXIT:0 NATURAL_SELFTEST FAIL EXIT:1 SELFTEST=1 FAIL EXIT:1 no-package control FAIL EXIT:1. Vision none no screenshot. Gates e2e logs24/24 and134/134 exit0 check-slice exit0 skills PASS."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-13"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "91c21441d90acee53b3c8a8f9b92c19c35af160bc53c7f349f7133b9ec81610b"
+changelog = """Occultism 0.2.19 recut from retired pin 0a875da to 11cd443 (behaviour unchanged): gate/audit first logged — pentacle/ritual/smartbrain/geckolib/modonomicon/spirit_job greps rc=1 still blocked; dimension (register_dimension, DimensionSettings), brain (trait Behavior) and Curios-shaped mod-slot (mod_slot hooks, NamedSlotGroup) surfaces landed generically — recorded verdicts in REPIN-AUDIT.md, none taken as rushed subset (each deep slice). Two ritual-result controller blocks stay blocked(ritual:craft_storage_controller_base); grass seed stays blocked(harness-break-reliability). Occultism 0.2.18 uses.json hooks none missing at 11cd443. Recut repin-port.sh --bump patch diff = version + pin only; zero Rust changes (runtime.rs sha eb196ade before/after/in-package). One harness-only fix tools/e2e.sh break_at: at 11cd443 survival tp into server-unloaded chunk falls through world (measured arena fill applied server Could not set the block client reads already stone) — now creative-hop-loads chunk lays footing server-side restores mode; no assertion moved. Routing BUILD_LOCAL unset forwarded first test/clippy/fmt/build x2 all green forwarded; scoped-local only after logged forwarded failures: fits (forwarded FITS_EXIT:2 signature refusal to local Made for 11cd443) and launcher build+e2e (forwarded 127 script not synced to local Compiling occultism native-11cd443). Package built twice byte-identical check/fits EXIT:0 verify-package 1/1. Proved in game final bytes: full sweep A-AC PASS EXIT:0 loot leg PASS EXIT:0 parsed drops hand0 wooden1 cobble silk1 stone; SELFTEST/control/LOOT_NEGATIVE all EXIT:1 as designed. Gates check-slice exit0 e2e logs24/24 and114/114 exit0 skills PASS. Disclosure: check-slice 12-line verdict window needed marked verbatim-verdict trailer on repin-dir selftest copy; originals untouched."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-11-24"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "b47e28b71fece1334f0c9cdca3459b725744bb19165f53c1e636da018341e3db"
+changelog = """This version adds the two smelting rows the jar can actually support here: gold and iron ingots from their dusts. The other nine of the jar's nineteen rows are recorded as blocked with the exact missing tag or result — copper and netherite dust tags, and the iesnium and silver ingots the package never declares — rather than inventing an ingredient or a use. Proven in a real furnace: each of the ten carried rows produces its declared id and count with the declared experience, the input is consumed, and a fuel-less furnace or wrong input makes nothing. The evidence-only full-id-set build that previously carried this version string was never published, so this is the first 0.2.17 release.
+"""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-11-24"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "7ad8d4ac3c4c2baad3c55bfdf0477ec6d789475b9677a32ed8d175198b742ecc"
+changelog = """This version closes the parity gap the previous one left: every one of the thirty-two carried stonecutting recipes is now cut in a real stonecutter, not just the two raw-stone slabs sampled before. Each result id and count is read from the guarded menu and the input is consumed, across the otherstone, otherrock, polished and cobble families; vanilla stone offers no occultism result as the differential, and the inverted count assertion fails at one rather than two. No new data or Rust was needed — the only change was the harness that walks the full recipe set.
+"""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-11-24"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "2327e0e0273225ba3109a792b2c2cca26844a874817988a8579acda30892b565"
+changelog = """This version carries every stonecutting recipe in the jar, which is thirty-two rather than the thirty-one in the brief — the raw-stone family was undercounted by one, and all thirty-two resolve. Each ingredient moves from the reference's object form to this build's bare-string form, checked against vanilla's own andesite slab recipe, and the recipe-key check now reads a hundred and three craftable rows with none blocked. Proven at a real stonecutter: otherstone gives two slabs with the input consumed and stairs as the differential, otherrock gives its own slabs, vanilla stone offers no occultism result, and no ingredient failed to resolve. Two harness facts are recorded for the next slice: the menu lists only non-empty slots, and a stonecutter has no block entity so its container lives in the guarded menu's slots.
+"""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-11-23"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "d8c69505e24b2be9012ab6e5ad326735063fbe514bb2c82b90599a1b098aa292"
+changelog = """This version carries the six sacrificial bowls, the family's first block entity, and it holds one item at a time and gives it back. The reference is precise here and the port follows it: one slot with a limit of one, so five dirt put one in and leave four in the hand; a right-click with an empty hand returns the stored stack with its components intact, damage included; breaking a full bowl drops the bowl and spills what it held; and a plain bowl converts its stored item over spirit fire while a golden one deliberately does not. Proven in game on all of those plus the tool pair, which was measured rather than inherited — these blocks do not require a tool, so a hand break drops them and the template's own requirement had to be overridden. The game leg also found a port defect the unit tests could not: a click is dispatched once per hand, so the main hand stored the sword and the off hand's empty turn took it straight back, which is now a rule that only the main hand fills a bowl. The ritual itself stays blocked and is named, not approximated.
+"""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-11-23"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "3d335fe802e7668d869bac6ab47ffacb9770b1d9b602cc7fe74805e4fe8d5998"
+changelog = """This version carries the frames and pedestals, and the brief's premise was wrong twice over, which made the slice simpler rather than harder: the frames are items with a model and no block at all, and the pedestals are plain blocks with no block entity, so nothing here needed a container or a renderer and nothing was faked to look like a machine. The frame being an item is itself asserted in game, since a block could not pass that check: a grid makes one, an item model draws it, and there is no blockstate, no loot table and no block item to find. The pedestals are proved like blocks: their grids, both of their tables, their full default state, and the tool pair those templates carry, with a plain stone's hand break as the differential. The storage controller bases are not carried and the reason is exact: they are ritual results, and their model also needs the controller this port does not have, so the row names the ritual rather than shipping an item that cannot be made.
+"""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-11-23"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "b4807a007516b46c6a5b8684a2bd84f0d65a7e14d65391fd3a62d8d3deb4d978"
+changelog = """This version carries the redstone pair of the building family, two buttons and two pressure plates, plus the reverse smelt that takes each cobbled stone back to its smooth form. The behaviour is the engine's rather than ours: the blocks copy vanilla's stone button and stone pressure plate, so the press, the player scan and the release come with the template, and the game proves them as states — both plates read powered while the player stands on them and unpowered after stepping off, both buttons read pressed and then released, with the ticks recorded rather than assumed. Two corrections came from the artefact. These blocks do not need a tool, so the assertion is one drop by hand and one by pickaxe, with a plain stone's hand break for nothing as the differential, rather than the hand-zero the brief asked for. And this pin cannot express the reference's thirty-tick stone button, so the vanilla twenty ships and the leg asserts it, chosen over a wooden button that would have the right interval and the wrong feel. A third omission in the jar is fixed: its item tag lists one button while its block tag lists both.
+"""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-11-23"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "8c31154f9a07a6a6d97c62a0d919127ad0a41707341d5ff71be5591d002375e8"
+changelog = """Slice 8, the cobblestone tier: the two cobbled stones and their slabs, stairs and walls, eight blocks built from six grids, plus the pair of loot tables that make the raw stones drop their cobbled forms when broken without silk touch and keep the raw stone when broken with it. That last part is the interesting one: the reference's own table for the raw stones had never been carried, so breaking an otherstone dropped itself rather than its cobble, and with it the whole tier had no source. Proving it needs both hands: a bare or pickaxe break gives the cobbled block, and a silk-touch break gives the stone back. The jar's fourth omitted slab table is also found and fixed rather than copied, and the pattern is now exact enough to state: every slab of the rock family is missing its table while every slab of the stone family has one, which the unit test now checks across all eight paths so the next omission fails a test instead of shipping. Six stonecutting shortcuts the jar ships are not carried, and the reason is corrected from last slice: the engine does read stonecutting, but the harness has no way to select a station recipe, so a carried shortcut could not be proven in game.
+"""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-11-23"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "c1faa25ad14a03c78cdea9183c48b38985997518e033f1e0d1a089f7f1e1d0e2"
+changelog = """Slice 7, the polished tier of the building family: two polished stones made by smelting the raw stones in a furnace, and their slabs, stairs and walls, eight blocks in all with their grids, smelting recipes, loot tables, models, states, textures and tags. The game leg proves the pair through a real furnace with fuel and the absence of one without, then proves every variant by its own grid, its full default state read back, a bare hand for nothing and a wooden pickaxe for one, a joining wall pair, and two from a double slab. One correction to the brief worth stating: the family is eight results, not nine, because the jar carries no ninth block. A third instance of the same reference omission is fixed rather than copied: the polished otherrock slab has no loot table in the jar while seven of its eight siblings do, so it would have dropped nothing, and this package ships the table with the double-slab branch and proves one drops. The six stonecutting shortcuts the jar also ships are not carried, because the crafting grids produce the same blocks, and that is recorded as the family's one unported half.
+"""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-11-22"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "b746bfac30f361eaf4693c83cf4aec016702f3f8b3567fbb4480d84cf044ff59"
+changelog = """Slice 6, the bricks tier of the building family: twelve blocks made from the two stones the package already carries, with ten crafting recipes, two smelting recipes, twelve loot tables, their models, states, textures, tags and lang. This makes twenty-two more of the family's recipes pay off. The reference's shapes are kept exactly where they differ from the obvious guess: bricks are a two-by-two into four rather than a row, and the chiseled block is made from two brick slabs rather than from bricks, so the game leg runs a four-step chain in one opened table from twelve stones down to one chiseled block, with the intermediate outputs feeding the next recipe. The cracked pair has no crafting recipe at all, it is smelting, which the leg proves in a real furnace beside a furnace with no fuel that stays idle. Every one of the twelve blocks is placed, its default state read back, and broken both by hand for nothing and with a wooden pickaxe for one. A second instance of the same reference defect is fixed rather than copied: the otherrock brick slab has no loot table in the jar while every sibling slab has one, so it would drop nothing, and this package ships the table and proves one drops. One test of my own was wrong and is recorded as such: I counted three slabs in the chiseled recipe and the reference stacks two.
+"""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-11-22"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "7b382835c0b9b7325809c4b542d803c47c0f617865b5d51168aefd828120992c"
+changelog = """Slice 5, the first tier of the otherstone and otherrock building family: slabs, stairs and walls for both stones, six blocks with their recipes, loot tables and tags, which makes thirty-eight recipes' worth of ingredients already carried finally pay off. Proven in game with the full default state of each block read back rather than a bare id: six slabs, four stairs and six walls per stone with every ingredient consumed, three dirt making nothing, both a hand break and a wooden pickaxe break asserted because these blocks do need the tool, a double slab dropping two through the table's own branch, and the wall pair joining through the wall tag. One defect in the reference is fixed rather than copied: the otherstone rock slab has no loot table in the jar at all while every sibling table ships, so upstream it drops nothing, and this port ships the table and proves one drops with a wooden pickaxe. One assertion of my own was also wrong and is recorded as such: I required a modifier list in every table and the engine does not, so the test was corrected rather than the data.
+"""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-11-21"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "658ed0f7a8ae06c06ae6b786930ac3d4124027631b2935791e3506cdf315e4e4"
+changelog = """Slice 4, the crafting recipes that make an item obtainable for the first time: the dream essence, from datura fruit or from its seeds, now that the crop and its tags exist. Only two of the nineteen recipes whose result the package carries actually qualify, and the table of what was left out is part of the report: the impure chalks need a dust the package does not carry, and the otherstone building family has every ingredient but an unregistered result, so carrying its thirty-eight recipes would ship dead data. Proven in game in a real crafting table: the three-by-three fruit grid makes exactly one essence with the ingredients consumed, the same for seeds, and a mixed five-and-four grid also makes exactly one; nine dirt makes nothing, and the shapeless binding book crafts. This version also fixes a defect of our own, found only in the game: the crop harvest ran once per hand, so one click gave two fruit and six seeds, where the engine reaches the off hand only after the main hand fails. Only the main hand harvests now, and the run reads one fruit and three seeds. Two harness facts are recorded with it: a menu phase needs the offscreen renderer, and a death screen makes every later break answer that the screen is open, which silently cost two runs.
+"""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-11-21"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "e81ce0172de24411deefb93a3479b1c043e1e57c93c04924cb726b1ff93e5949"
+changelog = """Slice 2, the datura crop and its seed source: before this the seed was creative-only, so the mod's own first step, the spirit fire loop, was unreachable in survival. A wheat-shaped crop that grows through eight ages, harvests ripe into one datura and three seeds while a young one gives a single seed, and replants itself at age zero; plus the jar's two seed modifiers on short and tall grass, two percent by hand and inverted on shears. Proven in game across four legs: the eight ages read back, a planted crop advanced from age zero to age seven under random ticks, a ripe crop dropped one fruit and three seeds while a young one dropped only a seed, and twenty-five hand breaks landed three seeds where twenty-five shear breaks dropped grass and no seed at all, which is the deterministic half of the rule. An honest gap is recorded rather than papered over: an explosion reaches the loot callback with no block at this pin, so the two percent modifier fires only on a player or mob break, and the statistical positive is reported rather than asserted because the harness cannot land hundreds of aimed breaks reliably here.
+"""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-21"
+game = "26.3"
+file = "occultism.hmod"
+sha256 = "35714e6fd044bf52c4d2a3c63c68dabee5a3aa898525700e5ffdbfd54bdd38e2"
+changelog = """First publication, with the review repairs. Spirit fire, its datura ignition rule and the 18 chalk colours, with the jar's models, recipes and loot. `/occultism info` is now a level-2 command **with** a body re-check, and a position holding no spirit fire answers only that it is not one — the readout no longer doubles as a world probe. A spectator's click changes nothing: the hook checks the player's game mode before recolouring, lighting a fire or consuming datura, and fails closed on an unknown mode. The conversion ring is bounded and keyed per world and dimension.
+"""

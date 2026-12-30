@@ -23,3 +23,66 @@ id = "baritone"
 sha256 = "b1a79d09061c30f757f428d9702a1a9f39a3c11d7ad17c96d48e101150e98e0c"
 reason = "Replaced by 1.1.52: the secret half of the key that signed 1.1.38 was lost, so the entry has a new key and this version can no longer be verified."
 date = "2026-11-08"
+
+[[revoked]]
+id = "twilightforest"
+reason = "Taken down at the request of TeamTwilight, the mod's owners: they do not permit ports of Twilight Forest, and parts of the mod are All Rights Reserved."
+date = "2026-11-23"
+
+[[revoked]]
+id = "strangely_charming"
+reason = "Taken down at the request of its author: its artwork is not licensed for redistribution."
+date = "2026-12-01"
+
+[[revoked]]
+id = "rftoolsstorage"
+sha256 = "48a860378bfafddcf78e4e5d6fcc2eb055de475bfd91713aa0bcfe4600546776"
+reason = "The 0.2.5 storage scanner lets any player within 8 blocks of it read the contents of every inventory up to 20 blocks away, with no check that they may open it. 0.2.1 stays installable."
+date = "2026-11-24"
+
+[[revoked]]
+id = "living_hands"
+reason = "Discontinued by its author, who no longer maintains it."
+date = "2026-12-08"
+
+[[revoked]]
+id = "framedblocks"
+sha256 = "aea0763a00cc2239a3e014ef1554b8af85f3e9133c361008336b680666887983"
+reason = "The 0.2.2 /framedblocks camo write command runs without an operator or frame-block check, letting any survival player overwrite block entities or duplicate items on multiplayer servers. 0.2.1 stays installable."
+date = "2026-12-13"
+
+[[revoked]]
+id = "gravestone"
+reason = "Taken down at the request of its author, wareal-nah, who no longer maintains it."
+date = "2026-12-13"
+
+[[revoked]]
+id = "projecte"
+reason = "Taken down at the ProjectE team's request over the ProjectE name and ID, which they do not authorize third-party projects to use; the submitter may resubmit under a different name and ID."
+date = "2026-12-13"
+
+[[revoked]]
+id = "ars_nouveau"
+reason = "Taken down at the request of the port owner (AdLf0208): the Ars Nouveau port is withdrawn and will not be maintained or published."
+date = "2026-12-14"
+
+[[revoked]]
+id = "lunge_animation_fix"
+reason = "Taken down at the request of its author, norithh, who discontinued it."
+date = "2026-12-23"
+
+[[revoked]]
+id = "wynncraft_all_in_one"
+reason = "Discontinued by its author."
+date = "2026-12-26"
+
+[[revoked]]
+id = "choclite"
+sha256 = "2c3d7e18d16bd7efb60ec8d9e290f205899cef357cadcc7adf23cad04f29bb04"
+reason = "Replaced by 1.0.1: 1.0.0 was an edit of Chocapic13' Shaders, whose terms ask for credit and the edit title."
+date = "2026-12-27"
+
+[[revoked]]
+id = "kotost_satchel"
+reason = "Discontinued by its publisher. Back up your world before loading a save that contains these backpacks."
+date = "2026-12-28"

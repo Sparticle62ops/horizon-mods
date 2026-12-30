@@ -1,0 +1,68 @@
+id = "seedheart"
+kind = "native-mod"
+name = "Seed Heart"
+summary = "Upgradeable crop growth accelerator block that speeds up nearby plants and farms (5x5 to 21x21) when fed seeds."
+description = """
+Seed Heart is an upgradeable **crop growth accelerator** for Horizon farming. Place it near your farmland or directly on top of a still water source (like a lily pad, with roots extending underneath), feed it seeds (manually or with a hopper), and it periodically pulses random growth ticks to nearby crops — speeding up wheat, beetroot, melon, pumpkin, torchflower, sugar cane, cactus, and bamboo without replacing bonemeal or sprinklers.
+
+### Upgrade Levels & Growth Speed
+Feed seeds into the Seed Heart slot (or pipe them in via hopper) to grow the sprout inside from Level 0 to Level 5:
+
+| Level | Seeds needed | Zone | Pulse chance (every 2s) | Speed multiplier |
+| ----- | ------------ | ---- | ----------------------- | ---------------- |
+| 1     | 16           | 5x5  | 3%                      | ~x2              |
+| 2     | 32           | 9x9  | 6%                      | ~x3              |
+| 3     | 64           | 13x13 | 9%                     | ~x4              |
+| 4     | 128          | 17x17 | 12%                    | ~x5              |
+| 5     | 256          | 21x21 | 32%                    | ~x10+            |
+
+### Features
+- **Works with multiple crops:** wheat, carrots, potatoes, beetroot, melon/pumpkin stems, torchflower, plus sugar cane (max 3), cactus (max 3, empty sides), and bamboo (max 16).
+- **Water-surface placement & roots:** right-click still water sources (`level=0`) to place on top like a lily pad without replacing the water. Roots render only over water; if water is removed, the heart stays standing and hides its roots until water returns.
+- **No double-stacking:** when multiple Seed Hearts overlap, each crop (or tall crop column) is boosted only by the highest-level (tie-broken by position) heart in range.
+- **Item NBT persistence:** breaking a used Seed Heart (`Level > 0` or `Progress > 0`) preserves `Level` and `Progress`, makes it unstackable (`max_stack_size = 1`), and displays a localized level/progress name. Clean hearts stack to 64.
+- **Full automation:** supports hoppers pushing seeds into the slot; stops consuming once Level 5 is reached so extra seeds stay safe.
+- **Custom 3D model & GUI:** visible growing sprout stages (0–5) inside the glass dome, 5 indicator lights, hover tooltips, and a zone highlight toggle button.
+- **Localized in 15 languages:** English, Russian, Ukrainian, Chinese, Japanese, Spanish, German, French, Polish, Portuguese (BR), Korean, Turkish, Italian, Indonesian, and Vietnamese.
+- **Pure trait mod (0 mixins):** lightweight server-side pulse tick every 40 ticks (2 seconds), minimal CPU impact.
+"""
+authors = ["glitchsnake"]
+owners = ["glitchsnake"]
+owner_ids = [204201845]
+license = "MIT"
+source = "https://github.com/glitchsnake/seedheart"
+icon = "icons/seedheart.png"
+categories = ["game-mechanics", "utility"]
+tags = ["farming", "crops", "growth", "accelerator", "plant", "agriculture", "harvest", "tick", "speed", "hopper"]
+
+[[versions]]
+version = "0.1.4"
+published = "2026-12-30"
+game = "26.4.1"
+file = "seedheart-0.1.4.hmod"
+sha256 = "fac3d513f5dd8722eae79c9d1a932786401c6a4e14515280036b6243fe7df2b9"
+changelog = """Fixed seed_heart block loot table schema: added random_sequence and changed condition object to conditions array."""
+
+[[versions]]
+version = "0.1.3"
+published = "2026-12-26"
+game = "26.4.1"
+file = "seedheart-0.1.3.hmod"
+sha256 = "3b49f4f3b14f93ab6c139bc1fae2460bb5990caf26a32642c7164cf317b321c1"
+changelog = """Seed Heart 0.1.3: fixed water-surface placement without cancelling solid-block clicks (`use_on` only intercepts when vanilla would replace `minecraft:water`, walking up to the surface source), replaced `clear` with exact-slot decrement (`player.selected_slot` / offhand `40` + `set_inventory_slot`) verified after block placement, aligned `es_es`/`fr_fr`/`ja_jp` item names (15 languages total)."""
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-26"
+game = "26.4.1"
+file = "seedheart-0.1.2.hmod"
+sha256 = "eb1b6f53b1d6a55ad960553f97bc93412c4c3cb1599c6c901e17b103385c9744"
+changelog = """Seed Heart 0.1.2: added lily-pad-style placement on still water sources (`level=0`) with multipart roots (heart stays standing and hides/shows roots when water changes), growth acceleration for sugar cane/cactus/bamboo (vanilla max heights, base-only ticking), item NBT persistence for Level/Progress with `max_stack_size = 1` and localized translatable item name when used, recipe fixes from 0.1.1 (`#minecraft:planks` + recipe-book unlock advancement), and expanded localization from 8 to 15 languages."""
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "seedheart-0.1.0.hmod"
+sha256 = "cbea079b9d7505075af102a809aec4119e97918b6d03720695d3a03310f0302b"
+changelog = """Initial release of Seed Heart (0.1.0): 5-level upgradeable crop growth accelerator (5x5 to 21x21), hopper automation, non-stacking overlap ownership, custom 3D dome models (stages 0-5), GUI with 5 indicator lights, hover tooltips, zone toggle button, and 8-language localization. Built and tested as a pure trait mod (0 mixins) on Horizon 4d72ee1 and build-verified on 0342a42. Known gap: breaking the block does not yet copy Level/Progress NBT onto the dropped item."""

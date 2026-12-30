@@ -33,9 +33,82 @@ categories = ["equipment", "technology"]
 tags = ["port", "tools", "armour", "equipment"]
 
 [[versions]]
+version = "0.2.9"
+published = "2026-12-24"
+game = "26.4.1"
+file = "mekanismtools.hmod"
+sha256 = "12a80b8dc18d25d2009f5cee1a051fe274aa84ba085918d96ecb61c188cc8365"
+changelog = """mekanismtools 0.2.9: ee172b7 re-cut (game 26.4.1) plus Gap 2 / shield plate / shield pose / EMI alias re-gate — manifest and harness paths moved to ee172b7/0.2.123/26.4.1, e2e break phases hardened with a bounded break_ready setup retry, and all blocked rows re-gated as blocked(parent-symbol: mekanism:ingot_<metal>, no shield plate texture route, held_use_pose shield flag, no recipe-viewer alias/defaults registration) with fresh ee172b7 citations. Hosted green run 51610282437 (GitHub ubuntu-24.04, head aa8f5217): 19 tests, package 391,620 B sha256 12a80b8dc18d25d2009f5cee1a051fe274aa84ba085918d96ecb61c188cc8365, default e2e PASS EXIT:0 (72/72 items and break timings), inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 6 frames read-open against parsed shield assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "3d9d895f8d115c3cccc7e0ff20f14606f87b48614ab392a01f57a33ac340f8b1"
+changelog = """Paxel recipe kind: CraftingRecipeKind Part whose assemble applies upstream's proportional durability scaling (paxel preserves durability based on remaining durability of constituent tools; half-damaged steel tools keep 500 of 1000 durability), plus c666da0 re-cut (breaking surface absent from mod source). Hosted green run 51363622891 (GitHub): 19 tests, fmt/clippy EXIT:0, package built twice byte-identical 391,585 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 (72/72 items, steel sword exceeds stick damage), SELFTEST EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 3d9d895f8d115c3cccc7e0ff20f14606f87b48614ab392a01f57a33ac340f8b1.
+"""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "0643fde5a820bd06647df11d9997cf5cc386d6d8cd2dcb297af6ecb429b3af42"
+changelog = """MekanismTools 0.2.7 refined-glowstone piglin neutrality @7ec3f5b MIT rank0 hosted run49575524293 SUCCESS released0.2.110 direct gh-slice: gate licence0 dispatch0 re-gates unchanged Gap2x4 parent0.2.41 8b8df362 blocked(parent-symbol mekanism:ingot_<metal>) shield pose blocked(held_use_pose flag stack.item==minecraft:shield frame_geometry426) plate blocked(no shield plate texture route) upstream ItemRefinedGlowstoneArmor.makesPiglinsNeutral->true tag v1.21.1-10.7.19.85 pin wearing_gold() game/mobs/piglins127-146 any() worn in #minecraft:piglin_safe_armor consulting Hooks::makes_piglins_neutral only when Part listens tag membership data-only route. Landed generator adds 4 refined-glowstone pieces to #minecraft:piglin_safe_armor TDD red hosted49551255344 13passed1failed GREEN14 0.2.7 unused registry main. Evidence bare-head piglin closes8.0->1.20 50ticks hostile glowstone helmet stays8.99 golden helmet stays8.99 parsed entities survival (creative ignored measured) piglin neutrality PASS SELFTEST FAIL glowstone expecting hostile observed8.99 piglin stayed neutral EXIT1 trim240 shield blocking advancement banner paxel recipe green default72/72 EXIT0 screenshots hosted shield read-opened agree known blocked pose PNGs deleted hashes manifest earlier harness flakes creative targeting equip race paxel menu hardening kept assertions never weakened. Package383604B 0643fde5 744entries x2 identical check/fits0 verify1of1(14tests) slice0 e2e22strict0 cleanup target376K PNGs6 (hashes kept) clone+mirror temps deleted report var/migration/slice-mekanismtools-piglin.md publishable yes Update (#2329 state checked at publish manual gh append/fresh)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "453d6867abc95a769eefe6cf0a62c3c1e8c5f07efd3df78c32d29c91b362e937"
+changelog = """MekanismTools 0.2.6 advancements+translations carry @7ec3f5b MIT rank0 hosted run49546187644 success released0.2.110 direct native-626a0744739c: gate licence0 dispatch0 re-gates unchanged Gap2x4 parent0.2.41 8b8df362 blocked(parent-symbol mekanism:ingot_<metal>) shield pose blocked(held_use_pose flag stack.item==minecraft:shield frame_geometry426) plate blocked(no shield plate texture route) jar inventory 6advancements inventory_changed any-of parents mekanism:materials x3 mekanism:root x1 mekanismtools:alternate_armor x2 no rewards 80lang 8969keys en/fr/ja/zh complete800 others184-185 vs carried en_us only. Landed generator all6 advancements verbatim pin parses missing parents tree-only + 79 plain-path-valid lang verbatim ry_UA.json empty uppercase refused packer check_path skipped census-recorded TDD red hosted49542381330 12passed/1failed GREEN13 0.2.6 unused registry main. Evidence gh-slice run49546187644 @d2e385d no execute-if-advancement revoke-probe parsed: advancement PASS alternate_armor+paxel ungranted empty grant on criterion SELFTEST FAIL alternate_armor granted expected observed not granted Couldnt revoke EXIT1 trim240 shield blocking PASS default72/72 EXIT0 no screenshot hosted text. Package383068B 453d6867 743entries x2 local identical check/fits0 verify1of1(13tests) slice0 e2e20strict0 cleanup target376K deleted clone auto-removed report var/migration/slice-mekanismtools-advancements.md publishable yes Update (0.2.5 #2304 merged fresh manual gh branch)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "d25f3430e8ef2973da472a2935a8e65a49bc3be690e51d13a0904782d2b28555"
+changelog = """MekanismTools 0.2.5 armour trims 240 + recut11cd443to7ec3f5b @7ec3f5b: gate tail Next slice quoted Gap2 re-check then 240-model armour-trim audit licence0 dispatch0 manifest0.2.4@11cd443 ledger content/data MIT0 queue4/5 0waiting forwarded-first. Gap2 blocked x4 parent delivered0.2.41 sha8b8df362 pin7ec3f5b still no ingot_steel/bronze/refined_glowstone/refined_obsidian decls c:ingots tags blocked(parent-symbol) no craft attempted. Trims IMPLEMENT jar census trim_surface.py240 models 24piecesx10materials jar trim_type order layer1 vanilla palette vanilla-generic smithing_trim recipes #minecraft:trimmable_armor carried10 materials 26.3 resin postdates jar plain-model fallback deviation recorded. Recut gate-proven inside slice launcher-game460 dies non-7ec3f5b parent zip7ec3f5b-only proof impossible 11cd443 0.2.5 unused registry only0.2.0. Landed generator gen_content one minecraft:select on minecraft:trim_material per piece over240 models 24selects+240models census240 manifest pin7ec3f5b ver0.2.5 e2e checkout-portable pre-existing craft_trim harness used fmt TDD red forwarded bronze_helmet missing select 11/1failed GREEN12. Evidence GH FIRST AdLf0208/mekanism_tools branch d443c5d run49517554592 success14m04 released0.2.110 native-7ec3f5b-316443d26f31 EXIT:0 no fallback six smithing cases verbatim minecraft:trim components template+addition consumed controls null armour trim PASS all240 read back parsed default PASS72/72 EXIT:0 SELFTEST gold-vs-iron FAIL EXIT:1 logs mirrored probes/mekanismtools/run-49517554592 local pipeline115306 PASS remote scoped-local carry exit0 fits build7ec3f5b0. Package285990B d25f3430 659entries no Cargo.lock gates verify1of1 slice0 e2e14strict0 cleanup done by agent (GH clone230M export771M target deleted). Publishable yes MIT Update."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-12"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "ff99b1320a7c3eb55e0786f72e91c9695bb83a9bd9695857adf0c6b93890e813"
+changelog = """Carries the banner-shield recipe faithfully — not as a shaped recipe (a shaped result cannot copy an arbitrary banner's pattern layers/base colour, so shaped would have been unfaithful), but as the pin's minecraft:crafting_special_shielddecoration special recipe, matching upstream MekBannerShieldRecipe field-for-field (matches MekBannerShieldRecipe.java:24-48, assemble :52-71): exactly one banner + one bare mek shield gives a copy of the shield carrying the banner's minecraft:banner_patterns layers and minecraft:base_color, banner consumed. Since a vanilla-shaped result names one shield id, the jar's one recipe is carried as six per-material recipes (banner_shield_<material>.json, generator-written, mirroring vanilla shield_decoration.json). Jar audit first: the jar recipe is only {"type":"mekanismtools:banner_shield","category":"misc"} (pattern lives in code, upstream tag v1.21.1-10.7.19.85 commit a00109e4); pin surface present (parse crafting.rs:1884-1892, matches :747-770 exactly-2-stacks + bare-shield guard, assemble :1019-1041); all six shield declarations present with stamped max_damage; delivered 0.2.3 zip had no banner recipe. Gap-2 re-check this slice: parent delivered bytes changed (0.2.23, sha256 5628908a..., 543 entries, loaded read-only) but all four metals (steel/bronze/refined_glowstone/refined_obsidian ingots) still absent — blocked(parent-symbol) x4 stands, no both-packages craft leg. Proved in game on the exact bytes: all six shields decorated from distinct patterned banners — parsed result id/count/max_damage (448/403/224/672/381/1680) and result components carrying each banner's pattern layer + base colour verbatim (e.g. steel cross/white on red), banner consumed, grid empty; already-decorated / stick / three-stack / shield-alone controls all null; stats/paxel/lapis legs green in the same run; default PASS/EXIT:0; SELFTEST inverts the steel pattern expectation inside the banner leg itself and ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 11 unit tests pass (red-first census), clippy/fmt/carry clean, check + fits green, package built twice byte-identical. One harness-only attempt (multi-component give SNBT) preserved as evidence."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-11"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "d7ddd2b13385fe89298bce9bb314f6a7916ea094b3ed3540907226026aef6be3"
+changelog = """Adds paxel crafting (Gap 3). Audit first: the jar carries 11 mekanismtools:paxel recipes, all shaped APS over R over R (pickaxe head row, axe+shovel handles, rod column), and the pin shaped surface is present for all 11; steel's rod ingredient is #c:ingots/iron, fixed by shipping the convention tag so the steel paxel assembles from the port's own steel tools. One residue recorded: blocked(paxel-assemble-durability-scaling) — assembled paxels take template durability for the material (steel 1000 = 2x steel pickaxe uses, per the stats table) rather than summing component damage; no shaped surface can express damage-sum assembly at this pin. Proved in game on the exact bytes: all 11 paxels craft via the screen with parsed result slot, grid empty and inputs consumed — steel durability_left/max_damage 1000, bronze 750, lapis 256, osmium 2048, glowstone 768, obsidian 8192, wood 118, stone 262, iron 500, gold 64, diamond 3122; wrong-combo differentials stay empty (mixed materials null, steel tools with sticks null); stats legs green in the same run (control refuses ids, 72/72 census, equips, tags, unknown ids refused). SELFTEST disclosure: the plain SELFTEST harness fails at the earlier stats-phase steel-pickaxe inversion (500 vs 1561) before reaching the paxel leg, so the paxel-specific 1000-to-1561 counterfactual in craft_paxel.py was not executed this slice — stated plainly, not claimed. Ladder at Horizon 11cd443: 10 unit tests pass (red-first), clippy/fmt/carry clean, check + fits green, package built twice byte-identical, verify-sdk-package 1/1. Gap 2 metals remain blocked(parent-symbol) — parent zip re-censused concurrently (still no steel/bronze/glowstone/obsidian ingots); osmium both-packages proof from 0.2.2 stands (slice changes no osmium recipe/declaration, leg not re-run)."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-11"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "63f1474e7cd947708c0ab68c8a33cc4080e1d751742e7144e454af40a54bddd4"
+changelog = """Stamps the documented per-material stats on all 72 items. Table derived from upstream source at tag v1.21.1-10.7.19.85 (commit a00109e4, matching the pack jar): per-material uses/speed/bonus/enchant/shield/axe/toughness/knockback-resistance (steel 500/8/3/16/448/7/-3.0/2/0; osmium 1024/4/4/14/672/8/-3.3/3/0.1; obsidian 4096/12/8/18/1680/7/-2.9/5/0.2; bronze 375/7/2/10/403; lapis 128/9/1/32/224; glowstone 384/15/2/20/381), per-kind defaults from BaseMekanismMaterial, armour durability/defence per slot, vanilla paxels at twice tier uses. Measured source wins over the wiki table recorded earlier (e.g. steel armour 220/320/300/260 per slot, not the wiki figures) — correction recorded in FINDINGS and notes. Pin verdict at 11cd443: declarations patch template components, and max_damage, tool, attribute_modifiers, enchantable and repairable are all stamped for all 72 items (sword keeps template cobweb rules: upstream sword mining is not tier-speed based; knockback resistance stamped osmium 0.1 / obsidian 0.2). Glowstone piglin neutrality is blocked (no piglin-neutrality component/tag read at this pin). Proved in game on the exact bytes: valid control refuses the ids; 72/72 census; max_damage steel pickaxe 500 vs diamond 1561, osmium 1024 vs iron 250, obsidian sword 4096, steel shield 448 vs 336, lapis helmet 110 vs golden 77; attribute modifiers steel sword 6.0, diamond axe 8.0 vs osmium axe 12.0, glowstone pickaxe 3.0; worn osmium helmet armor 4.0/toughness 3.0, obsidian knockback 0.2, lapis chestplate 4.0; break ticks glowstone 3 (speed 15) vs diamond 11, osmium 17 vs iron 13; all 0.2.1 legs green (equips, sword differential, paxel rules, recipes — lapis pickaxe now durability_left 128, unknown ids refused); SELFTEST inverts the steel expectation to the template value and ends FAIL/EXIT:1. Ladder: 9 tests pass (red-first census), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-11"
+game = "26.3"
+file = "mekanismtools.hmod"
+sha256 = "8c7fe894f958ec72c67bfd300259d6b71e4954c6aec4242132bbf0bcd3a13ee2"
+changelog = """Recut from retired pin 0b14f8a to Horizon 11cd443 (repin-port.sh --bump patch; runtime.rs byte-identical, 393 carried files unchanged, gen_content --check green — no measured defect, no TDD fix needed). First in-game run at the current pin, closing the no-in-game-run gap: on a launcher-built game the unmodified control refuses both sampled gives with an empty inventory; modded, all 72 items give-accept (parsed census), the creative tab lists all 72, 24/24 armour pieces equip into their own slot, the steel sword out-damages a stick (6.888 hp vs 0.940 hp), the pickaxe breaks stone in 6 ticks wearing exactly 1, the paxel breaks a log in 13 ticks (pickaxe times out at 16) and dirt in 2, item tags answer, and the lapis pickaxe/helmet recipes craft with ingredients consumed against four empty controls; unknown ids refused; SELFTEST ends FAIL/EXIT:1. Known limits stay recorded (template stats — per-material numbers are the next slice's gap 1; paxels creative/give only; vanilla shields; 55 recipes need the Mekanism parent). Ladder at Horizon 11cd443: 8 tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical with no packed Cargo.lock. Disclosure: one bare-cargo build pair ran first and was discarded in favour of the recorded slot build (same sha); stale 0-byte logs rename-preserved, never hand-edited."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-09"
 game = "26.3"
 file = "mekanismtools.hmod"
 sha256 = "8819f044fc83cf273ed8439fc2f572bf4d838d500c3b956071692c698cbdf3f5"
-changelog = "First release: the slice described above."
+changelog = """First release: the slice described above."""

@@ -1,0 +1,116 @@
+id = "chat_translate"
+kind = "native-mod"
+name = "Chat Translate"
+summary = "Chat translation via OpenAI-compatible API: /ts #language/@player completion, private chat, model discovery, CLDR UI language names, 145 languages."
+description = """Chat Translate adds local chat translation to **Horizon 26.3**. It is a **client-only native mod**: a server does not need it and it is not compared in the join-time mod list. The mod is original work by Awin-G under MIT; it is not a port or translation of another mod, and it contains no Minecraft/Mojang code, assets, language files or game-data tables.
+
+**What it does**
+
+- **Enable translation** is the master switch, on by default. When off, incoming chat stays original, no translation requests are made, and `/translate` reports that Chat Translate is off.
+- **`/translate <message>` and `/ts [@player] [#language] <message>`** are client commands. `#language` overrides the Send language (English by default) for that command; `@player` sends the translation with `/msg <player> <translation>`. Both options may appear in either order; the rest is the message with internal spaces preserved, and `--` escapes a message starting with `@` or `#`. The server sees ordinary chat or `/msg`.
+- **Completion.** `#` completes target languages by the current interface language's name (tooltip shows the short code) or by code/alias; `@` completes Tab-list players, falling back to recent chat peers. A custom Greedy command argument replaces only the token being typed.
+- **UI-language language names.** Settings and `#` target names come from CLDR through Babel and follow the current interface language, e.g. `英语 (美国)` / `西班牙语 (西班牙)` in settings and `#西班牙语`, `#俄语`, `#繁体中文`, `#chinese`, `#Spanish`, `#Simplified Chinese` in commands. Short codes (`#es`, `#ru`, `#zh_tw`, `#zh-Hans`) remain accepted; joke/constructed variants keep their native name when CLDR has none.
+- **Private messages.** Incoming `/msg` lines are translated regardless of the Translate system messages toggle, preserving the sender prefix and styling; Show original / Fold original apply. Outgoing `/msg` lines are recorded but not translated. Private context is per peer, separate from public chat, cleared on logout.
+- **Incoming chat** is translated into the player's **Read language** (the interface language by default), preserving player names, click/hover components and original formatting.
+- **Server announcements** are translated while Translate system messages is on. `/say` (`minecraft:say_command`) is translated for receiver and sender; ordinary chat from the local player is not translated back.
+- **Join/leave lines** (`multiplayer.player.*`) are left to Horizon's own localization.
+- **Translate system messages** (default On): off leaves server and other non-player messages, including `/say` and status lines, original; ordinary player chat still translates.
+- **Recent chat and player-ID context** on incoming chat and `/translate` / `/ts`: up to **4 previous player-chat lines** (`Sender: original text`) plus recently active player IDs from the last 8 lines within 10 minutes. The prompt asks the model to keep player names, shorthand forms, `/commands` and Minecraft identifiers verbatim. Context is in memory only, capped at 200 characters per line, drops consecutive exact duplicates and clears on logout; join/leave, system announcements, overlays and cancelled messages are not recorded.
+- **Minecraft glossary (Simplified Chinese)** is gated by known terms: requests containing a known Minecraft/server term add framing, a short core of server abbreviations and only the matched terms; other messages keep the generic prompt. `src/glossary.rs` is original text, not game data. The always-on context block adds only a short tunable keyword line (`CONTEXT_KEYWORDS`).
+- **Show original** (default On): original line above the translation; off replaces the body in place, falling back to the original on failure.
+- **Fold original** (default On with Show original): draws the original as one gray line, collapsing line breaks and truncating long text to about 56 Latin characters (wide CJK characters count double) with `…`.
+- **Show translation echo** (default Off): on, adds the local `[translate] original → translated` line after `/translate` or `/ts`.
+- **No client wait:** requests run on a worker thread; the client tick only collects finished results.
+- **Model discovery and friendly names:** startup queries `/v1/models` on the configured endpoint, common local gateway ports (`11434`/`11435` Ollama, `3425` Magpie, `15721` CC Switch, `1234` LM Studio, `8000` vLLM, `8080`) and `CHAT_TRANSLATE_SCAN_URLS` (up to 40 sorted, de-duplicated IDs). The first-run default prefers `hy-mt3-1.8b-mc:q8_0`, then the smallest installed common translation model, then the first available; a saved choice wins. Built-in choices use localized friendly labels; `CHAT_TRANSLATE_MODEL` no longer overrides the setting.
+
+**Settings** — Options > Mods > Chat Translate > Config
+
+- **Enable translation** (default On), **Show original** (default On), **Fold original** (default On), **Translate system messages** (default On), **Show translation echo** (default Off).
+- **Send language** (default English): default target for `/translate` / `/ts` without `#language`.
+- **Read language** (default Same as interface language): target for incoming chat.
+- **Translation model** (first-run default: smallest available common translation model or the recommended Minecraft fine-tune): built-in `hy-mt3-1.8b-mc:q8_0`, `translategemma:4b`, `translategemma:12b`, `aya-expanse:8b`, `qwen3.5:9b`, plus discovered IDs.
+
+No config file or API URL/key setting. From the environment:
+
+- `OPENAI_BASE_URL` (or `OPENAI_API_BASE`), default `http://127.0.0.1:11434/v1`.
+- `OPENAI_API_KEY`, default empty; never logged and sent **only** to the configured base URL. Discovery probes on other ports and `CHAT_TRANSLATE_SCAN_URLS` receive no authorization header.
+
+The mod POSTs to `<base>/chat/completions`. The default is Ollama's OpenAI-compatible endpoint; LM Studio, vLLM and similar local servers work with their own `/v1` URL. Only `http://` endpoints are supported; use a local HTTP reverse proxy for TLS.
+
+**Models and data.** The mod does not bundle, download, start or manage Ollama or any model. The README recommends **Tencent Hy-MT3-1.8B** (Apache 2.0; official weights on Hugging Face and ModelScope), not bundled. The player pulls a model separately (e.g. `ollama pull translategemma:4b` or `ollama create hy-mt3-1.8b-mc:q8_0` from the published GGUF/Modelfile). No API key, remote endpoint, account or model weights are in the package. Message text goes to the endpoint the player configured; default local Ollama keeps it on the same machine.
+
+**Server messages and privacy.** Nothing is relayed through the server. Public and private recent chat lines and player IDs are sent to the configured API alongside the message; context is in memory only, capped at 10 minutes and cleared on logout. Messages already in the target language are left alone when the API returns the same text, though a model may still paraphrase.
+
+**Compatibility.** Public mod API only: no mixins, modules or game internals. Pinned to Horizon `c666da0ce8ba97d5542e9d321d40f9df10455e29` (26.3) and Mixins `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`. `cargo horizon-mod fits` reports `050b304` fits the 0.1.7 package; the launcher recompiles the source against the build being played.
+
+**Verification.** `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test` (36 passed, 3 live-API ignored), `python3 tools/verify_langs.py` (145 languages x 31 setting keys + 145 localized settings names + 83 localized targets), `cargo horizon-mod build`, `check` and `fits` pass. Earlier live tests passed against local Ollama; 0.1.3 in-game checks ran on `0342a42` (26.4.1) with two offscreen clients and a local offline dedicated server. The 0.1.7 `/ts` completion, private-chat and key-scoping paths are covered by unit tests; an in-game pass for them is still pending.
+
+**Limitations.** OpenAI-compatible chat-completions APIs only; traditional MT APIs such as MyMemory are not supported. `http://` only. Translation quality, including AI-assisted UI labels, is the model's; language names come from CLDR. No per-server toggle, custom prompt or user-editable glossary; the glossary is a static Rust table for Simplified Chinese only. Context is fixed at 4 lines (active IDs from 8, 10-minute TTL, 200 characters per line), in memory only. Some client-localized system lines other than `multiplayer.player.*` can still be paraphrased when already in the target language. No bundled model/server.
+
+MIT licence; source at [Awin-G/horizon-chat-translate](https://github.com/Awin-G/horizon-chat-translate) (`LICENSE`, `NOTICE`). `NOTICE` lists third-party model/server credits, language-text provenance and contact information. In-game imagery in the screenshots belongs to its respective authors (Mojang/Microsoft); the screenshots show no other mod's content.
+"""
+authors = ["Awin-G"]
+owners = ["Awin-G"]
+owner_ids = [142309999]
+license = "MIT"
+source = "https://github.com/Awin-G/horizon-chat-translate"
+icon = "icons/chat_translate.png"
+categories = ["social", "utility"]
+tags = ["chat", "translation", "localization", "openai", "ollama", "client", "horizon"]
+screenshots = ["screenshots/chat_translate/01-settings.jpg", "screenshots/chat_translate/02-mods-page.jpg", "screenshots/chat_translate/03-chat-fr-en.jpg", "screenshots/chat_translate/04-translate-zh-en.jpg", "screenshots/chat_translate/05-server-say.jpg", "screenshots/chat_translate/06-translate-echo-off.jpg", "screenshots/chat_translate/07-chat-fold-off.jpg"]
+
+[[versions]]
+version = "0.1.7"
+published = "2026-12-28"
+game = "26.3"
+file = "chat_translate-0.1.7.hmod"
+sha256 = "48d2ddc1eb8c43b47516ec1686fe296fa09daa31e403bb7284cbad8d702903f0"
+changelog = """Adds per-command target languages and private messages: /translate or /ts accept /ts [@player] [#language] <message> with # and @ completion (custom Greedy argument), UI-language-localized target names from CLDR/Babel (short codes still accepted), and CLDR-localized settings language names in all 145 languages. Incoming /msg lines are translated regardless of the system-message toggle with sender prefix preserved; outgoing /ts @player sends /msg; private context is isolated per peer. Adds recommended model hy-mt3-1.8b-mc:q8_0 with friendly labels, dynamic /v1/models discovery with smallest-available first-run default, one-line model tooltips, and removes the CHAT_TRANSLATE_MODEL override. Startup discovery sends OPENAI_API_KEY only to the configured base URL; probe URLs receive no bearer token. cargo fmt/check, clippy -D warnings, test 36 passed/3 ignored, verify_langs 145 x (31 setting keys + 145 language names + 83 target names), build/check/fits (050b304 fits) pass. In-game verification of the new UI/private paths is pending. Package 596201 bytes, SHA-256 48d2ddc1eb8c43b47516ec1686fe296fa09daa31e403bb7284cbad8d702903f0."""
+
+[[versions]]
+version = "0.1.5"
+published = "2026-12-27"
+game = "26.3"
+file = "chat_translate-0.1.5.hmod"
+sha256 = "b75dd5db87263d6eff24bc6d969bbfef5a50294f5e6cee2d63f3560e49b764a3"
+changelog = """Adds recent chat context: incoming chat and /translate or /ts carry up to 4 previous player-chat lines (Sender: original text, oldest first) plus recently active player IDs from the last 8 player-chat lines within a 10-minute window. The prompt asks the model to translate only the current message and keep player names, shorthand forms, /commands and Minecraft identifiers verbatim. Context is in memory only, capped at 200 characters per line, drops consecutive exact duplicates and clears on logout; join/leave, system announcements, overlays and cancelled messages are not recorded. The always-on context block uses only a short tunable game-keyword line (CONTEXT_KEYWORDS in src/http.rs, placeholder in 0.1.5); the full Minecraft framing remains only in the gated Simplified Chinese glossary branch. Adds the CHAT_TRANSLATE_MODEL environment override (built-in model list unchanged) and extends prompt-echo detection to context. README recommends Tencent Hy-MT3-1.8B, not bundled (official weights on Hugging Face/ModelScope). cargo test 27 passed, 3 live-API tests ignored; the three live tests passed against local Ollama (translategemma:4b generic and glossary, hy-mt3-1.8b:q8_0 context preserving 2Lost); verify_langs 145x30; build/check/fits pass. 0.1.5 was not separately in-game tested (the official-server end-to-end context run is pending). Package 487,542 bytes, SHA-256 b75dd5db87263d6eff24bc6d969bbfef5a50294f5e6cee2d63f3560e49b764a3."""
+
+[[versions]]
+version = "0.1.4"
+published = "2026-12-25"
+game = "26.3"
+file = "chat_translate-0.1.4.hmod"
+sha256 = "59fde15fd4d2a0c6083392128d0a79585f0b0a1f74e01def87ea953790610458"
+changelog = """Adds a gated Minecraft/server glossary prompt for Simplified Chinese. When a message contains a known term, the request gets Minecraft framing, a small always-on core (mb, gm, dc, js, we cooked, goat, BedWars/bw) and only the domain terms matched in that message; messages with no known term keep the original generic prompt. The glossary table in src/glossary.rs covers creeper, mace, chunks, spawn, grinder/farm, hopper/funnel, nautilus armor, enchantments, toast, solos/doubles; hints are original text, not game data. Other target languages are unchanged, and a prompt-echo guard rejects responses that repeat the glossary/instruction text. README/NOTICE document the scope; recent-message context is not part of this release. cargo test 20 passed, 2 live-API tests ignored; both ignored live tests passed with local translategemma:4b (generic and glossary); verify_langs 145x30; build/check/fits pass. Package 482,310 bytes, SHA-256 59fde15fd4d2a0c6083392128d0a79585f0b0a1f74e01def87ea953790610458."""
+
+[[versions]]
+version = "0.1.3"
+published = "2026-12-25"
+game = "26.3"
+file = "chat_translate-0.1.3.hmod"
+sha256 = "e0d7df96d916a5141a135749c0dd0ee2abc17972f603f37dcc29bc9966e5eb2e"
+changelog = """Adds the Translate system messages setting (default On). Turn it off to leave server and other non-player messages, including /say announcements and advancement/status lines, in their original language; ordinary player chat still translates and join/leave stays untranslated. The settings page now has eight settings (Translation model is below the scroll). 145 language files carry the new label/tooltip (30 setting keys); Chinese was corrected by hand and eight languages use the English fallback for these two keys. cargo test 10 passed, 1 ignored; verify_langs 145x30; build/check/fits pass. In-game 26.4.1 two-client test: /say translated with the setting on; with it off /say stayed original while player chat still translated; turning it back on restored /say. Package 478,219 bytes, SHA-256 e0d7df96d916a5141a135749c0dd0ee2abc17972f603f37dcc29bc9966e5eb2e."""
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-25"
+game = "26.3"
+file = "chat_translate-0.1.2.hmod"
+sha256 = "7504da49314f2f5936b057f1bdb47d37c64a5819806ece39f377b8dc76c66e37"
+changelog = """Adds /ts as a short alias of /translate and the Fold original setting (default On). With Show original on, the original message text is drawn as one gray line above the translation; line breaks become spaces and long originals are truncated to about 56 Latin characters (wide CJK characters count double) with an ellipsis. The translation keeps sender/decoration when available. Turn Fold original off for normal original styling and wrapping; Show original off still draws only the translation. 145 language files carry the new label/tooltip, with French, Spanish, Japanese, Korean and Simplified/Traditional Chinese corrected by hand. The chat-type body extraction was fixed so the folded original is the message text rather than a translation key. README documents /ts, the fold view and its 56-unit limit. Registry entry keeps 0.1.1 and 0.1.0 for history. 9 tests (fold line/wide-character limit and chat-type body), verify_langs 145x28, build/check/fits pass. In-game 26.4.1 two-client test: /ts sends Hello, world!; Fold original on draws gray truncated original plus decorated translation; off draws normal original; master switch, Show original, echo and server /say still work. Package 460,560 bytes, SHA-256 7504da49314f2f5936b057f1bdb47d37c64a5819806ece39f377b8dc76c66e37."""
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-25"
+game = "26.3"
+file = "chat_translate-0.1.1.hmod"
+sha256 = "a6ac2d1ec83978b450bf59f6ba530a66a8d23a814b426b56dd74ebc0e46865d0"
+changelog = """Adds the Enable translation master switch (default On) and Show translation echo (default Off). Enable translation off leaves incoming chat original and disables /translate; Show translation echo off keeps only the server's normal chat echo for /translate, while on adds the local [translate] original → translated line. Show original is now separate and controls only whether incoming messages show the original; off draws the translation alone. 145 language files carry the two new labels/tooltips; German, Simplified/Traditional Chinese, Korean, Serbian, Somali and Kyrgyz strings were corrected by hand after the local machine-translation pass. README documents the master switch, the echo setting and the GitHub release install path (use the repository/release URL, not a commit/tree URL whose source pack lacks uses.json). CI/Release workflows unchanged. In-game 26.4.1 two-client test with a local dedicated server covered the master switch off/on, Show original off translation-only, echo off/on, French→English chat, /translate, Send/Read language, server /say translation and join/leave. 7 tests, verify_langs 145x26, build/check/fits pass. Package 451,897 bytes, SHA-256 a6ac2d1ec83978b450bf59f6ba530a66a8d23a814b426b56dd74ebc0e46865d0. Keeps 0.1.0 for history."""
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-25"
+game = "26.3"
+file = "chat_translate-0.1.0.hmod"
+sha256 = "2f4b520290620912117dcf96ae2cb2dcaadba9d3d5394465d9c34226e6b35564"
+changelog = """First release. Client-only native mod: /translate sends a message into the chosen Send language; incoming chat and server /say announcements are translated into the chosen Read language; Show original on/off; 145 Minecraft languages; OpenAI-compatible API via OPENAI_BASE_URL/OPENAI_API_BASE and optional OPENAI_API_KEY; default Ollama endpoint http://127.0.0.1:11434/v1; models translategemma:4b (default), translategemma:12b, aya-expanse:8b, qwen3.5:9b. Original UI translations for 145 languages; no Minecraft language files or game data. Uses only the public mod API (pinned c666da0; Mixins e59da909); fits ee172b7 and 0342a42. 7 tests, verify_langs 145, build/check/fits pass. In-game 26.4.1 two-client test with a local dedicated server: settings page, French→English chat, /translate 你好，世界！→Hello, world!, Send language 简体中文→大家好, Read language 简体中文→晚上好，朋友们, Show original off, server /say translation for sender and receiver, own chat not looped, join/leave not duplicated. Package 426,131 bytes, SHA-256 2f4b520290620912117dcf96ae2cb2dcaadba9d3d5394465d9c34226e6b35564. Limitations: OpenAI-compatible APIs only, http only, no bundled model/server, no per-server toggle or custom prompt."""

@@ -1,0 +1,163 @@
+id = "integratedcrafting"
+kind = "native-mod"
+name = "Integrated Crafting"
+summary = """A port of Integrated Crafting for Horizon: a Crafting Interface block that accepts crafting jobs, resolves each against the game's own crafting recipes,…"""
+description = """
+A Horizon port of Integrated Crafting 1.8.1, the autocrafting add-on for Integrated Dynamics. This slice is the crafting-job engine and its Crafting Interface: a request for N of an item is resolved against the game's own crafting recipes, the ingredients are held in the interface's slots, and one recipe is crafted at a time. Upstream: https://github.com/CyclopsMC/IntegratedCrafting — licence **MIT**.
+
+**Implemented so far**
+
+- The block `integratedcrafting:part_interface_crafting` is a part-shaped plate with a 13-slot container: nine ingredient slots laid out as a crafting grid and four result slots, with hoppers above and beside it as the ordinary route.
+- The job engine resolves a request to a `minecraft:crafting` recipe, computes `ceil(requested / output)`, and reserves the whole job's ingredients at submission, refusing with the exact deficit when the slots cannot pay.
+- A craft takes 20 ticks, and ingredients are consumed and the result inserted only on the tick it completes, so a craft that cannot finish costs nothing.
+- A job that cannot continue blocks with a reason (`missing` with the deficit, or `output full`) and retries every tick, a finished job leaves the queue, and the queue is capped at eight jobs.
+- An idle interface answers `Unchanged` from its tick, so it does not dirty its chunk or notify comparators.
+- `/integratedcrafting status <x> <y> <z>` reads the queue, the running craft and the blocked reason, and `/integratedcrafting request|cancel|feed` work within six blocks of the interface, where `feed` moves the player's own items rather than creating any.
+- The carried content is the interface texture and model geometry, a blockstate, an item model, the block declaration, a loot table, a creative tab and a recipe in 26.3's ingredient form.
+- The package was proven in game at 0.2.1 with a control run that fails without it and a selftest that inverts the craft count.
+
+**Not yet ported**
+
+- The network half is `blocked(no-parent-network-attachment-api)`: a part on the Integrated Dynamics cable, the network's recipe list and its item storage, because the parent exports no API and its cable's face properties are a closed enum.
+- The variable-card layer and the Crafting Writer part are `blocked(no-variable-card-layer)`, and so are the attuned and enumerated interface variants.
+- The five part screens are not carried, since this slice has the container and the commands but no GUI.
+- The job dependency graph is missing, so a request whose ingredient is itself craftable is refused as missing ingredients; this is the largest remaining piece of the engine.
+- Priorities, distributed jobs over several interfaces, several crafting CPUs, blocking modes, reusable ingredients, fluids and energy are not implemented, and neither is inserting the inputs into the machine the interface faces.
+- Recipe types other than `minecraft:crafting` are unsupported, because stonecutting, smelting and smithing recipes expose no ingredient and result lists this engine can read.
+- Advancements, the info book and the gametests are not carried, and stack components are not preserved through a job, since the slots keep an item id and a count.
+
+Ported from the upstream mod (MIT); `LICENSE-NOTICE.md` records the credit and `LICENSE` the licence text.
+
+Pinned to Horizon 0b14f8a and horizon-mixins e59da90.
+"""
+authors = ["rubensworks (aka kroeser)", "Horizon native mod contributors", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/integrated_crafting"
+icon = "icons/integratedcrafting.png"
+categories = ["technology"]
+tags = ["port", "crafting", "automation"]
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-25"
+game = "26.4.1"
+file = "integratedcrafting.hmod"
+sha256 = "4a0a8a945b90e2a9107fbe8b2cff738fc79ec3d047e25fcd625f590b9632ab9f"
+changelog = """The interface draws its own title and "Inventory" label (Screen.own_labels true) in screen_draw, in the carried jar panel's dark inlay 85,85,85 instead of Horizon's plain label grey 64,64,64. Proven in game under --offscreen (hosted run 51676781390, package 102321 B, sha256 4a0a8a945b90e2a9107fbe8b2cff738fc79ec3d047e25fcd625f590b9632ab9f): the title row at GUI (8,6).. read 1701 pixels of 85,85,85 and 0 of 64,64,64, and the Inventory row at (8,73).. read 936 and 0, where the previous package read 0 and 1701 / 0 and 936; the inverted leg expects Horizon's grey and fails naming the observed 1701 / 0. Re-cut already at Horizon ee172b7 + mixins 4b21053b, launcher 0.2.123, game 26.4.1; 137 unit tests passed, clippy 0 warnings, check/fits exit 0, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-24"
+game = "26.4.1"
+file = "integratedcrafting.hmod"
+sha256 = "76d2fe0dcc8f63716090cb39afc1fd5aff3cb4f48d06dbc34001f1f3d3e4d1b0"
+changelog = """integratedcrafting 0.2.23: ee172b7 re-cut and the interface screen drawn from its carried GUI texture — Screen.own_background + screen_draw draw the carried 176x141 part_interface_crafting.png (530 B) continued to the 176x226 panel with slot frames and three settings buttons, via runtime PANEL_SPRITE/PANEL_TEXTURE/panel_fills/slot_frames (5 tests); e2e phase AN asserts the panel border pixel at GUI (2,2) is the carried white bevel 255,255,255 (vanilla 198,198,198) with SELFTEST=1 expecting vanilla; ee172b7 adaptation uses Registrar::block_container_facing and Screen.slots. Hosted green run 51615433246 (GitHub ubuntu-24.04, head c30d5eb): 135 tests, package 101,462 B sha256 76d2fe0dcc8f63716090cb39afc1fd5aff3cb4f48d06dbc34001f1f3d3e4d1b0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 27 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-23"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "ef7c3caf4e5564486af29bc63c00c311f33b8a3e008254350c1ac0e4caf9eba5"
+changelog = """integratedcrafting 0.2.22: interface facing follows placement — runtime facing_from_look(yaw) (game look sectors: 0 south, 90 west, 180 north, 270 east; non-finite none) + 3 tests; support on_state_for_placement reads PlacementSource::Player { yaw } from the pin's state_for_placement v2 Part context and answers state_with_property facing side (dispenser directional keeps default); lib BlockPart::state_for_placement forwards; e2e phase AM places interface looking east, asserts facing=east and EAST chest supplies planks while WEST stays empty, SELFTEST=1 inversion. Hosted green run 51434124903 (GitHub ubuntu-24.04): 131 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 97,977 B sha256 ef7c3caf4e5564486af29bc63c00c311f33b8a3e008254350c1ac0e4caf9eba5, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 26 frames read-open/deleted, SHOT_GATE=PASS; red 51428987093.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-23"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "608b3bd24a8cfdf45b85ae75ba15dc2ef036c85c83b548e67b497ef0aeef3427"
+changelog = """Interface facing at c666da0: interface_container declares facing Some("facing"); part_interface_crafting.json declares north/east/south/west default north and the multipart blockstate binds every facing with the model turned; runtime facing_side and scan_order (saved target alone, else the faced side first then remaining horizontals in game order) with 4 tests; support Reach { target, facing } replaces the long argument list; phase AL proves west-facing used west chest with east empty, east-facing used east, and `target east` outranks the facing; inverted SELFTEST fails EXIT:1. Red 51392969056; hosted green run 51408884889 (GitHub ubuntu-24.04): 128 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 96,294 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, from-vertical/all-slot preserved, 25 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 608b3bd24a8cfdf45b85ae75ba15dc2ef036c85c83b548e67b497ef0aeef3427.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-23"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "baf5d8f0c157012c2421cf1fe8d6d0149e3b4c6616ed478146769deba9bc220d"
+changelog = """Priority command fallback in game at c666da0: `/integratedcrafting priority <pos> <n>` sets the pending priority the next request carries and the following request returns plain, resetting to 0; phase AK asserts the priority-4 job line, next plain request and priority-0 reset. c666da0 re-cut adaptations (ModContainer facing None, ScreenSlot Option glue; interface crafting recipe gated with neoforge:conditions mod_loaded integrateddynamics so it loads in a pack with the parent while the standalone arena loads; chunk-loaded arena floor and retrying open_interface_screen harness fixes). Hosted green run 51372930627 (GitHub ubuntu-24.04): 124 tests, fmt/clippy EXIT:0, package built twice byte-identical 94,793 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST AK EXIT:1, 24 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 baf5d8f0c157012c2421cf1fe8d6d0149e3b4c6616ed478146769deba9bc220d.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "9da2f1f979916baaf5a31cb4e567050b55445c597d6b008cc71564ccab427e7b"
+changelog = """Bound container mid-run refill proved: runtime family-rule test a_blocked_job_resumes_when_the_missing_ingredient_returns; e2e phase Y removes one log mid-run -> blocked job 1 missing 1 x (have 0), one log refilled from adjacent chest -> idle with chest exactly 8 planks no logs; X inversion renamed SELFTEST=prioritybutton, W auto-pickup race hardened; 125 tests. Default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming observed idle state; green run 50464333412, package x2 byte-identical 93,963 B sha256 9da2f1f9...427e7b, check/fits EXIT:0; 6 frames read-open."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-18"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "2570e05d02c3b5a6782b313947e3c1608f63dc0ac55780173f6d8605de284f03"
+changelog = """- Settings screen's target button: a second button beside the blocking one draws `Target: auto` / `Target: <side>` from menu data slot 1, cycles the saved target through the game's six sides and clears back to the adjacency scan via the server menu-button path; the target key is removed from the saved compound when cleared.
+- Engine/glue: `SETTINGS_TARGET`, `SETTINGS_TARGET_BUTTON`, `target_label`/`target_cycle`/`target_code`/`target_from_code`, `Layout.settings_target`, `cycle_saved_target`; menu `data_slots: 2`.
+- Hosted TDD: red runs 50143323446 (in-game `FAIL: M the target button advances the saved side ... target west`, `EXIT:1`) and 50148480943 (unit `EXIT:101`, 18 errors naming the missing surface); green final run 50167586240 (`backend=github kind=full runner_label=ubuntu-24.04`) SUCCESS: 102 passed, fmt/clippy/native-build `EXIT:0`, e2e PASS `EXIT:0`, inverted `SELFTEST=1` `FAIL: M selftest: expected the old target ... target east (selftest, must fail)` `EXIT:1`.
+- Delivered package 0.2.14: 83,116 B, sha256 `2570e05d...`, built twice byte-identical (`BUILD_CMP=identical`), check/fits `EXIT:0`; gates check-slice strict0, e2e 22/22, skills notes/vision/ci, verify-sdk-package 1/1; 2 frames read-open, verdicts recorded, PNGs deleted.
+- Next slice: comparator output (`analog_output` hook)."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "0b1f310fcc4c2cd8338b62ff162cbc75832199c2374cb96e9f5f367334f24ce2"
+changelog = """- Bound-container/bound-machine bridge now talks to a configured target side instead of the first horizontal neighbour: `/integratedcrafting target <pos> <side>` saves it, the readout names it, both bridges use it, and an unsaved interface keeps the old scan.
+- `SELFTEST=1` now inverts phase T (phase S moved to `SELFTEST=cancel`); no redo of 0.2.12 cancel or 0.2.11 priorities.
+- Hosted TDD: red runs 50090018139 (fmt) and 50091921877 (unit `EXIT:101`, 28 errors), green final run 50119677658 SUCCESS (96 passed, fmt/clippy/native0, e2e PASS/`EXIT:0`, inverted `EXIT:1`).
+- Delivered package 0.2.13: 81,153 B, sha256 `0b1f310f...`, check/fits0, verify-sdk-package 1/1; check-slice/e2e/skills/vision/ci all exit 0.
+- Next slice: settings screen's target button."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "f5a8fd4b913c39f0f025ea3f1d78cbcd49d27efa6a249071b90737f61e74ee0c"
+changelog = """IntegratedCrafting 0.2.12 per-job cancel @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.5 (0.2.11+0.2.10+0.2.9+0.2.8+0.2.7+0.2.6 on PR #2653): /integratedcrafting cancel <pos> <job> drops one job by id upstream ICraftingInterface.cancelCraftingJob keeps others releases reservation cancel <pos> still drops all; upstream ICraftingInterface.java:80 CraftingNetwork.java:289-311 per-job false when absent dependencies first PartTypeInterfaceCraftingBase.java:429-431. TDD hosted red run 50043994537 unit EXIT:101 4x E0599 cancel_job in-game FAIL S cancel job 1 Incorrect argument EXIT:1 baseline 85 passed; one lint-red iteration 50047188110 clippy cloned_ref_to_slice_refs; green final run 50070137138 Groundbox SUCCESS 90 passed0 fmt/clippy/native-build0 default e2e PASS EXIT:0 two jobs reserve every log third refused job 1 cancelled readout names only job2 running freed log accepted job3 inverted SELFTEST=1 FAIL S selftest expected job1 still queued selftest must fail EXIT:1. Routes red/first green github intermediate green sengi active22>=20 final ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404 active27>=20 sengi9/8 groundbox3/4 no backend failed. CI: backend=groundbox (ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404); single backend: no other backend tried. Visual: headless (cannot read image content 4 frames hashed deleted), no frames, no visual claim. Package hosted duty x2 byte-identical deployed by mirror 78,321 B sha f5a8fd4b913c39f0f025ea3f1d78cbcd49d27efa6a249071b90737f61e74ee0c 0.2.12 check/fits0 verify-sdk1/1; gates slice strict0 e2e22/22 strict skills PASS vision PASS ci PASS. Next configured target side for bound-container/bound-machine bridge saved target facing instead of first horizontal neighbour gap6 deviation bound container adjacency not configured machine facing; in-game chest west furnace east target west two logs chest request 8 planks accepted chest ends 8 planks furnace Items empty unset furnace source differential SELFTEST=1 expects furnace fails naming chest."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "abaea03863624d59c2ab91b0372c23bee5f4b0595abf9bd5e6a34229ea23ddf4"
+changelog = """IntegratedCrafting 0.2.5 interface menu and screen @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.4: content menu integratedcrafting:interface_menu (13 slots, results 9-12 take-only) named by block ModContainer; right-click opens via BlockPart::use_item_on/use_without_item -> PlayerRef::open_menu (sneak lets held item act); BlockEntityPart::screen lays out 13 slots (3x3 grid + 2x2 results) with player inventory from pure runtime::interface_screen() +4 tests. Hosted Circle: RED 37add53c unit EXIT:101 12 errors in-game FAIL interface did not open container menu EXIT:1; one compile iteration E0599 player_open_menu fixed to PlayerRef::open_menu; GREEN e1254453 54 passed 0 failed fmt/clippy0 e2e PASS EXIT:0 L screen Crafting Interface 13 container slots click round-trip through ic_slots inverted SELFTEST=1 FAIL 13 container slots expected 12 EXIT:1 native-build0; screenshot mirrored read-opened matches parsed 13 slots/title sha recorded PNG deleted. Package 58,797 B sha abaea038 x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e15/15 strict skills PASS. Next interface settings screen blocking-mode engine setting."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-16"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "b6e5bf38d7bb11b0c0a0d6e5a9cf01d67a3a71100ee153bc224b6911838a9a9f"
+changelog = """IntegratedCrafting 0.2.4 bound-container bridge @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted GREEN Circle 4da2dd3e pipeline13 branch8a958e9 (route circle spend-first each dispatch; red19657ce7 pipeline8 unit E0599 deficits E0425 pull_plan EXIT101 in-game K request missing2 oak_log have0 EXIT1 baseline42): gate notes-tail Next slice bound machine first half level_tick_post bridge quoted licence0 dispatch0 precheck3 continuation manifest already at pin no recut PR #2537 merged main0.2.3 244a0d6c no open PR 0.2.4 unused. Landed runtime support lib interface reaches first horizontal neighbour answering horizon:items at request pulls refusal Missing items retries at level_tick_post pushes results into container one transaction own slot write refills blocked job deficit pure Engine::deficits + pull_plan 6 tests. Evidence 48 passed 0 failed fmt/clippy0 e2e PASS EXIT0 K bound chest 8 planks no logs K interface slots empty inverted SELFTEST=1 FAIL bound chest holds8 planks expected4 EXIT1 native0 no screenshots headless no visual claim. Gates slice strict0 e2e6/6 check-skills strict PASS. Cleanup target56K tmp hmod56K logs docs clone740K deleted no local cache. Next portable/other machines per notes."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "244a0d6c8ea008b2b9a44de482f22290111d360fd630e584b9847199b29bfe9e"
+changelog = """IntegratedCrafting 0.2.3 recut + crafting remainders @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49779877727 SUCCESS route github: gate no Next-slice scope from Gaps list gap5 re-usable ingredients licence0 dispatch0 manifest0a875da retired delivered46984B d69d48d5 main head0.2.2 no lost record no open PRs 0.2.3 unused repo exists no prior runs. Recut repin-port --bump patch 0.2.3 at pin+e59da909 SDK restaged no pin-breakage recut bytes ran in game unchanged. Family crafting remainders Recipe.remainders resolved once per job Host::item_crafting_remainder returned to empty ingredient slots by plan_craft, craft whose remainders cannot fit blocks InputFull consumes nothing, remainders save with step +5 tests. Evidence RED49772110943 E0609 no field remainders E0599 no method resolve_remainders EXIT101 baseline e2e A-I PASS at new pin; GREEN49776819786 42p/0f (baseline37) fmt/clippy0 e2e PASS EXIT0 phaseJ 3 buckets inverted FAIL 3 buckets expected0 EXIT1; FINAL49779877727 after harness fix FAIL line printed last so log gate reads it success. Package49576B 244a0d6c x2 byte-identical deployed root 0.2.3 check0 native-1/7ec3f5b/e59da90 fits --build7ec3f5b made-for0. Gates e2e8/8 slice strict problems0 skills PASS. Cleanup target52K tmp52K clone3.8M deleted. Next bound machine first half level_tick_post bridge chest beside interface logs in request planks exactly8 back SELFTEST fails naming8."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-21"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "d69d48d54a4ec2f0ba3c937dfb92c8e5044c4d19d63a806d439bc99371082ebc"
+changelog = """Slice 2, the job dependency graph: a request that needs a crafted intermediate now plans the intermediate first instead of refusing with missing ingredients. A request for four sticks from one log plans planks, then sticks, and the log's surplus feeds back into the simulation; a dependency failure aborts with the pieces it lacked, and a recursive chain is refused. The rewrite follows the jar's semantics — dependencies resolved before the parent exists — with the deviations stated rather than hidden: a chain is the steps of one job, there is no network across interfaces, and the depth bound is eight. This version also fixes a real duplication bug the exact-count assertions exposed: the mirror held the pre-write container state and the result slots were never merged back, so a hopper under the interface refilled and drained the same stack every tick, and an eight-plank job reported twelve planks. Both halves now merge against the written state and the counts are pinned at eight, four and one. Proven in game: the plan is accepted, the sticks are crafted from the planned planks, the chest holds exactly one of the requested item, and the same run with the parent item present crafts the carried interface recipe from its tag ingredients."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-18"
+game = "26.3"
+file = "integratedcrafting.hmod"
+sha256 = "0798935ecaaaff52301b2160ae580deae33f34b1daf927d25b2170b9d479d4fc"
+changelog = """First publication in the SDK format."""

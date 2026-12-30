@@ -1,0 +1,178 @@
+id = "the_bumblezone"
+kind = "native-mod"
+name = "The Bumblezone"
+summary = "A Horizon port of the_bumblezone."
+description = """
+A port of [the_bumblezone](https://github.com/TelepathicGrunt/Bumblezone) by TelepathicGrunt.
+
+The first port of The Bumblezone for Horizon 26.3. A correction was made before any code: the jar ships LGPL-3.0 for code and an All-Rights-Reserved asset licence, which beat the mods.toml MIT declaration under the campaign's licence ruling. The port therefore regenerates all of its art — a proven zero jar-derived asset bytes — ships the LGPL text and a monogram icon, and credits TelepathicGrunt. This version registers the mod's dimension, chunk generator and biome source from the jar's own values; in game the modded dimension accepts blocks and answers its ids while an unmodded control reports an unknown dimension. The nine biome definitions, seven layer families and their mob-spawner lists are carried from value contracts with zero jar-derived asset bytes. Configured features and carvers remain blocked at this pin (no configured-feature registrar, no terrain reset) and are recorded rather than faked.
+"""
+authors = ["TelepathicGrunt, AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "LGPL-3.0-only"
+source = "https://github.com/AdLf0208/the_bumblezone"
+icon = "icons/the_bumblezone.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.1.21"
+published = "2026-12-27"
+game = "26.4.1"
+file = "the_bumblezone.hmod"
+sha256 = "35c5192398303f52e512ed8f9f336ef1a1023a666c616dd6b5b81bee78e3b431"
+changelog = """the_bumblezone 0.1.21: carries the jar's third custom feature type, the_bumblezone:glistering_honey_crystal_ceiling_bands (configured feature biome the_bumblezone:bumbling_beepartments, placed feature with the jar's empty placement list, installed in bumbling_beepartments step 0 from the jar's feature contract; package 149,911 B, sha256 35c5192398303f52e512ed8f9f336ef1a1023a666c616dd6b5b81bee78e3b431, two hosted builds byte-identical at pin ee172b7b26ebc080a62d0914363e5e3c4de68c84, mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1). Registers the port's own data-only the_bumblezone:glistering_honey_crystal block on the minecraft:honeycomb_block template (facing enum default up, hardness 0.4, explosion_resistance 0.4, light 11, map_color 40, instrument PLING, occludes false, redstone_conductor false; the jar's custom honey-crystal sound events are not carried, so template honeycomb sounds stand in). The new FeatureType checks the zoomed biome at y 100, scans each chunk column from y 100 up to 220 for a filled_porous_honeycomb_block directly above air (the ceiling bottom), draws OpenSimplex2 noise3_ImproveXZ at (x * 0.015, 0, z * 0.015), applies the jar's zSkipping band (noise - 0.21f > 0) and writes glistering_honey_crystal[facing=down] upward from the ceiling bottom for at most seven filled porous honeycomb blocks in its fill band (noise^2 < 0.0175f). In the force-loaded bumbling_beepartments chunk (-16,-15) at [-256,0,-240], seed 20261105, before any /place feature, the server probes read glistering_honey_crystal[facing=down] at (-256,125,-228) and (-256,126,-228) (the 2-block band from ceiling bottom 125), air at (-256,124,-228), plain minecraft:honeycomb_block above the band at (-256,127,-228) with no crystal, and a plain-honeycomb differential cell at (-256,115,-229) whose zoomed biome at y 100 is bumbling_beepartments and whose noise +0.087159 is in the same fill band but which stays honeycomb_block because the jar requires filled porous honeycomb; the surface setblock probe reads the placed glistering_honey_crystal[facing=down] back (BZ_PLACED_GLISTER), and /the_bumblezone features the_bumblezone:bumbling_beepartments prints the 12-entry contract with carried the_bumblezone:beehive_beeswax_boundaries (step 0) and carried the_bumblezone:glistering_honey_crystal_ceiling_bands (step 0); the unmodded control refuses the dimension and the glistering_honey_crystal block, and the inverted SELFTEST=1 leg ends EXIT:1. Independent oracle tools/glister_oracle.py (--selftest against reference noise vectors and band thresholds, --plan, --check-e2e). Hosted green run 52014233720 (GitHub ubuntu-24.04, branch c3709d7): 55 unit tests passed, fmt/clippy EXIT:0 (0 warnings), CHECK_EXIT=0, FITS_EXIT=0 (*ee172b7 made for*), default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS frames=25 read-open with verdict recorded and PNGs deleted; zero jar-derived asset bytes (tools/check_provenance.py)."""
+
+[[versions]]
+version = "0.1.20"
+published = "2026-12-26"
+game = "26.4.1"
+file = "the_bumblezone.hmod"
+sha256 = "8dba7b6cc74c72629affa044d40ef8da1e3e92575d0f76796e48e69b65341dcc"
+changelog = """the_bumblezone 0.1.20: carries the jar's second custom feature type, the_bumblezone:carvable_wax_roads (configured feature biome the_bumblezone:floral_meadow, placed feature with the jar's empty placement list, installed in floral_meadow step 0 from the jar's feature contract; package 145,473 B, sha256 8dba7b6cc74c72629affa044d40ef8da1e3e92575d0f76796e48e69b65341dcc, two hosted builds byte-identical at pin ee172b7b26ebc080a62d0914363e5e3c4de68c84, mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1). The new FeatureType scans each chunk column from y 70 to 20 for the topmost dirt-family block with an empty-collision block above it (the 26.4.1 minecraft:substrate_overworld tag, the merge of the split 1.21.1 #minecraft:dirt family), checks the zoomed biome at y 70 through a pure-Rust SHA-256 seed hash and BiomeZoom::quart_at_block, and draws OpenSimplex2 noise3_ImproveXZ (bit-exact with the reference) to write carvable_wax[carving=bricks] or [carving=flower] in the jar's two bands with its z-skip. In the force-loaded floral_meadow chunk (-15,0) at [-240,0,0], seed 20261105, before any /place feature, the server probes read carving=bricks at (-239,42,10) and carving=flower at (-238,42,9), the differential grass-block column (-237,39,1) whose y=70 biome is bumbling_beepartments stays untouched, the interior air cell (-239,100,10) stays empty, and /the_bumblezone features the_bumblezone:floral_meadow prints the 22-entry contract with carried the_bumblezone:carvable_wax_roads (step 0); the unmodded control refuses the dimension and the carvable_wax block, and the inverted SELFTEST=1 leg ends EXIT:1. Independent oracle tools/wax_roads_oracle.py (--selftest against reference noise/zoom vectors, --plan, --check-e2e). Hosted green run 52000241614 (GitHub ubuntu-24.04, branch 878feae): 54 unit tests passed, fmt/clippy EXIT:0 (0 warnings), CHECK_EXIT=0, FITS_EXIT=0 (*ee172b7 made for*), default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS frames=23 read-open with verdict recorded and PNGs deleted; zero jar-derived asset bytes (tools/check_provenance.py). The jar does not list carvable_wax_roads in hive_pillar; it is carried in its jar-declared biome floral_meadow step 0 rather than fabricating a hive_pillar step."""
+
+[[versions]]
+version = "0.1.19"
+published = "2026-12-24"
+game = "26.4.1"
+file = "the_bumblezone.hmod"
+sha256 = "004fd3784f50ecba0d6fc32e61eb025a9ce69f177718f56b7f973fe0c1c267e6"
+changelog = """the_bumblezone 0.1.19: re-cut at the campaign pin ee172b7b26ebc080a62d0914363e5e3c4de68c84 (mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1; package 136,577 B, sha256 004fd3784f50ecba0d6fc32e61eb025a9ce69f177718f56b7f973fe0c1c267e6, two hosted builds byte-identical). Proves the four thinned boundary rows of the carried beehive_beeswax_boundaries feature during chunk-generation decoration: at the hive_pillar chunk [3456,0,4224] (chunk 216,264), 128 server-side cell probes at y 5/6 (floor, wax_layer_threshold 1/3 and 2/3) and y 250/251 (ceiling, 2/3 and 1/3) along z=8 and x=8 match the independent placed-feature random oracle (tools/wax_oracle.py, --selftest verified against the pin's Java oracle vectors) bit-for-bit; the always-filled rows y 4/252 are all wax and the interior cell is not wax. Adds the new oracle tool and fixes the decoration chunk search to read only new chat lines (removing the 0.1.18 stale-chat match), plus ee172b7/26.4.1 control refusal wording. Hosted green run 51668535537 (GitHub ubuntu-24.04): 51 unit tests passed, fmt/clippy EXIT:0 (0 warnings), CHECK/FITS EXIT:0 (*ee172b7 made for*), default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, control refuses the dimension, SHOT_GATE=PASS frames=17, 17 frames read-open with verdict recorded and PNGs deleted; zero jar-derived asset bytes."""
+
+[[versions]]
+version = "0.1.18"
+published = "2026-12-23"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "fb3b1394b07387ddc38e145d80faab71204e2672fc951314f006b0e736317096"
+changelog = """the_bumblezone 0.1.18: prove decoration path — terrain_stages() returns VanillaStages { surface: true, features: true, .. } and BzChunkGenerator::vanilla_stages answers it; unit test the_generator_runs_the_biomes_decoration pins surface+features on, carvers/structures off; e2e decoration phase finds hive_pillar chunk, force-loads, reads y0 for the_bumblezone:beehive_beeswax before any /place (BZ_WAX_DECORATED; plain honeycomb probe empty; control refuses dimension), material-agnostic ceiling probes. Hosted green run 51451641321 (GitHub ubuntu-24.04): 51 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 136,292 B sha256 fb3b1394b07387ddc38e145d80faab71204e2672fc951314f006b0e736317096, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 15 frames read-open/deleted, SHOT_GATE=PASS, provenance 0 jar-derived asset bytes; red 51438512884 (50 passed/1 failed).
+"""
+
+[[versions]]
+version = "0.1.17"
+published = "2026-12-23"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "20d18368c9512cce1088696274522c2c5ddc201ec791f7cba91bd107c5621548"
+changelog = """the_bumblezone 0.1.17: implement the beehive_beeswax_boundaries Rust FeatureType (writes the_bumblezone:beehive_beeswax over bottom 7 / top 6 layers at the jar's per-row chance) via Registrar::register_feature_type and LevelRef::place_feature; carried placed feature in hive_pillar step 0; /the_bumblezone features now names the carried placed id; fixed upstream defect where the jar added origin.y to absolute layer indices. Hosted green run 51429130749 (GitHub ubuntu-24.04): 50 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 135,812 B sha256 20d18368c9512cce1088696274522c2c5ddc201ec791f7cba91bd107c5621548, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 13 frames read-open/deleted, SHOT_GATE=PASS; zero jar-derived asset bytes.
+"""
+
+[[versions]]
+version = "0.1.16"
+published = "2026-12-23"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "85424aafd7e739097b159b90901c7c29c8f63f42b58800ab77a47234cc845048"
+changelog = """Re-cut to the c666da0 pin with the surface-rule ceiling-face material verified: the depth-0 hive ceiling face at (-484,112,300) reads minecraft:honeycomb_block with the porous/filled variants absent, while the existing surface columns keep their recorded materials; the e2e probe/terrain model now carries the plain-ceiling branch (hive ceil0 plain). Hosted green run 51342602536 (Sengi, c666da0/4b21053b/launcher 0.2.114): 48 tests, fmt/clippy clean, package built twice byte-identical 131,378 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 12 frames read-open/deleted. Package sha256 85424aafd7e739097b159b90901c7c29c8f63f42b58800ab77a47234cc845048.
+"""
+
+[[versions]]
+version = "0.1.15"
+published = "2026-12-22"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "83c0cd64013a255f8df9bb0f37fa919d250f1dd08e5d8e80cbc6a58605492f3c"
+changelog = """Surface rule material over terrain (0.1.15): surface_contract/gen_surface_data derive jar surface_rule into bundled worldgen_pack and surface_data.rs; add_pack_finders always-active ServerData pack with noise settings, material rule and nine biomes; 48 tests (+2, red 50997634389 46 passed/2 failed, green 51011950759 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 130,629 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 12 frames read-open/deleted; intermediates 50996862899/51002146045/51004994505/51008836891 disclosed). Package sha256 83c0cd64013a255f8df9bb0f37fa919d250f1dd08e5d8e80cbc6a58605492f3c.
+"""
+
+[[versions]]
+version = "0.1.14"
+published = "2026-12-22"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "5fa536742434bbabec01a316efb84f03c4e415bbe35aa14b52006c138439cbd6"
+changelog = """Bumblezone biome_function density term (0.1.14): BiomeTerrain nine-row table and 5x5 weighted biome depth term (radius 10, divisor 60) in runtime.rs with build_terrain per-column biome term and terrain contract/noise tool checks; 46 tests +2 red run 50988592017 (44 passed / 2 failed), green run 50989979695 Sengi (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 10 frames read-open/deleted); in-game probe columns top 40->33 moved and 41 kept with client readbacks. Package sha256 5fa536742434bbabec01a316efb84f03c4e415bbe35aa14b52006c138439cbd6.
+"""
+
+[[versions]]
+version = "0.1.13"
+published = "2026-12-22"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "97b83b79a3784d040d882681e62250709e96110f6a9e2acb045bcfbbcd9bf39a"
+changelog = """Floor/ceiling density noises (0.1.13): vanilla NormalNoise chain in plain Rust (NoiseSpec FLOOR/CEILING xz_scale 0.66 y_scale 0.2 firstOctave -5 amplitudes [1,0.5,0.75,0.5,1,1], name_seed/md5, Xoroshiro128++, Lattice improved noise, NormalNoise octave sum, 16 gradients), TerrainNoise + final_density + ColumnTerrain per-column run scan; in-game floor column top 46 vs kept 41, ceiling 213; server probes solid/air; Python independent derivation matches 46/213 and 41/231; 42 tests (+2); red 50977143883 (40 passed 2 failed EXIT:101); green 50978710911 Sengi (fmt/clippy EXIT:0, 42 passed, 0 warnings, package x2 identical 111,339 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 10 frames read-open/deleted). Package sha256 97b83b79a3784d040d882681e62250709e96110f6a9e2acb045bcfbbcd9bf39a.
+"""
+
+[[versions]]
+version = "0.1.12"
+published = "2026-12-22"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "cb14c8c42be9a238a61e506897c669861b0e7c3de2261870444546d515500efc"
+changelog = """Terrain skeleton ceiling slab (0.1.12): ceiling_bottom/ceiling_solid/terrain_solid rules write every solid y including the ceiling run above y 231; 39 tests (+1); red 50951902732 (38 passed, 1 failed EXIT:101); intermediate 50950206181 fmt, 50958498054 clippy; green 50963093899 on GitHub (fmt/clippy EXIT:0, 39 passed, 0 warnings, package x2 identical 103,968 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 10 frames read-open/deleted); in-game honeycomb at y 231-232, air below, top y254-255 2 blocks, client reads y250 honeycomb/y230 air. Package sha256 cb14c8c42be9a238a61e506897c669861b0e7c3de2261870444546d515500efc.
+"""
+
+[[versions]]
+version = "0.1.11"
+published = "2026-12-22"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "9ed5267c28f369200858e90c2cfdafefd89d790dad7156f97b71b53a66a34f9b"
+changelog = """The chunk generator's first terrain layer (0.1.11): y-only final_density skeleton via tools/terrain_contract.py, server/client build_terrain writes the floor band; e2e proves column [0,40..43,0] honeycomb topmost 41, client 41 honeycomb/42 air, unmodded control refuses dimension; 38 tests (+2). Red 50855815972 (36 passed 2 failed EXIT:101); green 50937219159 (fmt/clippy EXIT:0, 38 passed, 0 warnings, package x2 identical 102,869 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 8 frames read-open/deleted). Package sha256 9ed5267c28f369200858e90c2cfdafefd89d790dad7156f97b71b53a66a34f9b.
+"""
+
+[[versions]]
+version = "0.1.10"
+published = "2026-12-21"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "879ee0d143004f1325ac8c59f023b5c199d952cd8fa1c34628d9bd8fe07d5ed5"
+changelog = """Remaining structure declarations and tags: other 22 declarations and last 17 unique has_structure tags carried (33 on 28), 22 new regenerated layouts over four new shape families (Tower, Maze, Grove, Arena), StartHeight::{Absolute, Uniform} keeps both bounds sampled with the start's own StructureRandom; tool defect fixed (contract tool assumed tag files named after structure and always-absolute start height). 2 new runtime tests (34 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50781130215 (32 passed 2 failed EXIT:101), fmt reds 50762588050/50784026830, green 50787403436 (34 passed, BUILD_CMP=identical 99,875 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=5 read-open/deleted; place maze Generated structure the_bumblezone:cell_maze at 8,8,8, maze wall y=41 polished_blackstone_bricks, tag row has_structure/cell_maze 9 of 9, control refuses; inverted SELFTEST=1 FAIL EXIT:1). Package sha256 879ee0d143004f1325ac8c59f023b5c199d952cd8fa1c34628d9bd8fe07d5ed5."""
+
+[[versions]]
+version = "0.1.9"
+published = "2026-12-21"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "ac548ca60e3583354232f0e58103d64f4c2c362f9f2df33bcec0ed6e5cd59619"
+changelog = """Other nine tiny_structures structures plus honey_cave_room (own Java type): 11 structure declarations and has_structure tags total, both structure type ids registered, regenerated layout per structure from template census; fixed start_height.absolute arriving as Tag::Byte (JSON integers narrow) so it was never applied (ship leg asserts mast bottom at y=41); 32 tests, 0 warnings; hosted red 50729027209 (29 passed 3 failed), green 50749754578 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (81,526 B, sha256 ac548ca60e3583354232f0e58103d64f4c2c362f9f2df33bcec0ed6e5cd59619), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.1.8"
+published = "2026-12-20"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "ca9f5b932b96f8b28ea9d1351e5229359917bcdce629e869e9f2c86e1e84cdbb"
+changelog = """Hive temple structure: data-defined the_bumblezone:hive_temple structure type generic_optimized_structure, has_structure biome tag and regenerated 13x13x5 honey temple template; 31 tests, 0 warnings; hosted run 50550892079 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (structure placed at 8,8,8, floor/wall/roof/pillar checks, tag row 9/9, unmodded control refused) and SELFTEST EXIT:1. Package built twice byte-identical (67,468 B, sha256 ca9f5b93...), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.1.7"
+published = "2026-12-19"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "d80b00fb06832a8a5d105da17ef02ab708bc4a3724c218e915f506c504eb3c33"
+changelog = """Biome tag membership: eight carried worldgen/biome tags regenerated from the biome contract and a /the_bumblezone biome-tag readout answering LevelRef::biome_in_tag membership (plus tag_id/biome_tag_line); 26 tests, 0 warnings; hosted run 50530741600 default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (58,683 B, sha256 d80b00fb06832a8a5d105da17ef02ab708bc4a3724c218e915f506c504eb3c33), check/fits EXIT:0; 1 frame read-open and deleted."""
+
+[[versions]]
+version = "0.1.6"
+published = "2026-12-19"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "9f0470f4c4e1da0ac077beb18336e59dd2e5ca9ab41533868957478e24195743"
+changelog = """Headless decoded spawner table for the nine biomes via LevelRef::biome_spawners (BiomeInfo.spawns decode): runtime DecodedSpawnEntry, DecodedSpawnCategory, spawners_decoded_line plus 3 tests; lib /the_bumblezone spawners-decoded <biome:id> prints the levels decoded table; 24 tests. In game decoded hive_pillar line matched spawner_contract; unmodded control answers Unknown or incomplete command; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming decoded spawner table named entries not an empty vanilla list. Red 50486416568 21 passed 3 failed new tests EXIT:101; green 50488943116: 24 passed, clippy 0 warnings, package x2 byte-identical 54,317 B sha256 9f0470f4c4e1da0ac077beb18336e59dd2e5ca9ab41533868957478e24195743, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.2"
+published = "2026-11-24"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "fd31a9a6ffc0635181405ac8104951686936d99ed3b323433a7a2c40f15a36a9"
+changelog = """This version carries the nine biomes' mob spawner lists: sixty-five entries from the jar translated into the 26.3 natural-mob-spawns overlay, with the values authored from a contract and zero jar-derived asset bytes. The decoder was measured before any data edit, so the feature is real rather than stand-in data. Proven in game by a parsed readout naming creature and monster weights for hive_pillar, while the unmodded game reports an unknown command and the inverted self-test exits one. A command-argument mismatch was found and fixed in glue — the pin delivers a free id as a string, not an id value. Configured features and carvers remain blocked at this pin."""
+
+[[versions]]
+version = "0.1.1"
+published = "2026-11-24"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "d9b8f63c7d5438fe6b719af08efa5eb33aab87d34e1801c910e360385a046907"
+changelog = """This version carries the biome definitions and layer stack so the registered biome source answers the mod's own biomes instead of vanilla stand-ins. The artefact corrected the brief: there are nine biome files and seven layer classes, not ten and nine. A carry defect was found and fixed — empty carver objects made the world refuse to open, so the generator now emits an empty list. All nine biomes are authored from value contracts with zero jar-derived asset bytes, and the monogram icon and LGPL text remain. Proven in game by a parsed readout naming the_bumblezone:sugar_water_floor with seven layers, while an unmodded control reports an unknown command and the inverted self-test exits one."""
+
+[[versions]]
+version = "0.1.0"
+published = "2026-11-24"
+game = "26.3"
+file = "the_bumblezone.hmod"
+sha256 = "7ce18cc9380e6a535899cedc32b3ab0a3115a7c629a8a7fdf6178a945bc9ec9c"
+changelog = """The first port of The Bumblezone for Horizon 26.3. A correction was made before any code: the jar ships LGPL-3.0 for code and an All-Rights-Reserved asset licence, which beat the mods.toml MIT declaration under the campaign's licence ruling. The port therefore regenerates all of its art — a proven zero jar-derived asset bytes — ships the LGPL text and a monogram icon, and credits TelepathicGrunt. This version registers the mod's dimension, chunk generator and biome source from the jar's own values; in game the modded dimension accepts blocks and answers its ids while an unmodded control reports an unknown dimension. The ten biome definitions and feature data remain blocked at this pin (no configured-feature registrar, no terrain reset) and are recorded rather than faked."""

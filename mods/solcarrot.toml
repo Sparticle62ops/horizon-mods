@@ -1,0 +1,108 @@
+id = "solcarrot"
+kind = "native-mod"
+name = "Spice of Life: Carrot Edition"
+summary = "A Horizon port of solcarrot."
+description = """
+A port of [Spice of Life: Carrot Edition](https://github.com/Cazsius/Spice-of-Life-Carrot-Edition) (LGPL-2.1, by Cazsius, Talonos, juliand665 and Mrbysco) for Horizon. This first slice is the food history and the max-health milestones it earns.
+
+**Implemented so far**
+
+- A history per player: a set of food **item ids**. A food is recorded when it finishes being eaten, and re-eating it adds nothing. Filtered foods (below the nutrition floor, blacklisted, or outside a non-empty whitelist) are still remembered but do not count, exactly as upstream's `FoodList.addFood` does.
+- Milestones: `milestones` (default `5,10,15,20,25`) count unique counted foods. Each reached milestone grants `2 * hearts_per_milestone` health points on top of vanilla's 20; a `base_hearts` other than 10 adds `2 * (base_hearts - 10)` to the same modifier, so at the defaults 25 foods give 10 extra hearts.
+- The modifier is reapplied on join, respawn and dimension change, and cleared on death when `reset_on_death` is on.
+- The history is saved per world in `<world>/solcarrot/foods.tsv` (one line per player and food), flushed after every new food and on world close, so `/foodlist size` works for an offline player too.
+- A `config/solcarrot.conf` `key = value` file with the upstream keys and defaults (`base_hearts`, `hearts_per_milestone`, `milestones`, `minimum_food_value`, the `blacklist`/`whitelist`, `reset_on_death`, `limit_progression_to_survival`).
+- `/foodlist size|sync|clear [target]`.
+
+**Not yet ported**
+
+- The **food book** item, its recipe and its screen: the whole client half, with its tooltips, progress list and the "next milestone" line.
+- The client sync packet upstream sends when the history changes; the server keeps the authority and `/foodlist sync` refreshes the count.
+- Sounds and particles on a milestone.
+- Using a per-player attachment instead of the world text file (the pin's attachments are online-only, while the file keeps `/foodlist` working for offline players).
+
+LGPL-2.1-only, like the original; the licence text and the original copyright notice travel inside the archive, and the complete corresponding source is in the port repository.
+"""
+authors = ["Cazsius", "Talonos", "juliand665", "Mrbysco", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "LGPL-2.1-only"
+source = "https://github.com/AdLf0208/spice_of_life_carrot_edition"
+icon = "icons/solcarrot.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-17"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "7250f83cd0cc9babe16a00211916a943e066260852208f3875922bdabf4480a2"
+changelog = """Carry the upstream enable toggle and per-line tooltip colours.
+
+The Food Book tooltip now honours the enable toggle (off: no mod lines; on: restored) and parses/renders each line's configured colour, with a health-line and blacklist example. Proven hosted in run 50208667832 at 7ec3f5b: 43 tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0, TOOLTIPS segments PASS, and both inverted legs FAIL/EXIT:1. Package: 48,696 B, sha256 7250f83cd0cc9babe16a00211916a943e066260852208f3875922bdabf4480a2.
+"""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "7f933ad814cbc40d716523f8749f2833440d7afc1fa64157319c28865c02e237"
+changelog = """SolCarrot 0.2.8 client sync packet @7ec3f5b LGPL-2.1-only rank1 dispatch0 OURS-on-main Update hosted run49805103076 SUCCESS route github: gate notes-tail Next slice pin-gated at unchanged pin, client sync packet row taken next licence0 dispatch0 manifest0.2.8 but delivered archive still0.2.7 41749B de1ee653 -> 0.2.8 had to be built registry main0.2.7 0.2.8 unused repo resolves. Resumed in-flight 0.2.8 fixed encode_payload missing limit arg + rustfmt then hardened never-run CLIENTSYNC leg on two hosted failures kept named runs49796089914/49801000139 console gamemode feedback empty guest not op .server.game_mode absent -> read .gamemode. Evidence unit38 fmt/clippy0 default PASS SELFTEST FAIL MODE=control PASS FILTERRESET PASS CLIENTSYNC PASS CLIENTSYNC SELFTEST FAIL expected Not yet eaten observed Eaten Assisted in adding hearts EXIT1. Screenshots e2e-shots-49805103076 downloaded both frames read-opened agree parsed probe hashes recorded shots-verdict PNGs deleted. Package45946B 7f933ad8 x2 byte-identical version0.2.8 at pin check/fits0. Gates slice strict0 e2e54logs strict0 skills PASS. Cleanup target48K screenshot scratch1.2M duplicate copies clones deleted all legs hosted. Report var/migration/slice-spice_of_life_carrot_edition-topup.md."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "de1ee6532868299e34baddbff2aed37b307425896a4ee7c7fc7e3b612d1865a0"
+changelog = """Solcarrot 0.2.7 disabled/hearty/cheap tooltip lines @7ec3f5b LGPL-2.1-only rank1 dispatch0 OURS-on-main Update hosted run49617742632 SUCCESS route github/full manual template adaptation (stock lacks TOOLTIPS step added test branch after gh-slice prepare) released0.2.110 (TDD red49598507939 cannot find tooltip_lines101 baseline32; kept49602528222 fmt+harness sed vision-caught, 49607299905 launcher-prepare infra retry green): gate notes-tail pin-gated re-verification pin current7ec3f5b46c manifest0.2.6 delivered40784B fd88d5b9=registry main head PR#2251 merged no recut licence0 dispatch0 precheck3 continuation repo AdLf0208/spice_of_life_carrot_edition no open PRs short re-gates blocked(custom_screen_registrar) blocked(particles_cumulative_readback) blocked(ctl_screen_tooltip_field) stand SDK/ctl greps scoped rows hearty.not_eaten/eaten + cheap/cheap.eaten/disabled.eaten not carried quoted. Landed tooltip_lines pure rules six parsed lines exact disabled uneaten hearty uneaten/eaten disabled-eaten two-line cheap uneaten/eaten two-line PASS EXIT0 TOOLTIPS SELFTEST FAIL expected Not yet eaten observed Eaten Assisted hearts EXIT1 default PASS+SELFTEST EXIT1 unit36 (32+4) clippy/fmt0 screenshots exported e2e-shots-49617742632 both read-opened vs parsed apple two disabled lines + bread hearty-eaten agree verdicts+sha ab42bf97/ab0f406e shots-verdict PNGs deleted never committed. Package41749B de1ee653 x2 identical deployed root version0.2.7 check/fits0 verify1of1 gates slice0 e2e48strict0 skills PASS cleanup export274M target512K clone tmps deleted report var/migration/slice-solcarrot-repop.md publishable yes (LGPL source travels) Update fresh manual gh (no open PR checked; main head0.2.6)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "fd88d5b9bd3b056078b5988ff62bf319912e46a8945d7764bcdc3c350b4cba1b"
+changelog = """Solcarrot 0.2.6 milestone level-up sound @7ec3f5b released0.2.110-no-override particles blocked(particles_cumulative_readback): gate FoodTracker38-52 new-milestone plays SoundEvents.PLAYER_LEVELUP minecraft:entity.player.levelup PLAYERS1.0/1.0 client-side behind shouldPlayMilestoneSounds default true HEARTx12/HAPPY_VILLAGERx16 + intermediate END_RODx12 behind toggles; .heard re-derived pin cumulative per-id BTreeMap record_heard audio play paths ctl status whole server plays register proven in-leg not assumed; particles spawn exists ParticleEngine::made zero increment sites no cumulative readback blocked both-surfaces rule; client toggles not carried deviation. Exact offscreen SOUNDS heard levelup baseline0 after four foods0 after fifth1 delta1 re-eat1 PASS EXIT:0 SELFTEST expects delta2 FAIL observed delta1 baseline0 after1 EXIT:1 action-bar not ctl-readable not claimed senior foodbook tooltips screenshots retaken vision re-read agree filter/reset configreload default MODE=control green parsed-only sound no screenshot claimed. Ladder TDD red E0425 forwarded green32 clippy0 fmt clean buildx2 identical check/fits full-pin/verify1/1 launcher forwarded released exit7/EXIT:1 far-side nightly proof local released native-7ec3f5b-765368bd99bb no override queue5/5 17 waiting. Package40784B fd88d5b9 13 entries gates e2e44 strict0 check-slice0 skills PASS report var/migration/slice-solcarrot-milestonesounds.md gate evidence/solcarrot-milestonesounds/gate.log publishable yes 0.2.5 out no duplicate Tier L compiles forwarded."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "910d580eca2f0eaba766cb0bb5ff1eaa7f5f098d72a97d9e9f3a08cd2fc5ee9e"
+changelog = """Solcarrot 0.2.5 disabled tooltip lines @7ec3f5b released0.2.110-no-override: gate append EXPRESSIBLE global client item_tooltip hook (screen_tooltip block-scoped over no item wrong route); hover measured scroll-at centers hover mouse-move refuses screens; text readback BLOCKED(ctl_screen_tooltip_field) screen/state/ui/events expose no tooltip text hovering probe4 no tesseract; landed proof /foodlist tooltip probe held stack line exact betteradvancedtooltips precedent + screenshot vision actual draw; lines disabled.blacklist tested disabled.whitelist unit/rule hearty/cheap/disabled.eaten + enable toggle not carried. Exact probe apple new chat: This food is in the blacklist and thus cannot improve your health. control probe bread new chat: Food Book tooltip: none. Vision both PNGs read-opened tooltip-blacklist.png Apple/This food is in blacklist... tooltip-control.png only Bread agree parsed no discrepancy. SELFTEST FAIL observed blacklist vs expected whitelist EXIT:1 senior foodbook readout/craft filter/reset configreload default MODE=control green kept failures attempt1 tail-window harness attempt2 select-lag settle-wait probes1-4. Ladder TDD red E0425 forwarded green29 clippy0 fmt clean buildx2 identical check/fits full-pin/verify1/1 launcher released0.2.110 primary forwarded exit7 Nightly local released direct native-7ec3f5b-24a96b7e72fe no override e2e forwarded per leg EXIT:1 proof scoped-local offscreen queue5/5 19 waiting. Package39487B 910d580e 13 entries gates e2e36 strict0 check-slice0 skills PASS report var/migration/slice-solcarrot-tooltips.md gate evidence/solcarrot-tooltips/gate.log publishable yes 0.2.4 published no duplicate Tier L offscreen compiles forwarded."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "e03f076bef02e326a942e6df6acfae0b7fe08857c8aec7c7474b3d481f9cdeb5"
+changelog = """Solcarrot 0.2.4 food book item+recipe+readout @7ec3f5b: gate item EXPRESSIBLE content on vanilla minecraft:book template+lang deviation vanilla texture jar custom not carried; recipe EXPRESSIBLE shapeless measured jar {item:...} ingredients malformed at26.3 dropped attempt2 kept plain strings register advancement not carried; bespoke screen blocked(custom_screen_registrar); readout menu EXPRESSIBLE right_click_item+host.open_menu chest menu; parse ctl screen --offscreen .title[].text+slots300+ headless screen/ui timeout mod menu open attempt1 guard124 kept parsed-only no screenshot. Exact: title Food Book: 5 unique foods tasted, next milestone at10 (5 to go); slots exact5 apple,baked_potato,bread,carrot,cooked_beef matching /foodlist size5+progress before open; craft book alone->null, book+carrot->{count1,item solcarrot:food_book,slot200}, inventory after taking {solcarrot:food_book:1} ingredients consumed -> PASS EXIT:0; SELFTEST FAIL expected counted4 observed slot_count5 title... EXIT:1; senior legs filter/reset configreload default MODE=control PASS EXIT:0 attempt3 harness rm race after CRAFT PASS fixed harness rerun green failures kept named notes. Ladder TDD red E0425 forwarded green26 tests clippy0 fmt clean buildx2 identical check/fits full-pin/verify1/1 launcher forwarded exit7 pinbuilt override native-7ec3f5b-cbffb3e142e2 one shared-cache race exit10 retried green e2e forwarded per leg EXIT:1 logged proof scoped-local queue3/5 0 waiting no orphan. Package37897B e03f076b 13 entries gates e2e29 strict0 check-slice0 skills PASS report var/migration/slice-solcarrot-foodbook.md gate evidence/solcarrot-foodbook/gate.log publishable yes Tier ? compiles forwarded."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "3fba5c6ca9c2212632f1958957925cec466fbfab0bab16760759516f7f36aa78"
+changelog = """Solcarrot 0.2.3 config reload gap3 closed @7ec3f5b finish-only adoption: tree state resume re-measured unchanged since STOP version0.2.3 both manifests impl src/lib.rs:221 package34872B 3fba5c6c queue resume4/5 running0 waiting no orphan compiles adopted forwarded Tier R BUILD_LOCAL unset proof legs scoped-local fresh logged forwarded failures launcher exit7 forwarded e2e EXIT1 no7ec Nightly/exported remote HORIZON_LAUNCHER_OVERRIDE pinbuilt. Gate add_server_reload_listeners present7ec hook69dfd5d2 method48c52fe4 evidence/solcarrot-configreload/gate.log listener apply flag consumed once player_tick_post re-reads configs service XDG_CONFIG_HOME/solcarrot.conf recut-measured re-measured in-leg trigger feasibility adopted reload-probe console reload replies Reloading! failed chat-route attempt1 EXIT1 kept. Adopted vs redone gate/TDD logs21 baseline red E0425 23 green probe predecessor RELOAD pass34820B ddfa530f failed attempt redone two stale doc-comment fixes config.rs/lib.rs runtime byte-identical forwarded ladder pinbuilt game native-7ec3f5b-a3e093220578 all four legs fresh final bytes one lease RELOAD0 SELFTEST1 DEFAULT0 CONTROL0. Exact parsed same running game no relaunch max health24 reload leg five foods size asserted5 progress Next milestone10 foods(5 to go) edit hearts_per_milestone=0 reload reply Reloading! ok true post-reload settled1 last attribute read20 max health20 applied without relaunch restore=2 reload max health24 PASS EXIT:0 SELFTEST FAIL inverted post-reload expectation must fail expected max health24 got20 EXIT:1 DEFAULT PASS CONTROL PASS same lease headless no screenshot. Ladder unit23 clippy/fmt clean buildx2 identical check0 fits full pin0 --build nightly FITS2 no SDK that name verify1/1 gates e2e15 strict0 check-slice0 skills PASS package34872B 3fba5c6c version0.2.3 10 entries local only publishable yes gap3 closed notes section."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-14"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "b042ffc970ab5442822ea013fad3cdda10fbb6c5b971311851c2ed249ed607ec"
+changelog = """Solcarrot 0.2.2 recut 0b14f8acfd97fa2c750e42795249dcc981178ca4 -> 7ec3f5b46c2cd06bff377e8080bffef3e7edff19: slot status no orphan lease queue5/5 17 waiting compiles forwarded bare PATH. Audit logged first evidence/solcarrot-recut7ec3f5b/audit.log frozen33424B 96c60590 manifest sha before1cd177e1 after82fea202 per-surface frozen uses.json222 vs7ec surface recursive id+hash capability1 handle52 hook19 macro1 method25 part2 trait15 type107 222/222 present identical0 missing0 changed 0b14f8a->11cd443 strictly additive 11cd443->7ec3f5b zero removals breaking subset used nowhere sdk breaking intersect used trait Host/ServerHost/ClientHost type Command cumulative since f1bb66f already11cd443 no used signature changed registry main verified sole0.2.1 frozen sha owners AdLf0208 0.2.2 unused. Adaptations product none runtime byte-identical526cbcc2 lib/config/store unchanged only manifest pin flip+version0.2.2 Cargo harness-only tools/e2e.sh CONTROL/SELFTEST legs exact sync/guest-refusal assertions parsed milestone CONFIG_DIR corrected measured XDG_CONFIG_HOME/solcarrot.conf first MODE control old path rightly failed kept launcher released0.2.109 refuses calls exit10 forwarded logged game pin-checkout horizon-launcher forwarded link failed remote scoped-local succeeded native-7ec3f5b-20b21268672d record solcarrot0.2.2 left_out[] edited-index shortcuts refused safety indexes restored. Package before0.2.1@0b14f8a after0.2.2 33471B b042ffc9 10 entries uses224 buildx2 identical. Ladder unit21 TEST0 clippy0 fmt0 buildx2 0 check0 native-1/7ec3f5b/e59da909 fits full-hash0 made for verify1/1 forwarded e2e far-side EXIT1 no remote export scoped-local legs. E2E evidence/solcarrot/repin-7ec3f5b default PASS EXIT:0 released-early not counted 4foods20 Next milestone5 (1 to go) 5th24 10/5 re-eat/sixth24 10/4 potion ignored clear0/20 restart24 count5 sync exact Food list synced LAN guest exact You may only check your own food list CONTROL config PASS hearts0 attempt1 wrong-path kept CONTROL nopackage PASS exact Unknown or incomplete command five foods keep20 attempt1 weak kept SELFTEST FAIL EXIT:1 control-selftest FAIL EXIT:1 no screenshot headless. Gates skills0 e2e solcarrot9 strict0 recut7ec3f5b logs0 canonical repin-7ec disclosed check-slice0 LGPL rank1 Update ours."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "solcarrot.hmod"
+sha256 = "96c605904a0b40bad0b4b5f9a1b7384512a6ac85cce315d4f5732ecd90ca7ab6"
+changelog = """First release"""

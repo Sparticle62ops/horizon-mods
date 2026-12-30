@@ -1,0 +1,84 @@
+id = "progress"
+kind = "native-mod"
+name = "Progress"
+summary = "One install for the Progress server: its 9 client mods (login check, keys and perk screens, stack sizes, building, schematics, Create, map, FPS profiler)."
+description = """
+The mod to install for players of the Progress server. It has no code of its own: it lists the server's client mods as dependencies, pinned by version (the map by a range), so the launcher installs all of them with it. The same set also comes as the modpack **Progress: Server Pack** (`hub_pack`).
+
+- **Progress: Login** (`hub_authme`): the server's access check;
+- **Progress: Keys** (`serverkeys`): keys and screens for the server's progression, storage and other mods;
+- **Progress: Stack Sizes** (`stackoptimized`): the server's stack sizes (every item to 64, tools stay at 1);
+- **Progress: Building** (`hub_effortless`): build modes, opened by the server per player (menu on numpad Enter);
+- **Horizonmatica+** (`horizonmatica_plus`, from keksi2k's Horizonmatica), with **Progress: Printer Gate** (`perkgate_horizonmatica`);
+- **Progress: Atlas** (`hub_atlas`): minimap and world map, surface only;
+- **FPS Profiler** (`fpsprof`): `/fps` measures FPS; once a minute it sends the server you play on a short summary (FPS, long frames, chunk count, ping, blocks put back, render distance; no coordinates, chat, inventory, hardware or IP). On by default, off with `/fps report off`; only a server that runs its server half gets anything;
+- **Create** (`create_rs`) by leanwrldd.
+
+## Before you install
+
+- **Version 2.3.1 needs Horizon 26.4.1** (Nightly 2026-12-24, `ee172b7`, or later) **and launcher 0.2.125 or newer**: older launchers can't build Create. Version 1.0.0 is the 26.3 set for Nightly 2026-12-06 (`11cd443`).
+- **Add the server yourself** in Multiplayer: a mod can't add it for you.
+- If the launcher's window doesn't bring the dependencies, install the modpack *Progress: Server Pack* instead: it holds the same mods.
+
+## Multiplayer warning
+
+Progress brings a minimap and world map (Progress: Atlas), building helpers (Progress: Building) and a schematic printer (Horizonmatica+). They are meant for the Progress server, where the server decides who may use them. Other servers may forbid such tools or flag them with their anticheat: check a server's rules before using them anywhere else.
+
+Native mods run with your account's permissions; each one's page links its source.
+"""
+authors = ["roman25565"]
+owners = ["roman25565"]
+owner_ids = [94702486]
+license = "MIT"
+source = "https://github.com/roman25565/progress-horizon"
+icon = "icons/progress.png"
+categories = ["utility", "social"]
+tags = ["progress", "server", "survival", "modpack", "create"]
+
+[[versions]]
+version = "2.3.1"
+published = "2026-12-29"
+game = "26.4.1"
+file = "progress-2.3.1.hmod"
+sha256 = "cde12a3788801d2b201c0b6cae2f9ccb1fe9f3921f37d227d8d706d71c62347f"
+changelog = "Accepts Progress: Atlas (hub_atlas) 0.4.1-hub.4 and any newer 0.4.x. 2.3.0 asked for exactly hub.4, so the game stopped building once Atlas was updated to hub.5. The rest as 2.3.0."
+
+[[versions]]
+version = "2.3.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "progress-2.3.0.hmod"
+sha256 = "d67a9b9a416ed28119ede86a1367ac44d86d6175fabbfbbf2b378711a346660d"
+changelog = "Adds FPS Profiler (fpsprof 0.3.0): a short FPS and ping summary for the server once a minute, off with /fps report off. The rest as 2.2.1."
+
+[[versions]]
+version = "2.2.1"
+published = "2026-12-26"
+game = "26.4.1"
+file = "progress-2.2.1.hmod"
+sha256 = "eaf0bda4246e5aeba0a5e175ac455101005fca98efd902e2c85f557d0f6d3cca"
+changelog = "serverkeys 0.14.7 (the advancements screen), the version the Progress server now runs; the rest as 2.2.0. Still no code of its own."
+
+[[versions]]
+version = "2.2.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "progress-2.2.0.hmod"
+sha256 = "2ce53513cbd22d12b559dc3d4e5f65435b1c949cc672e2e90c7c3db4c5f4f312"
+changelog = "hub_effortless 0.4.3, Horizonmatica+ 0.6.3 and perkgate_horizonmatica 0.3.1, the versions the Progress server now runs; the rest as 2.1.0. Still no code of its own."
+
+[[versions]]
+version = "2.1.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "progress-2.1.0.hmod"
+sha256 = "4d25d2503aa565faaa601176a04e70ec369f3f1ee14239a20d0a6be4726e4d51"
+changelog = "The 26.4.1 set: hub_authme 0.6.1, serverkeys 0.14.6, stackoptimized 2.3.0 (every item to 64), hub_effortless 0.4.2, Horizonmatica+ 0.6.2 (replaces keksi2k's Horizonmatica, which stops at 26.3), perkgate_horizonmatica 0.3.0, hub_atlas 0.4.1-hub.4, create_rs 0.1.10. Needs launcher 0.2.125+."
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-22"
+game = "26.3"
+file = "progress-1.0.0.hmod"
+sha256 = "95a393e23e630190f63dcdf7085f2fc2a0e867f039657ef739af7ce3d9cfa946"
+changelog = "First release: the Progress server's 8 client mods as dependencies, for Horizon Nightly 2026-12-06 (11cd443)."

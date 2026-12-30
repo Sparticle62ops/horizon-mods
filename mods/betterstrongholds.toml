@@ -1,0 +1,71 @@
+id = "betterstrongholds"
+kind = "mod"
+name = "YUNG's Better Strongholds"
+summary = """YUNG's Better Strongholds as carried worldgen: the jar's structure, pools, templates and vanilla rule processors, upgraded to Minecraft 26.3."""
+description = """
+A Horizon port of [YUNG's Better Strongholds 5.1.3](https://github.com/YUNG-GANG/YUNGs-Better-Strongholds) by **YUNGNICKYOUNG and Acarii** (**LGPL-3.0-only**), carried as worldgen data.
+
+This is a **content-only** package: `kind = "mod"`, `api = "0.2"`, no Rust source and no `[native]` block. The jar's `assets/` and `data/` are upgraded to Minecraft 26.3, and the structure is carried as written — YUNG's jigsaw, size 15, start pool and start jigsaw, absolute `start_height` from −30 to 11, `max_distance_from_center` 116.
+
+**What still runs.** The vanilla `minecraft:rule` processors the port's lists precede are kept, so the mossy, cracked and infested weathering and the red-glass to TNT swap still happen.
+
+**Not yet ported**
+
+- **Vanilla strongholds still generate alongside ours.** Upstream suppresses them in a mixin; this pin has no `horizon:disables` key for a structure set, so both are placed.
+- **Eight Java structure processors are dropped** (ruin, banner, ore, armor stand, item frame, rare block, redstone, leg): a processor list holding an unknown type is refused whole, so the carry drops the unknown entries and keeps the vanilla rules they precede.
+- **`/locate structure stronghold` is not redirected** to `betterstrongholds:stronghold`; that is command behaviour, not data.
+- **`max_y: 60` and YUNG's `enhanced_terrain_adaptation` do not run** — only vanilla terrain adaptation applies, so the structure is not buried by its own kernel.
+
+Upstream's licence and notice travel inside the package. Pinned to Horizon `0b14f8a` and horizon-mixins `e59da90`.
+"""
+authors = ["YUNGNICKYOUNG", "Acarii", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "LGPL-3.0-only"
+source = "https://github.com/AdLf0208/betterstrongholds"
+icon = "icons/betterstrongholds.png"
+categories = ["adventure"]
+tags = ["port", "worldgen", "structures"]
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-25"
+game = "26.4.1"
+file = "betterstrongholds.hmod"
+sha256 = "4de527d4dfa7a8f4adc6d5c6389b05c3825d3a25fc3af8ae2adc53e7a4880ffb"
+changelog = """Re-cut to Horizon ee172b7 (Minecraft 26.4.1, mixins 4b21053b, launcher 0.2.123) and fixed the jar's hall_doorway template-pool weights (1100/250/200, above the pin's 1..150 weight decode) by rescaling them /10 so the pool is no longer left out and the stronghold grows its rooms again. Hosted ladder (package built twice byte-identical, 275,262 B, sha256 4de527d4dfa7a8f4adc6d5c6389b05c3825d3a25fc3af8ae2adc53e7a4880ffb, CHECK_EXIT:0, FITS_EXIT:2 content-only), default e2e PASS + EXIT:0 and inverted SELFTEST EXIT:1 at 26.4.1: locate/place/read-back, leg, ore/rare, banner and ruin processors, carried chest loot (prison_lg, 8 stacks, frame read-open), enhanced terrain adaptation census 116426 >= 116270, control refusal without the package."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-18"
+game = "26.3"
+file = "betterstrongholds.hmod"
+sha256 = "e3e53ad3758188d4dc21ed63a80c8643dbd4370488fdb3972a37a61cc263214e"
+changelog = """Carry and prove the ruin_processor: the seven bare ruins are now one vanilla minecraft:rule each (input always_true, location block_match air, output air), added via patches/ruin_rule.json + apply_patches.py.
+
+Recorded deviation: vanilla only runs the ruin processor in worldgen and honours a config toggle; the data rule also applies to /place. Proven with a buried-placement harness: red run 50205748992 (0.2.4 shaft non-air 1198, EXIT:1), green run 50208300594 (0.2.5 shaft non-air 0, default PASS/EXIT:0, inverted SELFTEST FAIL/EXIT:1). Hosted ladder built twice byte-identical, CHECK_EXIT:0, FITS_EXIT:2. Package: 275,259 B, sha256 e3e53ad3758188d4dc21ed63a80c8643dbd4370488fdb3972a37a61cc263214e.
+"""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-16"
+game = "26.3"
+file = "betterstrongholds.hmod"
+sha256 = "b0d57784ff45fbd14934ff49e4fb09a8c016443b2a8cb1f55f3251261fb89a49"
+changelog = """BetterStrongholds 0.2.4 decorative banners carried as horizon:pick @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.3: notes-tail pin-gated max_y no decoder key horizon:disables read nowhere so next workable gap row remaining Java processors gated per family; one expressible: BannerProcessor.java three banners magenta/black/purple wall banner + pattern layers carried as one horizon:pick per processor list in all nine lists with keep_properties facing and layers as pick nbt outcome; other five processor families stayed unexpressible pin-cited no entity processor world writes chance-on-one-property ruin needing buried harness; deviation recorded pick matches block only so 10 decorated gray banners recoloured Java leaves them guarded in verify_content.py documented. Static TDD red 10 FAIL lines -> green 9 gray_wall_banner horizon:pick mappings every id a 26.3 id PASS; hosted GH red run 49848814020 gray_wall_banner=10 FAIL EXIT:1 -> green run 49851559697 gray_wall_banner=0 magenta4 black2 purple4 default PASS EXIT:0 inverted SELFTEST EXIT:1 ladder CHECK_EXIT:0 FITS_EXIT:2; route said Circle but gh-slice prepare refuses content-only layout Cargo.toml missing recorded no credits spent. Package 0.2.4 content/betterstrongholds.hmod 275,100 B sha b0d57784 139 entries x2 byte-identical; gates slice strict0 e2e25/25 strict skills PASS verify-sdk 1/1. Next re-gate at next pin only."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "betterstrongholds.hmod"
+sha256 = "2b7e73c4537af5db3fead0122d8b3dcb81ec95c2ba9e1768b53adb072c706246"
+changelog = """BetterStrongholds 0.2.3 enhanced_terrain_adaptation @7ec3f5b hosted run49776424427 SUCCESS route github: gate row4 verbatim re-gated enhanced_terrain_adaptation DECODED start494-497 jigsaw171-174 enhanced_terrain42-87 max_y no yung_jigsaw decoder blocked(no-yung-max-y-key) part only. Landed kernel 24/24 bury/bury horizon:enhanced_terrain_adaptation rigid_junctions+inflate true YUNG gathering+inflation pin 0.8/0.4 factors recut manifest0.2.3 content root. Evidence static red0->green ok kernel PASS natural-gen census red0.2.2 116269 -> green0.2.3 117105 +836 floor116270 ladder CHECK0 FITS2 content e2e PASS EXIT0 SELFTEST FAIL EXIT1 naming 117105<=116269. Package272846B 2b7e73c4 139entries. Gates slice0 e2e22strict0 verify1of1 skills PASS."""
+
+[[versions]]
+version = "0.2.0"
+published = "2026-11-18"
+game = "26.3"
+file = "betterstrongholds.hmod"
+sha256 = "af46f8648342f25380cfe0739a819e15f8a768dc31e3e1c5c7b02797fc214022"
+changelog = """First publication in the SDK format."""

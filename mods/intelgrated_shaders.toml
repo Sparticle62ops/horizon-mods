@@ -1,0 +1,60 @@
+id = "intelgrated_shaders"
+kind = "shader"
+name = "Intelgrated Shaders"
+summary = "Six presets for Intel integrated graphics, from a simple sky tint to animated water, moving clouds, soft shadows and auroras."
+description = """
+Start with Medium for copper sunsets, cool forest shade, amber torchlight and a glint of light on water. Choose General → Preset in the shader settings to change the look.
+
+Potato keeps the original terrain and water under a clear gradient sky. Low adds tinted water and warm lighting. High brings moving clouds, directional light, waves, swaying leaves and a wet sheen in rain. The Nether and End get their own colour grades. Extra High adds mist, finer ripples and shifting bands of light underwater. Ultra adds high wisps, moving cloud shade and auroras on clear nights.
+
+Sun and moon shadows are optional on every preset and start off. Extra High and Ultra soften their edges. Sky colours, Light and shade, and Water sheen can be tuned separately.
+
+Tested on Intel Graphics RPL-S with Vulkan and Horizon 26.4.1. Try 1280 × 720 and 8 chunks on slower hardware.
+"""
+authors = ["Thijs226"]
+owners = ["Thijs226"]
+owner_ids = [178910307]
+license = "MIT"
+source = "https://github.com/Thijs226/intelgrated-shaders"
+icon = "icons/intelgrated_shaders.png"
+categories = ["vanilla-like", "atmosphere", "low"]
+
+[[versions]]
+version = "2.0.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "intelgrated_shaders-2.0.1.hshader"
+sha256 = "495d4bc85b9ba916cf3be43e5cf95859377373ab94356e86f22f99b33a5af78d"
+changelog = "Cloud patch for 2.0: a single continuous curved cumulus shell with Beer-Powder optical-depth shading replaces the sliced clouds, eliminating ghosting, repeated slice edges and horizon tiling. Includes Full HD benchmarks on Intel UHD 730."
+
+[[versions]]
+version = "2.0.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "intelgrated_shaders-2.0.0.hshader"
+sha256 = "60f6454bf394f8f61b715936b35e8ed582012a53cfa0bb3cd6a456e19b7dbb0a"
+changelog = "Volumetric clouds at native resolution with cirrus and auroras, presets as customizable packages with per-feature overrides, quarter-resolution bloom, filmic tonemap, coloured block lights, Beer-Lambert water with Fresnel reflections and shoreline shimmer, and matched entity and weather shading."
+
+[[versions]]
+version = "1.5.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "intelgrated_shaders-1.5.0.hshader"
+sha256 = "59330310dc844648f5a91520a7f762e34785805ff2bccc122ad4f48528ba8fa9"
+changelog = "Optimised for Intel iGPUs: a baked noise texture replaces per-fragment noise (+19-37% FPS measured on UHD 730), water reflections are gated behind their own switch, foliage sways in the wind, the Nether and End get their own colour grades, noon highlight protection keeps sand and snow readable, and shadows are gentler."
+
+[[versions]]
+version = "1.1.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "intelgrated_shaders-1.1.0.hshader"
+sha256 = "19ce6e2e91d30edd31ff8093100b5a5b1401058890526118d29099f8555028e9"
+changelog = "Six presets from Potato to Ultra with animated clouds and waves, rain sheen, underwater lighting, mist, auroras and optional sun and moon shadows."
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-29"
+game = "26.4.1"
+file = "intelgrated_shaders-1.0.1.hshader"
+sha256 = "a18c5127c4d570f0954ab0d6df3b7efcfc4ee32e77018ae60dde242448500351"
+changelog = "First registry release with a copper sky, cool shade, amber lamplight and adjustable water sheen."

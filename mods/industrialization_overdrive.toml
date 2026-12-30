@@ -1,0 +1,72 @@
+id = "industrialization_overdrive"
+kind = "native-mod"
+name = "Industrialization Overdrive"
+summary = "A Horizon port of industrialization_overdrive."
+description = """
+Requires [Modern Industrialization](https://github.com/AdLf0208/modern_industrialization) 0.2.3 or later: the pyrolyse oven's multiblock is built from that mod's casings, coils and hatches, and the package declares it as a required dependency, so the game refuses this mod by name when the parent is absent.
+
+A port of [industrialization_overdrive](https://github.com/WhitePhant0m/Industrialization-Overdrive).
+
+The first port of Industrialization Overdrive, and it opens with the machine the mod is named around: the pyrolyse oven, a thirty-three member multiblock of seventeen bronze plated bricks and sixteen coil blocks with item, fluid and energy hatches, which turns four logs into five charcoal and proxies the parent's own coke recipes. The parent surface it binds to went from nothing to complete across three slices of its own: the shell blocks, the hatches, the energy aggregation and a coke recipe kind another package can read, which is why this slice needed no hard-coded recipe table. Proven in game with the numbers that matter: the shell forms with three hatches and nothing missing, four logs and exactly twelve thousand eight hundred FE through the hatches make five charcoal with the controller and hatch both emptied, and twelve thousand seven hundred and eighty makes nothing and stalls at nine hundred and ninety-eight of a thousand, so the energy is coming from the hatch rather than from nowhere. Breaking one coil freezes the run and a brick where the coil belongs stays unformed, and restoring it finishes. A second coil tier reads its own batch size and multiplier and pays its own coke run. The creosote by-product, the oven's own craft recipe and the other four families are recorded with their exact missing symbols rather than approximated.
+"""
+authors = ["WhitePhant0m", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/industrialization_overdrive"
+icon = "icons/industrialization_overdrive.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.1.7"
+published = "2026-12-21"
+game = "26.3"
+file = "industrialization_overdrive.hmod"
+sha256 = "b94c77b09c374588cd1272095fc000904b16d255790d1c9a2362c6d56ee991d5"
+changelog = """MPA shaped craft recipe proven in game: jar pattern ADA/CSC/ADA glyph counts A 4, D 2, C 2, S 1 (brief's 3 casings/1 processing unit disagrees with jar and assembler row; artefact wins); new test + data machines/multi_processing_array/craft.json; craft_check.py recipe-driven MPA + /data get entity; e2e leg O both recipes both inversions. In game jar's mpa pattern -> {"count": 1, "item": "industrialization_overdrive:multi_processing_array", "slot": 200}; inventory slot 0b MPA + slot 4b stick; ingredients consumed grid empty; one D swapped for stick -> null; inverted SELFTEST=craft FAIL EXIT:1. Red hosted 50826008575 (missing craft.json compile error EXIT:101); green 50829900607 and final 50836246219 (47 passed 0 failed, clippy 0 warnings, package x2 identical 71,647 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 3 frames read-open/deleted). Package sha256 b94c77b09c374588cd1272095fc000904b16d255790d1c9a2362c6d56ee991d5.
+"""
+
+[[versions]]
+version = "0.1.6"
+published = "2026-12-21"
+game = "26.3"
+file = "industrialization_overdrive.hmod"
+sha256 = "10d61bdb192ecb60ff66fe0cce06587749094a11664a370c7ac82e2dd07e624f"
+changelog = """Multi Processing Array: four nested 3x3xN shells (N=3/5/7/9; 26/44/62/80 members) of solid_titanium_machine_casing, titanium_machine_casing_pipe centre column and glass windows; front face energy input only, top row item+fluid input, bottom item+fluid output; machine cap 8/16/32/64; hosts electric crafting multiblocks and batches recipes at machine-count x MPA EU multiplier (default 1.0). 9 new runtime tests (46 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50739803317 (EXIT:101), iterations 50741233660/50749360799/50756208298, green 50772579768 (46 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=2 read-open/deleted; leg P alone formed false missing 26, shell formed true hatches 3 shape 0 max machines 8, machines 2, 8 logs + 25,600 FE -> 10 charcoal buffer 0, cleared machine slot 10 charcoal with 12,800 FE unspent machines 0, broken casing missing 1 restored true; inverted SELFTEST=craft FAIL EXIT:1). Package 70,633 B sha256 10d61bdb192ecb60ff66fe0cce06587749094a11664a370c7ac82e2dd07e624f.
+"""
+
+[[versions]]
+version = "0.1.5"
+published = "2026-12-17"
+game = "26.3"
+file = "industrialization_overdrive.hmod"
+sha256 = "b4b93b7d75c9ed2841ccbb7b11151383f4efd16f7f3522669c6c436df08bc2a5"
+changelog = """Carry and prove the pyrolyse oven's shaped craft recipe (MCM/OHO/BCB -> 1 oven) with the jar's nine ingredients, consumption asserted and a wrong-ingredient differential; the assembler row stays blocked(no-foreign-assembler-recipe-read).
+
+Proven hosted in run 50229084464 at 7ec3f5b: 37 unit tests pass, clippy 0 warnings, fmt clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=craft FAIL/EXIT:1. Package 58,986 B sha256 b4b93b7d75c9ed2841ccbb7b11151383f4efd16f7f3522669c6c436df08bc2a5."""
+
+[[versions]]
+version = "0.1.4"
+published = "2026-12-16"
+game = "26.3"
+file = "industrialization_overdrive.hmod"
+sha256 = "87942e7cb31e7b292530b4dff807d4d2670d5fce461d525e288cc00d083ab0e1"
+changelog = """IndustrialOverdrive 0.1.4 recut + hatch pump save/reload proof @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49770755202 SUCCESS route github (push-triggered twin no dispatch ROUTE line, Circle suspended): gate notes-tail MPA still pin-gated parent_surface exit1 9/33 present 24 absent MPA4 absent took next workable hatch pump after save+reload not tested in game licence0 dispatch0 manifest11cd443 retired recut repin-port 0.1.3->0.1.4 at7ec3f5b+e59da909 tooling constants refreshed build-two-mod parent_surface stale SDK path merge PR #1933 merged main0.1.3/0.1.2 checked first. Evidence ladder fmt0 36 passed clippy0 0 warnings native-build Compiling modern_industrialization 1of2 + industrialization_overdrive 2of2 native-7ec3f5b-a1e609d3a26b EXIT0 e2e A-M PASS EXIT0 SELFTEST EXIT1 new SELFTEST=reload EXIT1 expected pump lost after reload hatch emptied unmodded control EXIT1 no shots. Package57465B 87942e7c 21entries lock-stripped x2 cmp identical deployed root version0.1.4 check0 fits made-for0. Gates slice0 e2e7strict0 verify1of1 check-recipe-types ok skills PASS cleanup target748K clone tmps deleted."""
+
+[[versions]]
+version = "0.1.3"
+published = "2026-12-10"
+game = "26.3"
+file = "industrialization_overdrive.hmod"
+sha256 = "fb492da4f871106a9c805a85e0cf4d65c4fe018f7376ddabb3db1afaa878a69d"
+changelog = """Mechanical re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be; no Rust source change. This slice is the Multi Processing Array parent-surface gate the notes require at the new pin: tools/parent_surface.py measured at start and end (required 33, present 9, absent 24; matrices byte-identical) with all four MPA ids still absent from the parent port (solid_titanium_machine_casing, titanium_machine_casing_pipe, processing_unit, large_advanced_motor), so the MPA stays blocked(no-multiblock-input-surface) and no MPA code was started. Existing machine legs re-proved in game on the exact bytes (formed 33/33, charcoal/coke/freezer legs PASS/EXIT:0; SELFTEST and unmodded control FAIL/EXIT:1). Ladder: 36 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.1.2"
+published = "2026-11-23"
+game = "26.3"
+file = "industrialization_overdrive.hmod"
+sha256 = "111f3e09e39a4e11be65fdf8467d8bcc925b6e71f80918b8863cb89fd0fbe383"
+changelog = """This version answers a review with three fixes, and the first one is the interesting kind: the hatch moved items by the registered stack limit rather than the stack's own, and it ignored whether either write succeeded. Now a read that fails is never taken for an empty slot, the limit comes from the stack's own component when it has one, and a move only counts when both writes report a change, so a refused write rolls the whole tick back instead of leaving one side changed. Proven in game both ways: twelve of a sixteen-limited stack beside eight of the same moves exactly four and keeps four, and a state the boundary refuses consumes nothing on either side. The second fix validates the whole craft result before anything is spent, including a recipe with two distinct results, which this oven's shipped data never produces but a data pack can declare over either the machine's own type or the proxied one, so the guard is proved against an installed pack rather than against a hypothetical. The third removes the inventory diagnostic outright rather than gating it, because operator commands cannot be shown to refuse in this harness, and the vanilla data command prints the same items with their components.
+"""

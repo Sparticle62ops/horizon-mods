@@ -1,6 +1,6 @@
 id = "framedblocks"
 kind = "native-mod"
-name = "framedblocks"
+name = "FramedBlocks"
 summary = "A Horizon port of framedblocks."
 description = """
 A port of [Framed Blocks](https://github.com/XFactHD/FramedBlocks) (LGPL-3.0-only, by XFactHD) for Horizon. This first slice is the **full-cube frame** and its camouflage.
@@ -9,7 +9,7 @@ A port of [Framed Blocks](https://github.com/XFactHD/FramedBlocks) (LGPL-3.0-onl
 
 - `framedblocks:framed_cube`, the full-cube frame, with upstream's frame properties: wood map colour, `strength(2F)`, wooden sounds, ignitable by lava, and occlusion once a solid camo is set. Its default state is `alt=false`, `reinforced=false`, `solid_bg=false`, and those three flags are outside this slice.
 - Camouflage from `handleInteraction`: right-clicking an empty frame with a block item applies that block as the camo (consuming the item unless creative), and an empty-hand click on a framed block removes the camo and returns the block item.
-- The camo is stored as a block id on the frame's block entity and drawn as that block's default state, with the carried frame block, model, texture, language, recipe and loot inside the one `.hnmod`.
+- The camo is stored as a block id on the frame's block entity and drawn as that block's default state, with the carried frame block, model, texture, language, recipe and loot inside the one `.hmod`.
 - `/framedblocks` readout commands for the harness.
 
 **Not yet ported**
@@ -30,9 +30,182 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.46"
+published = "2026-12-26"
+game = "26.4.1"
+file = "framedblocks.hmod"
+sha256 = "2a0970fb4272a4b6608bb2dcf884fdd245e61f3d69f57fa6bfbfedcfc54f8325"
+changelog = """FramedBlocks 0.2.46 — the framed half slope and original blueprint item icons (Horizon ee172b7 / horizon-mixins 4b21053b / game 26.4.1, launcher 0.2.123). The framed half slope (`framedblocks:framed_half_slope`): the slope wedge cut to its west or east half (state facing/top/right plus alt_slope), its camo cut to that half, placement from the placer's facing, clicked half and clockwise side, the wrench turning its facing with the camo carried (and SECONDARY cycling top/right), crafted shapelessly from one framed slope and one framed hammer into two, and two half slopes now craft the framed divided slope (`SS` -> 1, the previously unported jar recipe). Carried block declaration (16 shapes), blockstate, block/item models, special item definition, loot table, recipes, en_us/pt_br names, creative tab and axe tag; 36 frame shapes now ship. Texture compliance fix for PR #4016 (reviewer NikitaMGrimm): `assets/framedblocks/textures/item/framed_blueprint.png` was the vanilla `item/paper.png` silhouette recoloured blue and `framed_blueprint_written.png` the same sheet with writing. Both are replaced by original 16x16 pixel art generated deterministically by `tools/gen_assets.py` (own folded-sheet silhouette, 142 filled pixels, no vanilla byte/pixel/alpha-mask match): - framed_blueprint.png old sha256 e0c5cbed45c2405797a7bc2048bdb119421a60255645432495649b3ea05e38c4 -> new sha256 14d50bba02e4327f8547187c35fea32997387d34527fb57709a701d8b52041db (123 B) - framed_blueprint_written.png old sha256 5d51b3d9a374bbed1339b22dbc8f371b001a6bc1352515cd17189dcae05a5d4c -> new sha256 faade4b756cce8c3e755181b98debb1c072a6662f22f52a551044ad7646f1825 (136 B) Whole-tree scan against the prepared Minecraft 26.4.1 assets found no other byte/pixel/alpha-mask match; the final package contains zero vanilla texture bytes. Harness: new phase 56 proves the half slope in game (recipes consumed parsed, exact state, gold camo click consumed one and readout named gold, camo cut to the south half from the east 3039 vs 0 against the full-slope control 3039 vs 2705, wrench facing turns both spins with camo kept, placement up-face and east-face legs, break drops 1 half slope + 1 gold); phase 23/24 clear the phase-22 gold drop so phase 24's give-3 is deterministic. Hosted proof (run 51923144343, branch test/github-actions-framedblocks head a2e63086, AdLf0208/framedblocks): fmt EXIT:0; cargo test 211 passed, 0 failed (red run 51920094238: 208 passed, 3 failed, EXIT:101); clippy -D warnings EXIT:0 (0 warnings); package built twice byte-identical 242,995 B sha256 2a0970fb4272a4b6608bb2dcf884fdd245e61f3d69f57fa6bfbfedcfc54f8325; cargo horizon-mod check EXIT:0; fits EXIT:0; default e2e PASS + E2E EXIT:0 with SHOT_GATE=PASS frames=105; inverted SELFTEST FAIL + E2E EXIT:1. Frames halfsl-east.png (sha256 8a3e88e2b139fff2d8bc1dd94dad559918aec3ecddc566fef23cd13b651233ff) and halfsl-control.png (sha256 41ae96d1b166dc9c8a0817899e70a654146fec9ad8e02ec20803220731c8e350) read-open, verdict agrees with parsed counts, PNGs deleted."""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-23"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "9792baa0771805bfb2b441675076c0b89e7b86c303fa4d0a332dda7ee30d811c"
+changelog = """The framed divided slope (0.2.43): FRAMED_DIVIDED_SLOPE (FRAMES 35): half-slope wedge frame boxes, half-slope and vertical-half-slope cuts, per-part click routing and draw, wrench secondary type cycle, six glue spots, carried block declaration/blockstate/item model/loot/lang/tab/axe tag, README 35; in game framed_divided_slope placed/read back exact (alt_slope=false,facing=north,slope_type=bottom), west click consumed gold, east click consumed diamond, south view left gold/right cyan, break drops 1 divided slope + 1 gold + 1 diamond; 207 tests (+2, red 51022999354 205 passed/2 failed, cancelled 51025729223, green 51026114912 GitHub; fmt/clippy/package x2 239,789 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS frames=103). Package sha256 9792baa0771805bfb2b441675076c0b89e7b86c303fa4d0a332dda7ee30d811c. Gaps: jar recipe SS (framed_half_slope ingredient) not carried; wrench type cycle unit-tested only; other divided shapes not ported; waterlogging not expressible."""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-22"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "75b5f9879bc47a11b13a85eb29c43c7aecb9a4f3229819373f267fe215322681"
+changelog = """The framed divided slab (0.2.42): two slab-edge parts per framed_divided_slab, per-face click lands on the touched part and consumes one camo item (gold south / diamond north), east split boxes measure gold=6,444 and cyan=5,680 at 500 per mille boundary, break drops 1 divided slab + 1 gold + 1 diamond, recipe 2 slab edges -> 1; 205 tests (+2); red 50941249960 (203 passed, 2 failed EXIT:101), fmt red 50944770757; green 50947720206 (fmt/clippy EXIT:0, 205 passed, 0 warnings, package x2 identical 235,869 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE frames=102, 1 frame read-open/deleted). Package sha256 75b5f9879bc47a11b13a85eb29c43c7aecb9a4f3229819373f267fe215322681.
+"""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-22"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "f1d99409c59df0b4f6e3f5b678782efab80e8e3cef79e8d67967c1ce9ade9a8b"
+changelog = """The framed divided panel (vertical) (0.2.41): FRAMES 32->33, divided_vertical_halves/divided_vertical_half + 2 tests, routing/draw/readout, block/item/blockstate/loot/recipe/lang/creative-tab/axe-tag content, e2e phase 53 + SELFTEST_DIVIDEDVERTICAL. In game: framed_divided_panel_vertical[facing=east] placed/read back exact; north-face click consumed gold part 1, south-face click consumed diamond part 2; from east right box gold=3783 left box cyan=2936 camo boundary column 500 per mille; break drops 1 block + gold + diamond; recipe 2 corner pillars -> 1. Red 50824267878 (201 passed 2 failed EXIT:101; fmt 50827510208, 50839616653); green 50841877009 (203 passed 0 failed, clippy 0 warnings, package x2 identical 232,768 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 101 frames, 1 frame read-open/deleted). README frame count still says 32 (deviation recorded, fix at next re-cut). Package sha256 f1d99409c59df0b4f6e3f5b678782efab80e8e3cef79e8d67967c1ce9ade9a8b."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-21"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "1cb49236901ea1eefc55410904928890c558b5f6abed6ff33285adc5b244eca6"
+changelog = """Framed divided panel (horizontal): framed_divided_panel_horizontal is two slab-edge parts (PAIRS-style rule + click-on-half rule, 2 new tests, 201 total); phase 52 in game state framed_divided_panel_horizontal[facing=north] readout none/none, bottom-face click stores gold on first part (one item consumed), top-face click stores diamond on second, readout names both; from east lower box gold=2562 upper box cyan=2898 boundary row 594 per mille; break drops divided_panel 1 + diamond_block 1 + gold_block 1; recipe two slab edges -> one divided panel (0->1, slab edges 0 left). Red hosted 50786753133 (199 passed 2 failed EXIT:101); fmt-only 50800131464; green 50805736181 (201 passed 0 failed, clippy 0 warnings, package x2 identical 229,638 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 100 frames, 1 read-open). Package sha256 1cb49236901ea1eefc55410904928890c558b5f6abed6ff33285adc5b244eca6."""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-21"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "82e5a00b3d0ad7a1ebee5bf3c9a41e33b3ec7955653ac1095a06f2ba332cb4f4"
+changelog = """Framed adjustable double panel: 0.2.39; red hosted 50718280856 (196 passed 3 failed, slabs-only stubs, EXIT:101); green hosted 50746103980 (199 passed, 0 clippy warnings, package x2 byte-identical 226,197 B sha256 82e5a00b3d0ad7a1ebee5bf3c9a41e33b3ec7955653ac1095a06f2ba332cb4f4, check/fits EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=99, inverted SELFTEST FAIL EXIT:1); family inversion 50761214804 FAIL EXIT:1 (boundary moved 499 to 514); in-game south-face gold, north-face diamond, hammer click first_height 9 span 375..514 both camos kept, break drops block + both camos, two collapsible blocks craft two panels."""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-21"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "391246a47f7e9ff62c56db70f558f0ff9e91bb70690eb768818ad516ed1fa3ed"
+changelog = """Framed collapsible block: framed_collapsible_block block entity with gold camo, hammer deformation of east face 8 texels deep (packed offsets 270600, east extent receded 780->639 while west face stayed), wrench rotate_split_line, break drops block plus camo, nine framed cubes craft four collapsible blocks; 196 tests, 0 warnings; hosted red 50680819147 (190 passed 6 failed), green 50709177351 SHOT_GATE=PASS frames=97 (2 read-open/deleted), default e2e PASS EXIT:0 and SELFTEST_COLLAPSIBLE EXIT:1. Package built twice byte-identical (222,859 B, sha256 391246a47f7e9ff62c56db70f558f0ff9e91bb70690eb768818ad516ed1fa3ed), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-20"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "26c9c746adb2f7a0878b0ba2e430f19e1b5ebbe5e56cac41b7e3e6f0df943c36"
+changelog = """Framed adjustable double slab: block entity stores firstHeight 1..15 default 8 and one camo per part cut at that height; runtime adjustable_double_slab_halves/half, split_axis_face, deform_first_height, clamp_first_height; hammer left-click on split-axis face moves split one texel via new left_click_block hook and readout keeps both camos; 189 tests, 0 warnings; hosted red 50619566690 (186 passed 3 failed), green 50666951149 SHOT_GATE=PASS frames=95 (2 read-open/deleted), default e2e PASS EXIT:0 (first_height 8->9 on bottom hammer click, two camos, boundary 594->573 per mille, drop 1 slab + gold + diamond) and SELFTEST_ADJDOUBLESLAB EXIT:1. Package built twice byte-identical (212,030 B, sha256 26c9c746adb2f7a0878b0ba2e430f19e1b5ebbe5e56cac41b7e3e6f0df943c36), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-20"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "f2261dc305178383e1632696cae8b25ab44c25721cb3790df642b2e87b287378"
+changelog = """Framed double slab (28th frame): framedblocks:framed_double_slab with one camo per half (down/up faces, sides by hit point), shaped F/F recipe, two-pool framed-slab loot, property-less stone template occludes=false; 186 tests, 0 warnings; hosted red 50595190440 (184 passed 2 failed), green 50609373960 SHOT_GATE=PASS frames=93, default e2e PASS EXIT:0 (phase 48: readout none/none -> gold/none -> gold/diamond, east view upper gold=0 cyan=11235 lower gold=12160 cyan=0, break drops framed_slab 2 + diamond_block 1 + gold_block 1) and SELFTEST EXIT:1. Package built twice byte-identical (207,471 B, sha256 f2261dc305178383e1632696cae8b25ab44c25721cb3790df642b2e87b287378), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-20"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "d3039f89da6b77c3aa84abfbda567fc3e6253859d8eac4584cb492edd7c607c8"
+changelog = """Waterlogging on the five waterloggable templates: placed_waterlogged rule clears the double-stairs template waterlogged (upstream declares no WATERLOGGED) while framed_slab/stairs/fence/fence_gate hold water; phase 47 slab in water -> waterlogged=true camo applied/returned, break leaves water, slab in air false, double stairs false; 184 tests, 0 warnings; hosted run 50587490546 SHOT_GATE=PASS frames=92, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (204,718 B, sha256 d3039f89da6b77c3aa84abfbda567fc3e6253859d8eac4584cb492edd7c607c8), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-19"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "907a19b4fd2321d34743233761bdbf611297daba22164ba6cefd95a2e2b6dc1d"
+changelog = """Framed centered slab: FRAMED_CENTERED_SLAB 8-texel middle band with both crafting recipes and survival placement/drop, measured top-face band above image middle (17111 above / 0 below) vs bottom-slab control straddling; 182 tests, 0 warnings; hosted run 50530056695 SHOT_GATE=PASS frames=89, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (203,311 B, sha256 907a19b4fd2321d34743233761bdbf611297daba22164ba6cefd95a2e2b6dc1d), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-19"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "5c8c463ff6114a6869616b904bd48590d62993f82c09fe78139db71683434a6f"
+changelog = """Framed centered panel: recipe pair forward craft framed_centered_panel 1 panel 1->0 hammer 0 centered 0->1 and reverse framed_panel 1; placed state [facing=north] exact; camo right click consumes one gold block readout minecraft:gold_block; wrench north->east->north keeps camo; from east centered band gold=10102 vs panel control 9040 vs cube 19090; break drops framed_centered_panel 1 and minecraft:gold_block 1; 181 tests. In game default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming applied camo must read minecraft:diamond_block. Red 50481350299 178 passed 3 failed new tests EXIT:101; green 50483098741: 181 passed, clippy 0 warnings, package x2 byte-identical 200,314 B sha256 5c8c463ff6114a6869616b904bd48590d62993f82c09fe78139db71683434a6f, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-17"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "f0c5c34a3ee77426c0c090a1031ae84f5d6af0f9ef40f0f6d12ec40ec5d363ee"
+changelog = """FramedBlocks 0.2.29 framed double stairs @7ec3f5b LGPL-3.0-only rank1 dispatch0 OURS-on-main Update main0.2.24 (0.2.28+0.2.27+0.2.26+0.2.25 on PR #2700): upstream 26.1 clone d048526f calculateParts :87-121 framed stairs + slab edge/corner/vertical-half-stairs by shape full-cube shape :62-64 BlockType.java:92 camo getter :131-225 BE hit routing hitSecondary:249-275 jar recipe SE; FBContent.java:193 FramedDoubleStairsBlock. TDD red hosted 49936932809 24x E0425 EXIT:101; seven further hosted attempts fixed missing occludes false camo drawn unlit unverified ctl tp pre-aim rotation click packet SELFTEST marker contract two pre-existing harness flakes ground_count transient merged leftover ground stack; pre-existing vertical_half_stairs 180 convention corrected VerticalHalfStairsShapes.java:31. Final green run 50062572734 GitHub ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 fmt0 166 tests clippy0 package x2 byte-identical 184,086 B sha f0c5c34a3ee77426c0c090a1031ae84f5d6af0f9ef40f0f6d12ec40ec5d363ee CHECK_EXIT:0 FITS_EXIT:0 e2e PASS EXIT:0 phases1-41 inverted SELFTEST FAIL EXIT:1 hosted deployed by mirror. CI: backend=github (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04); single backend: no other backend tried. Visual: screenshots read-open 4 frame(s) sha256 9019b2b0 9782d307 4e4f6a7c 60cd2961 verdict recorded double gold stairs diamond slab-edge full-cube silhouette each control only own colour PNGs deleted. Gates slice strict0 e2e107/107 strict skills notes vision ci verify-sdk1/1 all0. Next framed vertical double stairs FBContent.java:204 FramedVerticalDoubleStairsBlock deep two parts vertical half stairs craft/state/two-camo/wrench/band assertions SELFTEST_VERTICALDOUBLESTAIRS bump 0.2.30."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-16"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "47eb99a1ed6cd15115338777737e1c8401b5191b3fc2ee13efbf1bdea29c2ac3"
+changelog = """FramedBlocks 0.2.27 framed split pillar socket @7ec3f5b LGPL-3.0-only rank1 dispatch0 OURS-on-main Update hosted run49812548729 SUCCESS route github override (Circle routed once spend-first failed checkout git@github.com Permission denied publickey recorded GH same branch; TDD red49789243525 22x E0425 EXIT101) released0.2.110: gate notes-tail Next slice verbatim licence0 dispatch0 manifest at pin no recut 0.2.27 unused main0.2.26 PR #2398 merged repo exists upstream FBContent281 FramedSplitPillarSocketBlock20-73 BlockType180 inherited socket state/placement/wrench jar recipes both ways every pin surface per part PRESENT no blocked. Landed framed split pillar socket two camos per part. Evidence fmt/clippy0 152 unit (148+4) native0 e2e PASS EXIT0 phases1-39 inverted SELFTEST EXIT1 phase39 up-gold0 up-cyan1501 low-gold5050 low-cyan0 vs slab control up-gold3034 wrench north->up->down untouched placement up->down/east->west break dropped frame+both camos. Package172897B 47eb99a1 x2 byte-identical deployed check0. Gates slice strict0 e2e105 strict0. Cleanup target/horizon-mod172K no local caches. Next framed double slope FBContent147 phase40. Report var/migration/slice-framedblocks-topup.md."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-15"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "e87b64405c0f2fc2dd91f0ff9046accec1a98d83fcce54ca79286b93d459eb1c"
+changelog = """FramedBlocks 0.2.26 framed pillar socket phase38 @7ec3f5b hosted run49642793107 SUCCESS route github/full GHcore94 Circle29631/30000 released0.2.110 (StepA adopted not retriggered: CircleCI pipeline7cbc6037#3 FAILED683s watchdog10min silent e2e >600s pre-medians267s config811d9269 unchanged thresholds untouched GH49580176222 green stands 228cr debited29631 left; red49594128929 fmt/unit14xE0425 e2e1-37 PASS; iterations49605406731 missing BE, 49617687926 harness geometry slab TOP fills up-centre socket1694 vs slab3034 expectation >=300 <=75% control medians1-37 intact fail-capable both ways dead fix adopted re-derived): gate FBContent280 BLOCK_FRAMED_PILLAR_SOCKET only all-direction FACING28-31 item DOWN62-64 placement36-41 opposite(clicked)=half_pillar_facing_for_face wrench44-47 cycles carrier None shapes23-31 DOWN slab+column vol2560 UP/NORTH X EAST/WEST Y jar recipe half-pillar over slab->1 all pin PRESENT GREEN merge #2350 MERGED main0.2.25 c44521f5 0.2.26 unused. Landed pillar socket block/BE/content+phase38 harness. Evidence ladder0 148tests phases1-38 PASS EXIT0 grid socket1 state facing=down camo none->gold3->2 wrench down->up->north->(sneak)up placement up-face facing=down east-face facing=west east median3 up-centre1694 low-south5051 wide21122 slabctrl3034/7358/25766 break drops socket+gold phase12 south28676vs13482 phase14 closed9382/12628/277 phase37 up-south5047 up-north4953 wide18830 SELFTEST FAIL naming gold readout EXIT1 (SELFTEST_PILLARSOCKET derived same-run 56%<100% both numbers; hosted generic earlier phase3 stated) no e2e-shots pixel text only. Package168576B e87b6440 x2 identical local check0 gates slice0 e2e103+46strict0 verify1of1 skills PASS bash-n clean cleanup fb-resume2.7M circle-clone2.4M target168K logs deleted report var/migration/slice-framedblocks-pillar.md publishable yes Update fresh manual gh (main head0.2.25 checked)."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-15"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "c44521f5f7b6d9721148f465f18835bbf5fee231a4c4f24d9b6e7d7368da530b"
+changelog = """FramedBlocks 0.2.25 threeway corner pillar @7ec3f5b LGPL content/deep: gate tail quoted licence0 dispatch0 manifest0.2.25@7ec3f5b adoption stopped threewaypillar2 gate-green TDD red impl unit145 package unbuilt nothing running verified redid nothing finished fmt pkgx2 check/fits harness37 legs notes P1-P6 expressible no blocked. Landed 3-quadrant boxes 8 facing/top states withHalfFacing+withTop placement EntityRef::direction PRIMARY wrench carrier SECONDARY pure rule P-over-E recipe harness phase37 vertical x102+look-at after GH run1 close-viewpoint refusal east-profile shaded recount0 NE-top differential. Evidence unit145 FMT/CLIPPY0 forwarded first lint SDK101 resolved in-lease pkgx2 check/fits0 GH first branch final3b66b91 released direct ladder x6 run49511079669 phases1-36 PASS +37 recipe/exact/apply/wrench/Y parsed failed vertical only runs49522690231/49532401930/49542828578/49549071927/49569553787 pre-existing phase12 lavapipe differential connected12026-14321 vs post12866-13256 NO hosted full PASS kept mirrored probes/framedblocks not substituted local vision/fallback released0.2.110 direct no override attempts1-5 flakes main PASS EXIT0 phases1-37 recipe consumed gold3->2 wrench S->W->S->W placements south,false north,true east up-south5047 up-north4916 wide18567 vs control4971/0/8065 drops1+1 screenshots read-opened threewaypillar-*.png L-top/fullband/lower-south vs narrow control agrees SELFTEST_THREEWAYPILLAR FAIL EXIT1 build-slot removed mid-run local direct launcher export explicit env recorded. Package165038B c44521f5 check-slice0 e2e103+46strict0 verify1of1 skills PASS cleanup export275M+native734M+homes1.5G deleted report in slice record publishable yes Update (#2193 state checked at publish manual gh append/fresh)."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-14"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "1e8cfcdf98df6af33ee742c3992ebcd449c468c347ea5fc745ab492bb5c164f9"
+changelog = """FramedBlocks 0.2.24 framed slab edge + recut7ec3f5b (unblocks threeway corner pillar): recut step1 pin flip11cd443->7ec3f5b46c horizon-mod.toml only version stayed0.2.23 manifest6512abfe->9e3211e9 stale SDK deleted CTL default updated runtime green new pin no signature adaptation 135 unit fmt/clippy0 package156826B 82d83336 x2 check/fits forwarded0 phases1-35 PASS recut bytes repin-7ec3f5b/e2e-main EXIT:0 SELFTEST_RECIPE FAIL1 seven failed attempts one harness root cause 7ec look-at block aims outline-box faces vs11cd443 cell centres fixed fixed aim points stair/east/gate shots shapes correct every read-opened shot east counts reproduce11cd443 exactly4971/0/8065 game legs pin-built launcher override forwarded exit10/LAUNCHER7 logged duplicate compile abandoned orchestrator ruling queue checked every lease5/5 8-18 waiting compiles forwarded. Gate GREEN slabedge/gate.log FBContent183 FramedSlabEdgeBlock26 :33-36 FACING_HOR+TOP :29 default top=false shapes CommonShapes30-34 half bands1024 texels camo TemplateSpecs35 placement39-45 withHorizontalFacing placer direction PlacementStateBuilder70-88 +withTop262-287 wrench53-58,71-73 PRIMARY carrier SECONDARY no-carrier jar recipe FFF framed_slab->6 FramedRecipeProvider208-212 mesh zero builtin/entity blockstate->framed_cube item parent framed_cube no block-model files placer getter resolved EntityRef::direction(host) mod_api_generated_host831 entity_direction not callable dyn ServerHost E0599 measured also closes threeway P5. Implementation TDD red forwarded17 not-found UNIT101 140 passed runtime slab_edge box PRIMARY wrench arm slab_edge_wrench_secondary slab_edge_placement lib BE list+placement branch content mirrors slab_corner fact8 keys band model loot tag tab lang recipe version0.2.24 verified unused. Phase36 main phases1-36 one run PASS EXIT:0 craft framed_slab_edge6 parsed 3 slabs consumed exact exact state facing=south,top=true parsed readout none gold3->2+readout exact wrench south->west->south->west carrier rotates readout unchanged placements parsed exact up-face north->south,false east face->west,true one item consumed each leg shapes probe-measured direction lag look-at-first close east viewpoint collides default band player hence x102 east profile edge5021/0/low0 wide12004 vs slab-corner control4971/0 wide8065 screenshots read-opened edge full-depth band vs corner quarter agreeing parsed counts independent recount exact break drops framed_slab_edge1+gold1 parsed SELFTEST_SLABEDGE FAIL EXIT:1 phases35-32+pillar green. Package160456B 1e8cfcdf buildx2 identical delivered root check native-1/7ec3f5b CHECK0 fits made-for0 verify1/1 forwarded gates check-slice0 e2e95+46 strict0 skills PASS version0.2.24 threeway ingredient unblocked."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-14"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "2e747067f7cdd0b75cfe505ea32424c2e49e884e3670b7e4464317aaf96f3df6"
+changelog = """FramedBlocks 0.2.23 framed half pillar slice35 redispatch after slab corner shipped: gate re-verification already-green audit spot-checked evidence/framedblocks/halfpillar/gate.log confirmed upstream d048526f FBContent.java:279 FRAMED_HALF_PILLAR FramedHalfPillarBlock.java:37-40 FACING only six-direction HalfPillarShapes.java:17-22 boxes placement opposite-face PlacementStateBuilder.java:169-173 wrench cycles FACING both modes carrier None no notify override IFramedBlock.java:568-570 default FALSE jar shapeless1 slab corner->1 half pillar and back only absent part was slab-corner ingredient now shipped0.2.22 present FRAMES recipe/block/assets tree+package 0.2.23 verified unused before bump BUILD_LOCAL unset forwarded FIRST every step slot status first0/5 running0 waiting no lease/waiter/process no orphan adopted provider-outage e2e waiter gone. TDD red forwarded22 not-found errors UNIT_EXIT:101 red.log green135 passed unit.log fmt-first-round diffs new imports only applied clippy clean lint.log lint2.log buildx2 forwarded byte-identical check forwarded exit0 fits forwarded FAILED logged exact step FITS_EXIT:2 GitHub releases API403 remote runner check-fits.log scoped BUILD_LOCAL=1 fits only step11cd443 made for check-fits-scoped.log post-slice precedent not slab-corner forwarded-pass there verify-package1/1 verify.log. Proved in game main phases1-35 one run PASS EXIT:0 e2e-main.log shapeless craft both directions ingredient consumed parsed exact state facing=south gold3->2 readout exact wrench south->west->south->west readout unchanged carrier None placements east->west up->down consumed parsed east profile half3061/2988 wide8923 vs corner control2518/0 wide8065 break drops half pillar+gold Vision read-opened both screenshots squat centred gold east face vs tall quarter column agrees parsed counts independent recount exact screens/pixel-counts.log no discrepancy SELFTEST_HALFPILLAR=1 FAIL EXIT:1 e2e-selftest.log incidents harness only no production byte changed after first build first main attempt refused launcher .build.lock held another port live native-build blocked lock file until released reran wide-total assertion direction inverted measured values8923>8065 vision agreeing corrected explanation harness/notes. Gates check-slice exit0 e2e82/82+46/46 exit0 skills PASS package156702B 2e747067 delivered port root port target cleaned landed report replaced audit report slice-framedblocks-halfpillar.md audit gate section kept cited halfpillar/gate.log+notes audit section notes0.2.23 section coverage rows."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-14"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "39def07c116f698cecd00459ee572ef6c8b859ba564d83a5dc97500caaf4468a"
+changelog = """FramedBlocks 0.2.22 framed slab corner slice34: gate slabcorner/gate.log registration FBContent.java:184 class FramedSlabCornerBlock.java:24 state FACING_HOR+TOP :31-34 FramedProperties.java:11,16 defaults north/false :27 item source facing=SOUTH :74-76 SlabCornerShapes.java:19-27 quarter boxes (0,0,0,8,8,8)/(0,8,0,8,16,8) source NORTH same rotation helper corner pillar CommonShapes.java:36-39 camo cut TemplateSpecs.java:36 placement PlacementStateBuilder.java:201-221,262-287 quadrant+top rule SDK OnBlockPlacedByEvent carries face+click ported pure slab_corner_placement+glue wrench :51-56,69-71 PRIMARY Y-turn carrier DEFAULT SECONDARY cycles TOP carrier FALSE game only PRIMARY reachable standing global wrench-mode deviation SECONDARY rule gated+unit-tested slab_corner_wrench_secondary jar recipe shaped FF/FF4x framed_slab->8 framed_slab_corner.json FramedRecipeProvider.java:214-219 mesh jar blockstate {""->framed_cube} zero builtin/entity parents only new mesh plain-elements SE-bottom box corner-pillar pattern slot status first 5/5 running23 waiting no lease/waiter nothing adopted BUILD_LOCAL unset throughout every step forwarded first passed forwarded no scoped step used fits forwarded passed11cd443 made for post-slice FITS_EXIT:2 precedent did not recur. TDD red forwarded19 not-found errors UNIT_EXIT:101 green131 passed126+5 clippy/fmt clean forwarded buildx2 forwarded byte-identical152534B sha39def07c delivered port root check+fits forwarded exit0 verify-package1/1. Proved in game phases1-34 one run PASS EXIT:0 craft framed_slab_corner8 4slabs consumed parsed exact state [facing=south,top=true] gold3->2 parsed readout exact wrench south->west->south sneak->west parsed readout gold throughout quadrant placements parsed exact up-SE->south,false east north-upper->north,true east profile corner up-south4971/up-north0/wide8065 vs slab top control5047/4948/21877 break drops corner1+gold1 Vision read-opened gold only south upper quarter slabcorner-corner.png full-depth gold slabcorner-slabctrl.png agrees parsed counts independent recount exact no discrepancy SELFTEST_SLABCORNER=1 FAIL EXIT:1 identical counts post33/blueprint32/pillar phases green same run. Gates check-slice exit0 e2e79/79+46/46 exit0 skills PASS deviations SECONDARY toggle deferred structural rotate/mirror waterlogging blocked(SpecialModelPart cut to frame shape) preview unblocked half pillar ingredient now shipped."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-14"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "9a3c25186da95016b8ffb27b2f670a7b0d9872faff1aa0511b7420915039c2af"
+changelog = """FramedBlocks 0.2.21 framed post slice33: gate GREEN post/gate.log same-class VERIFIED common/FBContent.java:282 BLOCK_FRAMED_POST registerBlock(FramedPillarBlock::new,BlockType.FRAMED_POST) identical constructor FRAMED_PILLAR :278 upstream26.1 d048526f AXIS property FramedPillarBlock.java:37-40 ONLY AXIS placement clicked face :43-49 wrench state.cycle(AXIS) both spins :52-55 no BE notification camo never carrier-rotates reused pillar_axis_for_face + pillar wrench arm verbatim Box BlockType.java:181 PillarShapes.POST PillarShapes.java:16,21-32 thickness4 min6/max10 X[0,6,6,16,10,10] Y[6,0,6,10,16,10] Z[6,6,0,10,10,16] 256texels3 vs pillar1024 Camo cut TemplateSpecs.java:380-384 Recipe jar-verbatim SHAPELESS artefact supersedes dispatch shaped wording framed_post.json shapeless1x framedblocks:framed_fence ->1x post reverse framed_fence_from_post carried/proved fence already ships Mesh plain elements no parent element[6,0,6]-[10,16,10] texture framedblocks:block/framed_block already carried blockstate {""->framed_cube} jar verbatim item model parented own block model zero builtin/entity all parents already carried no blocked symbol slot status first 5/5 running21 waiting no orphan lease adopted/duplicated. TDD red forwarded BUILD_LOCAL unset 4 post tests10 FRAMED_POST not-found UNIT_EXIT:101 red.log green126 passed122+4 fmt/clippy -D warnings exit0 after first-round fmt diffs lint2.log buildx2 forwarded byte-identical147684B package/package2.log root copy=build output check forwarded CHECK_EXIT:0 0.2.21 root bytes fits forwarded FAILED logged exact step no SDK release build starting11cd443 FITS_EXIT:2 scoped BUILD_LOCAL=1 only fits 11cd443 made for FITS_EXIT:0 check-fits-scoped.log verify-package1/1. Proved in game phases1-33 one run e2e-main.log PASS EXIT:0 phase33 both shapeless directions craft1-for-1 ingredients consumed parsed framed_post[axis=y] exact readout =none gold click3->2 consumed readout =minecraft:gold_block(item minecraft:gold_block) wrench y->z->x->y camo readout unchanged placement east->axis=x parsed east profile post334/334 wide2384 vs pillar control1126/1104 wide6372 break drops framed_post1+gold1 parsed Vision both kept shots read post/screens/post-post.png post-pillarctrl.png narrow centred gold column vs roughly twice-wide pillar gold readout chat recount screens/pixel-counts.log reproduces334/334/2384+1126/1104/6372 exactly agrees no discrepancy SELFTEST_POST=1 FAIL EXIT:1 counts identical blueprint-consume phase32+pillar1-31 green same run gates check-slice exit0 e2e76/76+46/46 exit0 skills PASS."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-14"
+game = "26.3"
+file = "framedblocks.hmod"
+sha256 = "7f7c289c2444e408b992f5008a18915d19b35822a426c758b01c7bac29ba7b98"
+changelog = """FramedBlocks 0.2.20 Blueprint Apply consume review fix (PR #1946 item5): gate GREEN no entry-drop fallback needed from slice gate blueprintconsume/gate.log upstream FramedBlueprintItem.java:137-184 refusal missing materials creative instabuild exempt :145 :195-236 consume-after-success survival-only camo material :252/:275-300 empty-drop skip :279-281 bug site src/lib.rs:967-977 no consume/count decrement false comment re-grepped src/runtime.rs:1355-1358 brief :1102-1103 was 0.2.16 pin surfaces all present inventory_slots/set_inventory_slot take_count_from_inventory lib.rs:1546 is_creative applicator write+clear rollback. Fix pure blueprint_consume rule 3 tests + glue survival stamp counts camo item main inventory refuses untouched none held else stamps then takes exactly1 rollback-clear take failure creative/no-item free false comment corrected bump verified unused 0.2.20 exact-SDK receipt check-fits-scoped.log framedblocks0.2.20 native-mod native-1/11cd4438/e59da909 for26.3 CHECK_EXIT:0 FITS11cd443 made for FITS_EXIT:0. TDD red first blueprint duplication reproduced unit122 passed fmt/clippy clean buildx2 identical forwarded check CHECK_EXIT:0 forwarded-first BUILD_LOCAL unset fits scoped only after logged forwarded FITS_EXIT:2 exact-step failure verify-package1/1. Proved in game main EXIT:0 phases1-32 phase21 stamp3->2 phase32 survival -1 parsed4->3 refusal parsed emerald0 held readout =none frame unchanged creative consumes0 parsed screenshot read solid gold cube hotbar3 vision agrees65007px SELFTEST_BLUEPRINT_CONSUME=1 FAIL EXIT:1 pillar+doublepanel+framedpanel+extended+slopepanel+slope+applicator+camoauthz legs green same run gates check-slice exit0 e2e73/73 and46/46 exit0 skills PASS retained 0.2.10 unguarded camo-write item also addressed by surgery dropping pre-fix versions orchestrator step.
+"""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "framedblocks.hmod"
 sha256 = "c1fa1450fd3a25b8335a55bd0bec5c3c58544caa85140e7b4772fe89cdc2a225"
-changelog = "First release"
+changelog = """First release
+"""

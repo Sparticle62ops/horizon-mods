@@ -1,13 +1,13 @@
 id = "sfm"
 kind = "native-mod"
-name = "sfm"
+name = "Super Factory Manager"
 summary = "A Horizon port of sfm."
 description = """
 A port of [Super Factory Manager](https://github.com/TeamDman/SuperFactoryManager) (MPL-2.0, by TeamDman and the SFM contributors) for Horizon. This first slice is the **Factory Manager** and the plain inventory cable: the program text, the label table the upstream disk holds, a compiled subset of SFML, and the item movement one program tick makes over the cable network.
 
 **Implemented so far**
 
-- The Factory Manager and the plain inventory cable, with the carried models, textures and language entries, shipped inside the one `.hnmod`.
+- The Factory Manager and the plain inventory cable, with the carried models, textures and language entries, shipped inside the one `.hmod`.
 - A compiled SFML subset: `NAME "…"`, `EVERY <n> TICKS|SECONDS DO … END` (`SECONDS` is 20 ticks, offset 0, `LOCAL` alignment), `INPUT`/`OUTPUT` with an optional quantity, `EACH`, `RETAIN n [EACH]`, a resource list (`stone`, `minecraft:redstone`, `*ingot*`), `EXCEPT …`, a label list (bare or quoted), a `SIDE` list, and `FORGET`.
 - Upstream's defaults: `INPUT` takes all and leaves none, `OUTPUT` accepts all it is offered.
 - Item movement between the labelled inventories of one cable network, one program tick at a time, through the pin's hopper-rule helpers.
@@ -29,9 +29,131 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.30"
+published = "2026-12-25"
+game = "26.4.1"
+file = "sfm.hmod"
+sha256 = "7f1b95ad38f1ec2ee1480728fda40a0ee56bb14b3a225f1bd243367c5a09df0f"
+changelog = """0.2.30 — re-cut to Horizon ee172b7 (mixins 4b21053b, launcher 0.2.123, game 26.4.1) and the real tunnelled manager. `sfm:tunnelled_manager` is now a second manager with its own block entity type and tick queue: it runs the same SFML programs over the manager's cable network and answers each face from the block on the opposite side like the tunnelled cables (a plain manager has no face capability, proved as the in-game differential). Its three carried crafting recipes (cross, ring, uncraft) and three advancements are proved in game. Package: sfm.hmod 201,530 B, sha256 7f1b95ad38f1ec2ee1480728fda40a0ee56bb14b3a225f1bd243367c5a09df0f. TDD red hosted run 51655093275 (174 passed; 1 failed) -> green hosted run 51675373988 (fmt/clippy EXIT:0, 175 unit tests passed, package twice byte-identical, check/fits EXIT:0, default e2e PASS + EXIT:0, inverted SELFTEST EXIT:1, 10 frames read-open with verdict recorded and PNGs deleted, SHOT_GATE=PASS). Everything else is unchanged: same language subset, same content otherwise, same gaps."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-23"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "780e9861f8c433b931dd7f7294e0ba845aabddff6249719caf1253ffb08151a3"
+changelog = """Disk copy and disk reset (0.2.28): carried program copy and disk reset recipes; disk_reset serializer data/sfm/recipe/disk_reset.json (fixed from vanilla namespace data/minecraft/recipe that the package build rejected), program_copy; 174 tests (2 new runtime disk-reset-count tests, red 51035150949 172 passed/2 failed, second red 51038348381 package build x2 EXIT:1 fixed by namespace move, green 51039289917 GitHub): fmt/clippy/package x2 192,733 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=1 FAIL EXIT:1, SHOT_GATE=PASS 9 frames read-open/deleted. Package sha256 780e9861f8c433b931dd7f7294e0ba845aabddff6249719caf1253ffb08151a3. Gaps: JEI category and form inner-item renderer client; falling-anvil form creation and anvil disenchanting no pin hook; xp_shard source not ported."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-22"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "49bc791a398299aafe9c9c06097dc20a3715636f01eb4c6369ac01394226d9fa"
+changelog = """Printing press (0.2.27): printing_press block + carried sfm:printing_press recipes matched in memory via recipes_of_type/recipe_ingredient; piston trigger detected in entity tick and printed at level_tick_post; /sfm form stand-in; 172 tests (+6, red 50955183476 165 passed/6 failed, earlier fmt red 50951021620 disclosed, green 51021867706 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 189,953 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 8 frames read-open/deleted). Package sha256 49bc791a398299aafe9c9c06097dc20a3715636f01eb4c6369ac01394226d9fa."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "85b4e075aae0c891eba9dcbc8f26fa46bd932c259e8c5199ad5b139dfddd917b"
+changelog = """The disk's recipe and advancement (0.2.26): data/sfm/recipe/disk.json + data/sfm/advancement/recipes/misc/disk.json (26.3 dialect, c:dyes/* -> vanilla dyes); e2e phase AN proves exact result slot sfm:disk x1, 9-ingredient grid, take consumes ingredients, wrong dye gives empty, advancement granted/revoked/re-granted, unknown id refused; 165 tests; SELFTEST EXIT:1. Red 50931603296 (e2e FAIL slot:200 nil); green 50936924089 (fmt/clippy EXIT:0, 165 passed, 0 warnings, package x2 identical 170,484 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 7 frames read-open/deleted). Package sha256 85b4e075aae0c891eba9dcbc8f26fa46bd932c259e8c5199ad5b139dfddd917b.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "7ebadf1c3b8890f64bdf920da5edda910debcf177579aca0bab059a9de4fda95"
+changelog = """Network tool recipe and advancement: carried jar recipe 430 B + advancement 571 B; #minecraft:signs real 26.3 item tag (13 members); dialect checker exit 0 on all 46 recipe/loot files. In game AM result slot exactly {"count":1,"item":"sfm:network_tool","slot":200}; pre-take grid matches jar pattern with oak sign accepted by #minecraft:signs; after take grid empty and sign/lamp/2 ingots/plate all 0; advancement granted on craft, revoke -> re-grant -> unknown id refused. Red hosted 50828249141 (ladder green, e2e AM FAIL result slot null EXIT:1); green 50836154994 (165 passed 0 failed, clippy 0 warnings, package x2 identical 169,752 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS 6 frames read-open/deleted). Package sha256 7ebadf1c3b8890f64bdf920da5edda910debcf177579aca0bab059a9de4fda95."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "b04d84cd4b0ae89e00b6c4217bfd860218086aff76344f2c8966cba01825fc90"
+changelog = """Network tool: carried sfm:network_tool item (jar model, texture, 26.3 item definition, item declaration on stick template stack 1, lang name) and click drives the facade plan: block in other hand paints clicked cable's facade with clicked face as direction, empty hand clears, cable paint changes cable shape keeping appearance, non-block paint (stick) plans nothing; works from either hand. runtime FaceHand/network_tool_paint_hand/face_of_offset + 2 tests (165 total); support tool key, off-hand read, click handler, client cancel, on_right_click_block; e2e phase AL + frame. fmt/clippy EXIT:0 (0 warnings); hosted red 50722823924 (163 passed 2 failed EXIT:101), green 50767526487 attempt 3 (165 passed, BUILD_CMP=identical 168,968 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=5 read-open/deleted; painted 41 block=sfm:fancy_cable_facade wraps=sfm:fancy_cable state=minecraft:stone direction=up texture=FILL transparency=opaque with 5 diamonds moving through, stick left 43 state=none, empty off hand cleared 41, off-hand arrangement painted and cleared; inverted SELFTEST=1 FAIL EXIT:1). Package sha256 b04d84cd4b0ae89e00b6c4217bfd860218086aff76344f2c8966cba01825fc90."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-21"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "56d127e38ea3d7213ae768328d93f05a734db2545af578a19b9d6634b8ee1107"
+changelog = """Buffer family: sfm:buffer capability buffer block with item and fluid tanks, carried content and buffer handlers, hardened AK5 drop measurement (clear-all before place/break, asserted-empty inventory precondition); 163 tests, 0 warnings; hosted red 50504630648 (154 passed 9 failed), green 50718256629 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 (buffer seeded items -> chest 5, second firing moved=0 moves=0 state=unknown, 1000 mB -> water_cauldron level=3, item program on fluid buffer chest 0 -> after drain chest 5, plain-cable differential chest 5, buffer drops: 1) and SELFTEST EXIT:1. Package built twice byte-identical (164,161 B, sha256 56d127e38ea3d7213ae768328d93f05a734db2545af578a19b9d6634b8ee1107), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-19"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "d2903b1e57903a2b3d3c0aac641ed9a1f141fc6ae0b81480bd7329c85be1dc2a"
+changelog = """Cable facades: runtime CABLE_FACADES, facade/cable mapping, is_cable_block includes facades, face names, FacadeTextureMode, FacadeData saved round trip, FacadeTransparency, FacadeSpread, FacadePlan, FacadeWorld view, facade_plan spread positions; support six facade block entity types with FacadePart, facades in cable key set, tunnelled facade capability proxy, sfm:facade saved data, /sfm facade commands and apply/clear/change plan; content six blockstates, loot tables, block declarations with facade_transparency state, tag/pickaxe/lang; 154 tests. In game facade on 41 wraps fancy_cable state stone direction north texture FILL transparency opaque moves source 0 destination 5; glass -> translucent; clear -> plain cable state none still moves glass control source 5 destination 0; repaint -> tough_cable_facade wraps tough_cable state stone; tunnelled facade chest 0 destination 5; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming chest B gained diamonds. Red 50463501631 149 passed 5 failed new tests not implemented EXIT:101; green 50474531464: 154 passed, clippy 0 warnings, package x2 byte-identical 152,075 B sha256 d2903b1e57903a2b3d3c0aac641ed9a1f141fc6ae0b81480bd7329c85be1dc2a, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-18"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "0d208f6265426a6a66abd9f583b68eb2b4e9d817ea823b2a4a83e5d9eced54b1"
+changelog = """- Slice: `INPUT`/`OUTPUT` now take upstream's `resourceLimitList` — each entry has its own quantity/`EACH`/`RETAIN`, ids and `WITH`/`WITHOUT` clause; `EXCEPT` stays statement-wide; the port's space-separated id list stays one entry; `HAS` keeps one id + one `WITH`.
+- Hosted TDD: red A run 50145298530 (`FAIL: the dirt entry did not move 4 dirt`, `EXIT:1` against 0.2.12); red B run 50148644425 (`114 passed; 8 failed`, `EXIT:101`); final green run 50196114714 (`backend=github kind=full runner_label=ubuntu-24.04`): fmt/clippy `EXIT:0`, 122 tests passed, `BUILD_CMP=identical`, CHECK/FITS `EXIT:0`, e2e PASS `EXIT:0`, inverted SELFTEST `FAIL` `EXIT:1`. Phase X parsed: `list: xdstA stone 3 dirt 4, xsrcA stone 2 dirt 1`, `shared: xdstB stone 3 dirt 0`, `per-entry with: xdstC log 3 stone 3`, `single with: xdstC log 5 stone 3`, `except: xdstD stone 3 dirt 0 gold 2`.
+- Delivered package 0.2.13: 91,217 B, sha256 `0d208f62...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 24/24, skills notes/vision/ci, verify-sdk-package 1/1; headless, no frames, no visual claim.
+- Next slice: rest of the `EVERY` interval grammar (leading offset, `+NUMBER`, `GLOBAL` alignment); in game `EVERY 20 TICKS +5` moves nothing at 20 and moves by 25 where `EVERY 20 TICKS` already moved at 20, and a `GLOBAL` twin disagrees with a local one after `/sfm tick 0`."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "21dd7ba66c166f937adb4c655e5687ff81f92a67dadd8b64996158417bca17a0"
+changelog = """- Gate re-derivation corrected the notes tail: `WITH` is a **tag filter** (`resourceLimit … with?`, `with : WITH|WITHOUT withClause`, `tagMatcher`, `BooleanHas … with?`), not a per-id cap; the per-id cap is the already-ported `EACH`. Ported the real family.
+- Implemented `TagMatcher` (namespace + path-element pattern, `*`→`.*`, `**` deep match, port regex subset), `WithClause` (`Tag`/`Not`/`And`/`Or`), parsing in `INPUT`/`OUTPUT` and `HAS`, and a `TagTable` in `World` filled from `host.item_key` + `host.tags().item_tags/name` once per tick for distinct items.
+- Hosted TDD red run 50123859816: 98 passed / 4 failed; e2e `FAIL: WITH #planks did not move the planks` `EXIT:1` against previous package.
+- Green acceptance run 50137021712 (Groundbox `groundbox-2vcpu-ubuntu-2404`): fmt/clippy `EXIT:0`, 111 tests passed, package x2 `BUILD_CMP=identical` (89,224 B), `CHECK_EXIT=0`, `FITS_EXIT=0`, e2e PASS `EXIT:0`, inverted `SELFTEST=1` `EXIT:1`. Phase W proved `#tag` input filtering, `WITHOUT`, `AND/OR/NOT` with parens, `*` vs `**`, and `HAS … WITH` condition with comparisons/tag differentials.
+- Delivered package 0.2.12: 89,224 B, sha256 `21dd7ba66c166f937adb4c655e5687ff81f92a67dadd8b64996158417bca17a0`, check/fits `EXIT:0`, verify-sdk-package 1/1; all gates exit 0.
+- Next slice: comma-separated resource-limit list (`inputResourceLimits : resourceLimitList`)."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-17"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "c1a0508e475929ec1175388a11481689cd1025d96e0b260e414493351c277756"
+changelog = """SuperFactoryManager 0.2.11 REDSTONE pulse trigger + condition @7ec3f5b MIT? rank0 dispatch0 OURS-on-main Update main0.2.4? PR #2665 branch head 0.2.10 (registry main 0.2.1-0.2.4, PR #2665 0.2.10+0.2.5+...): EVERY REDSTONE PULSE DO ... END runs block once per rising edge of has_neighbor_signal(pos) || has_neighbor_signal(above) upstream TRIGGERED debounce + pulse queue cleared after valid program tick not again while signal stays on; IF REDSTONE [comparison number] compares best_neighbor_signal(manager) default >=0 strength past i32::MAX refused; redstone HAS ... still label access; /sfm show prints redstone=n; e2e phase V added phase I moved to unknown statement since REDSTONE compiles now. TDD hosted red run 50089276802 89 passed 7 failed REDSTONE is not a number / REDSTONE conditions are not in this slice e2e passed old harness EXIT:101; green run 50104149401 ROUTE_DECISION backend=github kind=full fmt/clippy0 98 passed BUILD_CMP=identical CHECK0 FITS0 native-7ec3f5b-f8524dcdfbf8 e2e PASS EXIT:0 inverted SELFTEST=1 FAIL EXIT:1; in game unpowered vdst 0 vdst2 0 powered once vdst 5 vdst2 0 still powered vdst 5 second edge vdst 7 twin powered vdst2 5 redstone=15 / redstone=0 redstone 15 vth 4 vel 0 > 15 at 15 vel 4 redstone 0 vel 8. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: headless (tools/e2e.sh launches game --headless no frames parsed inventory assertions), no frames, no visual claim. Package 84,025 B sha c1a0508e475929ec1175388a11481689cd1025d96e0b260e414493351c277756 0.2.11 deployed mirror verify-sdk1/1; gates slice strict0 e2e19/19 strict skills notes vision ci verify-sdk all0. Next WITH clauses resourceLimit : limit? resourceIdDisjunction with? HAS ... with? condition known gap changes what a limit applies to INPUT 8 WITH EACH stone caps per resource id combination instead of one shared total; machines same tracker work Budget/Spent key by item; in-game source chest 8 stone 8 diamonds INPUT 8 WITH EACH * FROM src moves 8 of each where plain INPUT 8 moves 8 in total differential SELFTEST inversion EXIT:1."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-16"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "2c45877cc872f9d9d1bf220f2deb31db9a75c6656b3a88703d1d080121fea6cb"
+changelog = """SFM 0.2.4 disk + label gun family @7ec3f5b MPL-2.0 rank1 dispatch0 OURS-on-main Update main0.2.3 no recut: disk item and labelgun item ported (upstream id sfm:labelgun per SFMItems.java:74), use_item_on_block/use_without_item/block_drops/ItemStack components/PlayerRef slot ops all pin surfaces. TDD red run 49816298779 38 passed 7 failed not yet implemented -> GREEN hosted run 49834554305 (GH override, branch test/github-actions-sfm): fmt/clippy 0, 45 passed, native-7ec3f5b-f88c0ce564a9, e2e PASS EXIT:0 phases L disk state no_program -> extract disk=none -> reinsert running -> break+reinsert running triggers=1 disk-less break differential no disk; M label g 1 block after gun push negative click no label; N relaunch disk=sitem:disk state=running label listed; inverted SELFTEST FAIL chest B gained diamonds EXIT:1. Package 60,427 B sha 2c45877c x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e13/13 strict skills PASS. No screenshots headless. Next gun modes and disk/menu GUIs."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "50261fe2f603d4ae7506bb72c3da9747b830c70e254f8e092e3eeb808376deaa"
+changelog = """SFM 0.2.3 recut + per-block EACH @7ec3f5b MPL-2.0 rank0 dispatch0 OURS-on-main Update hosted run49795404377 SUCCESS route github override (route printed circle, Circle dispatch HTTP401 twice suspended -> GH same branch push run @4da2c01): gate no Next-slice section Gaps row per-block EACH licence0 dispatch0 main0.2.1/0.2.2 0.2.3 unused repo resolved manifest0a875da retired recut repin-port --bump patch 0.2.3 at pin mixins unchanged SDK restaged. Family EACH after FROM/TO per-block quantity/retention tracker previously inert TDD red 36p/2f -> green38/38 shared path unchanged. Evidence fmt/clippy0 38 passed native 2910ab3045c2 0 e2e PASS EXIT0 A-J plus K input shared1 FROM EACH +2 output S2 4->4->5 inverted SELFTEST FAIL chest B gained diamonds EXIT1 no visual claim headless no frames no e2e-shots. Local check0 fits7ec3f5b0 verify1of1. Package49526B 50261fe2 x2 identical version0.2.3 at new pin. Gates slice strict0 e2e11/11 skills PASS (check-slice reads last12 lines so SELFTEST verdict extracted verbatim to repin logs beside untouched log). Cleanup target802M scratch deleted. Next disk+label gun items manager disk slot label-gun labelling asserted /sfm show labels after break/relaunch. Report var/migration/slice-super_factory_manager_sfm-topup.md."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-21"
+game = "26.3"
+file = "sfm.hmod"
+sha256 = "a7ba227a4a9fe66f7f077168a87511ec8bfb363bebe9dd104437bdab21679f33"
+changelog = """Carry-dialect repair: two recipes and two loot tables were in the 1.21.1 dialect. The recipes used the object ingredient form 26.3 rejects, so they never crafted, and the tables carried the array `"conditions"`, so the blocks dropped nothing. Converted. Proven in game: `cable` crafts sixteen with its black dye consumed and the grid emptied, and `cable` drops itself beside a vanilla control that drops one."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "sfm.hmod"
 sha256 = "9ba622c09210596837d425f0f2b77076196ab917e6252022ed12e28176edb03b"
-changelog = "First release"
+changelog = """First release"""

@@ -1,0 +1,453 @@
+id = "oritech"
+kind = "native-mod"
+name = "Oritech"
+summary = "A Horizon port of oritech."
+description = """
+A port of [Oritech](https://github.com/Rearth/Oritech) by Rearth for Horizon — slice 1, the **Basic Generator and the Pulverizer**.
+
+**Implemented so far**
+
+- The Basic Generator: a 50,000 FE buffer (insert 0, extract 256 FE/call through the block energy capability), 32 FE per burning tick, fuel from the engine's `minecraft:cooking_fuel` so modded fuels work, the jar's buffer-full rule (at 49,984 FE the burn pauses and keeps its progress) and output to the six neighbours at `level_tick_post`.
+- The Pulverizer: a 25,000 FE buffer, 32 FE/t while working, the jar's custom recipe type read from the pin's recipe table, progress saved with the recipe id (upstream resets after a reload; this port continues) and the jar's output-room rule.
+- An operation whose result does not fit its output slot (empty or partial) **waits** instead of clamping the result, so no recipe consumes its input for a partial output.
+- The seven carried pulverizer recipes, the two machine textures, the loot entries, the block entities and the English names.
+
+**Not yet ported / deviations**
+
+- The buffer's key is the API's int `energy` rather than upstream's long `oritech.machine_energy`; every value here fits and the buffer is a real block energy capability other mods can use.
+- **The rest of Oritech:** the other generators, the accelerator ring, the reactor, the GeckoLib deep-tier models, the machines beyond these two, the ore/ingot sets and the rest of the crafting chain.
+
+Oritech 0.2.13 includes the upstream CC0-1.0 licence in `LICENSE` and credits in `LICENSE-NOTICE.md`. The [release receipt](https://github.com/AdLf0208/oritech/blob/1a230cb0f29429e1ba8d97a931b51820ed6d05f9/RECEIPT.md) records the exact build pins.
+"""
+authors = ["Me! - Rearth", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "CC0-1.0"
+source = "https://github.com/AdLf0208/oritech"
+icon = "icons/oritech.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.2.67"
+published = "2026-12-24"
+game = "26.4.1"
+file = "oritech.hmod"
+sha256 = "aab1d3f190096842e54fe97934632a4673c7139bae73127d3a8ac8d9a081ba06"
+changelog = """oritech 0.2.67: ee172b7 re-cut and the exo chestplate's unbreakable flag — the carried exo_chestplate item declaration gains the components patch {"minecraft:unbreakable": {}} matching upstream DataComponents.UNBREAKABLE, with a failing-first test and phase EX2 proving a survival 4-damage mob_attack hit leaves the exo chestplate at damage 0 with no durability_left while the iron chestplate control goes 0 -> 1 and 240 -> 239; SELFTEST=unbreakable inverts the check. Hosted green run 51624787671 (GitHub ubuntu-24.04, head 54b6741): 330 tests, package 677,974 B sha256 aab1d3f190096842e54fe97934632a4673c7139bae73127d3a8ac8d9a081ba06, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 11 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.66"
+published = "2026-12-23"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "f0f5b3e152b68c712399b7ceb63dcc70506cb266a78a334855d814fc5fb6239e"
+changelog = """oritech 0.2.66: exo chestplate inventory-tick power distribution — runtime EXO_DISTRIBUTE_PERIOD/MINIMUM, exo_distribute_due (% 10 beat), exo_distribute (10 FE floor, pack output limit, target room) + 2 tests; support exo_distribute_slots (pin's 41 carried slots, pack's 102 skipped), exo_distribute_tick (worn-slot via acting_player, level clock, one move_energy transaction per target) + slot-walk test; lib attaches ExoChestplatePart (ItemPart::inventory_tick) to oritech:exo_chestplate; e2e phase EX1 + SELFTEST=exodist + frame. Hosted green run 51424858225 (GitHub ubuntu-24.04, selftest_name=exodist): 329 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 676,752 B sha256 f0f5b3e152b68c712399b7ceb63dcc70506cb266a78a334855d814fc5fb6239e, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST_EXODIST FAIL EXIT:1, 10 frames read-open/deleted, SHOT_GATE=PASS; red 51385004937 (326 passed/2 failed).
+"""
+
+[[versions]]
+version = "0.2.65"
+published = "2026-12-23"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "7ac9ef50a2f4b5bc8f672355c266a89150125ec495759aa3acf1f468e98900eb"
+changelog = """Bonemealable crop filter closes blocked(no-bonemeal-validity-query) using BlockStates::is_bonemealable: laser_immature_crop/laser_crop_skips hold any bonemealable block outside the age table while stone control fires, plus c666da0 re-cut faces (ModContainer/ModEnergyBuffer facing None) and carried Combi Addon fluid_strange_pale_2 texture/mcmeta. Hosted green run 51351354765 (GitHub): 326 tests, fmt/clippy clean, package built twice byte-identical 674,343 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=bonemeal EXIT:1, 9 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 7ac9ef50a2f4b5bc8f672355c266a89150125ec495759aa3acf1f468e98900eb.
+"""
+
+[[versions]]
+version = "0.2.64"
+published = "2026-12-23"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "2473e3e4aec4d311a441df845794c4a08f603f00afcc70702a43c3603491103f"
+changelog = """Player chestplate charging (0.2.64): a hunter-fitted Enderic Laser arm firing at a player inserts the 128 FE firing into their worn exo chestplate instead of hurting them (transferPowerBehavior); arm pays only when chestplate took energy; exo chestplate carried with 5,000,000 FE buffer (10,000 in/out). In game worn chestplate stored FE read 0 before a 1,280-FE window and exactly 1,280 after; 325 tests, TDD red 50994573429 (323 passed/2 failed at todo!), greens 51019614519 and final 51040441231 GitHub (fmt/clippy/package x2 667,263 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=chestplate FAIL EXIT:1, 8 frames read-open/deleted). Package sha256 2473e3e4aec4d311a441df845794c4a08f603f00afcc70702a43c3603491103f."""
+
+[[versions]]
+version = "0.2.63"
+published = "2026-12-22"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "73665248904cd02be0d1f31a8811c7ab50feeded53149be6ece727afad4c41b0"
+changelog = """Hunter arm creeper charging (0.2.63): EntityRef::merge_nbt creeper powered write, chargeEntityBehavior parity; in-game creeper before firing powered=0 -> after powered=1; red run 50940486706 (322 passed / 1 failed at todo!), green run 50976105942 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, 323 tests, e2e PASS EXIT:0, SELFTEST=huntercharge FAIL EXIT:1, SHOT_GATE frames=7, 7 frames read-open/deleted). Package sha256 73665248904cd02be0d1f31a8811c7ab50feeded53149be6ece727afad4c41b0.
+"""
+
+[[versions]]
+version = "0.2.62"
+published = "2026-12-21"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "49cefab2f0008a22a39b1ea4619bb849515704acda00cf3843dd0b82d86a715b"
+changelog = """Yield Addon looting on hunter arm kills: the arm's death loot lends the Yield Addon's looting level through the pin's enchanted_entity_loot mid-roll hook, attributed by blow shape (lightning, no causing/direct) with a one-death-pass pending window (EntityRef::hurt takes no weapon; Attack::weapon_of(direct) unavailable, no fake player). In game yield 1 arm: fifty cows in five 12,800-FE windows -> leather 77 vs unfitted 42; inverted SELFTEST=hunterloot FAIL EXIT:1 (yield arm leather 83 exceeds unfitted 44). Red hosted 50736560708 (319 passed 3 failed EXIT:101); intermediates 50740853832 fmt, 50742650531/50762134378 LL3 harness arithmetic, 50781401422 behaviour red; green 50797191091 (322 passed 0 failed, clippy 0 warnings, package x2 identical 661,209 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 6 frames read-open/deleted). Package sha256 49cefab2f0008a22a39b1ea4619bb849515704acda00cf3843dd0b82d86a715b."""
+
+[[versions]]
+version = "0.2.61"
+published = "2026-12-21"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "8e91d3dc09bfc7d410c72e9df5de8eb72ca5fea4dc1b9cfc929dafd820c51953"
+changelog = """Hunter-mode cycle: hunter modes with jar ordinals and cycle order, each accepting its own MobCategory classes, arm cycles mode before storing or aiming, saved ordinal defaults hostile_only; 319 tests, 0 warnings; hosted red 50670190267 (315 passed 4 failed), green 50716960991 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (HOSTILE_ONLY ravager 100->98 cow/villager untouched; HOSTILE_NEUTRAL cow 10->8 ravager untouched; ALL villager 20->18 cow untouched; third click wraps to hostile) and SELFTEST=huntermode EXIT:1. Package built twice byte-identical (658,664 B, sha256 8e91d3dc09bfc7d410c72e9df5de8eb72ca5fea4dc1b9cfc929dafd820c51953), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.60"
+published = "2026-12-20"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "9a10faa454d0724b9cc9545d354f719a466494f3c9ecadc186dea225aea0e195"
+changelog = """Control Unit Addon comparator modes: RedstoneMode and four jar comparator ratios in runtime, saved mode/monitored slot, mode-aware gates (only input gates), analog mirror updated by machine tick, publishing across nine addon-tick machines plus lava generator/laser arm with has_analog_output/analog_output/is_signal_source parts; mode selected via op /oritech mode stand-in (no GUI). 315 tests, 0 warnings; hosted red 50622557335 (311 passed 4 failed), green 50652594312 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 and SELFTEST=comparator EXIT:1 (POWER 6 vs expected 7). Package built twice byte-identical (655,382 B, sha256 9a10faa454d0724b9cc9545d354f719a466494f3c9ecadc186dea225aea0e195), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.59"
+published = "2026-12-20"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "81d98e69d6ce56845ffad6ea90399750a4d37fbf16fed32979b5ed0e151f50cc"
+changelog = """Fragment Forge alloy dusts: adamant, electrum and steel grinder files carried (adamant uses carried oritech:adamant_ingot item per jar, electrum/steel c:ingots tags) with dust models/textures, 15 new files, carried grinder count 45->48; 310 tests, 0 warnings; hosted red 50603742629 (left 45 right 48), green 50604539148 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (GM: each alloy ingot -> one dust in 40 ticks for 10,240 FE, buffer 0) and SELFTEST=grinderalloy EXIT:1 (ENERGY 0 expected 256). Package built twice byte-identical (647,866 B, sha256 81d98e69d6ce56845ffad6ea90399750a4d37fbf16fed32979b5ed0e151f50cc), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.58"
+published = "2026-12-20"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "26a0161dc4f7482f126504989070de9c5126015352a29c29a5f79a0a4cfbc353"
+changelog = """Fragment Forge grinder family sweep: 45 resolved grinder recipes (31 carried + 14 new: ten dye files, ore/nickel, three recycle files), JAR_TAG_FILES/carried_tag, 28 generated data files, grinder_tag_case phase GL + SELFTEST=grindertag; 309 tests, 0 warnings; hosted run 50590839715 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (GL cases incl. dye/nickel/recycle with energy 256) and SELFTEST=grindertag EXIT:1 (ENERGY 0 expected 256). Package built twice byte-identical (639,713 B, sha256 26a0161dc4f7482f126504989070de9c5126015352a29c29a5f79a0a4cfbc353), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.57"
+published = "2026-12-20"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "242acf3ef773d50403074f6c322e7869cda428df2eb6181900a54283f41484c6"
+changelog = """Fragment Forge raw-ore grinder recipes: iron/copper/gold/nickel raw ores (clump x1 + small clumps x3/x3 or nickel x2, 40 ticks, 10,240 FE) carried; 306 tests, 0 warnings; hosted run 50559984001 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (all four raw ore rows yield declared outputs in exactly 40 ticks for exactly 10,240 FE with buffer 0) and SELFTEST=grinderraw EXIT:1 (ENERGY 0 expected 256). Package built twice byte-identical (630,791 B, sha256 242acf3ef773d50403074f6c322e7869cda428df2eb6181900a54283f41484c6), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.56"
+published = "2026-12-19"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "60e8f38d4d80ef1527e01dd338df587fc6efb99c7d2d5aa7cd6ef81b23abb7c0"
+changelog = """Fragment Forge small-dust files: the five carried grinder recipes (iron, gold, copper, nickel and platinum nuggets -> one small dust in exactly 40 ticks for exactly 10,240 FE) now run in game with output slot assertions, input consumed and byproduct slots empty; cobblestone is refused and keeps its FE. Carried grinder count pin 22 -> 27; 305 tests, 0 clippy warnings; hosted run 50497863840 default e2e PASS EXIT:0, SELFTEST=grindersmalldust EXIT:1; package built twice byte-identical (628,842 B, sha256 60e8f38d…abb7c0), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.55"
+published = "2026-12-19"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "f885be89f70adb2d7b9ef789d6cf2c441e74f355f05dfd968d17a8767788cd97"
+changelog = """Fragment Forge dust files: five grinder/dust recipes iron/copper/gold/nickel/platinum taking c:ingots/<metal> -> dust in 40 ticks 10,240 FE; runtime dust derivation pin, support grinder count pin 17->22 plus five-file shape pin; carry_content 752 files 0 differ; GH/GI e2e phases and SELFTEST=grinderdust; 304 tests. In game each of five ingots -> its dust x1 in exactly 40 ticks for 10,240 FE input emptied buffer 0 byproduct slots empty; cobblestone refused with all 10,240 FE kept; default PASS + EXIT:0, inverted SELFTEST=grinderdust EXIT:1 naming ENERGY 0 expected 256. Red 50471020697 303 passed 1 failed grinder count pin 17 vs 22 EXIT:101; green 50472251369: 304 passed, clippy 0 warnings, package x2 byte-identical 627,048 B sha256 f885be89f70adb2d7b9ef789d6cf2c441e74f355f05dfd968d17a8767788cd97, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.52"
+published = "2026-12-19"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "6cce2b0f5bccba303f657982d5bd0e00f176cb9e25417417baf25efd68764789"
+changelog = """Foundry gem alloy recipes: iron/copper/gold/nickel gem alloy recipes carried (2 gems -> 3 ingots, 80 ticks), platinum not carried (oritech:platinum_ingot absent). In game two iron gems -> 3 iron_ingot exactly 80 ticks for 10240 FE, inputs emptied buffer 0; copper/gold/nickel same; one gem + platinum pair kept 5000 FE made nothing. Red 50419096522 failed 297 passed 1 failed exactly foundry count pin; green 50428761821: 298 tests, clippy 0 warnings, package x2 byte-identical 615,757 B sha256 6cce2b0f5bccba303f657982d5bd0e00f176cb9e25417417baf25efd68764789, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST=gemalloy EXIT:1 (ENERGY 0 expected 128)."""
+
+[[versions]]
+version = "0.2.50"
+published = "2026-12-17"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "7ca45d408dd60925c1c70a1aba69411b988f2a7cbd2d1d7720561f8d6bc5610c"
+changelog = """Add the ore-processing dust chain: the five metals' dusts, small dusts and nuggets, with their centrifuge/smelting recipes.
+
+Proven hosted at 7ec3f5b in run 50193981001 (README-synced rebuild): 294 tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=dust FAIL/EXIT:1. Package: 569,973 B, sha256 7ca45d408dd60925c1c70a1aba69411b988f2a7cbd2d1d7720561f8d6bc5610c.
+"""
+
+[[versions]]
+version = "0.2.49"
+published = "2026-12-17"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "e8536e3884bd86290aa845423d1ebdcfe6f439b3c3d5c02100923fc78bea25b1"
+changelog = """Oritech 0.2.49 Bio Generator slice 41 @7ec3f5b MIT? rank0 dispatch0 OURS-on-main Update main? PR #2681 branch head 0.2.48 (0.2.48+0.2.47+... on PR #2681): jar inventory found BioGeneratorBlock/FuelGeneratorBlock beside basic and lava generators; Bio Generator ported oritech:bio_generator_block one core above controller assembles it burns jar oritech:bio_generator table one input slot 100,000 FE buffer no insert 512 extract 64 FE a burning tick ten-target push; carried fuel rawbio over #oritech:biomatter vanilla saplings/seeds/crops/plant matter one oak sapling 300 ticks exactly 19,200 FE; Fuel generator not landed its fuels #c:oil #c:diesel #c:turbofuel #c:naphtha oritech:still_heavy_oil uncarried fluids no in-game source recorded; six of seven biogen recipes not carried items do not exist recorded. Hosted ROUTE_DECISION backend=github kind=full red run 50022507659 ladder green 292 passed e2e FAIL EXIT:1 at BG1 [8,100,6] is not a mod block entity; attempt2 50036703993 ladder red missing BIO_RECIPE registration test fixed e2e PASS inverted leg timed out at 2400s branch timeout raised 9000s; green run 50075906437 success unit 292 passed fmt/clippy0 default e2e PASS EXIT:0 BG2 burning 252/300 48 ticks made exactly 3072 FE one sapling burn exactly 19200 FE BG3 unfed control 0 inverted SELFTEST=bio FAIL EXIT:1 buffer should hold 19264 not 19200. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: headless (tools/e2e.sh makes no ctl screenshot call offscreen run cannot capture frame), no frames, no visual claim. Package built twice hosted deployed mirror 525,194 B sha e8536e3884bd86290aa845423d1ebdcfe6f439b3c3d5c02100923fc78bea25b1 0.2.49 check/fits0; gates slice strict0 e2e114/114 strict skills notes vision ci 0 verify-sdk green 17 lines fails only README.md archive-equals-tree hosted-flow artifact fix belongs gh-slice.sh prepare. Next ore-processing dust chain gap slice-1 deviation 6 117 of 124 pulverizer recipes uncarried naming Oritech dusts/clumps/gems coverage recipe:* not ported; machines already run work jar dust/clump/gem items plus recipes; prove one carried ore -> dust in out0 after exactly time at 32 FE/t parsed /oritech info dust smelted back ingot exact FE nine small dusts combine into one real crafting table; fuel generator uncarried fluids splicer GUI button hunter-mode cycle age-less crop query comparator modes augment stations unchanged."""
+
+[[versions]]
+version = "0.2.45"
+published = "2026-12-16"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "33d11e747dc6ea69023cbf4177e6cd25a50115b047bc51fdbf283306aa0be4a1"
+changelog = """Oritech 0.2.45 furnace extender-offered redstone gate @7ec3f5b CC0-1.0 rank0 dispatch0 OURS-on-main Update hosted run49730468258 SUCCESS route github/full released0.2.110: gate Slice 36 Next-slice verbatim figures re-derived 100t/3200FE per-part fitted-only furnace_entries extender-below CU-east(9,99,0) expressible. Landed tick_furnace gates extended entries redstone_gate_entries readout gate_connected entry_ids runtime pin e2e OC2b SELFTEST_REDSTONE_EXTENDER_FURNACE bump0.2.45. Evidence unit283 (282+1) fmt/clippy/native0 PASS OC2b held progress0 recipe none 60t buffer10000 input iron_ore x1 addons redstone+extender disabled released exactly100t 3200FE buffer6800 NB8/NB7/MA3 green same run PASS EXIT0 SELFTEST FAIL ENERGY10000 expected9968 EXIT1 no shots offscreen parsed. Package517307B 33d11e74 553files x2 cmp identical no packed Cargo.lock deployed root 0.2.45 check0 fits made-for gates slice0 e2e108strict0 check-skills0 verify1of1 cleanup target1.7G pkg tmp mirror log deleted report var/migration/slice-oritech-furnace.md publishable yes Update fresh manual gh."""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-16"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "bc0c7a88a4a7ca0761bbe4e4f81a28837ef5ad3af85fae119aafde6267e1f647"
+changelog = """Oritech 0.2.44 foundry extender-offered redstone gate @7ec3f5b CC0-1.0 rank0 dispatch0 OURS-on-main Update hosted run49714018137 SUCCESS route github/full (probe Circle token suspended -> GH; first adapted attempt) released0.2.110: gate Slice35 Next-slice verbatim licence0 dispatch0 precheck3 manifest0.2.43 710ccbb9 at pin no recut main0.2.42 PR #2485 OPEN-at-gate merged-by-publish 0.2.44 unused per-part fitted-only tick_foundry->redstone_gate addon_slots readout defect support5889 neighbour(4,101,13) expressible figures steel time26x128=3328FE. Landed tick_foundry gates extended entries redstone_gate_entries readout gate_connected runtime pin test e2e NB8 SELFTEST_REDSTONE_EXTENDER_FOUNDRY bump0.2.44. Evidence unit282 (281+1) fmt/clippy0 held recipe-none buffer10000 in0 coal_dust in1 iron_ingot redstone disabled released26t/3328FE buffer6672 PASS EXIT0 NB8+NB7+MA3 green SELFTEST FAIL ENERGY10000 expected9872 EXIT1 no shots offscreen parsed test-branch adaptations CLONE/timeout6000/NB8 env recorded. Package517036B bc0c7a88 553entries x2 identical no Cargo.lock deployed root 0.2.44 check/fits0 gates slice0 e2e106strict0 verify1of1 skills PASS cleanup clone5.4M tmp508K deleted report var/migration/slice-oritech-foundry.md publishable yes Update fresh manual gh (#2485 MERGED checked)."""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-16"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "710ccbb95b24459258c50f90e31c2bb63fb98b571f36abc9a98c3b58802e1f6c"
+changelog = """Oritech 0.2.43 centrifuge extender-offered redstone gate @7ec3f5b CC0-1.0 rank0 dispatch0 OURS-on-main Update hosted run49697239491 SUCCESS route github/full override (route circle spend-Circle-first, Circle dispatch HTTP403 recorded; attempts49688215689 CLONE overshoot adaptations, 49689034042 NB7 readout fixed) released0.2.110: gate Next-slice verbatim centrifuge gate extended scan licence0 dispatch0 precheck3 manifest already7ec3f5b no recut main0.2.42 PR #2430 MERGED 0.2.43 unused per-part fitted-only confirmed tick_centrifuge->redstone_gate addon_slots fluid switch extended entries slot0 neighbour(16,101,9) expressible. Landed tick_centrifuge gates extended entries redstone_gate_entries (assembler delegates) centrifuge readout redstone_connected fixed gate_connected entry_ids defect attempt2 runtime pin test e2e NB7 SELFTEST_REDSTONE_EXTENDER_CENTRIFUGE bump0.2.43. Evidence unit281 (280+1) fmt/clippy0 NB7 held recipe-none buffer10000 disabled released50t/3200FE buffer6800 PASS EXIT0 SELFTEST FAIL ENERGY10000 expected9936 EXIT1 no shots offscreen parsed. Package516777B 710ccbb9 553entries x2 identical no Cargo.lock deployed root 0.2.43 check/fits0 gates slice0 e2e104strict0 verify1of1 skills PASS cleanup testbranch5.6M tmp508K deleted report var/migration/slice-oritech-topup.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-16"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "eba2f75f6116c5e717e76a18eb79d7e05385299fa9299153d241e161096d77f9"
+changelog = """Oritech 0.2.42 assembler extender-offered redstone gate pin @7ec3f5b hosted run49661266192 SUCCESS route github/full GHcore91 Circle29631/30000 released0.2.110 direct (attempts49647724217 ladder280 e2e CLONE overshoot parse_info not found, 49651667414 killed40m01s inner timeout2400 kept; 403s sparse backoff never failures): BEHAVIOUR PRE-EXISTED slice30 0.2.38 MA3 — brief target already landed, slice33 candidate overlooked MA3, product change = derivation pin test + SELFTEST inversion reaching MA3, no runtime rule changed, no fake TDD red (new test passed first run stated deviation1 notes). Gate assembler slots Assembler22,92-98 quality Multiblock175-176,232 extender queue MachineAddon190-195 getNeighbors344-352 combi stop197-201 writeAddons273-288 controller every result incl extended CU power own cell RedstoneAddon54-62 hasNeighborSignal(pos) BE96-103 constants re-derived motor time48 energyPerTick128 Config356,405 released processing48x128=6144 buffer10000-6144=3856 held10000 harness prime e2e261 untouched landed sites assembler_entries760 redstone_gate_scanned1258-1288 gate_connected extended has_neighbor_signal CU1279 tick2585 merge #2391 OPEN-at-gate merged by publish main0.2.41 0.2.42 unused. Evidence unit280 (279+1 derivation pin) fmt/clippy0 MA3 powered progress0 recipe none60ticks buffer10000 in0 nickelx1 addons redstone+extender disabled signal removed finished48ticks 6144FE buffer3856 PASS EXIT0 PD1-4/NB/MA/LZ-LR green SELFTEST_REDSTONE_EXTENDER_ASSEMBLER FAIL ENERGY10000 expected9872 EXIT1 no e2e-shots offscreen parsed. Package516311B eba2f75f 553entries x2 identical no Cargo.lock check/fits0 gates slice0 e2e102strict0 verify1of1 skills PASS carry543/0 cleanup testbranch clone pkg1 deleted report var/migration/slice-oritech-next10.md publishable yes Update fresh manual gh (#2391 merged checked; main head0.2.41)."""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-15"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "ab0c2365018ca2cd71911012fd35533b9748e41760955f1ae8ddac6bc1e5a335"
+changelog = """Oritech 0.2.41 lava+laser extender traversal @7ec3f5b hosted run49619231073 SUCCESS route github/full released0.2.110 primary identical hash no override (attempts49532430185 timeout 49542214240/49553814160 PD3 aim splicer occluding 49566352278 PD3 SLOT0 49606615830 PD4 re-aim kept): gate LANDABLE both lava slots(1,0,0)(1,1,0) single-core avg quality laser MachineAddonController82-83 per-entry counters483-502 reachable extended scan constants lava extender generator_burn_ticks(120,2/3,1.2)=66 x output115=7590 vs alone120x64=7680 laser firing192/need1504 through vs128/1254 alone primes from parsed carried progress in-leg. Landed every base-slot scan extended both machines copy verified tree. Evidence unit279 (277/2 red) fmt/clippy carry543/0 check+fits verify0 ladder PD1 66/7590 PD2 120/7680 PD3 192FE x8 prime1536 spent progress32 PD4 128FE x10 prime1280 progress58 NB/MA/LZ/LY/LX/LW/LT/LU/LS/LR green PASS EXIT0 SELFTEST FAIL ENERGY10000 expected9872 EXIT1 no screenshots harness none no claim. Package515997B ab0c2365 x2 identical no Cargo.lock gates slice0 e2e100strict0 skills PASS cleanup export279M native736M scratch9M deleted remote unreachable recorded branch diff main exactly6 files zero new binaries report var/migration/slice-oritech-lavalaser-extender.md publishable yes Update fresh manual gh (main head0.2.40 per slice record #2297; verified at publish)."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-15"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "8e4cdf852dc69a138832f5679e48d57449a9c8d844732e6f24b86876b6d04c35"
+changelog = """Oritech 0.2.40 furnace+chiller extender traversal slice32 @7ec3f5b released0.2.110 native-7ec3f5b-868f4a2da5c6 forwarded EXIT:7 logged no override: gate LANDABLE both furnace slot(0,-1,0) below controller floor PoweredFurnace194-198 single-core average quality chiller slot(0,0,-2) core north no addon-stat override no fluid switch constants re-derived furnace through tally processing_ticks(200,1/3)=67 energy_usage(32,2.0)=58 total3886 vs alone100/3200 chiller134x58=7772 vs alone200/6400 each machine own recipe/rate/divisor pinned formulas never copied. Evidence unit red275/2 GREEN277 fmt/clippy carry543/0 forwarded check/fits verify0 default PASS EXIT:0 first attempt OC1 67/3886 speed+extender OC2 100/3200 OC3 134/7772 tank1000to0 OC4 200/6400 tank emptied NB/MA/LZ/LY/LX/LW/LT/LU/LS/LR green same run SELFTEST FAIL EXIT:1 ENERGY10000 expected9872. Package514929B 8e4cdf85 byte-identicalx2 no Cargo.lock gates slice0 e2e98strict0 skills PASS report var/migration/slice-oritech-furnaceextender.md publishable yes 0.2.40 unused verified main head0.2.13 TierL/R forwarded-first logs kept."""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-15"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "1e5420ca4ad53685aa70a1a4d09c024bb29cfcb249baf5656bb1745c52729587"
+changelog = """Oritech 0.2.39 centrifuge+foundry extender traversal slice31 @7ec3f5b released0.2.110: gate LANDABLE both centrifugeextender-gate.log centrifuge quality multiblock average one core above tier2 budget2 fluid switch per result entry CentrifugeBlockEntity160-164 over MachineAddonController217-265 Fluid Addon through extender switches clay foundry census same generic composition no overrides FoundryBlockEntity18,72-77 constants re-derived centrifuge through34t processing_ticks(50,2/3f) x116FE/t ceil(64x1.2/(2/3))=3944 alone50/3200 foundry through18tx231=4158 alone26/3328 never copied assembler. Unit red272/3 green275 fmt/clippy carry543/0 forwarded check+fits verify0 launcher forwarded EXIT:7 released0.2.110 primary native-7ec3f5b-16dc27a2c217 no override default PASS EXIT:0 attempt6 attempts1-5 kept LS stance-floor identical-reply slot/fluid polls LU/FE cleanup rebuilds harness-only NB1 34/3944 NB2 50/3200 NB3 fluid-through-extender clayx1 tank250->0 100/6400 NB4 alone no clay prime held NB5 18/4158 NB6 26/3328 MA/LZ/LY/LX/LW/LT/LU/LS/LR green selftest FAIL ENERGY10000 expected9872 EXIT:1. Package513973B 1e5420ca byte-identicalx2 no Cargo.lock gates check-slice0 e2e96 logs both forms0 skills PASS report var/migration/slice-oritech-centrifugeextender.md publishable yes 0.2.38 published #2240 not duplicated 0.2.39 unused vs main head0.2.13 Tier L exported-game legs compiles forwarded."""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-15"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "73b000d2ec9dfe51abba23bae6c838144aca026058e22d1b82a29e26f9e2e098"
+changelog = """Oritech 0.2.38 assembler extender traversal slice30 @7ec3f5b: gate LANDABLE assemblerextender-gate.log assembler quality=multiblock core average MultiblockMachineController175-176,232 LX rig 3xtier2->2.0 budget2 combi stop composes extended queue MachineAddonController197-201 neighbour offering190-195,344-351; constants re-derived MA1 scan [extender,speed] 32 ticks processing_ticks(48,2/3f) 231FE/tick ceil(128x1.2/(2/3))=7392FE MA2 [extender] neutral 48/6144 distinct by construction; unit red270/2 green272 fmt/clippy0 carry543/0 package x2 identical512779B 73b000d2 no Cargo.lock forwarded check+fits PAIR_EXIT:0 verify0 launcher forwarded EXIT:7 override native-7ec3f5b-f4eab0e68bbf; default e2e PASS EXIT:0 MA1 32t/7392 speed+extender MA2 48/6144 MA3 powered neighbour held10000FE progress0 recipe none60t released48/6144 buffer3856 LZ3/LZ4/LY/LX/LW/LT/LU/LS/LR green; selftest FAIL ENERGY is10000 expected9872 EXIT:1; gates check-slice0 e2e94 logs both forms0 skills PASS report var/migration/slice-oritech-assemblerextender.md publishable yes 0.2.37 published #2218 not duplicated Tier L e2e exported-game legs compiles forwarded."""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-15"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "232d5da9cabe4df2fdfd4779c93808dccd260e5ae0697443e48e7055373d3f2f"
+changelog = """Oritech 0.2.37 redstone-gate over scanned assembler result slice29 @7ec3f5b finish-only resume: adopted re-verified gate/TDD270/ladder/launcher/default PASS (slice28 figures268/511023 superseded by slice29 own logs270/511850); only owed selftest redone forwarded-first runner kept local by guards completed exact leg copied byte-identical canonical no duplicate no product change; SELFTEST_REDSTONE_ASSEMBLER=1 FAIL ENERGY is10000 expected9872 EXIT:1 e2e-redstoneassembler-selftest.log LZ3 unscanned24t/8616FE intact earlier same run; default LZ3 unscanned24/8616 LZ4 gated held10000 released48/3200 (slice28) /48/6144 (slice29 gate) exact; package511850B 232d5da9 re-measured; gates check-slice0 e2e92+65 strict0 skills PASS carry543 files0 differ report var/migration/slice-oritech-redstoneassembler.md publishable yes 0.2.36 retained #2156 not duplicated Tier L e2e legs local-guarded compiles forwarded."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-14"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "0359aa2b1d43d02c00b5ad1068b5b032f74a6ef726c529a2262d05bcbf307926"
+changelog = """Oritech 0.2.36 redstone gate over scanned result slice28 @7ec3f5b: recut record repin-port.sh --apply --bump none one manifest line+SDK restage horizon-simd 266 baseline green forwarded zero code adaptation src uses none section3 breaking-subset APIs recut pkg509937B 11a7b9aa launcher forwarded EXIT7 logged pinbuilt override native-7ec3f5b-cd214d77dc0b recut e2e attempt1 invalid tools edited mid-run EXIT127 AM recorded attempt2 LF look flake attempt3 LY/LX/LW/LT/LU/LS/LR green recut bytes EXIT1 LZ readout expected new behaviour absent placement queue5/5+16-18 waiting compiles forwarded unset test/lint/build/check+fits green forwarded slice27 SDK caveat re-measured gone scoped-local override launcher forwarded logged + e2e legs. Gate LANDABLE redstoneextender-gate.log upstream disabled flag pushed only addons scan wrote controller writeAddons over getAllAddons result MachineAddonController273-288,108-212 fed RedstoneAddonBlock.neighborChanged->hasNeighborSignal54-62->onRedstoneEvent MachineBlockEntity508-509 extended neighbours gate combi-queued controls do not pin surfaces present has_neighbor_signal neighbour scanned entries AK rig no blocked. TDD red266/2 green268 fmt/clippy0 carry543 files0 differ packagex2 identical forwarded check+fits7ec3f5b made for PAIR0 verify0 launcher0.2.36 native-7ec3f5b-2600036f64de override strings extended_scan_entries. Default e2e PASS EXIT:0 LZ powered progress0 recipe none buffer still10000FE after60 ticks readout redstone+extender/redstone disabled signal removed exactly100Ticks/3200FE buffer6800 LZ2 combi-queued control unscanned67Ticks/3886FE LY/LX24/8616+32/7392 LW/LT/LU/LS/LR green attempts1-2 died LF look diagnostic pos y96 arena single floor fill silently missed stance cell designator_click now re-lays checked+Y stance poll SELFTEST_REDSTONE_EXTENDER1 FAIL ENERGY10000 expected9968 EXIT:1 gates check-slice0 evidence repin-7ec3f5b e2e90 strict0 skills PASS main entry reverified GitLab mods/oritech.toml head0.2.13 neither0.2.35 nor0.2.36 duplicates published package511023B 0359aa2b version0.2.36 553 entries no Cargo.lock CC0 rank0."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-14"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "50f476b20a28f8bdbbdc6558d140cd374ad184f8a4695cf5c1b0c4b9ce04aa4b"
+changelog = """Oritech 0.2.35 extender traversal on pulverizer slice27 finish-only adoption gate-green pin11cd443: adopted re-verified gate log TDD red261/5 implementation extended_scan PULVERIZER_CORE_QUALITY=2.0 pulverizer_scan/gathered read against gate no production edits unit green lint carry packagex2 check+fits verify.test/lint/carry/packagex2/check/fits/verify rerun fresh adoption extender-adopt logs all exit0 266 tests launcher adopted predecessor native-11cd443-032d6f818e6a strings rechecked extended_scan/pulverizer_scan fresh attempt exit5 launcher Nightly moved7ec3f5b refuses11cd443 in-flight finishes briefed e2e legs redone all predecessor runs died before LY slot status no orphan lease. Scoped-local exact steps queue5/5+waiter compiles forwarded unset check+fits pair one step check local lease port dir HORIZON_SDK_BASE sdk/11cd443/channel SDK tools read port fetched .horizon/sdk forwarded sync doesnt carry e2e BUILD_LOCAL=1 step e2e launcher game local cache. Gate LANDABLE extender-gate.log neighbour-offering six-direction scan MachineAddonController187-195,344-351 quality2 budget PulverizerBlockEntity135-137 scan-stop discards extended queue at combi197-201 no blocked. Evidence unit266 fmt/clippy0 carry543 files0 differ check+fits11cd443 made for PAIR_EXIT0 verify553 entries e2e default PASS EXIT:0 LY through-extender67 ticks3886FE readout speed+extender ticks+buffer parsed both ends extender-alone100/3200 far speed unscanned100/3200 LX24t8616+32t7392 LW/LT/LU/LS/LR green SELFTEST_EXTENDER1 FAIL PROGRESS55 expected0 primed plain3200 EXIT:1 four harness root causes fixed adoption assertions unchanged LS ls_empty_hand clear lag LY prime clobbered LI ADDON_SPENT1536 out0 stack overflow case3 60+6>64 mid-craft wait race81 vs67 attempts default1-5 retained gates check-slice0 e2e86 strict0 skills PASS standing blocks untouched splicer GUI dev1 blocked(no-hunter-mode-cycle) blocked(no-bonemeal-validity-query) node/augment blocked package509881B 50f476b2 version0.2.35 CC0 rank0."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-14"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "efb58f89c2aa259a10d16b82991adc609144b7343983eb835c7df4ce7c2536d5"
+changelog = """Oritech 0.2.34 combi scan-stop assembler slice26: gate landed nothing blocked scanstop-gate.log upstream clone v1.2.13 MachineAddonController.java getAllAddons queues base slots order adds each entry at combi clears queue breaks :134-136,187-201 result prefix through first combi gatherAddonStats :217-265 sole combi stored base whole otherwise results combi neutral block settings BlockContent.java:268 assembler slots scan (0,0,-1),(0,0,2),(1,0,0) pin surfaces all present slot-ordered connected_addons read combi tally read any slot gathered_at seam LS extender rig LT/LW click-placement no new hook needed. Two gate re-derivations notes slice26 lone-Speed combi beside plain Speed Addon degenerate all orders32t/7392FE LX splices two Speed Addons stored0.5/1.4 beside plain Speed Addon port defect LX processing_ticks widened f32->f64 ceiled48x2/3 to33 ticks upstream f32 product exactly32.0f fixed slice8 pinned33 re-read32. TDD red258p/3f green261 passed red2 259p/2f green2 261 passed scanstop-test logs fmt+clippy -D warnings exit0 scanstop-lint3.log carry543 files0 differ buildx2 byte-identical scanstop-package3/4.log check+fits exit0x2 11cd443 made for PAIR_EXIT:0 scanstop-check2.log verify-package exit0 scanstop-verify2.log launcher oritech0.2.34 native-11cd443-e8c6598e18d4 scan_stop in lib offline lockfile exit101 tolerated slices24/25 no tree lock left routing test/lint/build forwarded unset check+fits scoped-local pair port dir e2e local BUILD_LOCAL=1 run --step e2e slices22-25 form. Proved in game default PASS EXIT:0 LX caseA combi-first readout addons combi two motors exactly24 ticks/8616 FE caseB combi-later readout addons speed+combi exactly32 ticks/7392 FE LW loot+LT/LU+LS+LR green same run SELFTEST_SCANSTOP=1 FAIL EXIT:1 PROGRESS is20 primed gathered7392 vs combi8616 failed attempts kept e2e-scanstop-default1.log caseB progress-32 f64 defect default2.log LS stance-lag flake gates check-slice exit0 e2e79/79+65/65 exit0 skills PASS check-coverage exit0 missing=0 standing blocks untouched extender traversal slice23 dev3 splicer GUI button dev1 hunter-mode blocked(no-hunter-mode-cycle) bonemeal-validity blocked(no-bonemeal-validity-query) node/augment blocked."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-13"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "335d9143fa83aa386a755dc28b5bec50e896900b67bf6d03821af789272cf3b8"
+changelog = """Oritech 0.2.33 combi loot data preservation slice25 deviation4 closed: gate first combiloot-gate.log all three parts present none blocked symbol drops route Hooks::block_drops+event.drops present minecraft:block_entity_data route also present rftoolsutility precedent chosen spelling direct oritech:addon_data set jar loot entry oritech:nbt_block_loot_function brief parses addon_data inventory break-time read LevelHost::block_entity_data(entity) holds saved compound through event existing shrunk_from_saved decode reused (+new combi_tally_from_saved distinguishing absent-tag plain combis) item naming read-only LevelHost resolved cached COMBI_ITEM from register pickup survival proven game. Slot forms test/lint/build forwarded BUILD_LOCAL unset check+fits scoped-local pair BUILD_LOCAL=1 step check HORIZON_SDK_BASE sdk/11cd443/channel port dir exit0x2 Made for 11cd443 both e2e legs local BUILD_LOCAL=1 step e2e slice22/23/24 form. TDD unit red258 passed1 failed combiloot-test-red.log to green259 passed fmt+clippy exit0 carry543 files0 differ buildx2 identical verify-package exit0 launcher oritech0.2.33 native-11cd443-1c2df9041229 symbols liboritech.so. Proved in game e2e-combiloot-default PASS EXIT:0 LT spliced Speed combi clicked pulverizer broken hand survival+iron pickaxe iron_block template correct tool fist drops nothing measured default1 picked up carrying parsed oritech:addon_data speed0.6666667f efficiency1.2f recovered stack fresh pulverizer bone exactly67 ticks/3886 FE plain combi broken same way dropped exactly one component-free stack LT/LU+LS+LR+generic legs green same run SELFTEST_LOOT=1 FAIL speed0.6666667 expected1.0 EXIT:1 e2e-combiloot-selftest.log failed attempts kept default2-8 LS/LF stance flakes load leftover machine_core_2 (36,101,18) occluding reuse raycast rig now clears volume. Gates check-slice exit0 e2e logs75/75 exit0 coverage exit0 skills PASS combi loot preservation tested LW slice22 deviation4 closed still standing scan-stop beside-addon slice24 dev1 extender traversal non-splicer23dev3 splicer GUI button23dev1 blocked(no-hunter-mode-cycle) blocked(no-bonemeal-validity-query) node worldgen/augment blocked."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-13"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "a6f98be24e9b9e81041e2f32363e0d48f009214f84bec393073bffb9671349f6"
+changelog = """Oritech 0.2.32 generic-machine sole-combi base data (slice 24): gate discrepancy found brief 3216 FE drops Speed Addon 1.2 efficiency - splicer Speed combi carries additive gather (speed2/3 efficiency1.2 BlockContent.java:246 OritechStartupConfig.java:15-21 ShrinkerBlockEntity.java:148-172) faithful sole-combi figure 67 ticks/3886 FE (58 FE/tick) identical plain-speed phase AB same run; LT asserts against AC plain100/3200 SELFTEST_COMBIBASE=1 primes plain3200 starves progress55 FAIL EXIT:1 as designed. Gate sole-combi gather MachineAddonController.java:217-221 whole getBaseData tally + centrifuge fluid switch CentrifugeBlockEntity.java:160-164 combi hasFluid both expressible all pin surfaces present (neighbour combi-BE read component placement store splicer production shared gathered_at seam) no blocked symbol. Carry 543 files 0 differ. TDD red 254+4 failed todo to green 258 passed fmt/clippy exit0 buildx2 byte-identical 503324 B a6f98be2 check+fits scoped-local pair HORIZON_SDK_BASE sdk/11cd443/channel port dir PAIR_EXIT:0 Made for 11cd443 verify-package exit0 launcher oritech0.2.32 compiled sole_combi_tally symbols present (offline lockfile gen exited101 launcher succeeded regardless). Routing test/lint/build forwarded BUILD_LOCAL unset; check+fits scoped pair; e2e local slot BUILD_LOCAL=1 slice22/23 form. Proved in game PASS EXIT:0 combibase-default: LT spliced Speed combi alone pulverizer bone exactly67 ticks/3886 FE addons combi parsed; LU fluid combi alone centrifuge clay exactly100 ticks/6400 FE tank emptied; AB/AC/CE/LR/LS green same run. SELFTEST_COMBIBASE=1 FAIL LT PROGRESS55 expected0 EXIT:1. Gates check-slice exit0 e2e logs65/65 exit0 coverage exit0 skills PASS. No failed e2e attempts."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-13"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "4bd1772a7f2d945aca93b49203bcdb835a4758ab99b4d6d6cc4427c6f3c2036a"
+changelog = """Oritech 0.2.31 Addon Splicer shrinker_block (slice 23): gate first per part all present no blocked symbol (splicer-gate.log) jar ShrinkerBlockEntity.doShrink:114-131 capacity addonShrinkerRF 50000000 insert capacity/60 four cores one base slot (1,0,0) extender neighbour expansion quality cap. Only absent part GUI shrink button not ported by scope (deviation 1 not blocker). TDD red 245 passed 6 failed todo bodies to green 254 passed (one real jar semantic extender at quality0 refused whole) clippy+fmt clean carry 543 files 0 differ package x2 byte-identical delivered 501083 B sha 4bd1772a 553 entries no packed Cargo.lock. E2e ran code-identical pre-README archive 8b2fdfb4 slices 6/8/9/22 precedent recorded notes. Routing slot compiles BUILD_LOCAL unset forwarded test/lint/build; check+fits scoped-local pair HORIZON_SDK_BASE sdk/11cd443/channel from port dir Made for 11cd443 PAIR_EXIT:0 verify-package exit0; e2e local slot BUILD_LOCAL=1 slice22 form. Proved in game PASS EXIT:0 whole scenario incl LR combi legs same run (splicer-e2e-default12.log): LS no-edge hold exactly 50000000 FE shrink out0 machine_combi_addon x1 silk true yield1, produced combi in fresh arm lone stone mined minecraft:stone x1 exactly1280 FE progress26 carried. SELFTEST_SHRINKER=1 FAIL EXIT:1 SILK true expected false. Eleven failed attempts kept evidence harness defects LF stance-lag arm2 clear carried stack rig core placement east (1,0,0) - no port defect. No screenshot offscreen parsed only. Gates check-slice exit0 e2e logs63/63 exit0 coverage exit0 skills PASS. Slice22 deviation1 resolved."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-12"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "c1504274c6aea95cf104293e5ffe366b1e5a1c56cb6834fd29b551667e727f1d"
+changelog = """Oritech 0.2.30 combi addon (slice 22): gate first — jar combi semantics cited (CombiAddonEntity stored tally ShrunkAddonData codec, placement from stack component, laser assignment of area/yield/crop/silk together). Per-part pin surfaces vs slice-21 four counters: content carry present (combi only texture is the _on.png carry exception), addon scan present, stored-data component present, entity storage present, counters present; absent parts are scope not pin gaps (Addon Splicer production, generic-machine base tally, loot data preservation recorded as deviations, none blocked). Upstream defect fixed: jar combi branch assigns areaSize = quarryCount losing reset base 1 (one spliced Quarry Addon gives no area); port maps count through same 1+count rule, unit-pinned and proved in game. Proved in game on exact 0.2.30 bytes parsed: default PASS EXIT:0 whole scenario incl LR — combi silk lone stone to air slot0 minecraft:stone x1 progress 26 buffer 5000 to 3720 exactly 1280 FE (same as plain silk same run; silk bool wins over yield count 1); combi quarry 4/4 patch cells air slots stone x2/x1/x1 progress 104 exactly 5120 FE (defect-fixed area); combi crop immature wheat held (1254 to 1280 FE progress 0 exact 60 ticks), mature mined exactly 128 FE. SELFTEST_COMBI=1 FAIL EXIT:1 at LR. No screenshot (offscreen headless parsed assertions stated). Ladder: unit red 238 passed 5 failed to green 245 passed, fmt/clippy clean, carry 529 files 0 differ, package built twice byte-identical, check/fits/verify green, launcher build green. Slot compiles BUILD_LOCAL unset forwarded; check/fits scoped-local pair; e2e local slot BUILD_LOCAL=1. Failed harness-flake attempts kept as evidence (store-click, look-at stance lag, stale do_mob_spawning gamerule id fixed to spawn_monsters/advance_time at this pin)."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-12"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "86d4d19fc3db92c002da7b17465f2167f2f943647a776065fba00adc724fbbb3"
+changelog = """Oritech 0.2.29 special laser-arm addons (slice 21): gate per addon — silk touch present (finishBlockBreaking silk branch -> netherite pickaxe + silk_touch 1 destroyer path; pin destroy_block tool stack + enchantments component, actuallyadditions precedent); yield fortune present (fortune min(yield,3) tool, reachable level 1 single slot, cap unit-pinned); quarry area present in glue terms (areaSize starts 1 +1/quarry, scan queue half-open cube nearest-first saved pendingPositions, queue builds from designator aim); crop filter partial (age readable via block_property; general isValidBonemealTarget has no host query -> blocked(no-bonemeal-validity-query) for age-less bonemealables; age-bearing crops carried as table; refusal unpaid before every branch). Standing blocks stand: hunter HOSTILE_NEUTRAL/ALL blocked(no-hunter-mode-cycle); player/creeper charging + hunter looting not ported. Proved in game on exact bytes (parsed, no screenshot claim): LN silk stone -> air slot0 minecraft:stone x1 (not cobblestone) progress 26 buffer 5000->3720 exactly 1280 FE; LO yield fitted 12 diamonds from 9 ore vs unfitted exactly 9; LP quarry all 4 patch cells air cobblestone x2/x1/x1 progress 104 buffer 5120->0 exactly; LQ crop immature wheat held (1280 FE progress 0 exact 60 ticks), mature mined exactly 128 FE slot0 wheat x1 progress 128, unfitted immature mined primed 128 FE. LA-LK + LL/LM green same run. Default PASS EXIT:0; SELFTEST_SILK FAIL EXIT:1 at LN; SELFTEST_YIELD FAIL EXIT:1 at LO. Ladder at pin 11cd443: 238 unit tests pass (red-first runtime 229/7 + glue compile), clippy/fmt clean, carry --check 522 files 0 differ, package built twice byte-identical, check and fits green, verify-package 1/1, launcher built. Compiles forwarded; scoped-local check/fits pair; e2e local slot BUILD_LOCAL=1."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-12"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "2a4931213838eb4dc779d695d0e9b25dde218415569f2922d2501b61e84fe514"
+changelog = """Oritech 0.2.28 hunter mode + budding energize (slice 20): surface gate open on all parts, no blocked(symbol) for either. Present at 11cd443: LevelRef::entities_in scan, classification MobCategory::Monster + LivingRef::alive HOSTILE_ONLY predicate, LevelRef::line_of_sight LOS with upstream 1.5-block skip from the head (clip from inside arm cell stops on arm itself; reproduced in probe, fixed in glue, re-probed), EntityRef::hurt minecraft:lightning_bolt damage 2.0 x (1/speed) every tenth tick with firing paid every tick, LevelRef::block_random_tick, existing ADDON_BLOCKS scan now nine with hunter neutral. Blocked remainder by scope: hunter modes HOSTILE_NEUTRAL/ALL blocked(no-hunter-mode-cycle); player/creeper charging and hunter looting not ported (deviations 3-4); quarry/yield/silk/crop/combi not ported. Proved in game on exact bytes: LL hunter — generator-filled arm trimmed to exactly 12800 FE (100 firings; any 100 consecutive ticks hold exactly ten damage ticks): in-range ravager 100 -> 80.0 (fall exactly 20 = ten 2.0 hits), buffer 12800 -> 0; out-of-range ravager untouched 100.0; speed-addon damage 3.0 at 192 FE unit-pinned. LM budding — random_tick_speed 0 + empty buffer gives no bud in 100 ticks (control); primed and aimed gives 4 bud-family neighbours, budding block intact (energized not mined), buffer 11008 -> 6784 FE paid. E2E default PASS EXIT:0 whole scenario incl LL/LM and LA-LK green; SELFTEST_HUNTER FAIL EXIT:1 at LL. Failed attempts kept as evidence (LF look-at-block lag deaths hardened with stance polls; LL stuck-buffer LOS start bug fixed in glue; pre-LL selftest harness death). Ladder at pin 11cd443: 229 unit tests pass (red-first 222 passed 6 failed, glue 228/1), clippy/fmt clean, carry --check 494 files 0 differ, package built twice byte-identical, check/fits green, verify-package 1/1, coverage exit 0, launcher 0.2.28. Compiles forwarded; check/fits scoped local; e2e local slot (remote exits missing horizon-ctl)."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-12"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "162c35389346de251594d643a11fad992471fef0a6dadea99cb93d29c770b426"
+changelog = """Oritech 0.2.27 laser arm addons + redstone gate (slice 19): all surface parts present, none blocked. Speed/redstone addon blocks already shipped (slices 5/6); connected_addons now scans the arm (-1,0,0) entry (LaserArmBlockEntity.java:701-706); signal read via LevelRef::has_neighbor_signal at the addon cell and at the arm; multiplier points gated at tick (:161), transfer cap/cost (LaserArmBlockBehavior.java:82, fireAtBlocks:181-183), mining step (:50-53), needed x efficiency (:541); saved oritech.redstone flag + laser_line AddonView fed the real scan. Jar rules: energyRequiredToFire = (int)(128 * (1/speed)) (:506-508); speed addon gathers 2/3 giving 192; needed x1.2 makes stone 1504, 8 firings = 1536 FE with carry 32 (baseline 1254/1280/26); efficiency addon needed 1045 @128; ultimate 223 in the jar f32 arithmetic (reciprocal one ulp below 1.75 — brief-vs-artefact correction, measured). Redstone: serverTick gates on !redstonePowered (:161); direct push at the arm (LaserArmBlock.java:92-102) and Control Unit Addon push (RedstoneAddonBlock.java:54-64, INPUT_CONTROL default) both write the one field. Proved in game on the exact bytes: LI speed addon frozen 5696 FE to 4160 (exactly 1536 spent, slot0 cobblestone x1, target air, progress 32) vs LG unfitted 1280 in the same run; LJ direct redstone held 4160 FE + progress 32 exact for 60 ticks beside a redstone block, removal spent exactly 1536 more; LK Control Unit held 4736 FE + progress 64 exact, removal returned to baseline exactly 1280; LA-LH green in the same run; default PASS EXIT:0; SELFTEST_ARMADDON FAIL EXIT:1 (spent 1536, inverted expectation 1280). Ladder at pin 11cd443: 222 unit tests pass (red-first unit 215p/5f and glue 220p/2f), clippy and fmt clean, package built twice byte-identical, check and fits green (scoped local pair), verify-package 1/1 twice, carry --check 486 files 0 differ, launcher built with new symbols. Kept failures recorded (slot-merge expectation error; post-restart look-at-block transient retried in harness, assertions unchanged)."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "452940e9b0158880e9cc15b2738cb8bfff30bcaf2aca4d2b6ec0424628a52db8"
+changelog = """Adds laser-arm mining behaviour, closing slice-16 deviation 3 for mining. Surface gate — all four parts present, nothing blocked: hardness via BlockStates::destroy_speed; one-call removal+drop capture via LevelRef::destroy_block with collect; slot insertion via transaction at level_tick_post; parsed readback via the extended laser readout. Jar rules spot-checked against the retained clone: needed = (int)(1024 * hardness^0.5) (base OritechConfig.java:406, exponent :33-35), 128 FE per firing, overshoot carries. Brief correction (artefact wins): slot 0 receives minecraft:cobblestone x1, not stone — upstream rolls loot with an empty hand stack and stone is the silk-touch child in 26.3's table. Proved in game on the exact bytes (respawn adoption: predecessor implementation adopted only after re-verification, every leg re-run this session): aimed+unfuelled inert; fuelled+unaaimed only fills (1728 FE, stone intact); frozen at 2112 FE with the generator removed and no energy prime, designator-aimed mines the target — cell becomes minecraft:air, slot0 cobblestone x1, progress 26 carried, buffer falls 2112 to 832 = exactly 1280 FE (ten firings for 1254 needed); bedrock refused/inert; LA-LE drill/designator legs green in the same run; SELFTEST_MINING ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 214 unit tests pass (red logs kept), clippy/fmt clean, check + fits green, carry check 486 files 0 differ, package built twice byte-identical. Routing note: remote e2e exits 1 missing horizon-ctl (measured), so e2e ran on a local slot while test/lint/build forwarded."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "cc892fe4157b5ef0659493593cc8fed41270577229c5719d74d3c3561c7fc3f3"
+changelog = """Adds the target designator item, removing slice 16's /oritech target deviation. Gate open on all four pieces at Horizon 11cd443: Hooks::component_types registration, Component value/persistence via ItemStack get/set and ItemResource::with_component, hand write-back via ItemPlace::PlayerHand::edit, and item-scoped ItemPart::use_on clicks (right_click_block passes designator clicks through) — no blocked rows, and no bio/fuel generator fallback exists in the port. Upstream semantics re-derived (tree 4069b6d plus jar): oritech:target_designator stacks to 1 (slice 16's laser_target_designator name was wrong — corrected); stored BlockPos component oritech:target_position (persistent codec upstream; three-int list here); arm click applies, any other non-air block stores (overwrite), air stores nothing, power-pole clears, hunter cycles. One brief-versus-artefact divergence followed the artefact and is recorded as deviation 1: arm-click-without-stored-pos stores the arm's position (upstream fallthrough), contrary to the brief paraphrase. Proved in game on the exact bytes: air click leaves components none; east-face drill click stores {"oritech:target_position":[36,100,18]} parsed off the stack; arm click reads back target [36, 100, 18]; generator-fed transfer completes (one raw_nickel for exactly 20,480 FE, frozen accounting) with zero /oritech target anywhere in the leg; SELFTEST_DESIGNATOR ends FAIL/EXIT:1 and SELFTEST_LASER FAIL/EXIT:1; drill/ore/refinery legs green in the same full run. Failed attempts kept and root-caused (south-face occlusion by ring core, a real client-prediction bug mirroring upstream SUCCESS, an atomic_assemble race harness fix, one ore-placement flake rerun green). Ladder: 210 unit tests pass (red-first 5 todo failures), clippy/fmt clean, check + fits green, carry check 486 files 0 differ, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "39ff99f43811520a59e0ca9c30bfc813d996ed4a5d6cb37866eccc9956332874"
+changelog = """Adds the Enderic Laser arm FE feed, the Deep Drill's only upstream input, proven in game with no /oritech energy prime: capacity 20,000 / insert 1,024 / 128 FE per firing / range 128 (OritechConfig); assembled-only firing deducts the full 128 whenever the behaviour fires; transfer is room capped at one firing into registered consumers (Atomic Forge, Deep Drill, Catalyst) via insertIgnoringLimit semantics. Pin route measured per part: arm declaration and neighbour FE from generators present (level_tick ENERGY push into the arm's declared 1,024-insert buffer); drill buffer reached NOT via capability (pin insert stops at the drill's declared 0 limit) but by writing the drill's saved energy int via merge_data at level_tick_post — upstream's insertIgnoringLimit on the same buffer. Aim state is saved state; the designator item is not ported (aim via /oritech target, recorded deviation; designator is the next slice). One brief expectation corrected by the artefact (deviation 5): upstream's provider fallback has no assembly check, so an unassembled drill's buffer DOES rise through the arm while it makes nothing — followed the artefact. Proved on the exact bytes: LA unfuelled all zeros; LB aimed at air fires nothing (generator FE kept in arm 3,648); LC unassembled buffer rises to 6,272 FE with progress 0 and no output; LD assembled generator-fed through the arm only completes one raw_nickel; LE frozen accounting exact: 51,200 = generator 9,440 + arm 20,000 + drill buffer 256 + spent 21,504 (20,480 for the nickel + 1 step of the next), node unconsumed; SELFTEST_LASER inverts the output count to FAIL/EXIT:1; drill/ore/refinery legs green same run. Ladder at Horizon 11cd443: 203 unit tests pass (red-first, incl. one pre-existing slice-15 recipe-type test defect fixed en route and recorded), clippy/fmt clean, check + fits green, package built twice byte-identical, carry check 482 files 0 differ."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "755a4a617094ef64be26c9c2eae9347d629f4fab3a60b9a1ca924cf9a36fa6a5"
+changelog = """Adds the Deep Drill over placed resource-node blocks: the 11 resource_node_* blocks carried as content, drill as a multiblock machine (26 machine cores, order-matched assembly; 1 output slot; column scan takes the first result). Jar numbers re-derived (OritechConfig/DeepDrillEntity): 20,000 FE prime + 1,024 FE/step, 20 steps to one raw_nickel from a nickel node, node block never consumed; 11 jar deepdrill recipes and the resource_nodes tag carried byte-equal (0 node loot tables in the jar). Node worldgen stays blocked(custom-feature-type-not-registered) and augments stay blocked(no-augment-insertion-surface) — drill works over placed nodes only. Proved in game on the exact bytes: all 11 node blocks give/read back; unassembled drill with 5,000 FE makes nothing; assembled unpowered drill targets the nickel node spending 0 FE; air below -> node none with FE kept; stone-covered node -> nothing; powered drill starves at progress 19 with exactly 544 FE left, +1,024 FE completes exactly 20 steps / 20,480 FE / buffer 0 / oritech:raw_nickel x1 with the node unconsumed; SELFTEST_DRILL inverts the output expectation to FAIL/EXIT:1; ore/refinery/machine legs green same run. Ladder at Horizon 11cd443: 193 unit tests pass (red-first 8 failed), clippy/fmt clean, check + fits green (scoped local pair), carry check 475 files 0 differ, package built twice byte-identical. (Respawn note: prior agent's tree/package verified final on disk; the last red run's root cause was systematic — the drill had produced the correct result while the harness expected RECIPE none after finish, contradicting the port's shared-step semantics — harness expectation fixed with comment, no machine/code change; only tools/e2e.sh changed in the respawn.)"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "a52aa57adf5c9a92508e68262ed3c0ab3c977dc7c61e5096ff6f827cf0c8aeeb"
+changelog = """Adds nickel/platinum ores and resolves the 0.2.21 sha divergence in this single publish (the 0.2.21 record stays as published; this package carries the corrected manifest text plus the ore content). Augments re-gated fresh at Horizon 11cd443 and still blocked: `augment` has 0 hits in surface.json and all SDK crates (blocked(no-augment-insertion-surface)) — a player attribute-modifier primitive exists, but the jar's station has no container/insert and installs are GUI/screen work with no artefact referent, so nothing was invented. Ores implemented (content only, no src change): 4 ore blocks with jar assets byte-for-byte, 2 configured + 3 placed features in 26.3 shape, 3 biome modifiers byte-for-byte, 26.3-shaped ore loot, raw_platinum — 26.3 worldgen feature/placed_feature/biome-modifier data loads from package data at this pin. Resource nodes stay blocked(custom-feature-type-not-registered) (jar type oritech:resource_node absent from the fixed decode set, no registration surface). Proved in game on the exact bytes: ore_nickel placed in stone wrote 33 nickel ore (0 deepslate forms, air wrote nothing), deepslate_nickel 17, deepslate platinum 2, endstone platinum 7, nickel/platinum loot gave raw nickel/platinum; SELFTEST_ORE=1 inverts to FAIL/EXIT:1; prior machine legs green same run. Recorded pin quirk: live /place feature ore writes bypass client sync (set_raw), so ctl block reads stale until relaunch while the server level is correct — harness counts server-side. Ladder at Horizon 11cd443: 182 unit tests pass, clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-11"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "6eb0f9753ded191b550bc63ca75c7d6af3f2d4e53235a82946933781536c65d1"
+changelog = """Adds the Refinery, the mod's fluid-output machine, at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be: a controller plus nine cores and two chamber modules, one input tank and three output tanks, turning 1000 mB of lava into 4000 mB still_steam + 100 mB still_sulfuric_acid + 200 mB still_sheol_fire in 80 ticks for exactly 5,120 FE — with all seventeen of the jar's still_* fluids now declared tank-only. An empty tank makes nothing, and a craft whose outputs cannot fit whole is refused with the lava kept. Proved in game on the exact bytes (agent died on a provider error after finishing the work; orchestrator verified gates/sha from artifacts): unassembled refinery with 10,000 FE makes nothing, assembled with empty tank still makes nothing, second craft fills tanks to 8000/200/400 and a third is refused whole; SELFTEST inverts to FAIL/EXIT:1. Ladder: unit/clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-10"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "9fb7753e17944187e63e4d139b367f3b2c9b54a416b86d4a4572b79b41fe987d"
+changelog = """Declares the still_* fluids the cooler and lavagen outputs wait on at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be: still_steam and still_sheol_fire as tank-only fluids via declare_fluid (the EI/IF pattern; world forms/buckets and flowing variants recorded as a deviation), carrying cooler snow (still_steam 1000 mB default -> 3 snow_block, 200 ticks) and lavagen sheolfire (100 mB, 800 ticks). The other 15 still_* fluids stay undeclared (refinery/centrifuge-output/compat consumers only). Centrifuge fold-in done: centrifuge_can_run/install now thread fluid-tag matching. Proved in game on the exact bytes: still_steam freezes 3 snow_block for exactly 6400 FE with the tank emptied through its own handler; water against the snow recipe stays progress 0 with FE kept (fluid-match half unit-pinned, stated honestly); one sheol burn makes exactly 58,880 FE (7,680 lava + 51,200 sheol); fluid-tag legs stay green; SELFTEST_STILL and SELFTEST=1 both invert to FAIL/EXIT:1. Ladder: 172 unit tests pass (red-first), clippy/fmt clean, check + fits green."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-10"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "b0d4291d9153f7e1c5ae49a62fd01b1fd12c5401a922ee9058b053aa4062523e"
+changelog = """Fixes fluid-tag recipe resolution and the phase-O e2e harness at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be. Root causes measured: the arena floor ended at x=34 while phase O's fifth machine sits at x=36, so feed() fell and ctl look-at-block failed with its error swallowed on stdout; and the chiller/lavagen recipe picks used a no-tag shorthand, so a #tag recipe could never be picked. The lavagen lava recipe is now carried in tag form (#minecraft:lava, 100 mB/120 ticks — recorded widening: the vanilla tag also holds flowing_lava). Proved in game on the exact bytes: phase O crafts all 8 recipes incl. x=36 coalore, the tag-form lava burn makes exactly 7,680 FE, water against the same tag input makes 0 FE and keeps its tank, SELFTEST=1 inverts to FAIL/EXIT:1. Ladder: 169 unit tests pass, clippy/fmt clean, check + fits green."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-11-24"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "b9ff66e06ed671667cfe71b15c9ae8756527da74f13040ae034926e5f47c4b86"
+changelog = """This version adds the Atomic Forge, the last machines-shaped family whose table resolves at this pin. Its charge gate is different from every other machine in the port: instead of spending per tick, the buffer must already hold the whole recipe cost — five thousand one hundred and twenty energy for the wafer — and a single tick then drains it and performs the craft. Eight cores must be assembled first. Nineteen artefact files were read and only one carried; the other eighteen are recorded as inert because their results have no consumer here, and the wafer's downstream is gated on the plastic chain. Proven at both sides of the boundary: exactly the full cost makes one wafer and empties the buffer, one energy less leaves inputs and charge untouched for sixty ticks, and an unassembled ring makes nothing."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-11-24"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "9357dc1224c55f646d4fd075fdc993eb84632f5cc5aa19c21ad8f1beb7c2091c"
+changelog = """This version adds the Fragment Forge, which grinds ore into the raw nickel that the furnace already turns into ingots. The artefact corrected the brief's block id — there is no grinder_block; the block is fragment_forge_block and grinder is its recipe type. Every number is read from the reference: fifty thousand energy capacity, two hundred and fifty-six a tick, a one-in three-out container and a seven-core assembly; iron ore takes forty ticks and ten thousand two hundred and forty energy and produces two raw iron plus one raw nickel, which the powered furnace then smelts in a hundred ticks for three thousand two hundred. Proven on all seventeen grinder recipes with exact outputs, consumed inputs and a zero buffer, with the seven-core assembly and the differential showing no nickel when the package is absent."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-11-23"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "50b53500b9827b6454b59861817157e78732c7e2a825dc19c080673c2017e335"
+changelog = """This version removes the package's one registry dependency, which the registry now refuses outright. The seven recipe tables are read at run time from the world because a data pack can add or override them, so the parse could not move into a generator; instead the port carries its own JSON reader. It is deliberately unsentimental: a truncated document, a bad escape or absurd nesting is refused rather than trusted, accessors fall back to nothing instead of panicking, and a number keeps the digits it was written with. Proven by re-running all five carried-data sweeps and every recipe family through the new reader, with the package-less control red and the standing inverted assertion still red, plus a counterfactual that plants two defects in the reader and watches the two tests that should fail fail. One naming trap is recorded: a local type matched an SDK type by name and made the fit checker refuse the build."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-11-23"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "ffd3ee465c7af7b3665c82dccd3354aa05abc13f227a9e12c8ba0204cd6fc367"
+changelog = """This version answers a review, and the honest answer is that the delivered version already validated its output before consuming anything — so the work was to make the wrong order inexpressible rather than to fix a bug. The whole decision now lives in one pure rule that answers either a work item or nothing, and the tick only applies what it returns, so a path that takes the input and the fluid before learning the output cannot fit no longer exists. Proven in game on the review's own case and its twin: a full output slot leaves the input, the buffer and the progress untouched for an item recipe, and a full output tank does the same for a fluid recipe, while the same machines with room finish for their exact costs and let the fluid fall by exactly the recipe's amount. The counterfactual removes the fit check and watches exactly those two tests fail. A harness command had to be added, because a machine's output slot has no player route at all — the right click fills inputs and the container reader cannot see a mod block entity."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-11-23"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "f2da80ce2a2e7487c473c7c561cd47aa2900d383c00b1bfe3059695585d1ec81"
+changelog = """Slice 10, the foundry: a two-input alloying machine, and the slice where the gates went green while the package could not open a world. The first build carried an alloy recipe under the mod's own type without registering the type or its serializer, so the game crashed at load while the static check, both compatibility runs, one hundred and thirty-seven unit tests and the content carry all passed. The fix registers the pair, and a test now walks every carried recipe type and greps the registration site for the matching pair, watched failing with the registration removed. The measurement that chose this family is also worth stating: all twenty-two refinery recipes were read and none of them resolves, because every one needs a fluid tag no mod here declares and the pin has no fluid-tag query, so the refinery is recorded as blocked and the foundry taken instead. Five of its thirty recipes are carried, each fed to the machine in game with its own numbers: steel in twenty-six ticks for three thousand three hundred and twenty-eight energy, and three more at eighty ticks for ten thousand two hundred and forty, with a wrong pair producing nothing and spending nothing, and the ingredient order shown not to matter.
+"""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-11-22"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "8c39bc526b3dbb0457d4c4f3ea71126214c3267acc51e2f328990a82b107bb6e"
+changelog = """Slice 8, the assembler: a machine with four input slots and a three-core multiblock requirement, where a craft costs exactly its recipe's time multiplied by the machine's own rate. Proven in game with the arithmetic rather than the outcome alone: with no core the full grid at twelve hundred and eighty FE shows no recipe and makes nothing, three core placements form it, twelve hundred and eighty FE advances exactly ten of forty-eight ticks, and priming the remaining four thousand eight hundred and sixty-four yields two motors with the buffer at zero and every input slot empty. A second craft primed with more than it needs spends exactly its cost and returns the excess; one coil short gives no progress, no recipe and no energy spent, which is the differential that separates a correct recipe match from a lenient one; and a slot holding two steel pays one and keeps one, which separates one item per ingredient from a whole stack. Five of the jar's recipes are carried and fifty-two are refused with a reason each: thirteen need a plastic plate from an oil chain this port has not built, twenty-nine are compatibility files for a mod the pack does not ship alongside, seven name a result family that is not carried, two need a bio fuel tag and one a leather tag. The brief's list of which recipes resolve was wrong in both directions, and the sweep of all fifty-seven files is what replaced it.
+"""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-21"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "9af384e8e4aca3fd7ca956187791ebd9c85341ab258a3d845a52dad2b037eefc"
+changelog = """Slice 2, the powered furnace multiblock and the seven machine cores. It is the system rather than one machine: the core block, the assembled gate, the core lookup and "a broken core disassembles" are what the foundry, refinery, atomic forge and reactor reuse, and it closes slice 1's gameplay hole — a generator can now drive a machine that turns ore into ingots. From the jar's numbers: 10,000 FE capacity, 256 insert, 32 FE/tick, a 0.5 speed multiplier so a 200-tick recipe finishes in 100, the core at (0,1,0), seven cores with quality equal to tier, an unassembled machine inert, and a broken core freezing progress rather than losing it. The seven carried pulverizer recipes were dead data — they used the 1.21.1 `{"item": …}` form 26.3 rejects — and are rewritten to bare ids by the carry script. Proven in game: no core and ore with 5,000 FE smelts nothing; a core placed by right click assembles at quality 2; 320 FE finishes exactly 10 ticks and an iron ore yields one ingot for exactly 3,200 FE; a core broken mid-smelt freezes progress at 31 with the buffer unspent and a core 4 re-assembles to finish; all seven cores place and read back while machine_core_8 is refused; and all seven pulverizer recipes craft with their inputs consumed.
+"""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "oritech.hmod"
+sha256 = "de762c4efd93b034561223d5ddb18b9c8fa44765ccb332069fe7fa12b5fc6d73"
+changelog = """First release
+"""

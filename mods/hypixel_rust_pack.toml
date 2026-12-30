@@ -1,0 +1,45 @@
+id = "hypixel_rust_pack"
+kind = "modpack"
+name = "Hypixel Rust Pack"
+summary = "Ready for Hypixel SkyBlock in one install: all-in-one helper, dungeon routes and solvers, texture packs, mod menu and 3D skins."
+description = '''
+**Everything for SkyBlock on Horizon, in one click.**
+
+- **Hypixel Quality Life - (HQL)** (`hql`): find your items, price them, follow your skills.
+- **Dungeon Explorer** (`dungeon`): map, secret routes, solvers and chest profit for the Catacombs.
+- **HypixelPackAdaptable - (HPA)** (`hpa`): the resource packs made for Catharsis, on Horizon.
+- **Mod Menu - (Unofficial)** (`modmenu_unofficial`): all your mods and their settings.
+- **Skin Cubes** (`skin_cubes`): skins in 3D.
+
+Each mod is its own registry project, with its own page, source, licence and credits. The pack only installs them, pinned by version and checksum. It holds **no resource pack** and changes no setting.
+
+For Horizon 26.4.1. After installing, press **Compile** and confirm the native-code warning: native mods run with your account's permissions.
+
+## Multiplayer
+
+**Servers may forbid some of this.** Read your server's rules first and turn off what they do not allow. Not affiliated with Hypixel or Mojang.
+'''
+authors = ["Kriby45"]
+owners = ["Kriby45"]
+owner_ids = [357443224]
+license = "MIT"
+source = "https://github.com/Kriby45/hypixel-rust-pack-horizon"
+icon = "icons/hypixel_rust_pack.png"
+categories = ["multiplayer"]
+tags = ["skyblock", "hypixel", "dungeons", "qol", "hud", "resourcepack", "skin"]
+
+[[versions]]
+version = "1.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "hypixel_rust_pack-1.1.0.hpack"
+sha256 = "79aea9f6e16c056e48c6c8303756eb23725410a943b307e69dc253d6db3fffd1"
+changelog = "HQL 1.1.0, Dungeon Explorer 1.0.0, HPA 1.0.2, Mod Menu 1.0.1; Skin Cubes added. For Horizon fbf1ec3."
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "hypixel_rust_pack-1.0.0.hpack"
+sha256 = "b549e95acc95089a802923332f11b9b861eb3b895214212356b698fb2e0965b1"
+changelog = "First version."

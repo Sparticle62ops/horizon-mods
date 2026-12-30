@@ -1,0 +1,135 @@
+id = "eternal_starlight"
+kind = "native-mod"
+name = "Eternal Starlight"
+summary = """A port of Eternal Starlight for Horizon, slice 1: the Starlight dimension exists, is enterable and generates. The dimension is registered over the mod's…"""
+description = """A port of Eternal Starlight for Horizon, slice 1: the Starlight dimension exists,
+is enterable and generates. The dimension is registered over the mod's own noise settings and
+parameters, with its own surface material rule and four of its biomes (starlight forest, dense
+forest, glimmer scrubland, dark swamp) and the blocks those surfaces use. Its other nineteen
+biomes, its structures, its plants and ores, its mobs and its client effects are recorded gaps.
+
+**Implemented so far:** the slice in the package, as described above.
+
+**Not yet ported**
+
+- **The other nineteen biomes.** The jar has 23 biome files; the slice carries
+- **Structures: all eight dropped.**
+- **Carvers.** worldgen/configured_carver/caves.json:2 "type":
+- **Features.** Every mod feature entry is a Java feature or placement type —
+- **Mobs, items, menus, progression.** The biomes' spawners name Java entity
+- **Client effects.** dimension_type.starlight.json "effects":
+
+Ported to Horizon 0.2 from the upstream mod; pinned to game 26.3, Horizon SDK `0b14f8a` and horizon-mixins `e59da90`. The full corresponding source ships in this repository beside the artifact.
+
+Based on the original project: https://github.com/LeoMinecraftModding/eternal-starlight
+"""
+authors = ["LeoMinecraftModding", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/eternal_starlight"
+icon = "icons/eternal_starlight.png"
+categories = ["adventure"]
+tags = ["port", "worldgen", "dimension"]
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-22"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "395e4a4033808d10a66c8337cef82c903cb68aca559ea462d0044a8217bc759a"
+changelog = """Blazing starcore lava absorb (0.2.27): carry blazing_starcore_block; StarcoreLava block part neighbor_changed/tick_block drains connected lava via pure lava_absorb traversal (BFS radius 6 count 65) and swaps to blazing when >1 cell; e2e absorb/blazing mining/no-lava phases; 55 tests (+6 traversal +1 carry), red 50990845101 (48 passed / 7 failed), fmt-red 50992652905 fixed, green 50994021895 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 2 frames read-open/deleted). Package sha256 395e4a4033808d10a66c8337cef82c903cb68aca559ea462d0044a8217bc759a.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "168cf96f7b2a3d92f607e129374b1785f0ba78f5fa652ab5f243f3ecb4fb4f6c"
+changelog = """Starcore block (0.2.26): carry starcore_block (diamond-block template light 10 map color 15, blockstate/model/texture/item definition, self-drop loot, name, pickaxe+beacon tags) and its compacting recipes starcore_block 9->1 shaped + starcore_from_starcore_block 1->9 shapeless; carried recipe table and beacon membership; in-game crafting assertions 9->1 / 1->9 with consumption, 8 cooking probes, placed block, drop 0->1; 49 tests +3 red 50981530728 (46 passed / 3 failed), fmt red 50983024535 fixed, green 50984373516 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 2 frames read-open/deleted). Package sha256 168cf96f7b2a3d92f607e129374b1785f0ba78f5fa652ab5f243f3ecb4fb4f6c."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-22"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "8cb68454f608ad3b52f8450467394d609bfa1a86266b303fea296bb4b987d517"
+changelog = """Deepsilver bars/grate + passive recipe tree (0.2.25): deepsilver_bars (6 models multipart) and deepsilver_grate (copper-grate shape), declarations/assets/loot/mining tags + 3 recipes; carried recipes moved to passive data tree so stonecutter station recipe table reads game resource root; in-game deepsilver_bars x16, grate x4, stonecutting recipe selected result x4 input 0 vs vanilla andesite differential, 4 blocks mined drop 0->1; 48 tests; green 50974759091 GitHub (fmt/clippy EXIT:0, 48 passed, 0 warnings, package x2 identical 274,339 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 2 frames read-open/deleted). Package sha256 8cb68454f608ad3b52f8450467394d609bfa1a86266b303fea296bb4b987d517.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "dbbbd31b2cacc1de2f16f9035ab19fc28b4cb58edd12c3b91710a988c0f8d709"
+changelog = """Deepsilver material family: deepsilver_ingot, deepsilver_block + raw_deepsilver_block (strength 5.0/3.5), c:ingots/deepsilver tag in world pack, 14 deepsilver cooking recipes (six ores + raw, smelt/blast) and 10 crafting recipes (ingot<->nuggets, ingot<->block, raw<->raw block, bucket, cauldron, shears, shield), beacon_base_blocks carried; upstream defect fixed: jar tags raw_deepsilver_block nowhere, carry adds mineable/pickaxe + needs_stone_tool. In game 14 cook probes green, all ten crafting probes exact counts and empty grid, deepsilver_block/raw_deepsilver_block drops 0->1, beacon tag yes, inverted SELFTEST EXIT:1. Red hosted 50783519939 (44 passed 3 failed); green 50808575559 (47 passed 0 failed, clippy 0 warnings, package x2 identical 269,324 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 2 frames read-open/deleted). Package sha256 dbbbd31b2cacc1de2f16f9035ab19fc28b4cb58edd12c3b91710a988c0f8d709.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-21"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "c6cc2789c91254c49971a1b5355296b27675c0c75014fd1c8ac95fce38de7c2a"
+changelog = """The jar's cooking recipes (42 carried): tools/carry_content.py cooking_recipes() filters to declared ids, converts 1.21.1 {"item": id} to 26.3 bare id, routes into registered pack; 42 carried recipe files (--check OK 414 files, 168,392 B); src/lib.rs 42-row unit table; e2e 42-probe furnace phase with preloaded 26.3 cooking NBT, tp_and_load, --offscreen launch and same-leg screenshot. 45 tests, 0 clippy warnings; hosted unit red 50734073428 (44 passed 1 failed EXIT:101), e2e harness reds 50738120461/50742862980/50755742570/50759792276, green 50769161682 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (Starlight dimension registered, enterable, generates blocks; all 42 cooking probes green), inverted SELFTEST FAIL EXIT:1 (selftest, must fail). Package built twice byte-identical (249,739 B, sha256 c6cc2789c91254c49971a1b5355296b27675c0c75014fd1c8ac95fce38de7c2a), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-19"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "c4756997bfcdcb774579b22de6cb72024e8bc16d916d0a358a8b6106fbd5fa1a"
+changelog = """Carried blocks in the jars other vanilla block tags: carry_content.py carries seven vanilla tags filtered to carried blocks (dirt, sand, animals_spawnable_on, smelts_to_glass, mushroom_grow_block, mangrove_logs_can_grow_through, mangrove_roots_can_grow_through) with dirt also riding world pack; lib test exact members per tag in jar order every id declared; e2e tag-predicate phase sugar-cane vanilla control and mod block survives and grows grimstone pops, cactus survives twilight_sand pops on grimstone, huge-mushroom bone meal over #dirt changes true; 44 tests. In game carried tag predicate yes for carried member and no for grimstone; cane on minecraft:dirt vanilla and on eternal_starlight:nightfall_grass_block both minecraft:sugar_cane; sugar cane survived and grew height 2 on nightfall_grass_block; sugar cane on grimstone popped air; cactus survived on twilight_sand and popped on grimstone; bone meal over grimstone changed false no mushroom; default PASS + EXIT:0, inverted SELFTEST=1 EXIT:1. E2e red 50461428874 FAIL nightfall_grass_block no in #minecraft:dirt EXIT:1; unit red 50458540740 43 passed 1 failed vanilla tag dirt not carried EXIT:101; green 50484510311: 44 passed, clippy 0 warnings, package x2 byte-identical 228,843 B sha256 c4756997bfcdcb774579b22de6cb72024e8bc16d916d0a358a8b6106fbd5fa1a, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-17"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "7567273646a4a6043f5ebe5037f956c518230a93319830986894dfd1b3314b91"
+changelog = """Add the ore stage's five one-block ores (dimslag, glowing_grimstone, glowing_nightfall_mud, glowing_voidstone, sand) as 26.3 configured/placed features, biome step-6 entries, pruned base_stone_starlight tag (radianite defect fixed) and four new ore blocks with assets/items/loot/declarations; carry_content check OK 142 files.
+
+Proven hosted in run 50296021129 at 7ec3f5b: 35 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1; in-game server census found decoration blocked (recorded). Package 119,526 B sha256 7567273646a4a6043f5ebe5037f956c518230a93319830986894dfd1b3314b91."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "b76617a61e99c82178887a61c3f6e2a186f43050145bc3d779f712040045eb7f"
+changelog = """EternalStarlight 0.2.13 starlight_permafrost_forest fifteenth biome @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.4 (0.2.12+0.2.11+0.2.10+0.2.9 on PR #2650): re-gate 14-biome table model reproduced 0.2.12 record exactly 3192/4096 lucent 512 then permafrost forest won 909 rows +8.8 pts 77.9->86.7% 360 cells no carried biome lost origin stays starlit_sea all 15 probe targets found; upstream material-rule branch sequence[3] places eternal_ice/haze_ice 2 new blocks templates stone/deepslate ESBlocks.java:396/403 909 parameter rows inside union biome_data height 90+-40 no upstream defect. TDD red GH run 50008546269 unit E0277 [&str;14] vs [&str;15] missing HazeIce/EternalIce EXIT:101 e2e FAIL 15 biomes EXIT:1; green GH run 50017154353 SUCCESS ROUTE_DECISION backend=github kind=full override=--backend GH core96 fmt/clippy/package/native0 unit 34 passed e2e PASS EXIT:0 permafrost cell -1312,224 top nightfall_dirt y=74 inside 90+-40 eternal ice under filler haze ice y=4 inverted SELFTEST FAIL EXIT:1 marker. CI: backend=github (ROUTE_DECISION backend=github kind=full override=--backend); single backend: no other backend tried. Visual: see report Visual line. Package 102,960 B sha b76617a61e99c82178887a61c3f6e2a186f43050145bc3d779f712040045eb7f 115 files x2 byte-identical check/fits0 verify-sdk 1/1; gates slice strict0 e2e35/35 strict skills PASS vision PASS ci PASS branch 40f1f9e skip-ci. Next re-gate remaining biomes against 15-biome table regate-0.2.14.py validate 3552/4096 permafrost 360 take largest gain keeping every carried biome; if crystallized_desert/lush_shallow_sea still unselect grim_shore biome family exhausted next family pin-surface gap river biomes blocked(no-river-density-lookup) or Java-typed structures; 16 biomes + new biome searched cell ctl block height band control refusal SELFTEST; re-gate-only evidence-only 15-biome readout/origin green final package."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-16"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "d03e4cac18b5a55b71fa5ab24c1f3f8c422e6594bd02c7806344a6064fc07196"
+changelog = """EternalStarlight 0.2.4 grim_shore biome @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49799582983 SUCCESS route github override (route circle once HTTP401 suspended recorded GH same branch 5ee1e82c; chain red49785897394 fmt, 49786926287 E0277 [&str;5]vs[6] EXIT101 e2e 6 biomes, 49788111913 fmt no grim 252,-168, 49794301361 index out of bounds len5 index5 no grim96, 49796282165 ladder green no grim240 middle probes): gate notes-tail Next slice verbatim grim_shore not biome_is(grim_shore, solaris_isles) exclusion licence0 dispatch0 merge PR #2540 OPEN main0.2.2 0.2.4 next patch manifest pin current no recut repo resolves. Family grim_shore 0 new blocks 24 parameter rows 4887->4911 biome_data(61,12) material-rule exclusion carried minecraft:not supported at material_condition/codec.rs:305 biome JSON 73 files 32410B. Honest method note no quart cell pinned replica matched origin not two measured positions no hash/interpolation variant fitted all points so e2e probes value-noise corners uniform lattice through mod readout batched up to240 probes asserts column where readout first answers grim_shore unit the_grid_covers_every_slice_biome proves biome wins lattice cells. Evidence unit25 fmt/clippy/package/native0 PASS 6 biomes block0,70,0 icy_sea topmost y33 nightfall_grass_block grim shore -4800,-3776 grim_shore dry surface grimstone topmost y67 grimstone inside 61+-12 inverted SELFTEST FAIL control refused dimension EXIT1 no screenshots headless no visual claim. Package71169B d03e4cac 82entries version0.2.4 x2 byte-identical check0. Gates e2e7/7 slice0 skills PASS cleanup target72K deleted. Gaps 17 biomes 8 structures carvers features mobs/items/menus client effects fixed time12900. Next lucent_mycelium_isle 3 rows or starlight_taiga 933 no union change re-gate reachability first in-game 7 biomes id column block/band control refusal SELFTEST EXIT1."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "06adcd4399d42ee6e1405c565bf0191da600eb005c8913516e372d256fd765ac"
+changelog = """EternalStarlight 0.2.3 icy_sea biome @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49781712297 SUCCESS route github (Circle suspended; reds49771765239 status did not name dimension+5 biomes, 49773356236 E0277 index out of bounds, intermediate49778885552 fantasy top, kept): gate Next-slice verbatim other nineteen biomes one at a time starting smallest surface-block closure licence0 dispatch0 PR #2422 MERGED main0.2.2 ad36237c no recut 0.2.3 next unused resume 0.2.2 hosted record green merged adopted. Family icy_sea zero new blocks default material-rule branch 3 parameter rows height30+-8 below sea level wet branch per-part surface carried block closure0 table4884->4887 continentalness union -0.19->-0.455 biome_data(30,8) biome JSON carried 72 files 31247B. Two REAL defects fixed proven: gen_table.py permuted every row intervals sorted table indexed unsorted 13167/29322 differed -> 0/29322; build_terrain states[layer.index()+1] off-by-one states[1] grimstone states[8] water measured fantasy_grass_block at icy top -> states[layer.index()] measured nightfall_grass_block. Evidence unit24 fmt/clippy/native0 PASS PASS dimension registered enterable generates blocks EXIT0 5 biomes block0,70,0 icy_sea topmost solid y33 nightfall_grass_block inverted SELFTEST FAIL control refused dimension EXIT1 no screenshots headless no visual claim. Package70119B 06adcd43 81entries version0.2.3 x2 byte-identical check0. Gates e2e5/5 slice0 skills PASS cleanup target72K deleted. Gaps other18 biomes 8 structures carvers features mobs/items/menus client effects fixed time12900. Next grim_shore 24 rows zero blocks proves not biome_is exclusion."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-15"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "ad36237ca746e10269c86382ecf4ece2ee209101051ae547ebc483e7dbcf89f9"
+changelog = """EternalStarlight 0.2.2 recut @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49667797763 SUCCESS route github/full GHcore87 Circle29631/30000 released0.2.110 (run49664209326 ladder green default PASS SELFTEST vacuous PASS diagnosed REGFILTER_SELFTEST honor harness fix): gate no Next row scoped Gaps verbatim other19 biomes jar23 carries four + fixed_time12900 each re-gated licence0 dispatch0 manifest0.2.1@0b14f8ac retired 68996B 170d4e56 recut merge no open PR main0.2.1 same sha owners AdLf0208 0.2.2 unused repo AdLf0208/eternal_starlight exists resume retired evidence only baseline re-measured. Recut repin-port.sh --bump patch --apply exit0 0.2.2@7ec3f5b46c SDK restaged no source change needed harness shared path horizon-7ec3f5b + REGFILTER_SELFTEST honor. Per-part other biomes not ported (surface blocks outside carried nine) structures blocked(eternal_starlight:landmark/:single_pool/:cursed_garden/:stranghoul_den) carvers blocked(Registrar::register_carver absent) features blocked(Java placer semantics FeatureType exists shapes unobserved blocks uncarried) client blocked(DimensionSettings.skybox=overworld/end/none only) fixed_time blocked(DimensionSettings.fixed_time only has_fixed_time bool). Evidence unit22 fmt/clippy/package0 PASS Starlight dimension registered enterable generates slice blocks EXIT0 SELFTEST FAIL Unknown dimension eternal_starlight:starlight control refused assertion proves nothing EXIT1 no e2e-shots headless. Package69084B ad36237c x2 identical deployed root version0.2.2@7ec3f5b check0 gates slice0 e2e3strict0(ES form) verify1of1 skills PASS cleanup target72K tmps deleted report var/migration/slice-eternal_starlight-topup.md publishable yes Update fresh manual gh (main head0.2.1 checked)."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-18"
+game = "26.3"
+file = "eternal_starlight.hmod"
+sha256 = "170d4e56ed627291951d2ea8a6d003493a99775b992cb44a9ffe708048494c16"
+changelog = "First publication in the SDK format."

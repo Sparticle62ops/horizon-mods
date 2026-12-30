@@ -1,0 +1,88 @@
+id = "papillon_aircraft"
+kind = "mod"
+name = "Papillon Aircraft"
+summary = "Craft planes, a jet, a gyrocopter and an airship, improve them, and fly them for real."
+description = """
+**Aircraft** you craft, park, improve and really fly.
+
+- **Six aircraft**: a steady biplane, a quick racer, a jet, a seaplane that lands on water, a gyrocopter and an airship that
+  go straight up and stay there.
+- **Six parts to improve them**: right click a parked aircraft with one. A big engine flies faster, a fine propeller
+  gathers speed sooner, a reinforced hull takes harder knocks, wide wings need less run, a gyroscope turns tighter and a
+  strong landing gear forgives hard landings and brakes better. They stay with the aircraft, even as an item.
+- **Right click the ground** to set one down, **right click it** to sit in it, hit it to take it back.
+- **Take off**: hold forward for throttle and steer with left and right on the runway. When the dials say so, hold jump:
+  it climbs straight ahead, wherever you look, then follows your look.
+- **Fly**: look where you want to go. A dive gains speed, a climb costs it, and planes stall when too slow. Sneak gets you
+  off a plane; in the gyrocopter and the airship jump goes up, sneak goes down, and gets you off on the ground.
+- **Land** slowly and nearly level. A wall or a hard landing wrecks the aircraft: it hurts, and it drops as its item.
+
+Dials show your speed, height, throttle and what to do next, and the view moves behind the aircraft when you get in. Both
+can be turned off, and so can the engine's sound. Other players with the mod see it all too. One seat and no fuel yet.
+
+**Multiplayer:** it works in single player, LAN worlds and servers that install the mod. You still join servers that
+don't have it; there it does nothing. Players without the mod don't see the planes.
+
+An original mod: it shares its idea with Java's aircraft mods, and its code, flight model, 3D models, texts and art are its
+own. English and French. A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_aircraft"
+icon = "icons/papillon_aircraft.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["adventure", "transportation"]
+tags = ["plane", "aircraft", "biplane", "airship", "flight", "vehicle"]
+[[versions]]
+version = "1.1.6"
+published = "2026-12-30"
+game = "26.4.1"
+file = "papillon_aircraft-1.1.6.hmod"
+sha256 = "dad48d0d8fc13f62b0f9ba0bb297ea56d0a5eb95091dade0d7b44d0fd60dfedd"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIqdZ9W+DK/aLhfLpwp4gmStfrRV0mV3XXU7wWl4Gi9EB9/TnCxVonbFyWYaGo8RYygKp8RX5+Uztc7RiQZbC6wo=
+trusted comment: timestamp:1798617814	file:papillon_aircraft-1.1.6.hmod	hashed
+gcOZMKxWBOnWjxHn8sxhFREjBZh6FlVnBp2kuk3ol93yXNvhZP8PvMV9asEAnqRz2dt5ZDF/ykhYARPvjfaqBA=="""
+changelog = "The Discord link is gone from the settings and the page. Nothing else changes: your worlds and settings carry on."
+
+[[versions]]
+version = "1.1.1"
+published = "2026-12-27"
+game = "26.4.1"
+file = "papillon_aircraft-1.1.1.hmod"
+sha256 = "0532d95d7132a867345b361824ba8c818ce25c9a2af14b9f509033768705fde1"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIqucc7hEh2Xlbp+FO2w9RT2QbsKnvViVScDfW495BVUpeeY0AfgsrOcE2HfaOv6CTfUXJoKuJQFIJOxYLTVj/AM=
+trusted comment: timestamp:1798390196	file:papillon_aircraft-1.1.1.hmod	hashed
+H7NHr7Dp5GQjs45xVr7HpUVSZoZc8kfeavqNnJWM9594p9EVTmcGH73fYkd/1Hd7TF11/OPf1SJP0euwZaOLAQ=="""
+changelog = "The butterflies are gone from the aircraft: plain wings and two stripes on the tail."
+
+[[versions]]
+version = "1.1.0"
+published = "2026-12-27"
+game = "26.4.1"
+file = "papillon_aircraft-1.1.0.hmod"
+sha256 = "b10530dd1dc9f95154e4beb90b26d3a615d23c3b6ef64e0f590cfd034cf20dae"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srItGKpHWeNM5m9hq/wAIaBJxsI5MK7eLZDGPpYFjB7mgpX7o3wZG5FJlH189Zud1JIbAUUHtGps87pJkhue8f0QU=
+trusted comment: timestamp:1798379706	file:papillon_aircraft-1.1.0.hmod	hashed
+UejPQ6hsJTs85Bn35llR3CbimxlaXOJwYWpQHkBRo/HhXqDKkbxBZto/fz8Rw8O3n/B1dp9iaxv//UOevNR6AA=="""
+changelog = "Five new aircraft: a racer, a jet, a seaplane, a gyrocopter and an airship. Six parts to craft and fit to them. A real take-off: steer the roll with the keys, hold jump, and it climbs straight before it follows your look. Dials, a view from behind, and the pilot no longer walks along. Crashes count at any distance from the ground."
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "papillon_aircraft-1.0.0.hmod"
+sha256 = "eb60ec6ac49e3a058c2636f9e935a814047378654e8810b99d9f0073da6c79a8"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIrhlOCrBIAbzSlDo5bsBFwXZRxQPsQn6V+aNrK6cFZA8b3uCQklBpBNly2rhSEFX6hsTowvN3tATmD+AO1JF8QY=
+trusted comment: timestamp:1798320691	file:papillon_aircraft-1.0.0.hmod	hashed
+5wrFMkLwkbcpdNmvLCe6A2p5FHVIcnh7uETQ9BGkTZ5xi6o/xEALLc1CVctRXGsj1wdpFBnuZCnSyCXRRJMMCA=="""
+changelog = "First release."

@@ -1,0 +1,49 @@
+id = "perkgate_horizonmatica"
+kind = "native-mod"
+name = "Progress: Printer Gate"
+summary = "On the Hub server, the Horizonmatica printer switches on only with the progression perk Printer. Does nothing elsewhere."
+description = """
+Part of **Progress**, the client mods of the Progress server: install the mod `progress` to get them all at once.
+
+A small add-on for the Progress server, for [Horizonmatica+](https://playhorizon.dev/mods/horizonmatica_plus) (`horizonmatica_plus`). Until the player has learnt the progression perk *Printer* on the server, Horizonmatica+ stays locked: its menu, keys and `/hm` commands, and from 0.3.1 also its selection tool, easy place and outlines. The perk's tier sets how fast the printer places.
+
+Creative players and single player are not gated. It reads the perk list the server sends through `serverkeys`. Version 0.2.1 (for 26.3) gates keksi2k's original Horizonmatica instead.
+
+## What it does and doesn't do
+- **Network:** none of its own; it only reads what `serverkeys` received from the server.
+- **Files:** none.
+
+MIT licensed. The Ukrainian and Russian language files translate [Horizonmatica](https://github.com/keksi2k/horizonmatica)'s own texts (MIT, Copyright (c) 2026 keksi2k).
+"""
+authors = ["roman25565"]
+owners = ["roman25565"]
+owner_ids = [94702486]
+license = "MIT"
+source = "https://github.com/roman25565/perkgate-horizonmatica-horizon"
+icon = "icons/perkgate_horizonmatica.png"
+categories = ["utility"]
+tags = ["server", "perks", "add-on", "schematics", "progress"]
+
+[[versions]]
+version = "0.3.1"
+published = "2026-12-26"
+game = "26.4.1"
+file = "perkgate_horizonmatica-0.3.1.hmod"
+sha256 = "56f3658651f19d6002ab90afea474da1b4c8bc0f4927fe60211ba82c7456de20"
+changelog = "Needs Horizonmatica+ 0.6.3: without the perk its selection tool, easy place and outlines are off too, not only the menu, keys and printer. For Horizon 26.4.1, mod API only (pinned to fe2aeab); checked on Nightly 2026-12-24 (ee172b7)."
+
+[[versions]]
+version = "0.3.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "perkgate_horizonmatica-0.3.0.hmod"
+sha256 = "d46b096e1ebe19839e20976e72879219aa8ad434a74ba5b09ef414d0d544ea92"
+changelog = "For Horizon 26.4.1: rebuilt on the public mod API only (pinned to fe2aeab), so it carries forward to later builds; checked on Nightly 2026-12-24 (ee172b7). Now gates Horizonmatica+ (`horizonmatica_plus`, optional dependency) instead of the 26.3-only Horizonmatica, and the perk tier sets how fast its printer places."
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-22"
+game = "26.3"
+file = "perkgate_horizonmatica-0.2.1.hmod"
+sha256 = "864475a371ed2f2f459eb37f72f096a07c05840da56391ffec9719ab2cd97c6e"
+changelog = "First registry release, for Horizon Nightly 2026-12-06 (11cd443)."

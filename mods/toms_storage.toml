@@ -1,0 +1,44 @@
+id = "toms_storage"
+kind = "native-mod"
+name = "Tom's Simple Storage"
+summary = "Join chests into one network and reach it all from a storage or crafting terminal."
+description = """
+An inventory connector joins every chest, barrel and other inventory touching it (through trims too), and cable connectors add inventories further away over cables. Storage and crafting terminals placed on the network show everything in it in one screen: take and put items, sort by amount or name, search by typing, and craft from a 3x3 grid refilled from the network. Wireless and advanced wireless terminals open it from afar, and hoppers can reach the whole network through a connector or an inventory proxy.
+
+**Differences from the original:** The terminals are chest-style screens: there are no terminal sizes, search history, recipe-viewer fill or cursor dragging. The inventory hopper, level emitter and open crate can be placed but do nothing. Item, polymorphic and tag filters, the filtered cable connector's filter (it acts as a plain cable connector) and inventory link channels aren't ported, nor the beacon range bonus for wireless terminals, painted blocks or the paint kit.
+
+A port of [Tom's Simple Storage](https://github.com/tom5454/Toms-Storage) 1.7.1 (Fabric 1.20.1) by tom5454, published under its licence, MIT. The original copyright and licence notices are kept in the file (LICENSE, NOTICE).
+
+Its textures, models and data come from the original mod. No Minecraft code is included."""
+authors = ["lavoide", "tom5454"]
+owners = ["lavoide"]
+owner_ids = [38075742]
+license = "MIT"
+source = "https://github.com/lavoide/horizon-ports/tree/main/toms_storage"
+icon = "icons/toms_storage.png"
+categories = ["storage", "technology"]
+tags = ["homestead", "port"]
+
+[[versions]]
+version = "0.4.1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "toms_storage.hmod"
+sha256 = "2a5148225425270d07f54cbc5d242d4996ea41328081695bc96efdc6f3b2bad6"
+changelog = "For Minecraft 26.4.1. No gameplay changes. Textures that were based on Minecraft's own are no longer in the file: the mod builds them from your game's own textures when it loads, so they look the same. Five screen pictures the port never used are gone."
+
+[[versions]]
+version = "0.4.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "toms_storage.hmod"
+sha256 = "f9802f19756e651a4e7bfc50f76d10f6742d67935df6aee79a173544953b92f4"
+changelog = "For Minecraft 26.4.1 (Nightly 2026-12-24). The framed cables, the framed cable connector and the inventory proxy use the current copy_custom_data in their loot tables. 0.3.0 stays the version for 26.3."
+
+[[versions]]
+version = "0.3.0"
+published = "2026-11-19"
+game = "26.3"
+file = "toms_storage.hmod"
+sha256 = "a595c0eb1f8b552a711500824bfb2a471fc6a30acd37e14d0581dfc7ce3b2203"
+changelog = "First registry release. Built with the exact-build SDK dd67b76 on the mod API only, with LICENSE and NOTICE in the package."

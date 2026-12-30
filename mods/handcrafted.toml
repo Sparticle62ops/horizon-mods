@@ -1,0 +1,66 @@
+id = "handcrafted"
+kind = "native-mod"
+name = "Handcrafted"
+summary = "Handcrafted furniture for Horizon (assets regenerated, 0 jar bytes)."
+description = """
+Handcrafted storage furniture for Horizon: a 27-slot storage container over seven
+storage-shaped families (77 block ids), with the generic 9x3 menu and the chest
+grid. Use the storage blocks like a chest; the inventory screen shows the 27
+slots. Assets are regenerated (0 jar-derived art bytes).
+"""
+authors = ["Terrarium", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/handcrafted"
+icon = "icons/handcrafted.png"
+categories = ["utility"]
+
+[[versions]]
+version = "0.1.23"
+published = "2026-12-25"
+game = "26.4.1"
+file = "handcrafted.hmod"
+sha256 = "845c159177280e4186262638add14aaefe81eacdcbbdfcc4c3fb3eaf99271cd3"
+changelog = """0.1.23 — re-cut at Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1. Package handcrafted.hmod, 652,869 B, sha256 845c159177280e4186262638add14aaefe81eacdcbbdfcc4c3fb3eaf99271cd3 (built twice byte-identical, BUILD_CMP=identical; cargo horizon-mod check EXIT:0; fits --build ee172b7 EXIT:0). Product delta: the wood_bowl recipe now carries the jar's pattern "# #" / " / " (key "#" = #minecraft:wooden_slabs, key "/" = #minecraft:planks; 2 slabs + 1 planks -> 3 wood_bowl) instead of the generated "# #" / " # " with an unused "/" key, which the ee172b7 recipe validator rejects as an unused key symbol; all 196 shaped recipes verified key-clean. Hosted Tier G green run 51706728625 (ladder=success e2e=success): fmt EXIT:0, 53 unit tests passed, clippy EXIT:0 with 0 warnings, default tools/e2e.sh PASS + EXIT:0 across every carried recipe and furniture/crockery/storage family at 26.4.1, including the storage menu's double-click gather (cupboard slots 300/305=0/0, carried minecraft:diamond x5 in a 32 ms click pair; vanilla barrel identical; slow 1 s-apart control leaves 2/3), the wood bowl craft, and inverted SELFTEST EXIT:1. 29 frames captured in the same default e2e leg, SHOT_GATE=PASS, storage-double-click.png and storage-menu.png read-open against the parsed assertions, verdict + sha256 hashes recorded at ports/_shared/evidence/handcrafted/topup/ee172b7-double-click/vision-verdict.txt, PNGs deleted locally. Evidence in ports/_shared/evidence/github-actions-probes/handcrafted/run-51706728625/ and var/migration/slice-handcrafted-hy4.md."""
+
+[[versions]]
+version = "0.1.22"
+published = "2026-12-21"
+game = "26.3"
+file = "handcrafted.hmod"
+sha256 = "e6c16ba2ca298f61ab6a4212aeb4216b04b4eda6e78cdd47e4f61f32e7282a23"
+changelog = """Seven storage families' hopper faces: runtime storage_hopper_access + test; support; e2e hopper legs (push above, pull below, control). 53 tests, 0 clippy warnings; hosted red 50733221142 (E0425 cannot find storage_hopper_access EXIT:101), green product 50745420535 / acceptance 50754380453 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (hopper above after [null x5]; cupboard slot 0 after push diamond x1; hopper below after diamond x1; cupboard slot 0 after pull null; control hopper over a plain table kept its diamond), inverted SELFTEST FAIL EXIT:1 (observed handcrafted:white_bowl[pieces=2], selftest must fail). Package built twice byte-identical (652,312 B, sha256 e6c16ba2ca298f61ab6a4212aeb4216b04b4eda6e78cdd47e4f61f32e7282a23), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.21"
+published = "2026-12-21"
+game = "26.3"
+file = "handcrafted.hmod"
+sha256 = "4a25d1af0a0145b6ab90d5fae9a784ab68feada8f7c3db50f45f3596dd135a2d"
+changelog = """Crockery combo comparator output: COMBO_SLOTS, combo_signal, ComboPart comparator hooks + tick publish; one-slot container signal (documented extension; upstream Java combo answers no comparator); 52 tests, 0 warnings; hosted red 50718203924 (51 passed 1 failed), green 50720846174 SHOT_GATE=PASS frames=19 (read-open/deleted), default e2e PASS EXIT:0 (empty combo wire power 0 -> white bowl insert power 1 -> take bowl power 0; spruce differentials, wrong-material controls empty, unknown refused) and SELFTEST EXIT:1. Package built twice byte-identical (651,507 B, sha256 4a25d1af0a0145b6ab90d5fae9a784ab68feada8f7c3db50f45f3596dd135a2d), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.1.20"
+published = "2026-12-20"
+game = "26.3"
+file = "handcrafted.hmod"
+sha256 = "8db2c4e940daf054ba29ba6207adc73230f06ab7f8c81411cf62e2b866f0e85e"
+changelog = """Storage block comparator output: has_analog_output/analog_output for 77 storage blocks via block-entity tick publishing vanilla container_signal mirror and neighbor signal update; 51 tests, 0 warnings; hosted run 50550045874 SHOT_GATE=PASS frames=18, default e2e PASS EXIT:0 (empty cupboard power0, loaded cupboard power1, barrel matches, emptied power0) and SELFTEST EXIT:1. Package built twice byte-identical (650,980 B, sha256 8db2c4e940daf054ba29ba6207adc73230f06ab7f8c81411cf62e2b866f0e85e), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.1.19"
+published = "2026-12-19"
+game = "26.3"
+file = "handcrafted.hmod"
+sha256 = "586f1e7553a76ae4d009941382b3ed0a38ef106809d599f087b4ef11dbafe7a8"
+changelog = """Storage blocks open state follows viewer count: ContainerBlockEntity open state now tracks viewers (host and guest) and drives the cupboard/barrel open model state; 50 tests, 0 warnings; hosted run 50496097956 default e2e PASS EXIT:0 (barrel/cupboard open true with viewer, guest close leaves host open, last close false) and SELFTEST EXIT:1. Package built twice byte-identical (648,007 B, sha256 586f1e7553a76ae4d009941382b3ed0a38ef106809d599f087b4ef11dbafe7a8), check/fits EXIT:0; 17 frames read-open and deleted."""
+
+[[versions]]
+version = "0.1.18"
+published = "2026-12-19"
+game = "26.3"
+file = "handcrafted.hmod"
+sha256 = "7bee7abca947f9a3ddffe311075ea7f343f59177ae6ab1079a407e2ba76012f1"
+changelog = """27-slot storage container over seven storage-shaped families (77 block ids): runtime storage table, generic_9x3 menu, chest grid with tests; one container block-entity type over 77 blocks, 27-slot container, StoragePart tick/sizes slots, lays out vanilla chest screen and opens menu on click; pickup-delay wait in combo-take leg. In game cupboard container before open 27 slots, barrel screen container, cupboard menu 27 container + 36 player slots, menu slot 300 diamond readback, preserved across close/reopen, oak desk shares container, break drops block + exactly one stored diamond; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50311484405 two storage tests failed EXIT:101; in-game red rounds fixed; green 50448516636 (groundbox): 49 tests, clippy 0 warnings, package x2 byte-identical 646,680 B sha256 7bee7abca947f9a3ddffe311075ea7f343f59177ae6ab1079a407e2ba76012f1, check/fits EXIT:0; 18 frames read-open."""

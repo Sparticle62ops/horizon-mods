@@ -1,0 +1,236 @@
+id = "evilcraft"
+kind = "native-mod"
+name = "EvilCraft"
+summary = "A Horizon port of evilcraft."
+description = """
+A port of [EvilCraft](https://github.com/CyclopsMC/EvilCraft) for Horizon.
+
+**Implemented so far**
+
+- `evilcraft:blood_extractor`: a container for 5,000 mB of blood that fills when the player kills a mob (jar item plus `ItemBloodExtractor`, `ItemBloodExtractorConfig`).
+- `evilcraft:blood_chest_menu`: 11 slots and 2 data slots (tank, capacity), upstream's `ContainerBloodChest` (2×5 + 1).
+- Every number is upstream's; `FINDINGS.md` names the file each came from. The one that reads wrong at first glance: `AnvilRepairAction` returns **25F**, which `RepairItemTickAction` *multiplies* by `mBPerDamage` (5), so an anvil step costs **125 mB** — pinned by `a_chipped_anvil_becomes_an_anvil_for_one_hundred_twenty_five_mb`.
+- Blood arithmetic, the kill and inventory hooks, chest persistence and repair, the commands, the screen and tooltip, and the embedded content loader.
+
+**Not yet ported**
+
+- **Recipes are not carried.** `blood_chest` needs `evilcraft:blood_infusion_core` (a Blood Infuser product) and `blood_extractor` needs `dark_spike` + `dark_gem`; none of those are in this slice, so both items are creative-only for now.
+- **The curse roll is not applied.** `randomBadEnchants = true` with `randomBadEnchantsChance = 10000` is recorded in `runtime.rs` (`BAD_ENCHANT_CHANCE`), but adding an enchantment component is not implemented.
+- **The BER chest model is not carried.** `RenderBlockEntityBloodChest` draws a chest model with `textures/model/blood_chest.png`; a content model cannot do a block-entity renderer, so the chest is a static block model.
+- The rest of the mod's blocks and items, the Blood Infuser, the Spirit Furnace, the broom and the werewolf/vampire systems are later slices.
+
+EvilCraft for Horizon is listed under CC BY 4.0. The package includes the upstream attribution and MIT notice. Version 0.2.10 is pinned to Horizon 0a875da and horizon-mixins e59da90.
+"""
+authors = ["rubensworks (aka kroeser)", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "CC-BY-4.0"
+source = "https://github.com/AdLf0208/evilcraft"
+icon = "icons/evilcraft.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-26"
+game = "26.4.1"
+file = "evilcraft.hmod"
+sha256 = "647f01b8266a7bdbddddcdd1ef8cb5747f4aed912c72e0e3bcef5f8c9ab073dc"
+changelog = """0.2.38 - PR #3985 texture-compliance fix: the four older Mojang-derived textures the reviewer found are replaced with the port's own pixel art, painted from scratch by tools/gen_textures.py (stdlib-only, --check green): block/dark_ore.png (was block/redstone_ore recoloured, 206/256 px), block/dark_ore_deepslate.png (was block/deepslate_redstone_ore recoloured, 201/256 px), item/blook.png (was item/book recoloured red) and block/undead_log_stripped.png (was block/stripped_oak_log recoloured red). A whole-tree scan against the prepared 26.4.1 vanilla atlas also found six further silhouette/recolour derivatives, all replaced by the same generator: item/weather_container.png (glass_bottle/potion), item/weather_container_overlay.png (potion_overlay), item/bowl_of_promises_empty.png and item/bowl_of_promises_dusted.png (bowl), item/dark_gem_crushed.png (dust pile) and item/environmental_accumulation_core.png (ender_eye/ender_pearl). Every replacement has zero exact pixel matches and zero identical non-opaque alpha masks against every vanilla texture (the full tree was scanned for exact, recolour, shift and crop matches); the package carries zero vanilla-derived texture bytes. Per the reviewer's record cleanup, the 0.2.36 and 0.2.37 records are removed from the PR entry (0.2.36 still carried the old beam.png and 0.2.37 carried the four old textures); this 0.2.38 record sits above the older compliant versions. Hosted green run 51952627795 (ee172b7 / 26.4.1): 195 tests, 0 clippy warnings, fmt EXIT:0, two byte-identical builds 445,604 B sha256 e2bd0f34482e6da5d91276165f996430c7c0143e031daef60d63b1e127d3212e, CHECK_EXIT=0, FITS_EXIT=0, default e2e PASS + EXIT:0 with 20 frames (SHOT_GATE=PASS) and inverted SELFTEST=1 FAIL + EXIT:1. Delivered evilcraft.hmod 442,784 B sha256 647f01b8266a7bdbddddcdd1ef8cb5747f4aed912c72e0e3bcef5f8c9ab073dc after the established post-mirror probe Cargo.lock strip (runtime byte-identical b35c214952d4; no code changed)."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-23"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "47ee2f2933f4ba807c4d121bb3c0e77ab724f29669ae5e9309ad9972cf132603"
+changelog = """Box of Eternal Closure's lid family re-proven at c666da0 (closed box lid reads 0, empty-hand click opens and releases the stored spirit, closed/open frames recorded) plus c666da0 re-cut fixes (PlacementContext.source -> PlacementSource, Screen.slots -> Vec<Option<ScreenSlot>>, carried infuser recipe tables included via cfg(test) since native compile excludes data, CARRIED_COUNT 26) and the unloaded-End-chunk e2e fix. Hosted green run 51356114436 (Sengi): 185 tests, fmt/clippy clean, package built twice byte-identical 440,568 B (ad677a5f); delivered 438,054 B sha256 47ee2f2933f4ba807c4d121bb3c0e77ab724f29669ae5e9309ad9972cf132603 after the established post-mirror packaging corrections (probe Cargo.lock stripped, LICENSE-NOTICE refreshed; runtime byte-identical 5f76777feb59). CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 17 frames read-open/deleted, SHOT_GATE=PASS.
+"""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "6bf0f5274868e4684fffbe587f6df4bf5b40d069053058dcd1870bb7f18671b3"
+changelog = """Vengeance Spirit and Box of Eternal Closure capture: evilcraft:vengeance_spirit living content type (copies minecraft:zombie, SpiritData attachment with inner entity, remaining life, frost; frost pauses life, life end removes it); box_of_eternal_closure block entity searches 10 blocks for nearest frozen non-swarm spirit, pulls 0.25 blocks/tick, captures inner id when box grown by 0.5 reaches it; survival break drop carries custom_data spirit, placing merges back; /evilcraft spirit and box readouts; 172 tests, 0 warnings; hosted red 50637703367 (166 passed 5 failed), green 50709202127 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (frozen zombie 9 blocks captured, 12 blocks not target, unfrozen 6 blocks never taken; Spirit Furnace reads zombie; Spirit Reanimator 2,500 mB -> spirit_spawn_egg@1 zombie) and SELFTEST=1 / SELFTEST=spirit EXIT:1. Package 426,310 B, sha256 6bf0f5274868e4684fffbe587f6df4bf5b40d069053058dcd1870bb7f18671b3, verify-sdk 1/1, check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "1edc23b4de00dea6bcd6a558e3d63acb109801a2e9c7fd6c67212cc67b0e43a9"
+changelog = """Spirit Reanimator: evilcraft:spirit_reanimator (furnace template, 10,000 mB tank, 4 machine + 4 upgrade slots, 8-slot menu/3 data slots, screen), 500-tick clock at 5 mB/tick turns boxed spirit + egg into mob spawn egg with entity_data and clears box, carried spirit_spawn_egg, /evilcraft reanimator readout, tank-on-break integration, mineable/pickaxe fix for both spirit blocks; 166 tests, 0 warnings; hosted red 50594966974 (162 passed 4 failed), green 50622572979 and family inversion 50608478920 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (zombie box+egg+2500mB -> spawn egg entity zombie, tank 0, box none, egg empty; egg spawns zombie; chicken box -> chicken; no egg spends 0 over 70 ticks; survival drops) and SELFTEST EXIT:1. Package built twice byte-identical (413,406 B delivered, sha256 1edc23b4de00dea6bcd6a558e3d63acb109801a2e9c7fd6c67212cc67b0e43a9), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "3712f09ee6165e556e40cb3e945f6a218d24571a0340b1aad526171f4c05bb36"
+changelog = """Spirit Furnace multiblock + spirit cook: 3x3x3/4x4x4 hollow cube forms (size 2x2x2 inner 1x1x1), ten-slot menu, Box of Eternal Closure captured spirit cooks to mob loot in 40 ticks for 1,000 mB (chicken box drops 2 chicken; zombie fits=false spends nothing in small cube, cooks in 4x4x4 duration 220 armour 2); 161 tests, 0 warnings; hosted runs 50585097267/50576697534 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 and SELFTEST=furnace EXIT:1. Package built twice byte-identical (400,908 B after Cargo.lock/LICENSE-NOTICE corrections, sha256 3712f09ee6165e556e40cb3e945f6a218d24571a0340b1aad526171f4c05bb36), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "f699204cc582c478c61e0f08ba5154a32d07369138f6260cd031a21ced45d225"
+changelog = """Sanguinary Environmental Accumulator: block/entity/menu/screen, virtual tank over eight blood tanks, rain recipe 60,000 mB over 100 ticks (1200x50), clear-weather CLEAR output, self-break with pickaxe; 148 tests, 0 warnings; hosted run 50543869131 default e2e PASS EXIT:0 and family inversion 50559832029 SELFTEST=sanguinary EXIT:1 (spent 60000 mB, expected 0; tank 128000->68000). Package built twice byte-identical (384,172 B delivered, sha256 f699204cc582c478c61e0f08ba5154a32d07369138f6260cd031a21ced45d225), check/fits EXIT:0; 11 frames read-open deleted.
+"""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-19"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "4f794ce5a48fbf3b9ada4d23be9abc87af4fe99bfcdc134a6aa50ce1d97eb542"
+changelog = """Environmental Accumulator: weather-dependent dropped item capture and product drop over recipe duration with cooldown and degradation counter; 142 tests. In game dropped Weather Container captured as CLEAR in clear weather (making it rain), RAIN in rain (clearing), LIGHTNING in thunderstorm (leaving rain), stick never taken, comparator 15 idle / 0 cooling; default PASS + EXIT:0, inverted SELFTEST=accumulator EXIT:1 naming weather container type CLEAR vs expected RAIN. Red 50447073495 133 passed 5 failed new tests EXIT:101; green 50462433177: 142 passed, clippy 0 warnings, package x2 byte-identical 371,614 B delivered sha256 4f794ce5a48fbf3b9ada4d23be9abc87af4fe99bfcdc134a6aa50ce1d97eb542, check/fits EXIT:0; 4 frames read-open."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-19"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "66c872667f1fcf5f72c2ccc25a84c829b60f4765b1560b989f687c9e9a3e7030"
+changelog = """Chalice BER fluid render: chalice_surface + 3 tests, block_entity_update_tag/block_entity_submit and client sync, readout surface; phase BC frames show bowl empty at 0 mB, red surface below rim at 2000, higher at 4000; fill-ratio light recorded blocked(no-observable-light-value). Red 50373390317 failed 131 passed 2 failed exactly surface tests; green 50440648490 (groundbox): 133 tests, clippy 0 warnings, hosted package 351,973 B sha 701a2761; post-mirror Cargo.lock removed (R10) delivering 349,318 B sha256 66c872667f1fcf5f72c2ccc25a84c829b60f4765b1560b989f687c9e9a3e7030, runtime byte-identical, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 8 frames read-open."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-17"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "d041c12a046f084baca412c8846758625969161b106ab6879f49aeb97259e0df"
+changelog = """Add the chalice item's fluid-handler half: the chalice item is a fluid container over the shared tank, so extractor/pipe routes and container interactions with the item move blood.
+
+The block click now uses fluid_util::interact_with_handler and the runtime handler insert/extract rules are unit-tested. Proven hosted in run 50200441379 at 7ec3f5b: default e2e PASS/EXIT:0 and inverted family SELFTEST FAIL/EXIT:1 (the item gave the 1,000 mB, as it should). The delivered archive was corrected post-mirror to drop the packed Cargo.lock and refresh README/LICENSE-NOTICE (3 entries changed, runtime byte-identical; verify-sdk-package 1/1). Package: 344,063 B, sha256 d041c12a046f084baca412c8846758625969161b106ab6879f49aeb97259e0df.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-17"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "1cabffd7fb4bbbc3410f9fa0ca1ee8d1503116cbe6f011a194e824f0ade845b5"
+changelog = """- Entangled Chalice autofill re-derived from upstream: caps at `mbFlowRate` = 100 mB per container per tick, gated on the `evilcraft:activated` component (crouch right-click toggle), walks the whole inventory, and writes containers before the tank so a refused write loses no blood.
+- Port carries the activation flag + toggle, the inventory tick (using-item gate), and `runtime::autofill` with five tests.
+- Hosted TDD: red run 50054726099 `FAILED. 119 passed; 3 failed` (`EXIT:101`, baseline 116); green run 50107725246 (122 tests, fmt/clippy0, package x2, check/fits0, e2e PASS/`EXIT:0`, inverted SELFTEST `EXIT:1`); family inversion run 50119198960 `FAIL: SELFTEST flipped: the extractor took the 4,000 mB, as it should` `EXIT:1`.
+- In game phase BA: unactivated 0 mB, toggle, 4,000 moved with shared 0, two walks to 1,000 mB on unheld extractor, id-3 differential.
+- Delivered package 0.2.25: 340,532 B, sha256 `1cabffd7fb4bbbc3410f9fa0ca1ee8d1503116cbe6f011a194e824f0ade845b5` (hosted artifact with Cargo.lock stripped and README/LICENSE-NOTICE refreshed), verify-sdk-package 1/1.
+- Gates: check-slice 0, check-e2e-logs 19/19, check-skills notes/vision/ci PASS."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-17"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "c6dc37a90c964aa9ea1661941ea77c016ae4600b9e3902c730f0d11a440c3e41"
+changelog = """EvilCraft 0.2.24 Entangled Chalice slice 24 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.13 (PR #2686 open carries 0.2.23): goal re-derived at gate notes tail scoped Entangled Chalice brief stale dark-gem pair and teleport assertion does not exist in artefact; chalice is world-shared tank keyed by item-carried string id plus two special crafting serializers; landed src/chalice.rs runtime.rs data harness phase AZ chalice block/block entity on declared 12x16x12 shape with level-attachment world store evilcraft:world_shared_tanks mirror-reconciling tick; id on item custom_data carried through breaks by block_drops minted on first placement crafted pair stays entangled; jar _new/_copy crafting serializers deterministic assemble _copy reads center chalice; extractor click both ways /evilcraft chalice|blood readouts. Hosted GH red run 49945175746 FAILED 109 passed 7 failed EXIT:101 fmt0; green run 50035392431 ladder 116 tests clippy0 e2e PASS EXIT:0 phase AZ pair crafted id-less id minted on placement copy keeps it twin reads shared 2,500 mB fresh id reads 0 break carries id extractor drains 2,500 twin reads 0 inverted SELFTEST leg accepted EXIT:1; five intermediate runs failed real defects fixed recorded empty-grid matcher bug take loop duplicated 2,240 chalices non-deterministic assemble pin re-assembles before take occluded aim corridor shared tank vanished when emptied exact selftest marker. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 3 frame(s) sha256 e5532dad 1cb4f48d 87fd18a0 verdict recorded PNGs deleted. Package 338,416 B sha c6dc37a90c964aa9ea1661941ea77c016ae4600b9e3902c730f0d11a440c3e41 0.2.24 x2 identical builds deployed fits0 verify-sdk 1/1; gates slice strict0 e2e strict skills PASS vision PASS ci PASS. Next chalice autofill from notes tail."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-16"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "fd50fa6743f461a9b52ecec7c04dcfd76b96ba33c2d704a7ae52c998a2d3d976"
+changelog = """EvilCraft 0.2.21 bowl chain @7ec3f5b CC-BY-4.0 rank0 dispatch0 OURS-on-main Update main0.2.20 no recut: bowl chain landed — empty 3x dark_power_gem -> dusted + 2x crushed -> four core/bowl_of_promises_tier0..3 infusions (5,000 mB / 1,000 t) jar bytes; promise_* crafting blocked(no-crafting-remainder-hook); active-bowl tint not ported; dark_block/dark_power_gem_block blocked(uncarried-evilcraft-input). TDD red Circle ladder 0849bbcc 100 passed 1 failed a_dusted_bowl_becomes_the_bowl_of_its_tier -> green 101 passed fmt/clippy0; hosted GH run 49832580575 branch dd6d959 after Circle e2e attempts recorded: e2e PASS EXIT:0 AW green empty bowl crafted from 3 gems dusted from empty + 2 crushed dusted -> bowl_of_promises_tier3@1 exactly 5,000 mB in 1,000 ticks recipes 24/24 and same bowl -> tier0 promise-less differential; inverted SELFTEST FAIL pickaxe not repaired in 53 ticks damage 217 EXIT:1. Package 298,560 B sha fd50fa67 x2 CMP-IDENTICAL deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e15/15 strict skills PASS. No screenshots headless."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-16"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "96396bf3b620dfc57787680c244991949e4c3aa8a01763284a5808bbdaac6022"
+changelog = """EvilCraft 0.2.20 dark_power_gem infuser recipe @7ec3f5b CC-BY-4.0 rank0 dispatch0 OURS-on-main Update hosted run49793803065 SUCCESS route github (branch test/github-actions-evilcraft @4ae6dad; red49783638601 99p/1f EXIT101; first attempt49789376283 failed pre-existing flaky phase R arrow now summoned execute at zombie run summon ~1.5 ~0.5 ~ cannot race wandering zombie assertion unchanged green run2): gate Next-slice verbatim licence0 dispatch0 manifest already at pin no recut main0.2.19 ours 0.2.20 unused repo resolves. Scoped subset gate-proven base/dark_power_gem.json dark_gem->dark_power_gem 250mB/200t tier0 + item; rest precise rows blocked(uncarried-evilcraft-input:dark_block) blocked(uncarried-evilcraft-input:bowl_of_promises_dusted). Evidence unit100 fmt/clippy/native0 PASS AV recipes20/20 dark_gem tier0 dark_power_gem@1 tank10000->9750 stick differential untouched EXIT0 SELFTEST FAIL pickaxe not repaired51t damage218 EXIT1 text only no frames no visual claim. Package289022B 96396bf3 x2 CMP-IDENTICAL deployed root 0.2.20 check0 fits made-for0 verify1of1. Gates slice strict0 e2e13/13 skills PASS (one pre-existing JSON export check renamed out of e2e scan). Cleanup target284K tmp cmp copy deleted. Next bowl chain recipes24/24 in notes."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-16"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "6b2c8183e4a7f0a2a14a1ce4037526d2af8b2a8bf657332c7d50c20a4bf9db31"
+changelog = """EvilCraft 0.2.19 dark ore worldgen @7ec3f5b CC-BY-4.0 rank0 dispatch0 OURS-on-main Update hosted run49704024746 SUCCESS route github/full override (ROUTE circle/full spend-Circle-first 28315, Circle dispatch HTTP401 recorded; attempts49698032990 launch loot-array/1.21-state-object ->49699171516 AU 0-ore End box kept) released0.2.110: gate Next-slice verbatim licence0 dispatch0 manifest0.2.18 c1810c89 277682B PR #2452 OPEN-at-gate merged-by-publish main0.2.16 0.2.19 unused jar ore_dark minecraft:ore size4 stone/deepslate glowing:false placed count12 lower6 add_features #is_overworld loot silk->ore else4-5 dark_gem Fortune-only crushed pin content-mods1039-1046 worldgen/feature+placed_feature generate add_features appends no custom FeatureType AA black-quartz precedent. Landed configured+placed features biome modifier both ore blocks glowing bool jar assets dark_gem/crushed both loot 26.3 conditions-list tags lang CARRIED_ITEMS+4 deviation bare-string 26.3 target states default false=jar generated TDD red dark_ore_family FAILED -> green99. Evidence PASS AU generated dark_ore count14 block(8,40,-177) break drops dark_gem4 deepslate count16 readback Fortune gems8+crushed4 silk ore1 stone differential cobblestone/no gems EXIT0 SELFTEST FAIL pickaxe not repaired53t damage217 EXIT1 no shots text only. Package287105B 6b2c8183 x2 identical deployed root 0.2.19 check/fits0 gates slice0 e2e46strict0 verify1of1 skills PASS cleanup target710M lock tmps deleted report var/migration/slice-evilcraft-darkore.md publishable yes Update fresh manual gh (#2452 MERGED checked)."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-16"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "c1810c89bc6a8bfbf40adc08a35b17ddcfb0e621696744ee4230ce49678ed81b"
+changelog = """EvilCraft 0.2.18 recut + 3 infuser files @7ec3f5b CC-BY-4.0 rank0 dispatch0 OURS-on-main Update hosted run49688691446 SUCCESS route github/full GHcore86 Circle29631/30000 released0.2.110 (7 attempts preserved PORT layout/E2 gate/AS place/AT stale tank/Q void/R wandering; TDD red94p/4f -> green98): gate notes-tail verbatim no remaining file passes every_carried_recipe_names_items... next implementable family outside infuser list stop rather than invent licence0 dispatch0 manifest0.2.17@11cd443 retired 274365B c9689f1d recut repin-port.sh --bump patch --apply 0.2.18@7ec3f5b46c/e59da909 no pin-breakage merge main head re-checked at publish (agent gate 0.2.16) 0.2.18 unused repo AdLf0208/evilcraft. Landed byte-for-byte slice-17 precedent base/corrupted_tear ghast_tear->corrupted_tear 10000mB/500t/tier3 base/bloody_cobblestone mossy->bloody block+loot+pickaxe 500mB/250t/tier0 core/promise_acceptor_iron iron_block 10000mB/500t/tier0; blocked precise leather blocked(shadowed-upstream-defect) wither blocked(25000mB>10000mB-tank) gold/diamond blocked(40000/160000mB>10000) bowls blocked(bowl-of-promises-dusted-unregistered) 8 blocked(uncarried-evilcraft-input:<id>) spirit blocked(no-spirit-parent-surface). Evidence PASS tier3 ghast->corrupted_tear 10000mB500t tank0 tier0 mossy->bloody 500mB250t tank9500 placed204,101,0 iron->acceptor10000mB500t recipes19/19 EXIT0 SELFTEST FAIL pickaxe not repaired52t damage218 EXIT1 no shots text only. Package277682B c1810c89 x2 identical deployed root version0.2.18 check/fits-made-for0 gates slice0 e2e44strict0 verify1of1 skills PASS cleanup target810M tmp lock deleted report var/migration/slice-evilcraft-topup.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-11-24"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "d3dd3c59aaa0b83407052f7f7a6416cb0799bc566f77c7243690599151180546"
+changelog = """This version audits every one of the jar's forty Blood Infuser recipes and carries the only remaining file whose input and output are both registered ids: a spider eye becomes a fermented spider eye for 1,500 mB over 500 ticks at tier two. The other twenty fail honest gates — eighteen name items this port does not carry, and the two vanilla-keyed ones are the recorded upstream defects (a shadowed tier and a 25,000 mB cost against a 10,000 mB tank). Proven in game by a readout rising to thirteen recipes, the spider eye staying inert at tier zero, and exactly one product for the declared fluid and time, with the prior ten- and twelve-recipe packages as differentials and an inverted self-test exiting one. No further infuser file qualifies at this pin."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-11-24"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "2a76e9ebe81d2cf1c2865b00af92a697165c914527ee1b6b82350e31165adbc6"
+changelog = """This version adds the two undead-tree Blood Infuser recipes. The artefact corrected the brief twice: the sapling infuses at tier zero, not tier three, and the planks recipe is tier two in the jar. Both data files are carried byte for byte — a dead bush becomes an undead sapling for 800 mB over 200 ticks, and undead planks become reinforced planks for 1,000 mB over 250 ticks. The recipe count rises from ten to twelve in game, both inputs work at their declared tier and the planks stay inert at tier zero, with an inverted self-test ending exit one. All 34 earlier e2e legs and the full recipe table remain green."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-11-24"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "1996cd5de6ec6869a818e3d270f1782411d7872269bd6e979905336851579b03"
+changelog = """This version carries the undead wood set: logs, stripped logs, wood, planks, stairs, slab, fence, gate, leaves and sapling, with the jar's own seven crafting recipes and tags. The artefacts were enumerated from the jar rather than from the brief, and the reinforced planks were not duplicated because an earlier slice already carries them. Proven in game on both halves: each new id gives and places with its declared state and an unknown id is refused, and all seven recipes craft their exact output with the grid emptied and the input consumed. The tree's worldgen file is inert at this pin and is recorded as such, not dressed up as a behaviour."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-11-24"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "798435ee468c3d2be917e44f0134cbb2eae9df2c5916e6fc4b77de5eb4de2be4"
+changelog = """This version applies the Blood Chest's curse roll, which the gap list said was recorded but never implemented. The artefact corrected my description twice: the draw is bounded so only roll zero curses, one in ten thousand, and the enchantment is chosen from the game's curse tag rather than hardcoded to vanishing — a binding curse is an equally valid result. Proven on the saved stack at the same chest and tool: roll zero leaves an enchantment at level one, roll nine thousand nine hundred and ninety-nine leaves only damage, with the same forty ticks and tank draw in both. The Colossal Chest's bulk repair path is deliberately untouched; it never curses upstream."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-11-24"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "d203fad4d2fc96fb574724ae4688fc7d39448eb1517558023e1aab06f26b4e78"
+changelog = """This version makes the carried tanks answer a comparator, using the same cache-and-notify route the power cells proved: the machine's tick records its tank fraction, and a change nudges the neighbours rather than the hook trying to read a block entity it cannot see. The fraction is the reference's ceiling of fifteen times the stored amount over capacity, which is why two thousand of three thousand reads ten and one thousand eight hundred reads nine — the brief's nine at two thousand was arithmetic error, and the artefact settled it. Proven at the game's own consumer: a full purifier drives a wire at fifteen, a stone control at zero, and the inverted assertion fails at the ten it should have produced."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-11-24"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "e80f46bf8feb2d6f40c2947abc34d7d95a72a78a19a9cfa10a3d57b36746f25d"
+changelog = """This version adds the Vengeance Pickaxe and the immunity that gives it a purpose: the Purifier refuses to strip a curse from that item, while the same curse on a vanilla pickaxe is removed for a bucket of blood. The gap line said the item was missing and the dispatch guessed a damage hook; the artefact disagrees on both counts and the source settles it — the guard is in the Purifier's curse action, with no entity or damage query involved. Proved on the saved item itself: after a hundred and forty ticks the enchanted pickaxe still carries vanishing curse and its tank stays full, while a diamond pickaxe in the same machine loses the curse and a thousand millibuckets. The item's own crafting recipe stays a gap because its ingredients are not carried."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-11-23"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "dbbdf5d865689c45d98ab4151fefe00fad04f29f64ac7f669922a9c5364013ef"
+changelog = """This version answers a review with two data-loss bugs and an attribution correction. The chest's anvil repair used to replace a whole stack with one repaired anvil, taking every other item with it; it now repairs the stack item by item, charges for each, keeps the components, and leaves the stack untouched when the tank cannot pay for all of it, in both machines that share that code. The blood extractor used to be stackable, so a drain debited the stain once and wrote one amount onto the whole stack; it is now a single item, and a stack saved before this version resolves deterministically — the first extractor keeps the stored amount, the others come back empty, and the total is unchanged, which the leg proves by creating that stack with the previous version and reading it back. The packaged notice now credits all ten carried infusion recipes, each compared byte for byte against the jar. Both fixes are proved in game on their own legs and inverted by their own selftests."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-11-21"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "a6632c3c555a9c9de1c7337ad4ce3b9bd0f08f5cf38470445d675c41f52790b8"
+changelog = """Slice 4, projectile kills: an arrow kill now fills the blood extractor the player carries, which the melee-only hook never could. The credit rule is one listener on the death itself, so a melee kill cannot be filled twice and the existing melee phase remains the regression guard. Proven with three counterfactuals in one run: a twenty-health zombie killed with thirty-two arrows leaves the extractor at five hundred and forty-one of five thousand, the previous package's bytes at the same kill leave it at zero, and a zombie killed by a skeleton's arrow, whose owner was read back as that skeleton, leaves it at zero as well. The hook named in our brief did not work for this and the reason is measured rather than guessed: the death-loot hook does name the player for a bow kill, but a write to the player's inventory made there is discarded, so the fill moved to the death hook where the write lands. A second engine fact came with it: a player switched from survival to creative stops keeping a death hook's inventory write, so the kill phases run in survival and the numbers say why, two hundred and sixty-six in creative from launch, five hundred and ninety-eight in survival, and zero after the switch."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "evilcraft.hmod"
+sha256 = "dc620c8b8de282fd8ee2edca590774059a5ffa53866477942035469ffd1cfb0c"
+changelog = """First release"""

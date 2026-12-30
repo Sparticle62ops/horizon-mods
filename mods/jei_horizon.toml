@@ -1,0 +1,78 @@
+id = "jei_horizon"
+kind = "mod"
+name = "Jei"
+summary = "JEI from Java, ported to Horizon: search every item, see how to craft it and what it is used for, and fill the crafting grid in one click."
+description = """
+Just Enough Items, the classic item and recipe viewer from Java Edition, ported to Horizon. Every item in the game sits in a list next to your inventory, so you never have to alt-tab to a wiki again.
+
+Features
+• Search by name, @mod, $tooltip or #tag, with autocomplete
+• R shows how to craft an item, U shows what it is used for
+• A adds an item to your bookmarks, with a recipe preview
+• Move a recipe's ingredients into the crafting grid in one click, or drag them into slots
+• Cheat mode: left click for a stack, right click for one, middle click for a stack
+• Recipe pages for crafting, furnaces, stonecutter, smithing, fuel, composting, anvil, info and Item Tags
+• 40+ languages
+
+Runs on Horizon Nightly 2026-12-13.
+
+Multiplayer: install it on both the client and the server. Cheat mode only gives items to operators (level 2, like /give) or players in creative; the server checks this and refuses in chat otherwise. Some servers may not allow item viewer mods, so check the server's rules.
+
+The goal is full parity with the original JEI. If you find a bug, something missing, or anything that works differently, please report it in Issues on the repo.
+
+Original JEI by mezz (MIT)."""
+authors = ["mezz", "Dinorap4009", "Hark"]
+owners = ["redere1234"]
+owner_ids = [50257986]
+license = "MIT"
+source = "https://github.com/redere1234/jei-horizon"
+icon = "icons/jei_horizon.png"
+categories = ["optimization", "library", "management"]
+
+[[versions]]
+version = "0.5.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "jei_horizon-0.5.0.hmod"
+sha256 = "588612bdddc31559874a7185d1e8307321382437adbe104dd18fa4c557dd306b"
+changelog = """
+Built for Horizon Nightly 2026-12-24 (ee172b7, Minecraft 26.4.1). Previously for build c666da0.
+
+JEI keys follow the game's own rules: bindings changed in Options > Controls (R, U, A…) are matched the way the game defines them, modifiers included (key_mapping_matches).
+
+JEI keys on mouse buttons: bind a JEI action (recipes, uses, bookmark, transfer…) to the middle or a side mouse button and it now works.
+
+Controller support: the item list, bookmarks, buttons, recipe slots and the + are D-pad focus targets that A clicks; LB/RB switch category tabs.
+
+Cleaner drag & drop: while dragging an ingredient, vanilla's white slot highlight is hidden; only JEI's green highlight shows where a drop gives the item (cheat mode).
+
+LICENSE now names icon.png (JEI's logo) in the attribution, as the registry reviewer asked.
+
+Which file?
+jei_horizon-0.5.0.hmod → Horizon Nightly 2026-12-24 (ee172b7).
+
+If the mods menu says "Not loaded: built against another version", update Horizon to Nightly 2026-12-24.
+
+Found a bug, something missing, or something that works differently from the original JEI? Open an issue."""
+
+[[versions]]
+version = "0.4.9"
+published = "2026-12-19"
+game = "26.3"
+file = "jei_horizon-0.4.9.hmod"
+sha256 = "30e9d7532e99ca50617d391f623fb956cc17bcabd3e4d0fdce14eedcd81e309f"
+changelog = """
+Recipe transfer into other mods' menus: a mod can now declare its own menus for the + button with a small JSON file at assets/<namespace>/jei_horizon/transfer_targets.json (menu type ID + accepted JEI categories). JEI shows + there and sends the recipe ID and the Shift/max flag through transfer_recipe_id; the mod's server handler checks the ingredients and fills the grid from its own storage. See the README section "Recipe transfer targets for mod authors". Thanks to @gtlux34 for the idea
+
+AE2 Horizon: a declaration for the ME Crafting Terminal (ae2:crafting_terminal, crafting recipes) is included. It needs an AE2 Horizon build with the terminal's server-side transfer handler.
+
+For these mod menus + is always active, because only the server can see the mod's storage. Vanilla menus work as before.
+
+Still built for Horizon Nightly 2026-12-13 (7ec3f5b)."""
+
+[[versions]]
+version = "0.4.8"
+published = "2026-12-14"
+game = "26.3"
+file = "jei_horizon-0.4.8.hmod"
+sha256 = "87ba6230419df36c9b01796faa5272aab28c999b88f8c47e32a1b1ed5a94d633"

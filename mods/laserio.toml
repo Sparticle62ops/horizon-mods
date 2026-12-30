@@ -1,6 +1,6 @@
 id = "laserio"
 kind = "native-mod"
-name = "laserio"
+name = "LaserIO"
 summary = "A Horizon port of laserio."
 description = """
 A port of [LaserIO](https://github.com/Direwolf20-MC/LaserIO) by Direwolf20-MC for Horizon — the nodes, the connectors and the item cards.
@@ -31,9 +31,219 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.37"
+published = "2026-12-25"
+game = "26.4.1"
+file = "laserio.hmod"
+sha256 = "f2cca26bae85982b0b6b0def14fd3b572f3b744caaadfad6997467e29eae49db"
+changelog = """0.2.37: a sensor card now takes its threshold from its count filter entry (count:<item-id>:<n>), upstream's `getFilterAmt` read by `LaserNodeBE.senseItems`: the sensed amounts of the stacks that rule accepts are matched at least n, or exactly n when the card's exact flag is set via `/laserio countfilter`, while cards without a count entry keep the port-owned threshold int. Proven in game on the W rig (5 dirt dark, 10 dirt lit under count:minecraft:dirt:10, 12 dirt dark under exact and lit again at-least, with a failing SELFTEST_SENSORFILTERCOUNT inversion) on the ee172b7 / 26.4.1 pin."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-25"
+game = "26.4.1"
+file = "laserio.hmod"
+sha256 = "895d92d70bcd7e635955507c1552c1f7dbf2383121367f0b39c96bacec889cba"
+changelog = """The stock card now takes its keep-at level from a count filter entry when no explicit /laserio stock level was set (upstream LaserNodeBE.java:1372 getFilterAmt), composing runtime::stock_level with the landed stock_want / first_item stock path; an explicit level still wins. Package sha256 895d92d70bcd7e635955507c1552c1f7dbf2383121367f0b39c96bacec889cba (140266 bytes, two hosted builds byte-identical, check/fits EXIT:0). Proven on hosted run 51672103572: 92 unit tests, clippy 0 warnings, default e2e PASS + EXIT:0 with SFCOUNT asserting source dirt 18 and target dirt 20 from count:minecraft:dirt:20 with no explicit stock level, inverted SELFTEST_STOCKFILTERCOUNT EXIT:1 naming the target at 20 vs its pre-load 18, SHOT_GATE=PASS frames=16 read-open with verdict recorded. Re-cut at Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + mixins 4b21053b491513f3991272cca1898e39889de06c, game 26.4.1, launcher 0.2.123."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-24"
+game = "26.4.1"
+file = "laserio.hmod"
+sha256 = "3879535f3c5627dd03927e0e989b046d226f3371121df063181c6a35b61a5e76"
+changelog = """laserio 0.2.35: ee172b7 re-cut and extract count-filter keep-at-count — runtime::keep_at_count(filter_count, amt_in_inv, per_op) implements upstream's amtAllowedToRemove = amtInInv - filterCount capped by the per-op stack (LaserNodeBE.java:967), wired into run_card with the count entry and already-holding count; unit test plus EFCOUNT e2e (source dirt 5, target dirt 15) and SELFTEST_EXTRACTFILTERCOUNT inversion. Hosted green run 51627229733 (GitHub ubuntu-24.04): 91 tests, package 139,840 B sha256 3879535f3c5627dd03927e0e989b046d226f3371121df063181c6a35b61a5e76, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 15 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-23"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "ca48e1c188f9f5541c91655ce7da235935e83c8afee22ffe2b2f2f1f2f5091f9"
+changelog = """laserio 0.2.33: count-filter item spec in runtime/laser (ItemFilter::Count parsed/saved from count:<item>:<n>, SideFilter::count_amt, capped_insert caps insert destination when no explicit /laserio cap, /laserio filter … count and filterlist … count:<id>:<n>), IFCOUNT e2e phase on IFM rig + SELFTEST_INSERTFILTERCOUNT inversion. Hosted green run 51427457991 (GitHub ubuntu-24.04): 90 unit tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 139,245 B sha256 ca48e1c188f9f5541c91655ce7da235935e83c8afee22ffe2b2f2f1f2f5091f9, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1 (target stayed 18 dirt with count 5 below pre-load 18), 14 frames read-open/deleted, SHOT_GATE=PASS; red 51411540739.
+"""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-23"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "771ddc86815bef34c11477b0bcf31efa1283b26e6cedc4cb1b7cd2472b20edda"
+changelog = """Insert-side filter-mode legs on the east INSERT card of a two-card node (mod/tag/deny rules; source chips stayed and tag deny refused stone while non-member chips passed) plus SELFTEST_INSERTFILTERMODE; c666da0 re-cut fixes for the "only the level in place answers" link path (Pending stores Selected{at,advanced}, paired action reads no far level, drain_deferred retries an owed write, partner_joins trusts the saved link) and harness interact_retry. Hosted green run 51364494871 (GitHub ubuntu-24.04): 87 unit tests, fmt/clippy clean 0 warnings, package built twice byte-identical 138,339 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 12 frames read-open/deleted, SHOT_GATE=PASS. In game mod:minecraft admitted dirt 20 and refused chips (source chips 8); tag:c:stone admitted stone 20 and deny on the tag refused stone while a non-member chip stack passed 8. Package sha256 771ddc86815bef34c11477b0bcf31efa1283b26e6cedc4cb1b7cd2472b20edda.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-23"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "b830b7eb60e05bbea6ab4432ec45f5963002226fdaa673b07e565546053c313c"
+changelog = """Filter-mode slice (0.2.31): mod/tag filter in-game legs and deny on the tag. In game after mod:minecraft filter: target dirt 20, stone 0, chips 0, source chips 8; after tag:c:stone target stone 20, dirt 20; after deny on: target stone 0, chips 8, source stone 20; family inversion SELFTEST_FILTERMODE FAIL EXIT:1. 86 tests, 0 clippy warnings; hosted green 51033238227 (default) + 51038539693 Sengi (family inversion), fmt/clippy/package x2 136,974 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 11 frames read-open/deleted. Package sha256 b830b7eb60e05bbea6ab4432ec45f5963002226fdaa673b07e565546053c313c."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-22"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "f969a6d31a3d70afc4af8a14546e4b0a496628f85ea77a3146524d061dcb2d5d"
+changelog = """Node drag staging (0.2.30): node_drag_install left-drag across nodes installs overclockers and swaps cards/windows; 86 tests (+1); red 50934346077 E0425 node_drag_install EXIT:101; green 50964987822 on Sengi (fmt/clippy EXIT:0, 86 passed, 0 warnings, package x2 identical 136,798 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST_NODEDRAG FAIL EXIT:1, 10 frames read-open/deleted); NODEDRAG after left drag over 315/305: west node overclockers 2, menu x2, 305 empty, drag installed window north +4 south +4. Package sha256 f969a6d31a3d70afc4af8a14546e4b0a496628f85ea77a3146524d061dcb2d5d.
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-22"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "466a7a0549df7b980ccc7cb86a90c49dc150ef1c364973babb595a714561c7cc"
+changelog = """Quick-craft drags on the item-backed overclocker slots (0.2.29): MenuClickedEvent.mode 5 staged per open menu (start/per-slot/end); card menu overclocker slot takes vanilla's distributed share; plain click with empty cursor takes whole slot stack; node menu drag staging not yet ported (recorded). In game DRAG phase: carried x4 hand 0; after left drag over 301/302 node reads west extract channel 0, 1 item every 10 ticks (2 overclockers), menu x2. Red 50858891137 (15 compile errors in new test block EXIT:101; fmt 50857343959, 50922900587); green 50926766993 (85 passed 0 failed, clippy 0 warnings, package x2 identical 136,371 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST_DRAG FAIL EXIT:1, 9 frames read-open/deleted). Package sha256 466a7a0549df7b980ccc7cb86a90c49dc150ef1c364973babb595a714561c7cc."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-21"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "c84796e6740f6efa5ad13e3a77bfd7dfda6b49b1b95774e01f5208b7a4b513ff"
+changelog = """Extract amount ceiling from card overclockers: upstream PacketUpdateCard clamps CardItem.getItemExtractAmt to max(overClockerCount*16, 8) with count from card's overclocker slot; CardItemScreen uses same ceiling as max; ExtractorCardCache reads once per operation. runtime::extract_amount(amount, overclockers) pure unit-tested table, applied as per-operation budget in run_card/run_stock_card, printed by /laserio info and /laserio rate. In game phase OVERCLOCKCAP: 0 OC -> 32 moved in 80 ticks readout 8 item(s) every 20 ticks; 2 OC -> 256 readout 32 item(s) every 10 ticks (2 overclocker(s)); 4 OC -> 384 in 5 ticks readout 64 item(s) every 1 ticks (4 overclocker(s)); source consumption matched each window. Red hosted 50761083521 (12x E0425 extract_amount EXIT:101); green 50833396491 (84 passed 0 failed, clippy 0 warnings, package x2 identical 133,943 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST_OVERCLOCKCAP FAIL EXIT:1, 8 frames read-open/deleted). Package sha256 c84796e6740f6efa5ad13e3a77bfd7dfda6b49b1b95774e01f5208b7a4b513ff."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-21"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "54d7cc1ac2eb7bd94c111f2422261836b6c20c208fc5897ddb27a975e7560d2c"
+changelog = """Card overclocker: laserio:overclocker_card carried (item, definition, model, texture, recipe, tab, lang) and card menu second fixed slot item-backed like node menu ninth; empty at zero, capped at 4, click inserts/removes one, shift-click whole stack, hotbar key swaps; /laserio info cadence and count; 83 tests, 0 warnings; hosted red 50725837353 (44 errors), green 50743025043 SHOT_GATE=PASS frames=7 (read-open/deleted), default e2e PASS EXIT:0 (shift-click readout 1 item every 10 ticks 2 overclockers; menu x2; 8 operations in 80 ticks; number key 15 ticks 1 overclocker menu x1 hotbar x2; shift-click out 20 ticks menu empty) and SELFTEST_CARDOVERCLOCK EXIT:1. Package built twice byte-identical (133,306 B, sha256 54d7cc1ac2eb7bd94c111f2422261836b6c20c208fc5897ddb27a975e7560d2c), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-21"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "cb0abc8c1f117ae248aca770f193cbd29c63ae8773c34749d406238040e0a74c"
+changelog = """Node-menu overclocker slot shift-click and number-key moves: QUICK_MOVE_MODE/SWAP_MODE, NodeOverclockQuickMove/node_overclock_quick_move, NodeOverclockSwap/node_overclock_swap (2 tests); click_node_overclocker dispatches on event.mode; quick_move/swap via ItemPlace::MenuSlot/PlayerSlot/PlayerHand in one transaction with count save; 79 tests, 0 warnings; hosted red 50498388591 (20 errors), green 50719211218 SHOT_GATE=PASS frames=6 (read-open/deleted), default e2e PASS EXIT:0 (shift-click installs x2, north+4 south+4; number key west 1, menu x1, hotbar 2 x2) and SELFTEST_NODEOVERCLOCKSHIFT EXIT:1. Package built twice byte-identical (128,748 B, sha256 cb0abc8c1f117ae248aca770f193cbd29c63ae8773c34749d406238040e0a74c), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-19"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "b43732ad8bdea3e9e2dfe763a3838db19a22c1e7a20891b221616ea6582a3d84"
+changelog = """Node-menu overclocker slot: item-backed slot 9 accepts laserio:overclocker_node up to eight; click with carried item inserts one, empty-hand click removes one, /laserio info follows; two west extract cards both move with one installed while removal leaves second idle; 77 tests. In game phase NODEOVERCLOCKMENU: item absent north 5 south 0, readout after menu click west node overclockers 1, menu slot laserio:overclocker_node x1, item installed north +6 south +5, removal click lines 0, after removal north +4 south +0; default PASS + EXIT:0, inverted SELFTEST_NODEOVERCLOCKMENU EXIT:1 naming readout west node overclockers 1 after click cards moved north +6 south +5. Red 50455796576 compile 33 errors in new test block EXIT:101; green 50483352180: 77 passed, clippy 0 warnings, package x2 byte-identical 124,600 B sha256 b43732ad8bdea3e9e2dfe763a3838db19a22c1e7a20891b221616ea6582a3d84, check/fits EXIT:0; 5 frames read-open."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-17"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "5cf437637aef45974cc742f667093da710679a1e3cb67adb8b407ecf7d3d88ff"
+changelog = """Add the client-half slice (beam, wrench highlight, flow particle): 64 unit tests, package x2 identical, full e2e PASS/EXIT:0 and inverted SELFTEST_BEAM FAIL/EXIT:1; harness chat newest-first read fixed.
+
+Proven hosted in run 50286101781 at 7ec3f5b. Package 111,368 B sha256 5cf437637aef45974cc742f667093da710679a1e3cb67adb8b407ecf7d3d88ff."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-17"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "0739014f2210d1c22b848510174db3a6f81705c7d774c459e1851d992cb7e4e4"
+changelog = """- Advanced connector slice (0.2.18): `laser_connector_advanced` blockstate, 22,240 B model, texture, item, recipe, lang, creative tab, loot table (singular condition) + three `c:` tags; cross-level settlement: partner block entity in another level readable from tick pass (`Host::block_entity` resolves parked levels, `native_level_refs.rs:348-380`), level not in place answers no container capability and refuses block-entity writes, so far-side write deferred to far level tick and transfer recorded blocked(level.capability refuses a level not in place).
+- Hosted TDD red run 50095411072 (`backend=groundbox kind=ladder`): fmt EXIT:0, unit compile EXIT:101 (`cannot find type GlobalPos / LinkReach`); green run 50153818065 (`backend=github kind=full runner_label=ubuntu-24.04`): 58 unit tests, clippy 0 warnings, package x2 byte-identical, check/fits EXIT 0, e2e PASS EXIT:0, inverted SELFTEST_LINK FAIL EXIT:1.
+- In game: 12-block advanced pair relays (target dirt 3, source 17), unlink stops; cross-level pair writes both sides (Nether 2,100,2 from End), network lists it, Nether chest stays empty 80 ticks, source holds 37->37.
+- Package 0.2.18: 102,992 B, sha256 0739014f2210d1c22b848510174db3a6f81705c7d774c459e1851d992cb7e4e4, deployed by mirror, check/fits EXIT 0; gates check-slice strict, e2e 34/34, skills notes/vision/ci, verify-sdk-package 1/1 all exit 0; 3 frames read-open, verdict recorded, PNGs deleted.
+- Next slice: advanced connector client half (beam colour, particles, selected-partner highlight — gap 7 remainder): gate native_world_drawn/native_visuals/native_emissive against highlight assertion, record blocked(symbol) if inexpressible, prove carried model with read-opened frame and SELFTEST inversion; cross-level transfer stays blocked on parked-level capability refusal."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-17"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "629085011878dbcef6e38f89d3b771b91fefffd95c2f73c6a33e10bb5f6dd313"
+changelog = """LaserIO 0.2.17 link slice advanced wrench pairing @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.11 (0.2.16+0.2.15+0.2.14+0.2.13+0.2.12+0.2.11 on PR #2641): surface gate second block_entity_type connector parts/block_entities.rs:154 wrench+clicked pos RightClickBlockEvent.click BlockClick block/types.rs:427 link NBT BlockEntityRef data/replace_data host/block_entities.rs:11,:126 network_of reads block entities expressible nothing blocked; upstream LaserWrench.java:23 maxDistance=8 links both ways; landed pure LINK_RANGE/link_allowed/LinkAction/link_click/link_line runtime connector link x/y/z link_at/write_link session Pending wrench_click link-following network_of connector info line laser.rs laser_connector BE type + wrench branch lib.rs carried laserio:laser_wrench declaration item def model texture lang creative tab recipe craft_check case e2e phase LINK SELFTEST_LINK. TDD red hosted first 50021119318 fmt; corrected tests-only bytes run 50024665974 fmt0 unit compile EXIT:101 exactly 20 expected errors baseline e2e EXIT:0; green final run 50070621767 SUCCESS ROUTE_DECISION backend=buildpulse kind=full runner_label=bp-ubuntu-latest-x64-2x (GH 26>=20 Sengi 10/8 Groundbox 4/4 full) branch 1706fd4 fmt/clippy0 57 tests 54+3 package x2 identical check/fits0 full e2e PASS EXIT:0 LINK green paired readout linked 53,100,4 after pairing target dirt 3 source dirt 17 after unlinking target dirt 3->3 inverted SELFTEST_LINK FAIL selftest must fail EXIT:1. CI: backend=github (ROUTE_DECISION backend=buildpulse kind=full run=50070621767 runner_label=bp-ubuntu-latest-x64-2x same GH Actions workflow on BuildPulse-managed runner); single backend: no other backend tried. Visual: headless (cannot view PNG base64 data URL; offscreen worked exported three), no frames, no visual claim. Package hosted deployed by mirror 94,015 B sha 629085011878dbcef6e38f89d3b771b91fefffd95c2f73c6a33e10bb5f6dd313 check/fits0 verify-sdk1/1 every packed file tree bytes; gates slice strict0 e2e strict skills notes vision ci all0. Deviations pending state session not wrench stack one link per connector connector<->connector only same level only wrench colour/particles not ported. Next advanced connector block laser_connector_advanced faithful pairing family upstream pairs across distance and levels LaserConnectorAdvBE partner global pos BaseLaserBE.java:82-83; gate content blockstate 22 KB model texture item recipe lang tab cross-level partner read tick pass host.levels().list_levels() exists record blocked if not; in-game place advanced connector beside node pair wrench second beyond eight blocks extract card moves into chest only far run reaches SELFTEST_LINK inverting paired readout."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-16"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "d95a165c0165c5a55afa51ceafcd761c9a150fbed4ee79add3f1dbc6af5f9085"
+changelog = """LaserIO 0.2.11 allow/deny inversion @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.10 no recut: FilterMode Allow/Deny + SideFilter runtime.rs (upstream accepts_stack semantics BaseFilter.java:74-75 BaseCardCache.java:43,90,215-251), deny_<face> saved beside filter_<face>, /laserio deny <pos> <side> on|off, readout deny, applied to extract scan insert acceptance sensor scan and stock pull (stocker refuses deny); upstream Direwolf20-MC/LaserIO 4d278a63. TDD red Circle ladder 0dc4d182 EXIT:101 21x E0433 cannot find type SideFilter/FilterMode 38 baseline intact -> green 41 passed (38+3); hosted Circle e8405205 pipeline 59 success ROUTE_DECISION backend=circle kind=full (spend-Circle-first) fmt/clippy/unit0 package0 e2e PASS EXIT:0 phase X after deny source stone 0 source dirt 20 target stone 20 target dirt 0 after allow target stone 20 target dirt 1, inverted SELFTEST_DENY FAIL allow filter moved dirt EXIT:1. Package 69,102 B sha d95a165c x2 byte-identical deployed check/fits0 53 entries; gates slice strict0 e2e24/24 strict skills PASS. No screenshots headless. Incident: notes.md restored byte-exactly after bad splice and re-gated. Next overclockers gap5."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-16"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "05ba24c29d79632970fe472ea9bec398eda6f5c977ef751544a1b0a78a09e002"
+changelog = """LaserIO 0.2.10 count-filter threshold @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49816015637 SUCCESS route github override (Circle route used first e2e job failed Circle-template gap cargo horizon-mod never installed recorded; GH same branch 9b663f6): gate notes-tail Next slice verbatim licence0 dispatch0 precheck3 manifest at pin no recut PR #2488 0.2.9 merged main0.2.9 no open PR 0.2.10 unused. Landed CountFilter at-least/exactly runtime sensed-count sum sensor_matches /laserio countfilter readout count N [exact] NodeData write-path refactor 3 new unit tests 38 total 0 failed clippy0. Evidence phase W dark at5 sensed lit10 dark above10 exact lit again at-least EXIT0 inverted SELFTEST_COUNTFILTER EXIT1 naming observed count and lamp. Package67327B 05ba24c2 53entries version0.2.10 inside pin x2 identical check/fits0 verify1of1. Gates slice strict0 e2e22/22 strict skills PASS. Cleanup target68K upstream clone4.3M scratch copy deleted. Next filter allow/deny inversion in notes."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "2dad96c7f73f48fa4117c19af917715169eaec4b22a19c04495f05cb956b4665"
+changelog = """LaserIO 0.2.9 strong (direct) redstone output @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49725647800 SUCCESS route github/full (RED49718051395 no method with_rs_strong EXIT101 baseline33; greens49720593733 E0658 const clamp manual, 49723227274 far lamp dark beyond-wake added, 49724612093 phase-U snapshot race moved after strength-0 proof) released0.2.110: gate Next-slice verbatim strong remainder licence0 dispatch0 manifest0.2.8 fdbabba5 63958B PR #2488 OPEN main0.2.6-at-gate 0.2.9 unused upstream clone4d278a63 deleted getStrong41 +15 LaserNodeBE456-457 weak strips/direct-only-strong LaserNode160-164 BE425-437 pin block_signal direct flag modularrouters precedent + wake touched block strong changes. Landed strong rsout Card.rs_strong bit18 /laserio strong on|off mirror (strength,strong) per face block_signal output_signal weak=strength either direct=strength-only-strong else0 weak rsout direct now0 upstream-correct publish wakes touched block face strong-flip re-reads strong neighbour re-emits beyond deferred count-filter/allow-deny/multi-entry/fluid energy blocked stands. Evidence unit35 (33+2) fmt/clippy/native0 PASS phaseV weak lever-on near lit=true far=false above-stone=false readout east rsout strength15 strong far lit=true above-stone lit=true near lit strength15 strong weak-again far dark near lit A-U intact EXIT0 SELFTEST_STRONG FAIL far stayed dark weak rig EXIT1 adaptation SELFTEST=0 SELFTEST_STRONG=1 recorded no shots text only. Package65400B 2dad96c7 x2 lock-free identical deployed root 0.2.9 check/fits0 gates slice0 e2e20strict0 verify1of1 skills PASS cleanup clone4.3M tmps target64K deleted report var/migration/slice-laserio-strong.md publishable yes appended retained #2488 state checked manual gh."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "fdbabba5f74bef3ac396eb301e6d7d6ef1ae37b21cf4c39057cb86f610dac25e"
+changelog = """LaserIO 0.2.8 redstone input cards @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49715967298 SUCCESS route github/full (auto said circle then probe GH; RED49714055255 no variant RsIn EXIT101 baseline31; green-attempt49715282107 E0502 borrow hoisted) released0.2.110: gate Next-slice verbatim rs-input licence0 dispatch0 manifest already7ec3f5b 0.2.7 2ad31c6d 62805B PR #2488 OPEN main0.2.6 0.2.8 unused baseline49708190054/31 adopted upstream clone4d278a63 deleted input CardRedstone mode0 level.getSignal(nodePos.relative(direction),direction) per side max-fold channel LaserNodeBE313-349 merge356-372 pin LevelRef::signal host pos direction = SignalGetter incl block_signal pin neighbour scan signal(rel,dir) exact shape modularrouters precedent. Landed RsIn bit15 /laserio mode rsin tick reads external strength step(pos,face) ALL[face] folds fold_channel max clamp0..15 alongside sensor publishers rsout+gated follow moves no items readout rsin strength N deferred count-filter strong allow/deny multi-entry fluid/energy blocked(no ENERGY source/sink jar) stands. Evidence unit33 (31+2) fmt/clippy/native0 PASS phaseU lever off lit=false strength0 lever on lever[face=wall,facing=east,powered=true] lit=true strength15 gated extract moved source19/target2 echo lever off dark held EXIT0 SELFTEST_RSINPUT FAIL lamp stayed dark lever off EXIT1 adaptation SELFTEST=0 SELFTEST_RSINPUT=1 recorded no shots text only. Package63958B fdbabba5 x2 lock-free identical deployed root 0.2.8 check/fits0 gates slice0 e2e18strict0 verify1of1 skills PASS cleanup clone4.3M tmps target64K deleted report var/migration/slice-laserio-rsinput.md publishable yes appended retained #2488 state checked manual gh."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-16"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "2ad31c6dac6555ff36498dc05b81da1779822481e68b87df60ea1eae9e09f893"
+changelog = """LaserIO 0.2.7 sensor + redstone output/gating @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49708190054 SUCCESS route github/full (auto said circle, Circle dispatch HTTP401 recorded then probe GH; attempts RED49690102421 no variant Sensor/RsOut EXIT101 baseline28, 49695434451 E0308 LevelKey, 49696143036 duplicate block_part launch death, 49696945674/49700377555 phase-K straddle settled polling, 49697967732/49703881290 flip-off destroy-replace, 49705019598 player void park floor, 49706278343 gate-ordering race inverted-leg) released0.2.110: gate Next-slice verbatim gap4 sensors/redstone licence0 dispatch0 manifest already7ec3f5b 0.2.6 no recut delivered58244B 216f6d79 main0.2.4+PR2413-open-at-gate merged-by-publish main0.2.6 0.2.7 unused baseline49669723632/28 adopted. Landed sensor TransferMode bit13 filter strength15 accepted-stack else0 moves nothing no-filter never matches senseItems empty; rsout bit14 emits channel strength own face block_signal mirrored NeighbourUpdate wake deviation separate CardRedstone item not ported item-card mode weak-only; rs_gate bits16-17 low@0 high>0 own channel single-channel deviation sensors always sense inserts ungated /laserio info readouts deferred count-filter/rs-input/strong/allow-deny deviations energy blocked(no ENERGY source/sink jar) stands. Evidence unit31 fmt/clippy/native0 PASS phaseT unmatched lit=false stone20/dirt0 strength0 gate high matched5 dirt lit=true15 extract18/2 flipped-off dark0 A-S intact EXIT0 SELFTEST_SENSOR FAIL lamp stayed dark stone20 dirt0 EXIT1 inverted leg adaptation SELFTEST=0 SELFTEST_SENSOR=1 recorded no shots text only. Package62805B 2ad31c6d x2 lock-free identical deployed root 0.2.7 check/fits0 gates slice0 e2e16strict0 verify1of1 skills PASS cleanup clone4.3M tmps target64K deleted report var/migration/slice-laserio-topup.md publishable yes Update fresh manual gh (#2413 MERGED checked)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "216f6d7901e91f73e5f036134daeaa6884aca751facc8300e10e51a09fa300d9"
+changelog = """LaserIO 0.2.6 stock level keep-at-level @7ec3f5b MIT rank0 hosted run49669723632 SUCCESS route github/full GHcore94 Circle29631/30000 released0.2.110 (TDD red49662963075 unit101 no variant Stock/stock_want baseline26; intermediate49666394752 fmt-only behavior green inverted exposed pre-existing I-phase harness race filter-before-mode in I/K/S fixed): gate deferred rows quoted stock behaviours/stocker not ported gap4 untouched allow/deny+multi-entry deviations stand energy short blocked(no ENERGY source/sink jar) upstream STOCK BaseCard40 LaserNodeBE195-196 collection filter required1456 keep-at-level findItemStack1640-1658 amtHad>=desired prune want=min(desired-amtHad,extractAmt) sources channel-matched inserters1688 level FilterCount BaseCardCache111-128 regulate1354-1368 landed already_holding laser437-452 ResourceHandler::amount sdk507 capped_insert runtime289-301 cap_<face> persistence laser201-256 pin level stock_<face> Tag::Int replace_data destination already_holding keep-at-level stock_want tick source pull reversed run_card transaction card /laserio mode stock bit12 old saves intact + /laserio stock ALL expressible merge #2413 OPEN main0.2.4-at-gate then (0.2.5 record on #2413 branch) 0.2.6 unused. Landed stock level+keep-at-level+config; regulate excess NOT ported deferred upstream default-off, exact mode not ported, basic unbounded not ported explicit level required, sensors/redstone next slice. Evidence 28passed (26+2 saved-encoding roundtrip) fmt/clippy/package/native0 S before source20 target preload18 north stock level20 after60ticks source18 target20 after120 same container slot0 dirt20 exact J/K green cap20 source18 dirt15/stone0 SELFTEST_STOCK FAIL target stayed18 stock10 below preload18 source20 EXIT1 default PASS EXIT0 A-K/S/R/L/G no e2e-shots text only. Package58244B 216f6d79 x2 identical deployed root version0.2.6@7ec3f5b/e59da909 check0 gates slice0 e2e14strict0 verify1of1 skills PASS cleanup upstream clone4.3M wf896K tmp60K target60K Cargo.lock deleted report var/migration/slice-laserio-stock11.md publishable yes Update appended retained #2413 state checked at publish manual gh."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "ad4ca26a0c8d8dc837fe4de5d71537b5073ebd41644f4beda7181a3298d59da7"
+changelog = """LaserIO 0.2.5 inserter count cap + NBT filter @7ec3f5b MIT rank0 hosted run49659182968 SUCCESS route github/full GHcore93 Circle29631/30000 released0.2.110 (red49647934856 capped_insert/clamp_cap/Nbt missing101 baseline23; intermediates49650924293 const-min E0658 49655276956 clippy collapsible_if x2 49657187964 G-leg missing root package J/K already green kept): gate deferred rows quoted upstream ItemHandlerUtil170-179 insert only filterCount-alreadyInInv BaseCardCache111-128,235-242 LaserNodeBE1689 landed predicate/ResourceHandler::amount already holding pin per-destination persistence BE Tag::Int cap_<face> destination count amount(host,slot) summed matching component ItemResource::component insert tick level_tick_post pass ALL expressible no blocked energy short blocked(no ENERGY source/sink jar) merge #2389 OPEN-at-gate merged by publish main0.2.4 0.2.5 unused. Landed capped_insert/clamp_cap/ItemFilter::Nbt/accepts_stack runtime cap persistence+destination count+inserter acceptance laser.rs /laserio cap lib.rs e2e phases J/K SELFTEST_COUNTCAP G-leg precondition horizon0.2.5. Evidence 26tests (23+3) fmt/clippy/package0 exact bytes2c1ab84+workflow adaptation SELFTEST=0 SELFTEST_COUNTCAP=1 @0586fad J before source20 target preload18 after80ticks cap20 source18 target20 after140 source18 target20 K Replaced1slot marked readout west filter nbt:minecraft:custom_name source stone20 dirt15 target stone0 dirt5 SELFTEST FAIL target stayed18 cap10 below preload18 source20 EXIT1 default PASS EXIT0 A-K/R/L/G+I/I2 same run no e2e-shots text only. Package56356B ad4ca26a x2 identical deployed root version0.2.5@7ec3f5b check0 gates slice0 e2e12strict0 verify1of1 skills PASS cleanup target56K Cargo.lock wf752K deleted report var/migration/slice-laserio-next10.md publishable yes Update fresh manual gh (#2389 merged checked; main head0.2.4)."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "1b62c31f637b05d5eaafa6af884c3a8f0898e98ce374a2fccbc639f4f8be7ceb"
+changelog = """LaserIO 0.2.4 filter cards @7ec3f5b MIT rank0 hosted run49630077999 SUCCESS route github/full GHcore91 Circle29631/30000 (resume finish-only: prior gate+red49611492650 EXIT101+implementation+bump+dispatch died before mirror; verified local src/lib/manifest byte-identical test branch2b3225f e2e.sh gh-slice adaptation hunk only; merge correction #2368 MERGED main0.2.3 0.2.4 unused): per-part basic LANDED+proven, mod landed unit-proven no e2e leg, tag landed unit+host glue no e2e leg, count cap deferred inserter-side upstream ItemHandlerUtil170-179 needs insert-side state surface exists not pin-blocked, NBT deferred needs component proof not pin-blocked, stock/stocker gap4 not ported allow/deny inversion+multi-entry recorded deviations, energy blocked(no ENERGY-capable source/sink in upstream jar) stands. Evidence unit23 (18+5) package0 phases A-H/R/L/G+I/I2 source stone20 dirt20 west filter item:minecraft:dirt target dirt3 0stone source stone20 dirt17 conservation final dirt4 straddle stated I2 unfiltered slot0 stone first target stone3 SELFTEST_FILTERS FAIL absent-item moved nothing EXIT1 default PASS EXIT0 no e2e-shots text only. Package53978B 1b62c31f x2 identical deployed root version0.2.4@7ec3f5b check0 gates slice0 e2e10strict0 verify0 (stale18 line hosted23 current) skills PASS cleanup target513M upstream4.3M tmp56K deleted report var/migration/slice-laserio-filters.md publishable yes Update fresh manual gh (#2368 merged checked; main head0.2.3)."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "95d422acf4d741b58567684615173611300e4333d53316bdc57801df1f1cf561"
+changelog = """LaserIO 0.2.3 recut @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49605944446 SUCCESS route github/full GHcore95 Circle29631/30000 (49598262360 apt infra packages.microsoft403 exit100; 49603126854 ladder+A-H/R/L phaseG only no root hmod kept): gate notes no Next-slice scoped gap quoted Energy/fluid/chemical cards block-to-block FE native_move_energy API142 energy card later; per-part SDK ENERGY/move_energy parts/energy71 but no vanilla ENERGY block upstream no battery blocked(no ENERGY-capable source/sink block in upstream jar) proof leg deferred not faked landed subset recut+headline; licence0 dispatch0 manifest0.2.2@0a875da retired delivered502349B b6950475=main0.2.2 merge PRs only MERGED #1994/#1809 main head0.2.2 0.2.3 unused repo AdLf0208/laserio gh repo view OK no writes. Recut repin-port.sh --bump patch --apply horizon7ec3f5b46c version0.2.3 no source edits. Evidence tests18 recipe PASS 4logic_chip_raw 1laser_connector 1laser_node 1card_item PASS extract card moved20stone channels routed insert own channel not channel0 EXIT0 SELFTEST FAIL target chest10stone check alive EXIT1 no e2e-shots text only. Package50349B 95d422ac x2 identical deployed root version-inside0.2.3 check/fits0 gates slice0 e2e8strict0 skills PASS cleanup target52K clone748K build52K log100K deleted report var/migration/slice-laserio-repop.md publishable yes Update fresh manual gh (no open PR checked; main ascending records inserted newest-first top)."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-21"
+game = "26.3"
+file = "laserio.hmod"
+sha256 = "b695047561e05bedb6ad57a94dc5d6578bbc3551528681c1864f9fe4b3370ef5"
+changelog = """Slice 2, channels as routing: a card's channel now decides where its stacks go. Upstream hands a stack only to inserter cards on the same channel and takes nothing when none answers, so until now the port's channel was decorative — every insert endpoint in a network was a destination, and the mod's central routing rule was missing. The service and destination order now carry the channel, the card stores it, and `/laserio channel` sets it. Five carried recipes were dead and are fixed, with their second half: all five used the 1.21.1 `{"item": …}` ingredient form the pin rejects, and the `c:` tags they name exist in no target data, so even the right shape could not match — the port now declares the seven tags it needs. Proven in game: the five recipes craft with their ingredients consumed and a wrong pattern crafts nothing; a channel-3 extract card fills the channel-3 card 20/20 and leaves the channel-0 card at 0; moving that card to channel 5 makes the extract card take nothing while the source keeps 20; and returning it receives all 20."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "laserio.hmod"
 sha256 = "d6ecb42221cab8a18d8e714a4141a7c4b05c3a2507371a1f41f0e3628e628a16"
-changelog = "First release"
+changelog = """First release"""

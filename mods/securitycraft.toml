@@ -10,7 +10,7 @@ A port of [SecurityCraft](https://github.com/Geforce132/SecurityCraft) (MIT, by 
 - Place a keypad, open it and type a code on its on-screen keypad. The code is stored **salted and hashed**, never in plain text: the typed digits live in memory only while the screen is open, and the block entity's saved compound holds just the salt and the digest — closing the screen, submitting, or saving the world cannot write a passcode to disk.
 - The keypad powers a redstone signal for 60 ticks when the right code is entered, which opens a reinforced iron door placed beside it.
 - A wrong code leaves the door closed; a keypad with no door powers but opens nothing; an empty code stores nothing; a bare hand cannot open the reinforced door.
-- `/securitycraft info|code` for testing and for setting a code without the screen, with the carried keypad and door blocks, models, textures, language and recipe inside the one `.hnmod`.
+- `/securitycraft info|code` for testing and for setting a code without the screen, with the carried keypad and door blocks, models, textures, language and recipe inside the one `.hmod`.
 
 **Not yet ported**
 
@@ -31,9 +31,645 @@ categories = ["game-mechanics", "utility"]
 tags = ["port", "security", "keypad", "door", "redstone"]
 
 [[versions]]
+version = "0.3.43"
+published = "2026-12-22"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "fad57fa9ae7903d8dd29d77dc2428bd9dfd6c6fc1351a0f4a751ac98d00f2b86"
+changelog = """The polished diorite slab pair (0.3.43): reinforced_polished_diorite_slab <-> minecraft:polished_diorite_slab conversion both ways, copying type and waterlogged (phase 152: top+waterlogged converts to reinforced with type=top,waterlogged=true, screen playing); 328 tests (+2); red 50849095367 (326 passed, 2 failed EXIT:101); green 50931567330 (fmt/clippy EXIT:0, 328 passed, 0 warnings, package x2 identical 518,992 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE frames=3); family inversion 50941631910 SELFTEST=polished-diorite-slab FAIL EXIT:1 at phase 152; 6 frames read-open/deleted. Package sha256 fad57fa9ae7903d8dd29d77dc2428bd9dfd6c6fc1351a0f4a751ac98d00f2b86.
+"""
+
+[[versions]]
+version = "0.3.42"
+published = "2026-12-21"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "7f5a7e964d6bbe7494bf24c97f586bb76b7d60a17b339f977a5224ccdb5cc6a8"
+changelog = """Polished deepslate slab pair copying type and waterlogged: PAIRS 128->129, converted_properties SLAB_PROPERTIES arm, item bound ReinforcedItem REINFORCED_POLISHED_DEEPSLATE_SLAB, six jar files byte-identical (blockstate, slab, slab-top, cube and item models, loot) plus 26.3 item definition, block declaration on minecraft:polished_deepslate_slab, lang/creative-tab/pickaxe entries, harness phase 151. In game placed minecraft:polished_deepslate_slab[type=top,waterlogged=true], owner-interact convert screen playing, parsed securitycraft:reinforced_polished_deepslate_slab[type=top,waterlogged=true]; inverted SELFTEST FAIL EXIT:1. Red hosted 50815473645 (324 passed 2 failed EXIT:101); green 50817264966 (326 passed 0 failed, clippy 0 warnings, package x2 identical 516,212 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 2 frames read-open/deleted). Package sha256 7f5a7e964d6bbe7494bf24c97f586bb76b7d60a17b339f977a5224ccdb5cc6a8."""
+
+[[versions]]
+version = "0.3.41"
+published = "2026-12-21"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "f181ad8cb0dcf46ac7095d1556dab48a63926ed28cf9baa3d84eeea6465ef482"
+changelog = """Polished blackstone brick slab pair: reinforced_polished_blackstone_brick_slab <-> minecraft:polished_blackstone_brick_slab both ways (PAIRS 127->128, slab arm in converted_properties), copied type and waterlogged properties; phase 150 in game reads securitycraft:reinforced_polished_blackstone_brick_slab[type=top,waterlogged=true] from the vanilla block. Red hosted 50773317391 (322 passed 2 failed EXIT:101; fmt-only 50770953148); intermediate green attempts 50774926249/50785572742 failed pre-existing phase-24 flake; green 50790160530 (324 passed 0 failed, clippy 0 warnings, package x2 identical 513,390 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 131 PASS-* lines, inverted SELFTEST=polished-blackstone-brick-slab FAIL EXIT:1, SHOT_GATE=PASS 2 frames read-open/deleted). Package sha256 f181ad8cb0dcf46ac7095d1556dab48a63926ed28cf9baa3d84eeea6465ef482."""
+
+[[versions]]
+version = "0.3.40"
+published = "2026-12-21"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "38122bc7126b5f261a601fe7fb43d70ae63542c15f3234c0ccb58bc76ed89e22"
+changelog = """Polished blackstone slab pair copies type and waterlogged from vanilla polished_blackstone_slab: runtime PAIRS 126->127, slab arm + two tests, support const, lib item part, six carried jar files + item definition + horizon/block declaration + lang/creative-tab/pickaxe tag; phase 149 in e2e. 322 tests, 0 clippy warnings; hosted red 50740910385 (320 passed 2 failed EXIT:101), green 50763076653 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (minecraft:polished_blackstone_slab[type=top,waterlogged=true] -> securitycraft:reinforced_polished_blackstone_slab[type=top,waterlogged=true]), inverted SELFTEST=polished-blackstone-slab FAIL EXIT:1 (expected waterlogged NOT to be copied, selftest must fail). Package built twice byte-identical (510,402 B, sha256 38122bc7126b5f261a601fe7fb43d70ae63542c15f3234c0ccb58bc76ed89e22), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.3.39"
+published = "2026-12-21"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "f798f15670f25976d8c8bcc1dac0845f2324a2d2f410370f92603baf1adf24fc"
+changelog = """Polished andesite slab pair: reinforced_polished_andesite_slab converts both ways with minecraft:polished_andesite_slab copying type and waterlogged; PAIRS 125->126 plus converted_properties arm and two tests; 320 tests, 0 warnings; hosted red 50712138265 (318 passed 2 failed), green 50734693047 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 (phase 148 top+waterlogged converted, parsed ctl block) and SELFTEST=polished-andesite-slab EXIT:1. Package built twice byte-identical (507,548 B, sha256 f798f15670f25976d8c8bcc1dac0845f2324a2d2f410370f92603baf1adf24fc), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.3.38"
+published = "2026-12-21"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "553bb02237218dd54db7b8e344fb8cede7034d2c8100c867be3ea9439d355763"
+changelog = """Reinforced oxidized cut copper slab pair (125th pair): converts minecraft:oxidized_cut_copper_slab to securitycraft:reinforced_oxidized_cut_copper_slab copying type + waterlogged (6 states), vanilla hardness 2.0, item/block/lang/tag; 318 tests, 0 warnings; hosted red 50683417406 (316 passed 2 failed), green 50685672110 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 phase 147 and SELFTEST=oxidized-cut-copper-slab 50698524573 EXIT:1. Package built twice byte-identical (504,734 B, sha256 553bb02237218dd54db7b8e344fb8cede7034d2c8100c867be3ea9439d355763), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.3.37"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "3c535631cbea085dc3811407116a183dd7058aef7364fbf112fb93ca32fc1abd"
+changelog = """Reinforced normal stone slab pair (124th pair): converts minecraft:stone_slab to securitycraft:reinforced_normal_stone_slab copying type + waterlogged (6 states), vanilla hardness 2.0, item/block/lang/tag; 316 tests, 0 warnings; hosted red 50666536652 (314 passed 2 failed), green 50671016549 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 phase 146 (stone_slab[type=top,waterlogged=true] -> reinforced_normal_stone_slab[type=top,waterlogged=true]) and SELFTEST=normal-stone-slab 50678834360 EXIT:1. Package built twice byte-identical (501,836 B, sha256 3c535631cbea085dc3811407116a183dd7058aef7364fbf112fb93ca32fc1abd), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.3.36"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "70b3c1d46e1a3b6beba4400f981cbd828e1459267bebdb5a389a6c65fa648ca7"
+changelog = """Reinforced nether brick slab pair: 123rd pair converts minecraft:nether_brick_slab to securitycraft:reinforced_nether_brick_slab carrying waterlogged and type top with six-state declaration, vanilla hardness 2.0, item/block/lang/tag; 314 tests, 0 warnings; hosted red 50651896887 (312 passed 2 failed), green 50653327373 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 phase 145 and named SELFTEST=nether-brick-slab 50655822953 EXIT:1. Package built twice byte-identical (499,417 B, sha256 70b3c1d46e1a3b6beba4400f981cbd828e1459267bebdb5a389a6c65fa648ca7), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.35"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "1ec00052200b875a51cf8aae886ba58e3661835b2f0527f9d100513585510d0d"
+changelog = """Mud brick slab pair (122nd): reinforced_mud_brick_slab <-> minecraft:mud_brick_slab copying type+waterlogged, carried blockstate/models/item/loot/tag/lang/tab; 312 tests, 0 warnings; hosted red 50632393261 (310 passed 2 failed), green 50640530613 SHOT_GATE=PASS frames=4 + counterfactual 50643051734, default e2e PASS EXIT:0 (phase 144 converts type=top,waterlogged=true exact readback) and SELFTEST=mud-brick-slab EXIT:1. Package built twice byte-identical (496,717 B, sha256 1ec00052200b875a51cf8aae886ba58e3661835b2f0527f9d100513585510d0d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.34"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "c418ca4994c7c42d1350f0bb20533e2f31531cb4d7c5a6512360399ff31a096d"
+changelog = """Mossy stone brick slab pair (121st): reinforced_mossy_stone_brick_slab <-> minecraft:mossy_stone_brick_slab copying type+waterlogged, carried blockstate/models/item/loot/tag/lang/tab; 310 tests, 0 warnings; hosted red 50625283054 (308 passed 2 failed), green 50625971271 SHOT_GATE=PASS frames=4 + counterfactual 50628008773, default e2e PASS EXIT:0 (phase 143 converts type=top,waterlogged=true exact readback) and SELFTEST=mossy-stone-brick-slab EXIT:1. Package built twice byte-identical (494,078 B, sha256 c418ca4994c7c42d1350f0bb20533e2f31531cb4d7c5a6512360399ff31a096d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.33"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "03e4dce58441f24905500aa876be720f49449cb5abc19128c34b34b554757a5f"
+changelog = """Mossy cobblestone slab conversion pair (120th): reinforced_mossy_cobblestone_slab <-> minecraft:mossy_cobblestone_slab copying type+waterlogged, carried blockstate/models/item/loot/tag/lang/tab; 308 tests, 0 warnings; hosted red 50615011271 (306 passed 2 failed), green 50616859831 SHOT_GATE=PASS frames=1 + counterfactual 50619842762, default e2e PASS EXIT:0 (phase 142 converts type=top,waterlogged=true exact readback) and SELFTEST=mossy-cobblestone-slab EXIT:1. Package built twice byte-identical (491,266 B, sha256 03e4dce58441f24905500aa876be720f49449cb5abc19128c34b34b554757a5f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.32"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "19b35356e9d682722c633fa230663bf66c86eb657208bc108672059382819658"
+changelog = """Mangrove slab conversion pair (119th): reinforced_mangrove_slab <-> minecraft:mangrove_slab with waterlogged copy, carried blockstate/models/item/loot; 306 tests, 0 warnings; hosted runs 50604550048/50608756643 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (phase 141 converts type=top,waterlogged=true readback exact) and SELFTEST=mangrove-slab EXIT:1 (waterlogged copy inverted). Package built twice byte-identical (488,435 B, sha256 19b35356e9d682722c633fa230663bf66c86eb657208bc108672059382819658), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.31"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "3a3fefe4606cb0f9ba79ac6f2f693217097f8e6e7416616a27ec4bd3c5ff7bc9"
+changelog = """Jungle slab conversion pair (118th): reinforced_jungle_slab <-> minecraft:jungle_slab with waterlogged copy, carried blockstate/models/item/loot; 304 tests, 0 warnings; hosted runs 50595986204/50598509409 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (phase 140 converts type=top,waterlogged=true readback exact) and SELFTEST=jungle-slab EXIT:1 (waterlogged copy inverted). Package built twice byte-identical (485,775 B, sha256 3a3fefe4606cb0f9ba79ac6f2f693217097f8e6e7416616a27ec4bd3c5ff7bc9), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.30"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "0a8f4815a3a29c236e0bb4f40a99f11cc82d0cd17209090350570cc88b4458b0"
+changelog = """Granite slab conversion pair (117th): reinforced_granite_slab <-> minecraft:granite_slab with waterlogged copy, carried blockstate/models/item/loot; 302 tests, 0 warnings; hosted runs 50587793641/50591302222 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (phase 139 converts type=top,waterlogged=true readback exact) and SELFTEST=granite-slab EXIT:1 (waterlogged copy inverted). Package built twice byte-identical (483,149 B, sha256 0a8f4815a3a29c236e0bb4f40a99f11cc82d0cd17209090350570cc88b4458b0), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.29"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "773a49d434bd5280edc2967970663faf603a3b19bc4165059503c591930a0996"
+changelog = """Exposed cut copper slab conversion pair (116th): reinforced_exposed_cut_copper_slab <-> minecraft:exposed_cut_copper_slab with waterlogged copy, carried blockstate/models/item/loot; 300 tests, 0 warnings; hosted runs 50581548626/50583420689 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (phase 138 converts type=top,waterlogged=true readback exact) and SELFTEST=exposed-cut-copper-slab EXIT:1 (waterlogged copy inverted). Package built twice byte-identical (480,562 B, sha256 773a49d434bd5280edc2967970663faf603a3b19bc4165059503c591930a0996), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.28"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "46c02eab993aaaf1706d0a752872d11e2f04d96f049ba27cfdfaa61b63815794"
+changelog = """End stone brick slab conversion pair (115th): reinforced_end_stone_brick_slab <-> minecraft:end_stone_brick_slab with waterlogged copy, carried blockstate/models/item/loot; 298 tests, 0 warnings; hosted runs 50573390668/50576486562 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (phases 1-137) and SELFTEST=end-stone-brick-slab EXIT:1 (waterlogged not copied inversion). Package built twice byte-identical (477,739 B, sha256 46c02eab993aaaf1706d0a752872d11e2f04d96f049ba27cfdfaa61b63815794), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.27"
+published = "2026-12-20"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "93a2ed8cc468445aa079a49e59f69a285bb95ddec6ab0e89bdbf09701ceacae0"
+changelog = """Diorite slab pair (114th conversion): reinforced_diorite_slab from minecraft:diorite_slab copying type and waterlogged, carried jar models/loot and 26.3 declarations; 296 tests, 0 warnings; hosted run 50564847912 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (diorite_slab[type=top,waterlogged=true] -> reinforced_diorite_slab[type=top,waterlogged=true]) and scoped inversion 50567586938 SELFTEST=diorite-slab EXIT:1 (waterlogged not copied). Package built twice byte-identical (474,964 B, sha256 93a2ed8cc468445aa079a49e59f69a285bb95ddec6ab0e89bdbf09701ceacae0), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.26"
+published = "2026-12-19"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "ba4c9c0ef4a81c10121dd504bbc176dcdd3018ceed70a64200cd84efc52c551a"
+changelog = """Deepslate tile slab pair (113th reinforced slab conversion): reinforced_deepslate_tile_slab from minecraft:deepslate_tile_slab copying both slab type and waterlogged; 294 tests, 0 warnings; hosted run 50545772851 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0; scoped inversion 50548345073 EXIT:1 (waterlogged not copied at expectation). Package built twice byte-identical (472,361 B, sha256 ba4c9c0ef4a81c10121dd504bbc176dcdd3018ceed70a64200cd84efc52c551a), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.3.25"
+published = "2026-12-19"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "83f596d506ed109620c1ad7af6f816b626f1c6665fbc03fa68ab6d3965052297"
+changelog = """Deepslate brick slab conversion pair (112th): securitycraft reinforced_deepslate_brick_slab <-> minecraft:deepslate_brick_slab including type x waterlogged state copy; 292 tests, 0 warnings; hosted run 50529174312 default e2e PASS EXIT:0 and SELFTEST=deepslate-brick-slab EXIT:1. Package built twice byte-identical (469,594 B, sha256 83f596d506ed109620c1ad7af6f816b626f1c6665fbc03fa68ab6d3965052297), check/fits EXIT:0; 2 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.3.24"
+published = "2026-12-19"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "f2348b85341dc1627c55ae68987ac8e3de9e8a5cb16bf3b564f1b4a83301cc05"
+changelog = """Dark prismarine slab pair: reinforced_dark_prismarine_slab converts to minecraft:dark_prismarine_slab carrying type and waterlogged copied from vanilla templates; 111 pairs; runtime PAIRS 110->111 plus properties arm and 2 tests; six jar-byte content files + item definition + block declaration + lang creative tab pickaxe tag; e2e phase 133; 290 tests. In game minecraft:dark_prismarine_slab[type=top,waterlogged=true] -> securitycraft:reinforced_dark_prismarine_slab[type=top,waterlogged=true] parsed; default PASS + EXIT:0, inverted SELFTEST=dark-prismarine-slab EXIT:1 naming waterlogged NOT copied. Red 50476751203 288 passed 2 failed new tests EXIT:101; green 50484549076: 290 passed, clippy 0 warnings, package x2 byte-identical 466,833 B sha256 f2348b85341dc1627c55ae68987ac8e3de9e8a5cb16bf3b564f1b4a83301cc05, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
+version = "0.3.18"
+published = "2026-12-17"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "cc631a84030cb2eec05f5964eeb464e5bcc4966fa8afafdbd71cfbd83f7d0887"
+changelog = """Add the crimson slab conversion pair (105th pair, phase 127): minecraft:crimson_slab[type=top,waterlogged=true] converts to securitycraft:reinforced_crimson_slab[type=top,waterlogged=true], 6 states, with two read-open disguise frames agreeing with parsed pixels.
+
+Proven hosted in run 50274872916 at 7ec3f5b: 278 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (phases 1-127) and named SELFTEST=crimson-slab EXIT:1. Package 447,589 B sha256 cc631a84030cb2eec05f5964eeb464e5bcc4966fa8afafdbd71cfbd83f7d0887."""
+
+[[versions]]
+version = "0.3.16"
+published = "2026-12-17"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "9665a560d1b423f89e8abf618aeaa6e90f0239744e43f4a4d9959106918d5d61"
+changelog = """- Slice 116 / phase 125: cobbled deepslate slab pair — vanilla `minecraft:cobbled_deepslate_slab` owner-interacts into `securitycraft:reinforced_cobbled_deepslate_slab` preserving `type` and `waterlogged`.
+- Jar re-derived: 26.3 schema `type × waterlogged` = 6 states, vanilla hardness 3.5, `ReinforcedSlabBlock` declares WATERLOGGED+SLAB_TYPE; 103 of 418 pairs carried.
+- Hosted TDD: red run 50099180806 (272 passed; 2 failed `EXIT:101`); green run 50121181862 SUCCESS (274 passed, fmt/clippy0, package x2 byte-identical 442,299 B, check/fits0, e2e PASS/`EXIT:0`, inverted `SELFTEST=cobbled-deepslate-slab` `EXIT:1`).
+- Delivered package 0.3.16: 442,299 B, sha256 `9665a560...5d61`; check-slice, check-e2e-logs 121/121, check-skills notes/vision/ci, verify-sdk-package 1/1, check-recipe-types all exit 0."""
+
+[[versions]]
+version = "0.3.15"
+published = "2026-12-17"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "8a1730564b72f0dfe5e44f53bb2163a99854c6269f988c2ff990a382552950a9"
+changelog = """SecurityCraft 0.3.15 cherry slab pair slice 115 phase 124 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.3.6 (0.3.14+0.3.13+0.3.12+0.3.11+0.3.10+0.3.9+0.3.8 on PR #2672): cherrieslab gate GATE_EXIT:0 jar sha recorded 0 builtin/entity in 10 files parent chain byte-compared into carried reinforced_slab/reinforced_slab_top double variant reinforced_cherry_planks -> reinforced_cube_all -> reinforced_block counterpart vanilla minecraft:cherry_slab no jar-own id 26.3 schema type x waterlogged 6 states/2 keys hardness 2.0 requires_tool false ReinforcedSlabBlock WATERLOGGED+SLAB_TYPE+SimpleWaterloggedBlock 102nd pair 419 blockstates/45 slabs remain. TDD hosted red run 50074110408 backend=buildpulse 270 passed 2 failed exit101 cherrieslab-red.log; green dispatch backend=sengi 50078290258 green but inverted leg used selftest_name default 1 fixed input default cherry-slab; acceptance run 50083615362 ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 SUCCESS after one rerun phase-26 raycast flake 272 tests fmt/clippy0 native0 package x2 BUILD_CMP=identical CHECK_EXIT=0 FITS_EXIT=0 default e2e PASS EXIT:0 phases1-124 inverted SELFTEST=cherry-slab EXIT:1; phase 124 parsed minecraft:cherry_slab[type=top,waterlogged=true] -> securitycraft:reinforced_cherry_slab[type=top,waterlogged=true] screen before playing interact changed true. CI: backend=github (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04); single backend for acceptance run: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 39935e35…464c 56850ae6…f813 verdict recorded disguise keypad tint agrees parsed green-dominant assertion PNGs deleted. Package 439,470 B sha 8a1730564b72f0dfe5e44f53bb2163a99854c6269f988c2ff990a382552950a9 deployed; gates slice strict0 e2e121/121 strict skills notes vision ci verify-sdk1/1 check-recipe-types brief PASS. Next cobbled deepslate slab pair reinforced_cobbled_deepslate_slab -> minecraft:cobbled_deepslate_slab phase 125 at 0.3.16 place minecraft:cobbled_deepslate_slab[type=top,waterlogged=true] owner-interact menu-closed assert securitycraft:reinforced_cobbled_deepslate_slab[type=top,waterlogged=true] parsed ctl block SELFTEST=cobbled-deepslate-slab inverts waterlogged EXIT:1."""
+
+[[versions]]
+version = "0.3.6"
+published = "2026-12-16"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "1528d6c7d8b54297b3e1a67d66ce56c7103c08187a2dc8ea451604605df6be29"
+changelog = """SecurityCraft 0.3.6 warped stairs pair @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49793073138 SUCCESS route github (Circle suspended; superseded failed49788461858 cloned SELFTEST branch said stone-stairs fixed honestly kept): gate notes-tail Next slice warped stairs pair verbatim licence0 dispatch0 manifest at pin no recut main0.3.5 PR #2380 merged no open PR 0.3.6 unused repo resolves no resume. Inventory gate GATE_EXIT0 counterpart vanilla warped_stairs no jar-own id 80-state four-property textures warped_planks zero builtin/entity WATERLOGGED declared by artefact 92->93 carried 428 remaining. TDD red252p/2f EXIT101 -> green254 fmt/clippy0. Evidence ladder254 native a5c650b090ae phases1-115 PASS EXIT0 phase115 parsed exact inverted SELFTEST=warped-stairs EXIT1 naming observed state. Package415301B 1528d6c7 925entries version0.3.6 x2 identical deployed check0 fits exact pin0. Gates slice strict0 e2e121/121 securitycraft-e2e275/275 skills PASS verify1of1 recipe-types ok. Vision shots-49793073138 read-opened plain vs disguised keypad agree pixel assertion hashes recorded PNGs deleted. Cleanup target808M clone7.0M build408K deleted notes section+next weathered cut copper stairs appended. Report var/migration/slice-security_craft-topup.md."""
+
+[[versions]]
+version = "0.3.5"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "1eb643625290eef7f3c6ead63412d8d7b0b23346a5e5c01c269028d360a1f78b"
+changelog = """SecurityCraft 0.3.5 stone stairs pair92 phase114 @7ec3f5b deep hosted run49660365772 SUCCESS first attempt route github/full GHcore92 Circle29631/30000 released direct workflow inverted manually scoped SELFTEST=stone-stairs commit aa56c66 slices103/104 precedent: gate COUNTERPART vanilla jar75ac9e73 blockstate40 11276076 straight0e335fad inner c4afa054 outer94f262fa item595546ab loot eddad1d8 zero builtin/entity0/10 parents byte-identical reinforced textures stone all faces no jar securitycraft:stone_stairs langNone recipes reinforced id vanilla minecraft:stone_stairs distinct stone brick slice104 schema80 hardness1.5 requires_tool WATERLOGGED copy-four 429 remaining92/521. Red250/2 exit101 local bare PAIRS91->92 arm ReinforcedItem 8content jar byte-identical lang/creative/pickaxe phase114 bump0.3.5 unused main0.3.1-at-gate. Evidence local252 fmt/clippy0 buildx2 412431B 1eb64362 917entries check/exact-pin-fits0 nightly fits EXIT2 upstream no-SDK logged slice104 verify1of1 hosted ladder0 252 native built EXIT0 phases1-114 PASS before minecraft:stone_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced same-four 113-54 green SELFTEST FAIL expected waterlogged NOT copied observed reinforced[waterlogged=true] EXIT1 no llvmpipe death vision phase18 exported both read-opened white keypad vs dark disguised magenta edge centre untouched sha b8ba655e/3d003086 manifest kept PNGs deleted no phase114 claim. Gates slice0 e2e121+273strict0 skills PASS cleanup target911M clone6.9M build404K PNGs deleted no Cargo.lock local cache absent notes slice105 publishable yes Update appended retained #2380 state checked OPEN title0.3.4 manual gh."""
+
+[[versions]]
+version = "0.3.4"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "40a7e911930f3b1ec7acf424ed9f1f2cfcf60b23b84f35369bb46bde082b4761"
+changelog = """SecurityCraft 0.3.4 stone brick stairs pair91 phase113 @7ec3f5b deep hosted run49654338442 SUCCESS route github/full GHcore87 Circle29631/30000 released direct workflow inverted manually scoped SELFTEST=stone-brick-stairs commit8de2dfb spruce57e1fc96 precedent (superseded49653249340 ladder0 default early llvmpipe module-vanished EXIT1 twin cancelled recorded honestly): gate COUNTERPART vanilla jar75ac9e73 blockstate40 b975f382 straight c126b0df inner4605c921 outer3dcab4b3 item9296d988 loot18642122 zero builtin/entity0/10 parents byte-identical reinforced textures stone_bricks all faces no jar securitycraft:stone_brick_stairs langNone recipes reinforced id vanilla minecraft:stone_brick_stairs schema80 hardness1.5 requires_tool WATERLOGGED+FACING/HALF/SHAPE copy-four 430 remaining91/521. Red248/2 exit101 local bare PAIRS90->91 arm ReinforcedItem 8content jar byte-identical lang/creative/pickaxe phase113 bump0.3.4 unused main0.3.1-at-gate. Evidence local250 fmt/clippy0 buildx2 409652B 40a7e911 909entries check/exact-pin-fits0 nightly fits upstream fail logged verify1of1 hosted ladder0 250 native built EXIT0 phases1-113 PASS before minecraft:stone_brick_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced same-four 112-54 green SELFTEST FAIL expected waterlogged NOT copied observed reinforced[waterlogged=true] EXIT1 vision phase18 exported both read-opened white keypad vs dark disguised magenta edge centre untouched sha010de1e2/7cc3c9f7 manifest kept PNGs deleted no phase113 claim. Gates slice0 e2e121+271strict0 skills PASS cleanup target1.2G clone6.9M build404K Cargo.lock PNGs deleted notes slice104 publishable yes Update appended retained #2380 state checked OPEN title0.3.3 manual gh."""
+
+[[versions]]
+version = "0.3.3"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "d324e7b9e3f17ac1828452ca0beb5d438ed2144e51bf02b9b95cab27ac933a17"
+changelog = """SecurityCraft 0.3.3 spruce stairs pair90 phase112 @7ec3f5b deep hosted run49646436919 SUCCESS route github/full GHcore99 Circle29631/30000 released direct (superseded49643353511 success generic SELFTEST early-door + stale phase111 label fixed workflow manual SELFTEST=spruce-stairs commit57e1fc96 no timing flake): gate COUNTERPART vanilla jar75ac9e73 blockstate40 c1a090b3 straight e3d28920 inner81faccc5 outer f1c00b68 item205169c7 loot a75791cc zero builtin/entity0/10 parents byte-identical reinforced b4afc200/9bc1da66/a35175a7 textures spruce_planks all faces no jar securitycraft:spruce_stairs langNone vanilla minecraft:spruce_stairs schema80 hardness2.0 WATERLOGGED copy-four 431 remaining90/521. Red246/2 exit101 local bare PAIRS89->90 arm ReinforcedItem 8content 6jar byte-identical+item def+decl hardness2.0 lang/creative/pickaxe phase112 bump0.3.3 unused main head0.3.1-at-gate. Evidence local248 fmt/clippy0 buildx2 406731B d324e7b9 901entries check/fits0 verify1of1 hosted ladder0 248 native built EXIT0 phases1-112 PASS before minecraft:spruce_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced same-four 111-54 green SELFTEST FAIL expected waterlogged NOT copied observed reinforced[...waterlogged=true] EXIT1 vision phase18 exported both read-opened plain white keypad disguised dark tint magenta llvmpipe edge only sha a504f83e/a41807d7 manifest kept PNGs deleted no phase112 claim. Gates slice0 e2e121+269strict0 skills PASS cleanup target1.2G branch6.9M build400K PNGs228Kx2 deleted notes slice103 publishable yes Update appended retained #2380 state checked OPEN title0.3.2 manual gh."""
+
+[[versions]]
+version = "0.3.2"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "b62ee716b3e241b134122ba1f703db7b9e7af55a81987527627537c3f321fc3b"
+changelog = """SecurityCraft 0.3.2 smooth sandstone stairs pair89 phase111 @7ec3f5b deep hosted run49621902502 SUCCESS first attempt route github/full GHcore95 Circle29631/30000 released direct: gate COUNTERPART vanilla plain-vs-smooth isolated blockstate40 7873d667 straight801aaf50 innerda86b5e2 outer33055119 item c5d55773 loot857a183a zero builtin/entity0/10 parents byte-identical reinforced parents textures sandstone_top all faces smooth distinct plain slice98 no jar securitycraft:smooth_sandstone_stairs langNone vanilla minecraft:smooth_sandstone_stairs schema80 hardness2.0 WATERLOGGED copy-four 432 remaining89/521. Red244/2 exit101 local bare PAIRS88->89 arm ReinforcedItem 8content jar sha=gate lang/creative/pickaxe phase111 bump0.3.2 unused API rustfmt hunk formatting. Evidence local246 lint0 buildx2 403866B b62ee716 893entries check/fits0 verify ok hosted ladder0x3 246 native built EXIT0 phases1-111 PASS before minecraft:smooth_sandstone_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced same-four 110-54 green SELFTEST=smooth-sandstone-stairs EXIT1 naming observed vision phase18 exported both read-opened white keypad vs dark disguise pixel match sha manifest PNGs deleted no phase111 claim. Gates slice0 e2e121+267strict0 verify1of1 skills PASS cleanup target1.2G clone7.7M notes slice102 publishable yes Update fresh manual gh (main head0.3.1 checked at publish; #2339 merged)."""
+
+[[versions]]
+version = "0.3.1"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "cfdc80b1ee320a683cd7aaeda5b5df6abefda5fa0ba628f5a4fb944d2a7f9b4f"
+changelog = """SecurityCraft 0.3.1 smooth red sandstone stairs pair88 phase110 @7ec3f5b deep hosted run49608685162 SUCCESS first attempt route github/full GHcore96 Circle29631/30000 released direct: gate COUNTERPART vanilla plain-vs-smooth isolated blockstate40 71835abd straight7ec59176 inner16857f81 outer32f8c04c item9e4ac956 loot9894a87d zero builtin/entity0/10 parents byte-identical reinforced parents textures red_sandstone_top all faces smooth distinct plain slice97 no jar securitycraft:smooth_red_sandstone_stairs langNone vanilla minecraft:smooth_red_sandstone_stairs schema80 hardness2.0 WATERLOGGED copy-four 433 remaining88/521. Red242/2 exit101 local bare PAIRS87->88 arm ReinforcedItem 8content jar sha=gate lang/creative/pickaxe phase110 bump0.3.1 unused API rustfmt hunk formatting. Evidence local244 lint0 buildx2 400858B cfdc80b1 885entries check/fits0 verify ok hosted ladder0x3 244 native built EXIT0 phases1-110 PASS before minecraft:smooth_red_sandstone_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced same-four 109-54 green SELFTEST=smooth-red-sandstone-stairs EXIT1 naming observed vision phase18 exported both read-opened white keypad vs dark disguise pixel match sha manifest PNGs deleted no phase110 claim. Gates slice0 e2e121+265strict0 verify1of1 skills PASS cleanup target1.2G clone7.7M notes slice101 publishable yes Update appended retained #2339 state checked at publish manual gh."""
+
+[[versions]]
+version = "0.3.0"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "4aa4262152e97119f0a569fba629b6934c5f03a35a354a43257d0fc1fb8686c8"
+changelog = """SecurityCraft 0.3.0 smooth quartz stairs pair87 phase109 @7ec3f5b deep hosted run49599572236 SUCCESS first attempt route github/full GHcore89 Circle29859/30000 released direct: gate COUNTERPART vanilla blockstate40 93eadb0f straight683a66f8 inner930fcba2 outer48a19d85 item ad31895c loot8a8a4f29 zero builtin/entity0/10 parents byte-identical reinforced parents 3 meshes pre-carried slice99 byte-identical re-verified textures quartz_block_bottom no jar securitycraft:smooth_quartz_stairs langNone blockstate absent vanilla minecraft:smooth_quartz_stairs present26.3 schema80 hardness2.0 WATERLOGGED copy-four 434 remaining87/521. Red240/2 exit101 local bare recorded PAIRS86->87 smooth-quartz arm ReinforcedItem 5content entries blockstate/item/loot byte-identical +item def+decl meshes pre-carried lang/creative/pickaxe phase109 bump0.3.0 unused API rustfmt hunk formatting. Evidence local242 lint0 buildx2 397758B 4aa42621 877entries check/fits0 verify ok hosted ladder0x3 242 native built EXIT0 phases1-109 PASS before minecraft:smooth_quartz_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced same-four 108-54 green SELFTEST=smooth-quartz-stairs EXIT1 naming observed vision phase18 exported both read-opened white keypad vs dark disguise pixel match sha manifest PNGs deleted no phase109 claim. Gates slice0 e2e121+263strict0 verify1of1 skills PASS cleanup target1.2G clone7.3M notes slice100 publishable yes Update appended retained #2339 state checked at publish manual gh."""
+
+[[versions]]
+version = "0.2.99"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "0491cb27f1756cf7e504e8e578661074d7ead22ced1843d6a2a082ed0861b439"
+changelog = """SecurityCraft 0.2.99 smooth crystal quartz stairs pair86 phase108 @7ec3f5b deep hosted run49591752317 SUCCESS first attempt route github/full GHcore89 Circle29859/30000 released direct no override: gate COUNTERPART jar-own artefact wins brief vanilla expectation corrected appended inventory log jar securitycraft:smooth_crystal_quartz_stairs blockstate40 lang recipes loot NO minecraft:smooth_crystal_quartz_stairs at26.3 carried crystal-quartz style both minecraft:quartz_stairs template schema80 hardness0.8 counterpart explosion0.8 reinforced3600000.0 reinforced inventory blockstate543f49d5 straight683a66f8 inner930fcba2 outer48a19d85 item ad31895c loot c671d948 zero builtin/entity0/10 parents byte-identical textures quartz_block_bottom both ids meshes byte-identical reinforced item parents reinforced_smooth_quartz_stairs 3 models supporting assets smooth quartz pair itself not carried WATERLOGGED copy-four 435 remaining86/521. Red238/2 exit101 local bare recorded PAIRS85->86 jar-own counterpart smooth-crystal arm ReinforcedItem reinforced-only crystal precedent content BOTH blocks jar byte-identical +2item defs +2decl +3models lang/creative/pickaxe both phase108 places securitycraft counterpart bump0.2.99 unused API rustfmt hunk formatting. Evidence local240 lint0 buildx2 395763B 0491cb27 872entries check/fits0 verify ok hosted ladder0x3 240 native built EXIT0 phases1-108 PASS before securitycraft:smooth_crystal_quartz_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced same-four 107-54 green SELFTEST=smooth-crystal-quartz-stairs EXIT1 naming observed vision phase18 exported both read-opened plain white vs dark disguise matching pixel sha manifest PNGs deleted no phase108 claim. Gates slice0 e2e121+261strict0 verify1of1 skills PASS cleanup target1.2G clone7.3M notes slice99 publishable yes Update appended retained #2339 state checked OPEN title0.2.98 manual gh."""
+
+[[versions]]
+version = "0.2.98"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "34ad296f52c23dac4507237c19aba958a39d44e981cd91becb69396a434afe17"
+changelog = """SecurityCraft 0.2.98 sandstone stairs pair85 phase107 @7ec3f5b deep hosted runs49579278316+49583108791 SUCCESS route github/full GHcore85 Circle29859/30000 released direct: gate COUNTERPART vanilla plain-vs-smooth isolated blockstate40 a27ac0fe straight ec428873 inner f539350b outer 88c0f26e item15a7868a loot cc2bef25 zero builtin/entity0/10 parents byte-identical reinforced stair parents textures sandstone_bottom/sandstone/sandstone_top smooth distinct only plain no jar securitycraft:sandstone_stairs langNone vanilla minecraft:sandstone_stairs 26.3 schema80 states hardness0.8 WATERLOGGED copy-four 436 remaining 85/521. Red236/2 exit101 local bare recorded PAIRS84->85 sandstone arm ReinforcedItem 8content jar sha=gate lang/creative/pickaxe phase107 bump0.2.98 unused API one rustfmt arm formatting. Evidence local238 lint0 buildx2 388762B 34ad296f 853entries check/fits0 verify ok; hosted 49579278316 ladder0x3 native direct0 phases1-107 PASS107 exact inverted early phase11b llvmpipe timing kept not counted; 49583108791 default PASS EXIT0 inverted SELFTEST=sandstone-stairs FAIL EXIT1 phase107 naming observed. Phase107 before minecraft:sandstone_stairs[east,top,inner_left,waterlogged=true] screen playing after securitycraft:reinforced_sandstone_stairs same-four phases106-54 green. Vision both runs phase18 shots attempt2 read-opened plain white keypad vs dark disguise tint matching pixel sha manifest PNGs deleted no phase107 PNG claim. Gates slice0 e2e121+259strict0 verify1of1 skills PASS cleanup target1.2G PNGs clone7.3M notes slice98 publishable yes Update appended retained #2339 state checked OPEN title0.2.97 manual gh."""
+
+[[versions]]
+version = "0.2.97"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "4a4af0e42cc7ee5f4f85b62a6bbdbdca3090746e483b3aab3840d61ea98775dc"
+changelog = """SecurityCraft 0.2.97 red sandstone stairs pair phase106 (84th) @7ec3f5b hosted run49565503545 SUCCESS first attempt released0.2.110 direct route backend=github kind=full (GH core86% Circle29864/30000 balancer live): gate COUNTERPART vanilla exit0 plain-vs-smooth isolated blockstate40 straight/inner/outer/item/loot shas zero builtin/entity0of10 parents carried reinforced byte-identical textures red_sandstone_bottom/red_sandstone/red_sandstone_top smooth distinct only plain no jar-own securitycraft:red_sandstone_stairs langNone vanilla minecraft:red_sandstone_stairs 26.3 facingxhalfxshapexwaterlogged80 hardness0.8 WATERLOGGED copy four 437remaining. Red local bare234/2 exit101 slots removed recorded GREEN236 PAIRS83to84 red-sandstone arm ReinforcedItem 8content jar sha=gate lang/creative/pickaxe phase106 bump0.2.97 unused API. Evidence local ladder236 lint0 fmt-fix buildx2 385906B 4a4af0e4 845entries check/fits0 verify/recipes hosted ladder0x3 236 native-6cd920963b18 default phases1-106 PASS before red_sandstone east/top/inner_left/waterlogged screen playing after reinforced same four 105-54 green SELFTEST=red-sandstone-stairs EXIT1 naming observed logs mirrored probes/securitycraft/run-49565503545 vision workflow exported phase18 PNGs read-opened plain white keypad vs dark disguise matching pixel sha manifest PNGs deleted locally no phase106 screenshot claim cleanup target1.2G scratch incl PNGs clone7.3M gates slice0 e2e121+257strict0 skills PASS verify1of1 report var/migration/slice-securitycraft-redsandstone.md publishable yes (append #2339 if open else fresh manual gh checked at publish)."""
+
+[[versions]]
+version = "0.2.96"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "c3b0af2e0c6972591e53b36eadece72eaf6395111dfa59d83d454f0569358dff"
+changelog = """SecurityCraft 0.2.96 red nether brick stairs pair phase105 (83rd) @7ec3f5b hosted run49559494070 SUCCESS first attempt released0.2.110 in-workflow direct no override: gate COUNTERPART vanilla exit0 blockstate40 straight/inner/outer/item/loot shas zero builtin/entity0of10 parents carried reinforced byte-identical textures red_nether_bricks no jar-own securitycraft:red_nether_brick_stairs langNone vanilla minecraft:red_nether_brick_stairs 26.3 facingxhalfxshapexwaterlogged80 hardness2.0 ReinforcedStairsBlock WATERLOGGED copy four 438remaining. Red local bare232/2 exit101 slots removed recorded GREEN234 PAIRS82to83 red-nether-brick arm ReinforcedItem 8content jar sha=gate lang/creative/pickaxe phase105 bump0.2.96 unused API. Evidence local ladder234 lint0 buildx2 382911B c3b0af2e 837entries check/fits0 verify/recipes ok hosted ladder EXIT0x3 234tests e2e EXIT0 phases1-105 before red_nether_brick east/top/inner_left/waterlogged screen playing after reinforced same four 104-54 green SELFTEST=red-nether-brick-stairs EXIT1 mirror refused bundle template PNGs text logs direct downloaded vision phase18 in-leg PNGs read-opened plain white keypad vs dark disguise matching pixel no phase105 screenshot claim cleanup target1.2G scratch incl PNGs1.2M clone7.3M deleted gates slice0 e2e121+255strict0 skills PASS verify1of1 report var/migration/slice-securitycraft-rednetherstairs.md publishable yes (0.2.95 #2339 state checked at publish manual gh append/fresh)."""
+
+[[versions]]
+version = "0.2.95"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "9f17e79bfcc2d25ff93d7619ba584dc1bebaa57b1265230589b6618fb0420e5f"
+changelog = """SecurityCraft 0.2.95 quartz stairs pair phase104 (82nd) @7ec3f5b hosted run49553182135 SUCCESS both jobs released0.2.110 in-workflow (49547479571 llvmpipe timing fail kept, 49549217710 early timing fail kept): gate COUNTERPART vanilla exit0 blockstate40 straight/inner/outer/item/loot shas zero builtin/entity0of10 parents carried reinforced byte-identical textures quartz_block_top/side no jar-own securitycraft:quartz_stairs langNone vanilla minecraft:quartz_stairs 26.3 facingxhalfxshapexwaterlogged80 hardness0.8 ReinforcedStairsBlock WATERLOGGED copy four 439remaining. Red local bare230/2 exit101 slots removed recorded GREEN232 PAIRS81to82 quartz arm ReinforcedItem 8content jar sha=gate lang/creative/pickaxe phase104 bump0.2.95 unused API. Evidence local ladder232 lint0 buildx2 379871B 9f17e79b 829entries check/fits0 verify recipes ok hosted ladder fmt/test/clippy0 232 e2e EXIT0 native-9f4ef03c3e8f before quartz east/top/inner_left/waterlogged screen playing after reinforced same four phases103-54+56me green SELFTEST=quartz-stairs EXIT1 no screenshot claim parsed artifacts mirrored probes/securitycraft/run-49553182135 cleanup target1.2G clone7.2M deleted gates slice0 e2e121+253strict0 skills PASS verify1of1 report var/migration/slice-securitycraft-quartzstairs.md publishable yes (0.2.94 #2326 state checked at publish manual gh)."""
+
+[[versions]]
+version = "0.2.94"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "27512588953e4363d4a2c222ee45ca8a2b4290083cbd085243aa6b7642315fbb"
+changelog = """SecurityCraft 0.2.94 purpur stairs pair phase103 (81st) @7ec3f5b hosted run49532740872 SUCCESS both jobs released0.2.110 in-workflow: gate COUNTERPART vanilla exit0 blockstate40 straight/inner/outer/item/loot shas zero builtin/entity0of10 parents carried reinforced byte-identical textures purpur_block no jar-own securitycraft:purpur_stairs langNone vanilla minecraft:purpur_stairs 26.3 facingxhalfxshapexwaterlogged80 hardness1.5 ReinforcedStairsBlock WATERLOGGED copy four 440remaining RED forwarded228/2 GREEN230 PAIRS80to81 purpur arm ReinforcedItem 8content jar sha=gate lang/creative/pickaxe phase103 bump0.2.94 unused API head0.2.93 harness hosted adaptations CLONE/PORT env screenshot best-effort hosted clippy finding fixed attempt1 49516100877 pre-existing chunks_exact lint SHA helpers rewritten as_chunks identical tests rebuilt final bytes. Evidence pre-fix forwarded230 lint buildx2 check/fits verify slots removed mid-slice scoped-local released PASS pre-fix bytes post-fix bare cargo test230 lint0 buildx2 377314B 27512588 822entries check/fits0 hosted ladder fmt/test/clippy0 230tests e2e EXIT0 released direct native-da63b30bbec2 before purpur east/top/inner_left/waterlogged screen playing after reinforced same four phases102-54+56me green SELFTEST=purpur-stairs EXIT1 no screenshot claim parsed artifacts mirrored purpstairs-gh2 cleanup export278M native737M clone7.6M deleted gates slice0 e2e121+251strict0 skills PASS verify1of1 report var/migration/slice-securitycraft-purpstairs.md publishable yes (0.2.93 #2294 merged fresh branch manual gh)."""
+
+[[versions]]
+version = "0.2.93"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "c2680a3b751fb405ee10ac3a4a9cd8a1ac11d86565147fea062eabd830d26772"
+changelog = """SecurityCraft 0.2.93 prismarine stairs pair plain phase102 @7ec3f5b released0.2.110 primary override unused: gate COUNTERPART vanilla exit0 plain isolated blockstate40 variants straight/inner/outer/item/loot shas zero builtin/entity0of10 parents into carried reinforced stair parents byte-identical textures prismarine brick slice92 distinct only plain prismarine_ no jar-own securitycraft:prismarine_stairs langNone vanilla minecraft:prismarine_stairs 26.3 schema facingxhalfxshapexwaterlogged80states hardness1.5 ReinforcedStairsBlock WATERLOGGED copy all four 441 remaining after80of521. Red forwarded226/2 exit101 GREEN PAIRS79to80 prismarine arm ReinforcedItem binding8 content entries jar sha gate lang/creative/pickaxe harness phase102 bump0.2.93 unused verified. Package374445B c2680a3b 814 entries buildx2 identical unit228 fmt/clippy0 check/fits7ec3f5b0 verify1of1 recipes ok launcher released scoped-local EXIT0 native-7ec3f5b-e5acdf5ad6d9 no override placement correction applied forwarded fresh failures EXPORT_BUILD_EXIT:10 logged licensing scoped-local exact legs. E2E default phases1-102 PASS EXIT:0 before minecraft:prismarine_stairs east/top/inner_left/waterlogged screen playing after securitycraft:reinforced_prismarine_stairs same four parsed ctl menu-closed phases101-54 green SELFTEST FAIL EXIT:1 naming observed no screenshot parsed-state. Gates check-slice0 e2e115of115+249of249 strict0 skills PASS verify1of1 report var/migration/slice-securitycraft-prismarinestairs.md publishable yes TierL."""
+
+[[versions]]
+version = "0.2.92"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "d647051227f575bd623290ddd86533260342325fee34f588f467e41d269ed25d"
+changelog = """SecurityCraft 0.2.92 prismarine brick stairs pair79 phase101 @7ec3f5b released0.2.110 override unused: gate COUNTERPART vanilla exit0 prismarinebrickstairs-inventory.log blockstate40 47ad86a6 straight feb3d4f5 inner90e894de outer3a2f2f27 item137e343b loot133edf63 zero builtin/entity 0/10 parents carried byte-identical textures prismarine_bricks no jar-own prismarine_brick_stairs lang None vanilla minecraft:prismarine_brick_stairs 80 states hardness1.5 WATERLOGGED copy four; red forwarded224/2 exit101 green226 unit fmt/clippy0 buildx2 identical371590B d6470512 806 entries check/fits full-hash0 verify1/1 recipes ok; launcher released0.2.110 primary forwarded attempts per exact step+leg build127 e2e1 first released exit10 concurrent-build tag race built without securitycraft mods[rangedpumps] recorded immediate released retry EXIT0 Compiling1of1 native-7ec3f5b-3f7a1cdc6b6b built 0.2.92 no override; in-game default phases1-101 PASS EXIT:0 e2e-7ec3f5b-prismarinebrickstairs-default.log before prismarine_brick_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced_prismarine_brick_stairs same four parsed owner-interact menu-closed phases100/99/98/97/96/95/94/93/92/91/90/89/88/87/86/85-54+56 green SELFTEST forwarded logged released scoped-local FAIL naming observed EXIT:1 no screenshot parsed-state; gates check-slice0 securitycraft115/115 securitycraft-e2e247/247 skills PASS verify rerun notes slice92 report var/migration/slice-securitycraft-prismarinebrickstairs.md 79/521 carried442 remaining publishable YES Tier L compiles forwarded."""
+
+[[versions]]
+version = "0.2.91"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "81ac3ad862b93e4d6144690539da2c85621a9f78f00f2dd2bc28b66035a0357a"
+changelog = """SecurityCraft 0.2.91 polished granite stairs pair78 phase100 @7ec3f5b released0.2.110 override unused: gate COUNTERPART vanilla exit0 non-plain isolated polishedgraniteestairs-inventory.log blockstate40 0fa94c59 straight5428598a inner79d5690e outer8c78317b item6929c1ab loot feb42125 zero builtin/entity 0/10 parents carried byte-identical textures polished_granite plain reinforced_granite_stairs carried distinct only polished_granite_ no jar-own polished_granite_stairs lang None vanilla minecraft:polished_granite_stairs 80 states hardness1.5 WATERLOGGED copy four; red forwarded222/2 exit101 green224 unit fmt/clippy0 buildx2 identical368542B 81ac3ad8 798 entries check/fits full-hash0 verify1/1 recipes ok; launcher released0.2.110 primary forwarded attempts per exact step+leg build127 e2e1 scoped-local released EXIT0 Compiling1of1 native-7ec3f5b-0543e8edceb0 built no override; in-game default phases1-100 PASS EXIT:0 e2e-7ec3f5b-polishedgraniteestairs-default.log before polished_granite_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced_polished_granite_stairs same four parsed owner-interact menu-closed phases99/98/97/96/95/94/93/92/91/90/89/88/87/86/85-54+56 green SELFTEST forwarded logged released scoped-local FAIL naming observed EXIT:1 no screenshot parsed-state; gates check-slice0 securitycraft115/115 securitycraft-e2e245/245 skills PASS verify rerun notes slice91 report var/migration/slice-securitycraft-polishedgraniteestairs.md 78/521 carried443 remaining publishable YES Tier L compiles forwarded."""
+
+[[versions]]
+version = "0.2.90"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "21db2991c5483fc4b32ff46847dc2385b50f8de1cb211665e9d07bcd2e6ba0a4"
+changelog = """SecurityCraft 0.2.90 polished diorite stairs pair77 phase99 @7ec3f5b released0.2.110 override unused: gate COUNTERPART vanilla exit0 polisheddioritestaairs-inventory.log blockstate40 d19e6450 straight140a9d85 inner ec9d1ceb outer bed13dc2 item e124e4a2 loot54607216 zero builtin/entity 0/10 parents carried byte-identical textures polished_diorite no jar-own polished_diorite_stairs lang None vanilla minecraft:polished_diorite_stairs 80 states hardness1.5 WATERLOGGED copy four; red forwarded220/2 exit101 green222 unit fmt/clippy0 buildx2 identical365511B 21db2991 790 entries check/fits full-hash0 verify1/1 recipes ok; launcher released0.2.110 primary forwarded attempts per exact step+leg build127 e2e1 scoped-local released EXIT0 Compiling1of1 native-7ec3f5b-e21d619661ed built no override; in-game default phases1-99 PASS EXIT:0 e2e-7ec3f5b-polisheddioritestaairs-default.log before polished_diorite_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced_polished_diorite_stairs same four parsed owner-interact menu-closed phases98/97/96/95/94/93/92/91/90/89/88/87/86/85-54+56 green SELFTEST forwarded logged released scoped-local FAIL naming observed EXIT:1 no screenshot parsed-state; gates check-slice0 securitycraft115/115 securitycraft-e2e243/243 skills PASS verify rerun notes slice90 report var/migration/slice-securitycraft-polisheddioritestaairs.md 77/521 carried444 remaining publishable YES Tier L compiles forwarded."""
+
+[[versions]]
+version = "0.2.89"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "0f8051ed4c44121ba9c675bcea1dce63e97ab41de2435e66c3d6071198a13051"
+changelog = """SecurityCraft 0.2.89 polished deepslate stairs pair76 phase98 @7ec3f5b released0.2.110 override unused: gate COUNTERPART vanilla exit0 polisheddeepslatestairs-inventory.log blockstate40 0c41e35f straight b0017db1 inner40abedec outer695260b9 item e4fe4cb5 loot d4ed6dcc zero builtin/entity 0/10 parents carried byte-identical textures polished_deepslate no jar-own polished_deepslate_stairs lang None vanilla minecraft:polished_deepslate_stairs 80 states hardness3.5 WATERLOGGED copy four; red forwarded218/2 exit101 green220 unit fmt/clippy0 buildx2 identical362487B 0f8051ed 782 entries check/fits full-hash0 verify1/1 recipes ok; launcher released0.2.110 primary forwarded attempts per exact step+leg build127 e2e1 scoped-local released EXIT0 Compiling1of1 native-7ec3f5b-baa7e5407eac built no override; in-game default phases1-98 PASS EXIT:0 e2e-7ec3f5b-polisheddeepslatestairs-default.log before polished_deepslate_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced_polished_deepslate_stairs same four parsed owner-interact menu-closed phases97/96/95/94/93/92/91/90/89/88/87/86/85-54+56 green SELFTEST forwarded logged released scoped-local FAIL naming observed EXIT:1 no screenshot parsed-state; gates check-slice0 securitycraft115/115 securitycraft-e2e241/241 skills PASS verify rerun notes slice89 report var/migration/slice-securitycraft-polisheddeepslatestairs.md 76/521 carried445 remaining publishable YES Tier L compiles forwarded."""
+
+[[versions]]
+version = "0.2.88"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "29785d49617e12320ddf25bd049be68d2b82947a64ebfc71e1ba684d5e1fd664"
+changelog = """SecurityCraft 0.2.88 polished blackstone stairs pair75 phase97 @7ec3f5b released0.2.110 override unused: gate COUNTERPART vanilla exit0 non-brick isolated polishedblackstonestairs-inventory.log blockstate40 c0e0bbcb straight1acdb5aa inner47bb19e1 outer81468c9f item6581ac52 loot05e881c6 zero builtin/entity 0/10 parents carried byte-identical textures polished_blackstone brick id slice87 distinct only non-brick no jar-own polished_blackstone_stairs lang None vanilla minecraft:polished_blackstone_stairs 80 states hardness2.0 WATERLOGGED copy four; red forwarded216/2 exit101 green218 unit fmt/clippy0 buildx2 identical359407B 29785d49 774 entries check/fits full-hash0 verify1/1 recipes ok; launcher released0.2.110 primary forwarded attempts per exact step+leg build127 e2e1 scoped-local released EXIT0 Compiling1of1 native-7ec3f5b-1c73b60178e0 built no override; in-game default phases1-97 PASS EXIT:0 e2e-7ec3f5b-polishedblackstonestairs-default.log before polished_blackstone_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced_polished_blackstone_stairs same four parsed owner-interact menu-closed phases96/95/94/93/92/91/90/89/88/87/86/85-54+56 green SELFTEST forwarded logged released scoped-local FAIL naming observed EXIT:1 no screenshot parsed-state; gates check-slice0 securitycraft115/115 securitycraft-e2e239/239 skills PASS verify rerun notes slice88 report var/migration/slice-securitycraft-polishedblackstonestairs.md 75/521 carried446 remaining publishable YES Tier L compiles forwarded."""
+
+[[versions]]
+version = "0.2.87"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "7334d1da916c9098d64363c7d77f430bd6cddd95d682d419965ee3faa2997ca9"
+changelog = """SecurityCraft 0.2.87 polished blackstone brick stairs pair74 phase96 @7ec3f5b released0.2.110 override unused: gate COUNTERPART vanilla exit0 polishedblackstonebrickstairs-inventory.log blockstate40 e4b1018a straight84cf3990 inner c91bd4f5 outer4d3f6ab4 item57752479 loot f7952cd0 zero builtin/entity 0/10 parents carried byte-identical textures polished_blackstone_bricks no jar-own polished_blackstone_brick_stairs lang None vanilla minecraft:polished_blackstone_brick_stairs 80 states hardness1.5 WATERLOGGED copy four; red forwarded214/2 exit101 green216 unit fmt/clippy0 (one rustfmt hunk new test formatting only) buildx2 identical356339B 7334d1da 766 entries check/fits full-hash0 verify1/1 recipes ok; launcher released0.2.110 primary forwarded attempts per exact step+leg build127 e2e1 scoped-local released EXIT0 Compiling1of1 native-7ec3f5b-0807e08046d7 built no override; in-game default phases1-96 PASS EXIT:0 e2e-7ec3f5b-polishedblackstonebrickstairs-default.log before polished_blackstone_brick_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced_polished_blackstone_brick_stairs same four parsed owner-interact menu-closed phases95/94/93/92/91/90/89/88/87/86/85-54+56 green SELFTEST forwarded logged released scoped-local FAIL naming observed EXIT:1 no screenshot parsed-state; gates check-slice0 securitycraft115/115 securitycraft-e2e237/237 skills PASS verify rerun notes slice87 report var/migration/slice-securitycraft-polishedblackstonebrickstairs.md 74/521 carried447 remaining publishable YES Tier L compiles forwarded."""
+
+[[versions]]
+version = "0.2.86"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "3214e76a77b30011c43b14671aabf9e436ed645ddff676550def317ecef3d1d9"
+changelog = """SecurityCraft 0.2.86 polished andesite stairs pair73 phase95 @7ec3f5b released0.2.110 override unused: gate COUNTERPART vanilla exit0 polishedandesitestaairs-inventory.log blockstate40 7555abc1 straight01dab76c inner fafa7991 outer b9bb8247 item467bf7ce loot f33d79ee zero builtin/entity 0/10 parents carried byte-identical textures polished_andesite no jar-own polished_andesite_stairs lang None vanilla minecraft:polished_andesite_stairs 80 states hardness1.5 WATERLOGGED copy four; red forwarded212/2 exit101 green214 unit fmt/clippy0 buildx2 identical353078B 3214e76a 758 entries check/fits full-hash0 verify1/1 recipes ok; launcher released0.2.110 primary LAUNCHER_VERSION verified forwarded exit127 first released exit10 concurrent-build tag race (built without securitycraft mods[charginggadgets] recorded not refusal) immediate released retry EXIT0 Compiling1of1 native-7ec3f5b-c9f13fc581d4 built no override; in-game default phases1-95 PASS EXIT:0 e2e-7ec3f5b-polishedandesitestaairs-default.log forwarded attempt exact leg exit1 logged before polished_andesite_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced_polished_andesite_stairs same four parsed owner-interact menu-closed phases94/93/92/91/90/89/88/87/86/85-54+56 green SELFTEST forwarded logged released scoped-local FAIL naming observed EXIT:1 no screenshot parsed-state; gates check-slice0 securitycraft115/115 securitycraft-e2e235/235 skills PASS verify rerun notes slice86 report var/migration/slice-securitycraft-polishedandesitestaairs.md 73/521 carried448 remaining publishable YES Tier L compiles forwarded."""
+
+[[versions]]
+version = "0.2.85"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "6f1c6503873dd4e01fd77ccbc13b98e2ba2076098dba057852fea301515736bd"
+changelog = """SecurityCraft 0.2.85 oxidized cut copper stairs pair72 phase94 @7ec3f5b released0.2.110 primary override unused: gate COUNTERPART vanilla exit0 oxidation-stage isolated oxidizedcutcopperstairs-inventory.log blockstate40 94ba1e71 straight9a1fe17f inner25a1deca outerf29b842c item268adc2e loot97320ae2 zero builtin/entity 0/10 parents carried byte-identical textures oxidized_cut_copper cut/exposed/weathered distinct jar ids only oxidized_ scope no jar-own oxidized_cut_copper_stairs lang None vanilla minecraft:oxidized_cut_copper_stairs 80 states hardness3.0 WATERLOGGED copy four; red forwarded210/2 exit101 green212 unit fmt/clippy0 buildx2 identical349996B 6f1c6503 750 entries check/fits full-hash0 verify1/1 recipes ok; launcher per leg released0.2.110 LAUNCHER_VERSION verified forwarded attempts per exact step+leg build127 e2e exit1 remote-no-game scoped-local released EXIT0 Compiling1of1 native-7ec3f5b-8a7b89078826 built no override; in-game default phases1-94 PASS EXIT:0 e2e-7ec3f5b-oxidizedcutcopperstairs-default.log forwarded attempt exact leg logged before oxidized_cut_copper_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced_oxidized_cut_copper_stairs same four parsed owner-interact menu-closed phases93/92/91/90/89/88/87/86/85-54+56 green SELFTEST forwarded logged released scoped-local FAIL naming observed EXIT:1 no screenshot parsed-state; gates check-slice0 securitycraft115/115 securitycraft-e2e233/233 skills PASS verify rerun notes slice85 report var/migration/slice-securitycraft-oxidizedcutcopperstairs.md 72/521 carried449 remaining publishable YES Tier L compiles forwarded."""
+
+[[versions]]
+version = "0.2.84"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "edefa2a3fefdfa64af74bc4fd7bb823286c654c2c5bf2fedf8ad19998f9ff651"
+changelog = """SecurityCraft 0.2.84 nether brick stairs pair71 phase93 @7ec3f5b released launcher0.2.110 primary override unused: gate COUNTERPART vanilla exit0 netherbrickstairs-inventory.log blockstate40 51a8622c straight27406d4b inner7d7bbbb8 outer1912bb6b item43da29cf loot6d3b3efb zero builtin/entity 0/10 parents carried byte-identical textures nether_bricks no jar-own nether_brick_stairs lang None vanilla minecraft:nether_brick_stairs 80 states hardness2.0 WATERLOGGED copy four; red forwarded208/2 exit101 green210 unit fmt/clippy0 (one fmt hunk formatting only) buildx2 identical346842B edefa2a3 742 entries check/fits full-hash0 verify1/1 recipes ok; launcher per leg released0.2.110 LAUNCHER_VERSION verified forwarded attempt exit127 fresh scoped-local released EXIT0 Compiling securitycraft1of1 native-7ec3f5b-33419a303df3 built no override line; in-game default phases1-93 PASS EXIT:0 e2e-7ec3f5b-netherbrickstairs-default.log forwarded attempt exact leg exit1 logged before nether_brick_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced_nether_brick_stairs same four parsed owner-interact menu-closed phases92/91/90/89/88/87/86/85-54+56 green SELFTEST forwarded exit1 logged released scoped-local FAIL naming observed EXIT:1 no screenshot parsed-state; gates check-slice0 securitycraft115/115 securitycraft-e2e231/231 skills PASS verify rerun notes slice84 report var/migration/slice-securitycraft-netherbrickstairs.md 71/521 carried450 remaining publishable YES Tier L compiles forwarded."""
+
+[[versions]]
+version = "0.2.83"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "9714749199a7814e1141c2f992300528c10c9d7eb2efbde1cfdcac1694570f90"
+changelog = """SecurityCraft 0.2.83 mud brick stairs pair70 phase92 @7ec3f5b: gate COUNTERPART vanilla exit0 mudbrickstairs-inventory.log blockstate40 db39dc6b straight0532fe88 inner f74c40ae outer d2d1078b item7cbb568f loot945f2a9c zero builtin/entity 0/10 parents carried reinforced byte-identical textures mud_bricks no jar-own mud_brick_stairs lang None vanilla minecraft:mud_brick_stairs 26.3 80 states hardness1.5 WATERLOGGED copy four; red forwarded206/2 exit101 green208 unit fmt/clippy0 buildx2 identical343875B 97147491 734 entries check/fits full-hash0 verify1/1 recipes ok; launcher forwarded exit127 fresh scoped-local override EXIT0 native-7ec3f5b-d74d5246a325 (release0.2.109 bypassed log line; tooling flipped 0.2.110 after this slice start); in-game default phases1-92 PASS EXIT:0 before mud_brick_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced_mud_brick_stairs same four parsed owner-interact menu-closed phases91/90/89/88/87/86/85-54+56 green; SELFTEST forwarded attempt exact leg exit1 logged scoped-local override FAIL naming observed waterlogged EXIT:1; gates check-slice0 securitycraft115/115 securitycraft-e2e229/229 skills PASS verify rerun notes slice83 report var/migration/slice-securitycraft-mudbrickstairs.md 70/521 carried 451 remaining publishable YES Tier L compiles forwarded."""
+
+[[versions]]
+version = "0.2.82"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "588a8e54058887d74223359c0747a94265dadfcf3c0f18686a2a1cd78bd85497"
+changelog = """SecurityCraft 0.2.82 mossy stone brick stairs pair69 phase91 @7ec3f5b: gate COUNTERPART vanilla exit0 mossystonebrickstairs-inventory.log blockstate40 c2b32837 straight0dd6b4b8 inner77c00ff6 outer5ba7446a item13721e63 loot f0de5b2d zero builtin/entity 0/10 parents carried reinforced byte-identical textures mossy_stone_bricks no jar-own securitycraft:mossy_stone_brick_stairs lang None recipes->reinforced from reinforced_mossy_stone_bricks vanilla minecraft:mossy_stone_brick_stairs 26.3 facingxhalfxshapexwaterlogged 80 states hardness1.5 WATERLOGGED copy all four; red forwarded204/2 exit101 green206 unit fmt/clippy0 buildx2 identical340970B 588a8e54 726 entries check/fits full-hash7ec3f5b0 verify1/1 recipes ok; launcher forwarded attempt exit127 fresh scoped-local override EXIT0 native-7ec3f5b-396a99baa583; in-game default phases1-91 PASS EXIT:0 e2e-7ec3f5b-mossystonebrickstairs-default.log before mossy_stone_brick_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced_mossy_stone_brick_stairs same four parsed owner-interact menu-closed phases90/89/88/87/86/85-54+56 green; SELFTEST forwarded attempt exact leg exit1 logged scoped-local override FAIL expected waterlogged NOT copied [waterlogged=true] EXIT:1; gates check-slice0 securitycraft115/115 securitycraft-e2e227/227 skills PASS verify rerun notes; 69/521 carried 452 remaining notes slice82 report var/migration/slice-securitycraft-mossystonebrickstairs.md publishable YES Tier L e2e local-guarded compiles forwarded."""
+
+[[versions]]
+version = "0.2.81"
+published = "2026-12-15"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "e91214abfacfd34d5b0836de8ab372df9cef9486531f02017ae4f359275e2411"
+changelog = """SecurityCraft 0.2.81 mossy cobblestone stairs pair68 phase90 resume finish-only @7ec3f5b: adopted re-verified every claim logs nothing contradicted nothing adopted redone except terminated SELFTEST leg queue resume4/5 running0 waiting no orphan/duplicate gates re-run fresh. Gate PASS vanilla mossycobblestonestairs-inventory.log blockstate39d18014 straight360ceab3 inner caae00a67 outer0d7919cc item9f977235 loot c90e273d zero builtin/entity vanilla minecraft:mossy_cobblestone_stairs 80 states hardness2.0 WATERLOGGED settled red202/2 unit204 lint buildx2 identical check/fits0/0 verify/recipes green override launcher native-7ec3f5b-f23d9f965e46 default phases1-90 PASS EXIT:0 phase90 parsed exact before mossy_cobblestone_stairs[east,top,inner_left,waterlogged=true] screen playing after reinforced_mossy_cobblestone_stairs same four. Redone SELFTEST=mossy-cobblestone-stairs forwarded attempt logged exit1 fresh remote no7ec3f5b game scoped-local override leg after reinforced_mossy_cobblestone_stairs[waterlogged=true] FAIL expected waterlogged NOT copied EXIT:1 e2e-7ec3f5b-selftest-mossycobblestonestairs.log sha proof unchanged337927B e91214ab re-measured no rebuild fresh gates check-slice0 securitycraft115/115 securitycraft-e2e225/225 incl new SELFTEST0 skills PASS verify1/1 rerun after notes tidy slot-default-capture-60 notes slice81 appended gate sha table coverage68 pairs453 remaining changelog Next slice report var/migration/slice-securitycraft-mossycobblestonestairs.md publishable YES supersedes0.2.80."""
+
+[[versions]]
+version = "0.2.80"
+published = "2026-12-14"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "d3f22cec29a4dd89ad1a744b3b375a034e19009d9b501ef5012b46539e6fd2de"
+changelog = """SecurityCraft 0.2.80 mangrove stairs pair67 phase89 @7ec3f5b: boot slots5/5 9 waiting no orphan start0.2.79 5886c72f 200 tests. Gate COUNTERPART vanilla exit0 mangrovestairs-inventory.log blockstate40 c00316cd straight bf3578a2 inner36d7e07e outer6b06671f item f0be79ce loot64b44059 zero builtin/entity0/10 parents carried reinforced byte-identical textures mangrove_planks no jar-own securitycraft:mangrove_stairs lang None recipes reinforced id reinforced_mangrove vanilla minecraft:mangrove_stairs 26.3 facingxhalfxshapexwaterlogged 80 states hardness2.0 ReinforcedStairsBlock WATERLOGGED copy all four 454 remaining 67/521. Red forwarded200/2 exit101 PAIRS66->67 mangrove arm ReinforcedItem binding 8 content entries jar sha=gate lang/creative/pickaxe harness phase89 bump0.2.80 unused verified. Evidence forwarded first bare PATH queue deep unit202 fmt/clippy0 buildx2 identical334860B d3f22cec 710 entries check+fits forwarded full-hash made for0/0 verify1/1 recipes ok launcher forwarded127 fresh scoped-local override EXIT0 using launcher override release0.2.109 bypassed Compiling1of1 native-7ec3f5b-800b3e5ec259 built0.2.80. In game default phases1-89 PASS EXIT:0 e2e-7ec3f5b-mangrovestairs-default.log before minecraft:mangrove_stairs[east,top,inner_left,waterlogged=true] screen playing after securitycraft:reinforced_mangrove_stairs same four parsed ctl block owner interact menu-closed phases88/87/86/85-54 phase56 /me witness green SELFTEST=mangrove-stairs FAIL EXIT:1 phase89 no screenshot phase89 parsed-state stated tidy slot-default-capture-59 gates check-slice0 securitycraft115/115 securitycraft-e2e223/223 incl new logs0 skills PASS verify1/1 version0.2.80 publishable YES."""
+
+[[versions]]
+version = "0.2.79"
+published = "2026-12-14"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "5886c72f3284330362c4498a1e5efdec7c46c88c4e376fb98cb0a99137bd7c68"
+changelog = """SecurityCraft 0.2.79 jungle stairs pair66 phase88 @7ec3f5b: precondition met slice78 proof greens86+87 PR2160 straight jungle boot slots5/5 13 waiting no orphan. Gate COUNTERPART vanilla exit0 junglestairs-inventory.log jar blockstate40 variants515f5647 straight fcee039d inner404bef97 outer b25621bc item4f157237 loot a9a27c8b zero builtin/entity0/10 parents carried reinforced byte-identical textures jungle_planks no jar-own securitycraft:jungle_stairs lang None recipes reinforced id from reinforced_jungle vanilla minecraft:jungle_stairs 26.3 facingxhalfxshapexwaterlogged 80 states hardness2.0 ReinforcedStairsBlock WATERLOGGED copy all four 455 remaining after 66/521. Red forwarded198 passed2 failed exit101 junglestairs-red PAIRS65->66 jungle converted_properties arm ReinforcedItem binding 8 content entries jar byte-identical sha=gate lang/creative/pickaxe harness phase88 bump0.2.79 unused verified. Evidence forwarded first bare PATH queue deep5/5 12-13 waiting unit200 fmt/clippy0 buildx2 identical331948B 5886c72f 702 entries check+fits forwarded full-hash7ec made for0/0 verify1/1 recipes ok launcher forwarded127 fresh scoped-local override EXIT0 using launcher override pinbuilt release0.2.109 bypassed Compiling1of1 native-7ec3f5b-750095fcdb72 built0.2.79. In game default phases1-88 PASS EXIT:0 e2e-7ec3f5b-junglestairs-default.log vanilla before minecraft:jungle_stairs[east,top,inner_left,waterlogged=true] screen playing after securitycraft:reinforced_jungle_stairs same four parsed ctl block owner interact menu-closed phases87 granite86 exposed85-54 phase56 /me witness green same leg SELFTEST=jungle-stairs FAIL expected waterlogged NOT copied EXIT:1 no screenshot phase88 parsed-state stated phase18 screenshot green tidy truncated capture slot-default-capture-58 gates check-slice0 securitycraft115/115 securitycraft-e2e221/221 strict0 skills PASS version0.2.79 supersedes0.2.78/2160."""
+
+[[versions]]
+version = "0.2.78"
+published = "2026-12-14"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "25e7cd5c91c71b5b3b69306423227254ceb24c3b1edccb39f3b5fc716fba8e48"
+changelog = """SecurityCraft 0.2.78 recut7ec3f5b + granite stairs pair65 proof addendum: recut first frozen0.2.77@11cd443 326139B 002a206d ->7ec3f5b46c runtime carry-over no glue no breaking-subset src grep units196 forwarded new pin rebuildx2 recut0.2.77 326223B 84760d25 superseded by0.2.78 root granite gate jar40 variants meshes item loot byte-for-byte zero builtin/entity parents carried reinforced parents counterpart vanilla minecraft:granite_stairs no jar-own id 26.3 schema facingxhalfxshapexwaterlogged 80 states hardness1.5 ReinforcedStairsBlock WATERLOGGED copy all four 65/521 carried red196/2fail101 green198 tests PAIRS64->65 converted_properties granite arm ReinforcedItem binding 8 content entries lang/creative/pickaxe harness phase87. Proof legs initially blocked launcher0.2.109 calls asset exit10 forwarded127 local10 logs kept. Addendum executed on unchanged0.2.78 bytes pin-built launcher override ports/_shared/bin/launcher-pinbuilt-7ec3f5b (release0.2.109 bypassed log line; stripped-index refused safety scratch deleted cache restored): forwarded launcher exit127 e2e exit1 fresh logs scoped-local override only queue5/5 14-16 waiting launcher EXIT0 native-7ec3f5b-ca591207ddd5 securitycraft0.2.78 built exported default phases1-87 PASS EXIT:0 phase56 guest help/me ran gated refused owner green phase86 exposed cut copper east/top/inner_left/waterlogged=true parsed after reinforced_exposed_cut_copper_stairs same four phase87 granite same four reinforced_granite_stairs owner interact menu-closed phases85-54 green phase56 root cause two deterministic FAIL list witness probe isolated level0 guest /list Unknown incomplete at7ec3f5b cmd_list byte-identical pin dispatcher gating witness swapped /list->/me assertions unchanged tools/e2e.sh not packed attempts kept SELFTEST=granite-stairs FAIL waterlogged not copied EXIT:1 no screenshot phases86/87 parsed ctl-block stated sha unchanged329076B 25e7cd5c gates check-slice0 securitycraft115/115 securitycraft-e2e219/219 strict0 verify1/1 recut0.2.77 superseded not published separately."""
+
+[[versions]]
+version = "0.2.76"
+published = "2026-12-14"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "1b0e51d59fbb8e68bdebf0192a026409918cfb6b329a383623b2e926e96fe07d"
+changelog = """SecurityCraft 0.2.76 end stone brick stairs pair slice76 finish-only adoption complete: adopted after re-verifying each mesh gate vanilla minecraft:end_stone_brick_stairs 0 builtin/entity10 files80 states hardness3.0 TDD red 63rd PAIRS conversion pair+8 content entries+phase85 harness manifests0.2.76 unit/lint/buildx2/check/fits/recipe-types launcher build both e2e legs redone by respawn notes slice76 stale slot-log rename fresh verify-package fresh acceptance gates slice report no build/e2e rerun legs already stood complete EXIT lines delivered bytes slot status adoption no securitycraft lease other ports only no leg duplicated. Evidence red endstonebricktairs-red.log192 passed2 failed cargo exit101 unit194 passed0 failed lint exit0 0 warnings buildx2 byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 launcher native-11cd443-533d38f3ba2d built released exit0 no exit-10 lock attempt no retry needed default e2e phases1-85 PASS-end-stone-brick-stairs EXIT:0 placed minecraft:end_stone_brick_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] converted after menu close screen before playing owner interact asserted securitycraft:reinforced_end_stone_brick_stairs same four properties parsed ctl block phases84-54 green same leg selftest FAIL expected waterlogged NOT copied EXIT:1 fresh gates check-slice checked1 problems0 SLICE_GATE:0 e2e115/115 E2E_GATE:0 securitycraft-e2e213/213 E2E_DIR_GATE:0 skills PASS verify-package1/1 EXIT0 stale capture renamed repin-11cd443/e2e-default-slot.log -> slot-default-capture-54.log sha40019c04 83144B slices23-75 precedent package323027B 1b0e51d5 678 entries supersedes0.2.75 7b7a5f1e 319990B670 registry entry untouched."""
+
+[[versions]]
+version = "0.2.75"
+published = "2026-12-14"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "7b7a5f1e769d66d46cf051e1e2fd1d141ca1198e6e63fd5b3f7eea8a6530ccc9"
+changelog = """SecurityCraft 0.2.75 diorite stairs pair slice75 62nd conversion pair: mesh gate FIRST PASS jar75ac9e73f229 5193371B blockstate73b6bc70 straight356cb342 inner7916e4e8 outer636ff954 itema6942b20 loot8e3c4c1f zero builtin/entity10 files parents already carried byte-identical counterpart verdict vanilla minecraft:diorite_stairs no jar-own securitycraft:diorite_stairs 26.3 schema facingxhalfxshapexwaterlogged 80 states hardness1.5 artefact ReinforcedStairsBlock WATERLOGGED re-derived copy all four. TDD red190 passed2 failed exit101 dioritestaairs-red.log green192 passed0 failed. Ladder unit forwarded test result ok192 passed0 failed EXIT:0 lint forwarded fmt --check+clippy -D warnings EXIT:0 0 warnings buildx2 forwarded byte-identical EXIT:0/0 check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 0.2.75 native-mod native-1/11cd443/e59da909 for26.3 11cd443 made for verify-package1/1 recipe-types securitycraft ok EXIT:0 launcher scoped local BUILD_LOCAL=1 absolute Compiling securitycraft1of1 native-11cd443-75d107637891 built EXIT:0 no exit-10 retry needed. In game phases1-84 same run vanilla diorite stairs before minecraft:diorite_stairs / minecraft:diorite_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen before conversion playing diorite stairs after reinforcer securitycraft:reinforced_diorite_stairs same four properties parsed ctl block PASS-diorite-stairs EXIT:0 SELFTEST FAIL expected waterlogged NOT copied EXIT:1 no screenshot phase84 parsed ctl block claim stated notes. Gates fresh check-slice SLICE_GATE:0 e2e115/115 E2E_GATE:0 securitycraft-e2e211/211 E2E_DIR_GATE:0 skills PASS stale duplicate e2e-default-slot.log renamed slot-default-capture-53.log slices23-74 precedent recorded notes package319990B 7b7a5f1e 670 entries no packed Cargo.lock supersedes0.2.74 015b9459 317142B662 registry entry untouched."""
+
+[[versions]]
+version = "0.2.74"
+published = "2026-12-14"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "015b94599a87510976e9dcc1336ec2344bce809710ed3f536cbbd047747d1cc4"
+changelog = """SecurityCraft 0.2.74 deepslate tile stairs pair slice74 finish-only adoption complete after 2 predecessor deaths: adopted gate PASS deepslatetilestairs-inventory.log vanilla minecraft:deepslate_tile_stairs no jar-own 80 states 10 files 0 builtin/entity TDD red deepslatetilestairs-red.log 188 passed2 failed cargo exit101 code/assets 61st pair runtime.rs item glue blockstate/meshes/loot/lang/creative/pickaxe manifests0.2.74 present matching brief no log contradicted claims gate/red/code NOT redone redone fresh unit190 passed forwarded BUILD_LOCAL unset released slot7 exit0 deepslatetilestairs-test.log lint fmt+clippy forwarded exit0 0 warnings buildx2 forwarded byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 11cd443 made for verify-package1/1 recipe-types securitycraft ok launcher scoped local BUILD_LOCAL=1 absolute native-11cd443-9da967a251ff built EXIT0 first attempt no exit10/sleep45 needed e2e default phases1-83 scoped local offscreen PASS-deepslate-tile-stairs minecraft:deepslate_tile_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] converted securitycraft:reinforced_deepslate_tile_stairs EXIT:0 e2e-11cd443-deepslatetilestairs-default.log SELFTEST=deepslate-tile-stairs FAIL expected waterlogged NOT copied waterlogged=true EXIT:1 phase83 e2e-11cd443-selftest-deepslatetilestairs.log phases82-54 green same leg phase83 parsed ctl block after closing menu owner gameplay interact no screenshot phase83 stated notes gates fresh check-slice exit0 e2e logs115/115 and209/209 exit0 after renaming stale repin-11cd443/e2e-default-slot.log -> slot-default-capture-52.log sha40019c04 slices23-73 precedent coverage61 carried521460 remaining461 before package317142B 015b9459 supersedes0.2.73 ec352a47 314146B 654 entries registry entry untouched."""
+
+[[versions]]
+version = "0.2.73"
+published = "2026-12-14"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "ec352a47e46887cc6c96880343a05b6fad9d6c71638159bd80e0878c5dcbd311"
+changelog = """SecurityCraft 0.2.73 deepslate brick stairs pair slice73: mesh gate FIRST PASS deepslatebrickstairs-inventory.log jar75ac9e73c60caf58df7069f167dbacc00a640e1418207dff654f56a5fdb5f229 5193371B blockstatea5669d0f straight3e7a8df3 inner4423383c outer a4ceb307 item87969bc0 loot197ef595 zero builtin/entity0 hits10 files incl parents leaf parents reinforced_stairs/reinforced_inner_stairs/reinforced_outer_stairs already carried byte-identical textures minecraft:block/deepslate_bricks no jar-own securitycraft:deepslate_brick_stairs (no blockstate/lang/recipe) vanilla minecraft:deepslate_brick_stairs 26.3 schema re-derived facing x half x shape x waterlogged exactly4 keys80 states hardness3.5 ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four counts59 carried before60 carried461 remaining after. TDD red186 passed2 failed exit101 deepslatebrickstairs-red.log to green188 passed fmt+clippy exit0 0 warnings 60th PAIRS entry stairs property arm both ids ReinforcedItem binding 8 content entries lang/creative/pickaxe phase82 harness bump0.2.73. Ladder forwarded FIRST BUILD_LOCAL unset honoured no local fallback needed test/lint/buildx2/check+fits all forwarded exit0 check0.2.73 native-11cd443 fits11cd443 made for CHECK_EXIT:0 FITS_EXIT:0 scoped local BUILD_LOCAL=1 only launcher (native-11cd443-806f2b048236 built EXIT0 first attempt no exit10/sleep45 retry launcher/channel reason) + offscreen e2e (offscreen-renderer reason) verify-package1/1 check-recipe-types ok. Proved in game phase82 PASS EXIT:0 phases81-54 earlier green same leg: vanilla deepslate brick stairs before minecraft:deepslate_brick_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing menu closed convert owner gameplay interact after deepslate brick stairs after reinforcer securitycraft:reinforced_deepslate_brick_stairs same four properties parsed ctl block exact SELFTEST=deepslate-brick-stairs FAIL EXIT:1 phase82 expected waterlogged NOT copied no screenshot this pair stated explicitly phase18 disguise screenshot unchanged green. Tidy first default attempt failed relative launcher-path invocation error package not loaded EXIT:1 rerun absolute-path PASS overwrote launcher/selftest exceeded shell timeout waited in-turn last EXIT no duplicate stale e2e-default-slot.log renamed slot-default-capture-51.log. Gates fresh check-slice exit0 e2e logs115/115 and207/207 exit0 skills PASS registry entry toml versions NOT edited slice."""
+
+[[versions]]
+version = "0.2.72"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "fa161e162fee4694b61c77e82c782045b6f23e72b50313eee8ec8db7caeb41ea"
+changelog = """SecurityCraft 0.2.72 dark prismarine stairs pair: mesh gate first PASS (darkprismarinestairs-inventory.log jar75ac9e735f229 5193371B 6 jar files byte-for-byte blockstateca6d0fae straight91fd1306 inner26ee5943 outer50a9f24f item3f91ec54 lootb31f6c58), zero builtin/entity0/10 incl parents leaf parents already carried byte-identical textures minecraft:block/dark_prismarine counterpart verdict re-derived vanilla minecraft:dark_prismarine_stairs no jar-own securitycraft:dark_prismarine_stairs (no blockstate/model/lang/recipe) 26.3 schema re-derived facing x half x shape x waterlogged exactly4 keys 80 states vanilla hardness1.5/requires tool ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled counts58 carried before59 carried462 remaining after. TDD red forwarded BUILD_LOCAL unset184 passed2 failed exit101 darkprismarinestairs-red.log to green186 passed: 59th PAIRS entry stairs property arm both ids ReinforcedItem binding 8 content entries (6 jar byte-for-byte +26.3 item def + block decl hardness1.5) lang/creative/pickaxe phase81 harness bump0.2.72. Ladder forwarded first test186 lint fmt+clippy exit0 0 warnings (one fmt fix new spots) buildx2 byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443 verify-package1/1 recipe-types ok no local fallback needed slices53-71 incl no-local-fallback70-71 scoped local BUILD_LOCAL=1 only launcher (native-11cd443-2f81d57803d2 built first attempt no exit10 lock retry launcher reason) + offscreen e2e (renderer reason). Proved in game phase81 default PASS EXIT:0 phases1-81 green incl80-54: placed minecraft:dark_prismarine_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu converted asserted securitycraft:reinforced_dark_prismarine_stairs same four properties parsed ctl block exact. SELFTEST=dark-prismarine-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase81 (parsed ctl block claim stated explicitly). Tidy stale duplicate capture renamed slot-default-capture-50.log recorded canonical logs untouched. Gates fresh check-slice exit0 e2e logs113/113 and205/205 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
+version = "0.2.71"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "d4d19ad7a00c32a1cfba525c8774e04d1e7bc305049d541f728b30458f9f4b3a"
+changelog = """SecurityCraft 0.2.71 dark oak stairs pair: mesh gate first PASS (darkoakstairs-inventory.log gate.py jar securitycraft-1.10.2.1 75ac9e73f229 5193371B 6 jar files byte-for-byte blockstate737d8c4d straight5356968f inner e57f25a3 outer99351d5d item783aab5b loot9535f924), zero builtin/entity0/10 incl parents leaf parents already carried byte-identical counterpart verdict vanilla minecraft:dark_oak_stairs no jar-own securitycraft:dark_oak_stairs (no blockstate/model/lang/recipe) 26.3 schema re-derived facing x half x shape x waterlogged exactly4 keys 80 states vanilla hardness2.0 ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four 58 carried after463 remaining. TDD red forwarded BUILD_LOCAL unset182 passed2 failed exit101 darkoakstairs-red.log to green184 passed: 58th PAIRS entry (converted_properties stairs arm), ReinforcedItem binding, 8 content entries (6 jar byte-for-byte +26.3 item def + block decl hardness2.0), lang/creative/pickaxe, phase80 harness, bump0.2.71. Ladder forwarded first test184 lint fmt+clippy exit0 0 warnings buildx2 byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443 verify-package1/1 rerun after notes recipe-types ok no local fallback needed; scoped local BUILD_LOCAL=1 only launcher (native-11cd443-bb46d0c59687 built EXIT:0 first attempt long slot wait no exit10 lock no retry needed launcher reason) + offscreen e2e (renderer reason). Proved in game phase80 PASS EXIT:0 phases1-80 green incl79-54: placed minecraft:dark_oak_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu converted asserted securitycraft:reinforced_dark_oak_stairs same four properties parsed ctl block exact. SELFTEST=dark-oak-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase80 (parsed ctl block claim stated explicitly). Tidy stale duplicate capture renamed slot-default-capture-49.log slices23-70 precedent. Gates fresh check-slice exit0 e2e logs111/111 and203/203 exit0 skills PASS. Registry entry toml NOT edited by slice."""
+
+[[versions]]
+version = "0.2.70"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "dfee4d792d75db859eacfcfe40417f63c0593e101435746d124642e04b25cac3"
+changelog = """SecurityCraft 0.2.70 cut copper stairs pair: mesh gate first PASS counterpart verdict vanilla (cutcopperstairs-inventory.log/gate.py jar75ac9e73f229 inventoried6 files blockstate c04aab8b straight/inner/outer/item/loot sha256s), zero builtin/entity0/10 incl parents, stair parents already carried byte-identical b4afc200/9bc1da66/a35175a7, texture minecraft:block/cut_copper. No jar-own securitycraft:cut_copper_stairs (no blockstate/lang/recipe) counterpart vanilla minecraft:cut_copper_stairs. 26.3 schema re-derived exactly facing x half x shape x waterlogged 80 states hardness3.0 no oxidation/wax property exposed/weathered/oxidized/waxed separate ids out scope. ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled. Counts56 carried before57 carried464 remaining after. TDD red forwarded BUILD_LOCAL unset180 passed2 failed exit101 pair map None bare converted id to green182 passed: PAIRS57th pair (converted_properties stairs arm both ids), ReinforcedItem binding, 8 jar content entries +26.3 item/block declarations lang/creative/pickaxe, phase79 harness, bump0.2.70. Ladder forwarded first test182 lint first run fmt-only failure support.rs line-join fixed rerun exit0 0 warnings buildx2 byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443 verify-package1/1 recipe-types ok no local fallback needed; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built EXIT:0 first attempt long slot wait no exit10 lock no sleep45 retry launcher reason) + offscreen e2e (renderer reason). Proved in game phase79 PASS EXIT:0 phases1-79 green incl78-54: placed minecraft:cut_copper_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu converted asserted securitycraft:reinforced_cut_copper_stairs same four properties parsed ctl block exact. SELFTEST=cut-copper-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase79 (parsed ctl block claim stated explicitly phase-18 disguise screenshot unchanged green). Tidy stale e2e-default-slot.log duplicate renamed slot-default-capture-48.log slices23-69 precedent. Gates fresh check-slice exit0 e2e logs109/109 and201/201 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
+version = "0.2.69"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "2c4ab2fd30f2adc980dea0a3288e8436ea8ba683127bd1c3fa2c8fe8a0784347"
+changelog = """SecurityCraft 0.2.69 crystal quartz stairs pair counterpart carried: mesh gate first COUNTERPART verdict carry it here (crystalquartzstairs-gate.py -> crystalquartzstairs-inventory.log EXIT:0 jar 75ac9e73f229 both ids blockstates/meshes/item models/loot inventoried byte-for-byte), zero builtin/entity 0/17 files incl parents, leaf parents reinforced_stairs/inner/outer already carried byte-identical, textures vanilla quartz quartz_block_top/side; 26.3 minecraft:quartz_stairs schema re-derived facing x half x shape x waterlogged 80 states = template both blocks declare; ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled. Counterpart evidence securitycraft:crystal_quartz_stairs crafting+stonecutting recipes result that id loot/lang confirm not minecraft:quartz_stairs not yet carried verdict carry plain counterpart block here (quartz template hardness0.8) and reinforced pair 56th also carried jar reinforced_quartz_stairs block model reinforced item model parents to. Counts 56/521 reinforced carried 465 remaining (+1 plain counterpart not in 521). TDD red forwarded BUILD_LOCAL unset 178 passed 2 failed exit101 crystalquartzstairs-red.log to green 180 passed: pair56 single PAIRS table stairs property set both ids reinforced item bound ReinforcedItem only 17 new content files bump0.2.69. Ladder all in-turn last EXIT forwarded first test/lint/build/check/fits check+fits forwarded both EXIT:0 no local fallback unit180 lint exit0 0 warnings buildx2 byte-identical check+fits forwarded Made for 11cd443 verify-package1/1 recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built passed1st attempt no lock retry launcher reason) + offscreen e2e (renderer reason). Proved in game phase78 default PASS EXIT:0 phases1-78 green incl77-54 counterpart crystal quartz stairs before securitycraft:crystal_quartz_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu converted asserted securitycraft:reinforced_crystal_quartz_stairs same four properties parsed ctl block exact. SELFTEST=crystal-quartz-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase78 (parsed ctl block claim stated explicitly phase-18 disguise screenshot unchanged). Tidy stale e2e-default-slot.log renamed slot-default-capture-47.log slices23-68 precedent. Gates fresh check-slice exit0 e2e logs107/107 and199/199 exit0 skills PASS. Registry entry toml NOT edited by slice."""
+
+[[versions]]
+version = "0.2.68"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "3aa378660c130e83d055854ef2a4f6d5f82f00e72176af68d947d481d2b4f9e5"
+changelog = """SecurityCraft 0.2.68 crimson stairs pair: mesh gate first PASS no blocked symbol (crimsonstairs-gate.py -> crimsonstairs-inventory.log jar 75ac9e73f229 inventoried 6 files blockstate db5aaba853 40 variants straight/inner/outer/item/loot sha256s), zero builtin/entity 0/10 files incl parents, parents reinforced_stairs/inner/outer already carried byte-identical, texture minecraft:block/crimson_planks; 26.3 minecraft:crimson_stairs facing x half x shape x waterlogged 80 states re-derived hardness2.0; ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled. Counts 54 carried before 55 carried 466 remaining after. TDD red forwarded BUILD_LOCAL unset 176 passed 2 failed exit101 (crimsonstairs-red.log) to green 178 passed: 55th PAIRS entry (converted_properties stairs arm), ReinforcedItem binding, 8 content entries, phase77 harness, bump 0.2.68. Ladder forwarded first test178 lint fmt+clippy exit0 0 warnings build x2 byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443 verify-package 1/1 rerun after notes recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (attempt1 exit10 machine-wide lock sleep45 in-turn retry attempt2 PASS native-11cd443 built launcher reason) + offscreen e2e (renderer reason; default leg waited deep slot queue harness timeout while still queued resumed completion no second copy). Proved in game phase77 PASS EXIT:0 phases1-77 green incl 76-54: placed minecraft:crimson_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu converted asserted securitycraft:reinforced_crimson_stairs same four properties parsed ctl block exact. SELFTEST=crimson-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase77 (parsed ctl block claim stated explicitly phase-18 disguise assertion unchanged). Tidy stale truncated e2e-default-slot.log renamed slot-default-capture-46.log. Gates fresh check-slice exit0 e2e logs105/105 and197/197 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
+version = "0.2.67"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "d7a28f7e2cd8a2e79c6bd2a6ab0ad7dc06300f00f12a3520a41e00db1fb4ed45"
+changelog = """SecurityCraft 0.2.67 cobblestone stairs pair: mesh gate first PASS no blocked symbol (cobblestonestairs-inventory.log + gate.py jar 75ac9e73 inventoried 6 files blockstate162204be 40 variants straight/inner/outer/item/loot sha256s), zero builtin/entity 0/10 files incl parents, parents reinforced_stairs/inner/outer already carried byte-identical, texture minecraft:block/cobblestone; 26.3 minecraft:cobblestone_stairs facing x half x shape x waterlogged 80 states re-derived hardness2.0; ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled. Counts 53 carried before 54 carried 467 remaining after. TDD red forwarded BUILD_LOCAL unset 174 passed 2 failed exit101 pair None bare converted state to green 176 passed: 54th PAIRS entry (converted_properties stairs arm), ReinforcedItem binding, 8 jar content entries byte-for-byte + 26.3 item/horizon-block hardness2.0 lang/creative/pickaxe, phase76 harness, bump 0.2.67. Ladder forwarded first test176 lint exit0 0 warnings first run build x2 byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443 verify-package 1/1 rerun after notes recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built EXIT:0 long local slot wait in-turn no exit10 this slice no sleep45 retry launcher reason) + offscreen e2e (renderer reason). Proved in game phase76 PASS EXIT:0 phases1-76 green incl 75-54: placed minecraft:cobblestone_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu converted asserted securitycraft:reinforced_cobblestone_stairs same four properties parsed ctl block exact. SELFTEST=cobblestone-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase76 (parsed ctl block claim stated explicitly phase-18 disguise screenshot unchanged green). Tidy stale e2e-default-slot.log renamed slot-default-capture-45.log slices23-66 precedent. Gates fresh check-slice exit0 e2e logs103/103 and195/195 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
+version = "0.2.66"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "40f5c5d0c1814fe6ed9feeeccff86818064216c466951db5dd102c339ae9f413"
+changelog = """SecurityCraft 0.2.66 cobbled deepslate stairs pair: mesh gate first PASS no blocked symbol (cobbleddeepslatestairs-inventory.log 6 jar files byte-for-byte blockstate b4be0eba90362 straight/inner/outer/item/loot jar 75ac9e73f229), zero builtin/entity 0/10 files incl parents, leaf parents already carried byte-identical b4afc200/9bc1da66/a35175a7, texture minecraft:block/cobbled_deepslate; 26.3 minecraft:cobbled_deepslate_stairs facing x half x shape x waterlogged 80 states re-derived hardness3.5; ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled. Counts 52 carried before 53 carried 468 remaining after. TDD red forwarded BUILD_LOCAL unset 172 passed 2 failed exit101 to green 174 passed: PAIRS 52->53 (converted_properties stairs arm), ReinforcedItem binding, 8 content entries, phase75 harness, bump 0.2.66. Ladder forwarded first test174 lint fmt+clippy exit0 0 warnings after one rustfmt one-line fix build x2 byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443 verify-package 1/1 recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (first attempt exit10 machine-wide launcher lock retried in-turn native-11cd443 built EXIT:0 launcher reason) + offscreen e2e (renderer reason). Proved in game phase75 PASS EXIT:0 phases74-54 green same run: placed minecraft:cobbled_deepslate_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu converted asserted securitycraft:reinforced_cobbled_deepslate_stairs same four properties parsed ctl block exact. SELFTEST=cobbled-deepslate-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase75 (parsed ctl block claim stated explicitly phase-18 disguise screenshot leg unchanged green). Tidy stale duplicate capture renamed slot-default-capture-44.log slices23-65 precedent. Gates fresh check-slice exit0 e2e logs101/101 and193/193 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
+version = "0.2.65"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "01ae219b2058f7ed762683e82a7322166021f0687c51397474fc25e51adfa579"
+changelog = """SecurityCraft 0.2.65 cherry stairs pair: mesh gate first PASS no blocked symbol (cherrystairs-inventory.log jar securitycraft-1.10.2.1 75ac9e73 5193371B inventoried 6 files blockstate59fd150d 40 variants straight/inner/outer/item/loot), zero builtin/entity 0/10 files incl parents, parents reinforced_stairs/inner/outer already carried byte-identical, texture minecraft:block/cherry_planks; 26.3 minecraft:cherry_stairs facing x half x shape x waterlogged 80 states re-derived; ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled. Counts 51 carried before 52 carried 469 remaining after. TDD red forwarded BUILD_LOCAL unset 170 passed 2 failed exit101 to green 172 passed: 52nd PAIRS entry (converted_properties stairs arm), ReinforcedItem binding, 8 content entries, phase74 harness, bump 0.2.65. Ladder forwarded first test172 lint fmt+clippy exit0 0 warnings build x2 byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443 verify-package 1/1 tests172 rerun after notes edit recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built EXIT:0 launcher reason) + offscreen e2e (renderer reason). Proved in game phase74 PASS EXIT:0 phases73-54 green same leg: placed minecraft:cherry_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu converted asserted securitycraft:reinforced_cherry_stairs same four properties parsed ctl block exact JSON changed true. SELFTEST=cherry-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase74 (parsed ctl block claim stated explicitly). Tidy stale truncated e2e-default-slot.log renamed slot-default-capture-43.log canonical logs untouched both e2e legs in-turn last EXIT. Gates fresh check-slice exit0 e2e logs99/99 and191/191 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
+version = "0.2.64"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "6b56b9d2e5b979d2e232bd842e61530d8f07bd1c575b9062641bc2cf9fa5f759"
+changelog = """SecurityCraft 0.2.64 brick stairs pair: mesh gate first PASS no blocked symbol (brickstairs-inventory.log jar 75ac9e73 inventoried blockstate/straight/inner/outer/item/loot sha256s 40 variants), zero builtin/entity 0/10 files incl parents, parents reinforced_stairs/inner/outer already carried byte-identical, texture minecraft:block/bricks; 26.3 minecraft:brick_stairs facing x half x shape x waterlogged 80 states re-derived; ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled. Counts 50 carried before 51 carried 470 remaining after. TDD red forwarded BUILD_LOCAL unset 168 passed 2 failed exit101 to green 170 passed: 51st PAIRS entry (converted_properties stairs arm), ReinforcedItem binding, 8 content entries jar bytes byte-for-byte, phase73 harness, bump 0.2.64. Ladder forwarded first test170 lint exit0 after rustfmt one-line fix recorded build x2 byte-identical check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 verify-package 1/1 recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built launcher reason) + offscreen e2e (renderer reason). Proved in game phase73 PASS EXIT:0 phases1-73 green incl 72-54: placed minecraft:brick_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu converted asserted securitycraft:reinforced_brick_stairs same four properties parsed ctl block exact. SELFTEST=brick-stairs FAIL EXIT:1 expected waterlogged NOT copied (slot call tool-timeout completed background notification no second copy recorded). No screenshot phase73 (parsed ctl block claim stated explicitly). Tidy stale e2e-default-slot.log renamed slot-default-capture-42.log precedent. Gates fresh check-slice exit0 e2e logs97/97 and189/189 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
+version = "0.2.63"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "59f51f342f90c43415241a7f4b1560852ba1f21616174da7a3612066bcacfa7e"
+changelog = """SecurityCraft 0.2.63 blackstone stairs pair: mesh gate first PASS no blocked symbol (blackstonestairs-inventory.log jar 75ac9e73 inventoried 6 files blockstate 69f99cac 40 variants straight/inner/outer/item/loot), zero builtin/entity 0/10 files incl parents, parents reinforced_stairs/inner/outer already carried byte-identical, textures blackstone_top+blackstone no new texture/template; 26.3 minecraft:blackstone_stairs facing x half x shape x waterlogged 80 states re-derived model-states.json; ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled. Counts 49 carried before 50 carried 471 remaining after. TDD red forwarded BUILD_LOCAL unset 166 passed 2 failed exit101 (pair map None converted bare id) to green 168 passed: 50th PAIRS entry (converted_properties stairs arm), ReinforcedItem binding, 8 content entries byte-for-byte + block declaration hardness1.5 inherited vanilla + 26.3 item definition lang/creative-tab/pickaxe, phase72 harness, bump 0.2.63. Ladder forwarded first test/lint/buildx2/check+fits all green CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443 verify-package 1/1 recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built EXIT:0 launcher reason) + offscreen e2e (renderer reason); lint first fmt --check failed only blackstone const one-line applied rerun green recorded. Proved in game phase72 PASS EXIT:0 phases1-72 green incl 71-54: placed minecraft:blackstone_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion owner gameplay interact after closing menu (not op-gated phase56 harness commands which stay green) converted asserted securitycraft:reinforced_blackstone_stairs same four properties parsed ctl block exact JSON changed true screen container then playing after. SELFTEST=blackstone-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase72 (parsed ctl block claim stated; phase-18 screenshot unchanged green). Tidy stale truncated e2e-default-slot.log (sha 40019c04 identical capture-40) renamed slot-default-capture-41.log canonical verdicts untouched no slot timeout. Gates fresh check-slice exit0 e2e logs95/95 and187/187 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
+version = "0.2.62"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "0549f74661b92a0f7d30681f8663bc730f52629a410e6fff455edaad58336f28"
+changelog = """SecurityCraft 0.2.62 birch stairs pair: mesh gate first PASS no blocked symbol (birchstairs-inventory.log jar 75ac9e73 inventoried blockstate c2917cbe 40 variants straight/inner/outer/item/loot), zero builtin/entity 0/10 files incl parents, parents reinforced_stairs/inner/outer already carried byte-identical, texture minecraft:block/birch_planks; 26.3 minecraft:birch_stairs facing x half x shape x waterlogged 80 states re-derived; ReinforcedStairsBlock WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock copy all four settled. Counts 48 carried before 49 carried 472 remaining after. TDD red forwarded BUILD_LOCAL unset 164 passed 2 failed cargo exit101 to green 166 passed: 49th PAIRS entry (converted_properties stairs arm), ReinforcedItem binding, 8 content entries, phase71 harness, bump 0.2.62. Ladder forwarded first: unit166 passed lint exit0 0 warnings (after one rustfmt single-line fix birch arm rerun green recorded), build x2 byte-identical, check+fits forwarded CHECK_EXIT:0 FITS_EXIT:0 Made for 11cd443, verify-package 1/1 recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built EXIT:0 launcher reason) + offscreen e2e (renderer reason). Proved in game phase71 PASS EXIT:0 phases1-71 green incl 70-54: placed minecraft:birch_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing after closing menu owner gameplay interact converted asserted securitycraft:reinforced_birch_stairs same four properties all copied parsed ctl block. SELFTEST=birch-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase71 (parsed ctl block claim stated explicitly). Tidy stale e2e-default-slot.log renamed slot-default-capture-40.log precedent canonical verdict logs untouched. Gates fresh check-slice exit0 e2e logs93/93 and185/185 exit0 skills PASS. Registry entry toml versions NOT edited by slice."""
+
+[[versions]]
+version = "0.2.61"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "38b40b4fde32312009ecabdeadc6cc5134176048b62c48165b4e1d1f4d0ec13e"
+changelog = """SecurityCraft 0.2.61 bamboo stairs pair: mesh gate first PASS no blocked symbol — jar sha256 75ac9e73 inventoried (blockstate 40 variants, straight/inner/outer meshes, item model, loot), zero builtin/entity 0/10 files incl parents, parents reinforced_stairs/reinforced_inner_stairs/reinforced_outer_stairs already carried byte-identical, texture minecraft:block/bamboo_planks; 26.3 minecraft:bamboo_stairs facing x half x shape x waterlogged 80 states re-derived; artefact ReinforcedStairsBlock declares WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock so copy all four (ruling settled). Counts 47 carried before, 48 carried 473 remaining after. TDD red forwarded BUILD_LOCAL unset 162 passed 2 failed EXIT:101 to green 164 passed: 48th PAIRS entry (converted_properties stairs arm), ReinforcedItem binding, 8 content entries, phase 70 harness, bump 0.2.61. Ladder forwarded first: unit 164 passed, lint fmt+clippy clean first run, build x2 byte-identical, check+fits forwarded both EXIT:0 Made for 11cd443, verify-package 1/1, recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built EXIT:0 launcher reason; first default slot call exceeded tool timeout moved harness background not duplicated completed only after last EXIT) + offscreen e2e (renderer reason). Proved in game phase 70 PASS EXIT:0 phases 1-70 green incl 69-54: placed minecraft:bamboo_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion, after securitycraft:reinforced_bamboo_stairs same four properties all copied parsed ctl block owner gameplay interact after closing menu. SELFTEST=bamboo-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase 70 (parsed ctl block claim stated; phase-18 disguise screenshot unchanged green). Tidy stale e2e-default-slot.log renamed slot-default-capture-39.log per precedent canonical verdict logs untouched. Gates fresh check-slice exit0 e2e logs91/91 and183/183 exit0 skills PASS. Registry entry toml versions NOT edited by slice (orchestrator surgery only)."""
+
+[[versions]]
+version = "0.2.60"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "fa1976499e729996066e0659b788832f0a15c69fef6bef25bafecc9cf74c310d"
+changelog = """SecurityCraft 0.2.60 bamboo mosaic stairs pair: mesh gate first PASS no blocked symbol — jar sha256 75ac9e73 inventoried (blockstate 40 variants, straight/inner/outer meshes, item model, loot), zero builtin/entity 0/10 files incl parents, parents reinforced_stairs/reinforced_inner_stairs/reinforced_outer_stairs already carried byte-identical, texture minecraft:block/bamboo_mosaic; 26.3 minecraft:bamboo_mosaic_stairs facing x half x shape x waterlogged 80 states re-derived; artefact ReinforcedStairsBlock declares WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock so copy all four (ruling settled). Counts 46 carried before 475 remaining, 47 carried 474 remaining after. TDD red forwarded 160 passed 2 failed EXIT:101 to green 162 passed: 47th PAIRS entry, stairs property arm, ReinforcedItem binding, 8 content entries (jar byte-for-byte + 26.3 item def + block decl hardness 2.0), lang/creative/pickaxe, phase 69 harness, bump 0.2.60. Ladder forwarded first BUILD_LOCAL unset test/lint/build/check+fits: unit 162 passed, lint clean (first run rustfmt wrap fixed rerun green), build x2 byte-identical, check+fits FORWARDED both EXIT:0 Made for 11cd443, verify-package 1/1 recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built EXIT:0 launcher reason; first attempt exit10 another job launcher lock retry waited in-slot built green) + offscreen e2e (renderer reason). Proved in game phase 69 PASS EXIT:0 phases 1-69 green incl 68-54: placed minecraft:bamboo_mosaic_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion, after securitycraft:reinforced_bamboo_mosaic_stairs same four properties all copied parsed ctl block owner gameplay interact after closing menu. SELFTEST=bamboo-mosaic-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase 69 (parsed ctl block claim stated; phase-18 disguise screenshot unchanged green). Tidy stale repin e2e-default-slot.log renamed slot-default-capture-38.log canonical verdict logs untouched. Gates fresh check-slice exit0 e2e logs89/89 and181/181 exit0 skills PASS. Registry entry toml versions NOT edited by slice (orchestrator surgery only).
+"""
+
+[[versions]]
+version = "0.2.59"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "f5ba98dbad5c7046c799291fe651e7ff9cc047436eb534fc61a3de6af111e78e"
+changelog = """SecurityCraft 0.2.59 andesite stairs pair: mesh gate first PASS no blocked symbol — jar sha256 75ac9e73 inventoried (blockstate 40 variants, straight/inner/outer meshes, item model, loot), zero builtin/entity 0/10 files incl parents, parents reinforced_stairs/reinforced_inner_stairs/reinforced_outer_stairs already carried byte-identical, texture minecraft:block/andesite; 26.3 minecraft:andesite_stairs facing x half x shape x waterlogged 80 states re-derived; artefact ReinforcedStairsBlock declares WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock so copy all four (ruling settled). Counts 521 jar, 45 carried before, 46 carried 475 remaining after. TDD red forwarded 158 passed 2 failed EXIT:101 to green 160 passed: PAIRS 45 to 46, converted_properties stairs arm, ReinforcedItem binding, 8 content entries, phase 68 harness, bump 0.2.59. Ladder forwarded first BUILD_LOCAL unset: unit 160 passed, lint clean (first fmt arm join fixed rerun green), build x2 byte-identical, check+fits FORWARDED both EXIT:0 Made for 11cd443, verify-package 1/1, recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built EXIT:0 launcher/channel reason, blocked in-turn long timeouts to last EXIT) + offscreen e2e (renderer reason). Proved in game phase 68 PASS EXIT:0 phases 1-68 green incl 67-54: placed minecraft:andesite_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion, after securitycraft:reinforced_andesite_stairs same four properties all copied parsed ctl block owner gameplay interact after closing menu. SELFTEST=andesite-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase 68 (parsed ctl block claim stated; phase-18 disguise screenshot unchanged green). Tidy stray truncated e2e-default-slot.log renamed slot-default-capture-37.log one pre-leg EXIT:127 wrong-path attempt retry first game attempt. Gates fresh check-slice exit0 e2e logs87/87 and179/179 exit0 skills PASS. Registry entry toml versions NOT edited by slice (orchestrator surgery only).
+"""
+
+[[versions]]
+version = "0.2.58"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "1e44a3b89f37a00c2f0899c417f157085d7c11e193a8dcc601777b2675e84da1"
+changelog = """SecurityCraft 0.2.58 acacia stairs pair: mesh gate first PASS no blocked symbol — jar sha256 75ac9e73 inventoried (blockstate 40 variants, straight/inner/outer meshes, item model, loot), zero builtin/entity 0 hits/10 files incl parents, parents reinforced_stairs/reinforced_inner_stairs/reinforced_outer_stairs already carried byte-identical; texture minecraft:block/acacia_planks; 26.3 minecraft:acacia_stairs facing x half x shape x waterlogged 80 states re-derived; artefact ReinforcedStairsBlock declares WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock so copy all four. Counts 44/521 carried before, 45 carried 476 remaining after. TDD red forwarded 156 passed 2 failed EXIT:101 (pair map None; bare id vs full state) to green 158 passed: 45th PAIRS entry, converted_properties stairs arm, ReinforcedItem binding, 8 content entries carried byte-for-byte from jar (blockstate 3 meshes item model loot + new block declaration minecraft:acacia_stairs hardness 2.0 26.3 item definition), lang/creative/pickaxe entries, harness phase 67, bump 0.2.58. Ladder forwarded first BUILD_LOCAL unset: unit 158 passed, lint clean (first run one fmt arm join fixed rerun green), build x2 byte-identical, check+fits FORWARDED both EXIT:0 Made for 11cd443 proven again no local check/fits needed, verify-package 1/1 recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (Compiling securitycraft 1 of 1 native-11cd443 built EXIT:0 launcher/channel reason; that shell hit harness 120s tool timeout completed background EXIT:0 later steps blocked in-turn long timeouts to last EXIT) + offscreen e2e (renderer reason). Proved in game phase 67 PASS EXIT:0 phases 1-67 green incl 66-54 (48 PASS lines): placed minecraft:acacia_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion, after securitycraft:reinforced_acacia_stairs same four properties all copied parsed ctl block owner gameplay interact after closing menu (reinforcer JSON changed true screen container). SELFTEST=acacia-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase 67 (parsed ctl block claim stated; phase-18 disguise screenshot unchanged green). Tidy stray truncated e2e-default-slot.log renamed slot-default-capture-36.log per precedent. Gates fresh check-slice exit0 e2e logs85/85 and177/177 exit0 skills PASS. Registry entry toml versions NOT edited by slice (orchestrator surgery only).
+"""
+
+[[versions]]
+version = "0.2.56"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "071b24bdbd6a68ace18c4d747b97cbace263a3ec2332f1fd2585c9f75c426f93"
+changelog = """SecurityCraft 0.2.56 tuff slab pair: mesh gate first PASS no blocked symbol — jar sha256 75ac9e73 inventoried (blockstate, slab mesh, slab-top, double mesh reinforced_tuff already carried byte-identical slice 47 parent reinforced_cube_all to reinforced_block carried, item model, loot), zero builtin/entity 0 hits/10 files incl parents reinforced_slab/reinforced_slab_top carried byte-identical; 26.3 minecraft:tuff_slab type(bottom/double/top) x waterlogged(false/true) 6 states re-derived; artefact ReinforcedSlabBlock declares WATERLOGGED+SLAB_TYPE/SimpleWaterloggedBlock so copy both (settled ruling). No renderer. TDD red forwarded 152 passed 2 failed EXIT:101 to green 154 passed: 43rd pair in single PAIRS table + slab property arm + ReinforcedItem binding, 7 new content entries (double mesh already carried), bump 0.2.56. Ladder forwarded first BUILD_LOCAL unset: unit 154 passed fmt+clippy clean (first lint fmt joins fixed rerun green), build x2 byte-identical, check+fits forwarded both EXIT:0 Made for 11cd443, verify-package 1/1 recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (native-11cd443 built EXIT:0 launcher reason) + offscreen e2e (renderer reason). Proved in game phase 65 PASS EXIT:0 phases 1-65 green same run incl 64-54: placed minecraft:tuff_slab[type=top,waterlogged=true] screen playing before conversion, after securitycraft:reinforced_tuff_slab[type=top,waterlogged=true] both copied parsed ctl block owner gameplay interact. SELFTEST=tuff-slab FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase 65 (parsed ctl block claim stated). Gates fresh check-slice exit 0 e2e logs 81/81 and 173/173 exit 0 skills PASS.
+"""
+
+[[versions]]
+version = "0.2.55"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "d0d2a41e2d88c6019309dd627d35e56b23d75b232879d36e8957c66744bb76aa"
+changelog = """SecurityCraft 0.2.55 tuff bricks cube pair: mesh gate first PASS — jar sha256 75ac9e73 inventoried (blockstate 72 B, cube model 101 B already carried byte-identical from slab slice 53, item model, loot), zero builtin/entity 0 hits/6 files, parent reinforced_cube_all to reinforced_block both carried byte-identical, 26.3 minecraft:tuff_bricks empty schema 1 state [{}]. Counts 41/521 carried before 480 remaining, 42 carried 479 remaining after. TDD red forwarded 150 passed 2 failed EXIT:101 to green 152 passed: PAIRS 41 to 42 reinforced_tuff_bricks to minecraft:tuff_bricks, no new property arm (propertyless), ReinforcedItem binding, 5 new content entries (blockstate item model 26.3 item def block decl hardness 1.5 loot) + lang/creative/pickaxe, phase 64 harness, bump 0.2.55. Ladder forwarded first BUILD_LOCAL unset test/lint/build/check/fits: unit 152 passed, fmt+clippy clean, build x2 byte-identical, check+fits FORWARDED both exit 0 Made for 11cd443, verify-package 1/1, recipe-types ok; scoped local BUILD_LOCAL=1 only launcher (Compiling securitycraft 1 of 1 built EXIT:0 launcher reason) + offscreen e2e (renderer reason). Proved in game phase 64 PASS EXIT:0 phases 1-64 green same run incl 63-54: vanilla tuff bricks cube before minecraft:tuff_bricks screen playing, reinforcer converted parsed ctl block securitycraft:reinforced_tuff_bricks changed true owner gameplay interact. SELFTEST=tuff-bricks-cube FAIL EXIT:1 expected NOT convert. No screenshot phase 64 (parsed ctl block claim stated). Gates fresh check-slice exit 0 e2e logs 79/79 and 171/171 exit 0 skills PASS.
+"""
+
+[[versions]]
+version = "0.2.54"
+published = "2026-12-13"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "7322efe4284cfda735a494970663ba0a17b38eaa025ad0756d06bce8f0a70fdf"
+changelog = """SecurityCraft 0.2.54 tuff brick stairs pair: mesh gate first GREEN no blocked symbol — jar sha256 75ac9e73 inventoried (blockstate 40 variants, straight/inner/outer meshes, item model, loot), zero builtin/entity 0 hits/10 files incl parents, parents reinforced_stairs/reinforced_inner_stairs/reinforced_outer_stairs already carried byte-identical, 26.3 minecraft:tuff_brick_stairs facing x half x shape x waterlogged 80 states re-derived; ReinforcedStairsBlock declares WATERLOGGED+FACING/HALF/SHAPE+SimpleWaterloggedBlock (settled slice 52 copy all four). TDD red forwarded 148 passed 2 failed EXIT:101 to green 150 passed: 41st PAIRS entry, converted_properties tuff-brick-stairs arm to existing CONVERTED_PROPERTIES, item bound ReinforcedItem, 8 content entries carried byte-for-byte + lang/creative/pickaxe, phase 63 harness, bump 0.2.54. Ladder forwarded first BUILD_LOCAL unset: test 150 passed, lint exit 0 (first run one fmt join in support.rs fixed rerun green), build x2 byte-identical, check+fits FORWARDED both exit 0 Made for 11cd443; scoped local BUILD_LOCAL=1 only launcher (Compiling securitycraft 1 of 1 built EXIT:0 launcher/channel reason) + offscreen e2e (renderer reason); verify-package 1/1 recipe-types ok. Proved in game phase 63 phases 62-54 green same run PASS EXIT:0: placed minecraft:tuff_brick_stairs[facing=east,half=top,shape=inner_left,waterlogged=true] screen playing before conversion, after securitycraft:reinforced_tuff_brick_stairs same four properties all copied parsed ctl block owner gameplay interact. SELFTEST=tuff-brick-stairs FAIL EXIT:1 expected waterlogged NOT copied. No screenshot phase 63 (stated; phase-18 disguise screenshot green same leg). Gates fresh check-slice exit 0 e2e logs 77/77 and 169/169 exit 0 skills PASS.
+"""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-11-22"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "eb42fd50fa0b81da38a083b2dd0c6b25847133d4aa8705469f15992b07679b91"
+changelog = """Slice 4, the owner gate on setting a code: a keypad's code can now only be set by the player who owns it, at the moment the set screen would open and again when the code is submitted, which is the reference's two checks rather than one. Proven in game with the three refusals and their reasons: a stranger's right click opens no screen at all, a stranger's submit stores nothing, and a stranger's command answers that only the owner may set the code, while the owner's submit sets it and the check reads back. A keypad with no owner matches nobody, which is recorded rather than guessed. The testing needed a harness-only command that puts a stranger's identity in front of the block, because a single-player run has only one player; that command is op-gated and exists only for the leg. This version also carries the lock file its declared dependency needs, and its own clean build compiles from the archive.
+"""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-11-21"
+game = "26.3"
+file = "securitycraft.hmod"
+sha256 = "978a23652d2580b7e0486ff0d7f819c20330593fff3ab140edde5ef1f19e7112"
+changelog = """Three review fixes. The package now ships the Cargo.lock its declared sha2 dependency needs, proven by a clean build that refuses without it and compiles from scratch with it. An installed module survives a removal that is not a loot roll: a level-side write removes the block entity without calling the removal hook, so the module list is kept while the block stands and the drop is queued from the only notice every path reaches, then spawned after the tick. And the upstream MIT copyright line is kept verbatim above this port's own. Credit: a port of SecurityCraft by Geforce, bl4ckscor3, Redstone_Dubstep and ChainmailPickaxe, https://github.com/Geforce132/SecurityCraft.
+"""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-09"
 game = "26.3"
 file = "securitycraft.hmod"
 sha256 = "9bb21d4c189066b6b1720f8df235b3056e0d0047586b59f260a04c0aed490830"
-changelog = "First release"
+changelog = """First release
+"""

@@ -1,0 +1,58 @@
+id = "freecam"
+kind = "native-mod"
+name = "Freecam"
+summary = "Control your camera separately from your player: fly it through walls while your player stays put."
+description = """
+Control your camera separately from your player: a rewrite for Horizon, as a native mod, of the
+[Freecam](https://github.com/MinecraftFreecam/Freecam) mod by the Freecam authors (MIT; its licence notice is kept in
+the source).
+
+- **F4** (rebindable in Options, Controls) detaches the camera: fly it through walls, at any speed, while your player
+  stays where it was. The movement keys fly it and Left Ctrl speeds it up.
+- **Tripod cameras**: F4 + 1 to 9 opens one of nine saved camera spots, which keeps its place when closed.
+
+**Settings** (Options, Mods, Freecam): default or creative-style flight, horizontal and vertical speed (0.25x to
+8x), where the camera starts, show your player, return on damage, freeze the player (off by default), what
+interaction does while detached (Off by default: the player neither digs nor places), and the on-screen notices.
+
+**Multiplayer:** some servers disallow freecam-style camera movement; check the server's rules before using it
+there.
+
+A native mod: it needs a Horizon Nightly, not the v0.2.97 release. This version is built for Horizon
+a397cae (2026-12-28) and horizon-mixins 4b21053; the launcher builds it against that exact
+build's signed SDK. Native code runs with your account's permissions; install only from authors you trust."""
+authors = ["hakergeniusz"]
+owners = ["hakergeniusz"]
+owner_ids = [117102435]
+license = "MIT"
+source = "https://github.com/hakergeniusz/freecam"
+icon = "icons/freecam.png"
+categories = ["utility"]
+tags = ["freecam", "camera", "spectator", "tripod", "port"]
+key = "RWR4cJC6Jj3EWGi26o29Rs3hAIPWqf8koFdXV4bBLF/Tm84QPfRAYjO5"
+
+[[versions]]
+version = "0.4.1"
+published = "2026-12-29"
+game = "26.4.1"
+file = "freecam-0.4.1.hmod"
+sha256 = "f9658584f938f49fa33c491d2ed89f73b471e607815efaabe9f5197cb9004af1"
+signature = """
+untrusted comment: signature from rsign secret key
+RUR4cJC6Jj3EWM78EA30/PyXWBFbIbYsvSulIfM6moy5iU4iplG4pjvm85Iux+xfHHGHQoznhpaycq8a/YeT9lKevn4/W9GmJQ0=
+trusted comment: timestamp:1798561086	file:/var/tmp/freecam-release/freecam-0.4.1.hmod	prehashed
+VzoXSsBgAmhsGjHADtrqQwy1nRFpKXAH3OrW350GK8cr5Elch1VUyKO6hgY8RLlDVCpXBSo6fKakbDjMqTxdCQ=="""
+changelog = """Fixes from PR #1 and moves to Horizon Nightly a397cae (Minecraft 26.4.1): the player no longer walks while the camera flies (fly keys swallowed in dispatch_mapped_key), quick F4 taps count, and the camera interpolates between ticks for smooth flight. Brain tests 21/21 pass against the a397cae SDK; cargo horizon-mod check passes on the signed package."""
+
+[[versions]]
+version = "0.4.0"
+published = "2026-12-15"
+game = "26.3"
+file = "freecam-0.4.0.hmod"
+sha256 = "6b5d314ec48d7983b6a9063f1d848ab73d4fb2be8b64cccac789ee6854e4bc53"
+signature = """
+untrusted comment: signature from rsign secret key
+RUR4cJC6Jj3EWEQi3wC2M0UrWHhreNIWKxnfuvLVFmLJyJNmi/l+tJtGs6Rs7MnOLOzq8wBCfGfKBX2+DugO7m3l17kw0m060go=
+trusted comment: timestamp:1797348960	file:freecam-0.4.0.hmod	prehashed
+mfx41hCUuOSniBnrEYRmkqW1HLHnubanrIEi4yw1ZNob6TQWUzWuwH1aWV7K9N8T/cL9Q4Kjb4sWR1MkNQfqBQ=="""
+changelog = """Reactivates the archived id as a native .hmod: the 0.1.0 entry was an .hnmod and froze with the native-v1 catalogue. 0.4.0 is the 0.3.x hmod port re-cut for Horizon 7ec3f5b (2026-12-13) - same F4 freecam, tripods and settings, reading stored settings through Game::setting where the wider stored_setting read narrowed. Brain crate compiles against the 7ec3f5b SDK (20/20 tests), cargo horizon-mod check passes on the package, and the launcher native-build compiles all 11 mixin helpers against the 7ec3f5b prebuilt game (native-7ec3f5b-d9a30cea929c)."""

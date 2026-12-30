@@ -1,0 +1,136 @@
+id = "minimap_worldmap_waypoints_reworked"
+kind = "native-mod"
+name = "Minimap, Worldmap and waypoints reworked"
+summary = "An adaptive minimap and world map with named waypoints, portals, world borders and a biome readout."
+description = """
+An adaptive minimap and a full world map for Horizon, with a persistent per-world terrain cache.
+
+- Minimap in four corners, square or round, 64–256 GUI pixels, 0.1–4 blocks per pixel, and optional player rotation.
+- Player arrow on both maps shows the viewing direction and accounts for minimap rotation.
+- English, Russian, French, Spanish and German interfaces follow the game language, including regional variants.
+- World map opened by a rebindable key (M by default); drag to pan and scroll to zoom under the cursor, with eased camera motion.
+- Independent dimension selection for the minimap and the world map (Player / Overworld / Nether / End), without teleporting the player.
+- Hover shows the pointed-at coordinates, the localised biome and waypoint names; the hovered block is outlined.
+- Right-click menu: copy coordinates, create a named waypoint, or teleport when the client knows the player has game-master permission.
+- Configurable two-letter initials distinguish waypoints sharing their first letter: similar colours (default), any colours, or a single letter; the same labels appear on maps, in the list and in 3D.
+- Separate waypoint manager (N by default) for creating, renaming and deleting waypoints; waypoints are drawn as first-letter markers on the HUD through walls and on both maps.
+- 3D-world waypoint markers in the waypoint's colour (or a skull for deaths), through walls; the label can be letter + distance, letter only, or name + distance, and can be shown only while the crosshair is on the marker. Each point can hide its own 3D marker.
+- Death waypoints are placed automatically as numbered black skulls and can be removed on approach or switched off in the settings.
+- Eight compass direction letters (localised) or the game's axis names at the inner edge of both maps, tracking true north.
+- Water and glass-family blocks are semi-transparent, water tint thickens with depth, grass-like ground cover is skipped, and flowers/crops use their real colours.
+- Portals (Nether, End and End gateways) are marked and show their destination; Nether destinations prefer the nearest known portal, otherwise coordinate conversion.
+- Overworld and Nether world borders are drawn on both maps (the Nether border is scaled to the same physical area).
+- Relief shading crosses chunk borders; unknown terrain is transparent; the minimap renders at high resolution for smooth movement.
+- Settings and named waypoints persist asynchronously in the mod data folder. Waypoints are isolated by save/server identity and dimension, with 64 points per world/server. Legacy unscoped points are deleted on upgrade; preferences are retained.
+- Both maps stream reusable GPU tile pages. Persistent world-space overview tiles accelerate distant views; camera and zoom targets are prefetched, retaining coarse coverage until finer tiles are ready. Detailed terrain preserves original block texels when zoomed in. Detailed and LOD terrain, sampled heights, biome names and portals persist across reconnects and restarts in one `.mwwr` container per single-player save/server address. A **Map RAM** slider (16–512 MiB, default 64 MiB) budgets retained terrain; no network requests are made by the mod.
+- Each of the 67 vanilla biomes has an individual 16×16 icon. Waypoint colours can be edited, and Show on map centres the world map on a selected waypoint.
+- World, actual-render/LOD and chunk-render borders have hover labels; right-click outlines the selected chunk and region.
+
+- Map caches lists world/server names and available local icons, file sizes and compatibility. View saved terrain and player position, switch saved layers, manage waypoints or move to coordinates from the main menu. Confirm deletion of idle caches or rebuild derived images while retaining saved terrain.
+- Distant terrain uses snow-aware climate/height approximation, fixed world-space biome blending and shared water opacity: snowy taiga and mangrove water retain their expected appearance. Detailed terrain remains authoritative; fresh LOD samples gradually refresh legacy colours.
+- Version 0.7.19 runs 100% on Horizon's official `api = "0.2"` native SDK (zero engine modules, zero mixin injections) and ships `uses.json` so Horizon Launcher can rebuild and carry it forward automatically across Nightly updates without exact-version pinning. Map screens, dialogs and the cache manager use vanilla Minecraft sprites while keeping all colour icons, thumbnails and markers. Built against Nightly 2026-12-13 (7ec3f5b), Minecraft 26.3 and SDK Rust 1.99.1. Existing scoped waypoints, settings and terrain containers remain in use.
+
+**Multiplayer warning:** Some features may be disallowed by servers or trigger anticheat systems. Check the server's rules before using this mod.
+
+Created by daniliammo and continued by Gurov08ruS after the original account was removed from GitHub.
+
+The runtime uses only portable standard-library APIs and is intended for Linux, macOS and Windows. The 0.7.0 SDK port was built and tested in a live Linux game; macOS and Windows runs remain unverified.
+"""
+authors = ["daniliammo", "Gurov08ruS"]
+owners = ["Gurov08ruS"]
+owner_ids = [355298203]
+license = "GPL-3.0-only"
+source = "https://github.com/Gurov08ruS/Minimap-Worldmap-and-waypoints-reworked"
+icon = "icons/minimap_worldmap_waypoints_reworked.png"
+screenshots = [
+  "screenshots/minimap_worldmap_waypoints_reworked/world-map-long-distance.png",
+  "screenshots/minimap_worldmap_waypoints_reworked/world-map.png",
+  "screenshots/minimap_worldmap_waypoints_reworked/world-map-overview.png",
+  "screenshots/minimap_worldmap_waypoints_reworked/nether-portal.png",
+  "screenshots/minimap_worldmap_waypoints_reworked/end.png",
+  "screenshots/minimap_worldmap_waypoints_reworked/create-waypoint.png",
+  "screenshots/minimap_worldmap_waypoints_reworked/waypoint-on-map.png",
+]
+categories = ["utility", "adventure"]
+tags = ["minimap", "map", "world-map", "waypoints", "navigation", "hud", "portals", "biome"]
+
+
+[[versions]]
+version = "0.9.2"
+published = "2026-12-30"
+game = "26.4.1"
+file = "minimap_worldmap_waypoints_reworked-0.9.2.hmod"
+sha256 = "3532bc541b2ada153c4cf9120f89055ac3235d9d83ef44bbe475e58184ac3139"
+changelog = "Adds an optional real 3D aerial isometric game camera when zoomed in close on the World Map (M), controlled by a new Isometric view setting (localized in 5 languages). Hides the first-person hand/held item (render_hand) and vanilla HUD layers including crosshair, hotbar, chat, and toasts (render_gui_pre) while keeping World Map overlays intact (player arrow, mob radar diamonds, waypoints, top tabs, rotated compass letters, and ISO footer badge). Also stabilizes the RAM-only overview eviction regression test under parallel execution."
+
+[[versions]]
+version = "0.9.1"
+published = "2026-12-30"
+game = "26.4.1"
+file = "minimap_worldmap_waypoints_reworked-0.9.1.hmod"
+sha256 = "4247c737ecc660d3737834feff8a576a2576505cae852d66c1ac5dcfb16b793a"
+changelog = "Adds a rebindable Enlarge minimap hotkey (default Z, localized in 5 languages): holding smoothly expands the minimap up to 2x side (4x area) with refresh-rate-independent animation in both square and round modes, keeping constant world scale, pinned anchor corner, crisp icons and cardinal letters, and zero texture-resize churn. Updates the mod icon to a new in-game 392x392 round minimap capture at a Desert / Eroded Badlands / Savanna village / river crossroads."
+
+[[versions]]
+version = "0.9.0"
+published = "2026-12-29"
+game = "26.4.1"
+file = "minimap_worldmap_waypoints_reworked-0.9.0.hmod"
+sha256 = "bba8e2fd6867522efb77416e7f6776c437a262c1dfee9339720ec4d7d8e4ffc0"
+changelog = "Adds remote player markers on both Minimap and World Map (cyan markers, ±4-block elevation arrows, clean tab-list usernames, vanilla invisibility support) and an in-game Friends list in Mod Settings (add/remove nicknames, highlight friends in green or hide them, persisted in settings.ini, 5 languages). Fixes missing maps on Hypixel (invisible barrier/light/structure_void roofs no longer exhaust the translucent depth cap, and sampler resets across proxy ClientLevel warps). Adds a visual 11-tile Player Marker selector, brighter hue-preserving terrain colors, larger minimap player icon and compact mob diamonds, wide-area corner loading without circular cutoff, and a big-world 128 MiB RAM/eviction overhaul (compact BiomeGrid, overview preservation without black holes, faster .mca caching and streaming)."
+
+[[versions]]
+version = "0.8.3"
+published = "2026-12-29"
+game = "26.4.1"
+file = "minimap_worldmap_waypoints_reworked-0.8.3.hmod"
+sha256 = "1ad556de3539c8f8161befd4f446eb9f9faec9f52a62fc74675f089bfd73cac8"
+changelog = "Updates to Minecraft 26.4.1 and Horizon Nightly 2026-12-28 (a397cae) with regenerated portable uses.json (removes spurious Screen/ScreenSlot entries that blocked Dec 23+ Nightlies; verified 0 diffs against Dec 29 fbf1ec3). Reserves minimap HUD corner via Corners::place so overlays like Earshot never overlap. Merges 13 community PRs by Excubitorum: fixed minimap rotation direction, Xaero-style minimap & arrow scaling, 5x7 pixel cardinal letters and classic red player arrow, flowers/crops/snow on live map, clean coarse minimap fragments, active server cache view/rebuild/delete fix, sharper north-west relief and flat ground cover, Far terrain toggle with clean explored edges, background local save backfill, static biome & far-terrain coloring from registries/colormaps, and weekly Nightly check workflow."
+
+[[versions]]
+version = "0.8.2"
+published = "2026-12-22"
+game = "26.3"
+file = "minimap_worldmap_waypoints_reworked-0.8.2.hmod"
+sha256 = "21afcc12fc89adacc255a37112f54ef293ea9d4fd0d6dcbe06ce0cb87c6b8add"
+changelog = "Adds entity radar (hostile/neutral/passive diamond markers with ±4-block elevation arrows, optional labels, and per-category colors), refactored 2-column themed Mod Settings UI with visual 8-swatch color picker and interactive Map RAM slider, RAM & performance overhaul (removed 32 MiB cap, O(1) byte tracking, O(log N) LRU, multi-color RAM bar), RAM-only local singleplayer worlds with automatic cleanup of legacy save-*.mwwr caches, offline Saved Maps preview fix, title Mod Options overlay fix, hover Y / LOD / chunk-loading indicators, accurate surface teleport Y, scaled block selection outline, and sharper 0.31x overview zoom."
+
+[[versions]]
+version = "0.8.1"
+published = "2026-12-22"
+game = "26.3"
+file = "minimap_worldmap_waypoints_reworked-0.8.1.hmod"
+sha256 = "3223363cff5a949dc6d2482f9c0c2f8076696ecfdac29faa6f308a3292c03cc7"
+changelog = "Updates the signed Horizon SDK pin to Nightly 2026-12-20 (c666da0, mixins 4b21053) with regenerated portable uses.json (858 entries) so Horizon Launcher's mod browser lists the mod under its default compatibility filter for current Nightly instances."
+
+[[versions]]
+version = "0.8.0"
+published = "2026-12-21"
+game = "26.3"
+file = "minimap_worldmap_waypoints_reworked-0.8.0.hmod"
+sha256 = "7cc82431e87b01b4ea92ac9a6a5793672585892b193ae42de42932ebbc8c54ec"
+changelog = "Fast pure-SDK renderer overhaul: direct SDK chunk reads + persistent .mwwr cache (16-32 MiB RAM) + on-demand MC 26.3 local chunk loading, multi-level LOD with instant zoom-out/zoom-in restoration and 0.5x/0.25x detail retention, 85 native 1:1 PNG atlas icons, accurate resource-pack foliage & crisp relief shading, crisp 1:1 minimap, redesigned right-click menu, jitter-free expanding waypoint pills, zoom readout, World-Map-only performance panel, restored chunk/LOD render borders, and portable uses.json verified on Dec 20 Nightly."
+
+[[versions]]
+version = "0.7.19"
+published = "2026-12-19"
+game = "26.3"
+file = "minimap_worldmap_waypoints_reworked-0.7.19.hmod"
+sha256 = "f15b8219585b839944cf3c4b6c408166251e3d6cd59fdc92772dccbe3551934c"
+changelog = "Migrated 100% to Horizon's official api = \"0.2\" SDK (zero mixins, zero engine modules) with uses.json so the mod works across Nightly updates without exact-version pinning (portable). Restyled the map screens, dialogs and cache manager with vanilla Minecraft sprites while keeping all colour icons, thumbnails and markers. Also includes chat waypoint/coordinate sharing (0.7.17) and resource-pack terrain colours (0.7.12–0.7.13). Built against Nightly 2026-12-13 (7ec3f5b)."
+
+[[versions]]
+version = "0.7.9"
+published = "2026-11-20"
+game = "26.3"
+file = "minimap_worldmap_waypoints_reworked-0.7.9.hmod"
+sha256 = "f6d296779917597edb47c43acff69ac5f3a2f2520ed057865f527e10ac5d99e9"
+changelog = "Offline cache maps with progressive terrain loading, saved Nether layers and waypoint editing. Safe cache deletion, retry after a busy lease, release on disconnect, and title Options and controller routing. Adds coloured icons and precise waypoint teleport. Requires Nightly 2026-11-20 (0a875da)."
+
+[[versions]]
+version = "0.7.0"
+published = "2026-11-18"
+game = "26.3"
+file = "minimap_worldmap_waypoints_reworked-0.7.0.hmod"
+sha256 = "e467da230b56a6a3e04ff284d822a215c2882ca0955f5a62283190e37a4501e0"
+changelog = "Since 0.6.0: signed native SDK and .hmod migration; faster distant LOD and persistent overview/GPU tile streaming; asynchronous cache manager with world/server identities and safe image rebuilding; snow/ice and mangrove-water LOD fixes; configurable two-letter waypoint labels on maps and in 3D. Preserves scoped waypoints, settings and canonical terrain. Requires Nightly 2026-11-18 (0b14f8a). Compression and canonical conversion remain future work."

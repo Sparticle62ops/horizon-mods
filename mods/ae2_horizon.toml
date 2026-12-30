@@ -1,0 +1,104 @@
+id = "ae2_horizon"
+kind = "mod"
+name = "Applied Energistics 2 (unofficial Horizon port)"
+summary = "Powered ME storage, crafting and automation, network channels, Certus Quartz and meteorites for Horizon."
+description = """
+An unofficial Horizon port of [Applied Energistics 2](https://github.com/AppliedEnergistics/Applied-Energistics-2).
+
+ME Terminals provide searchable item storage, manual crafting and automatic crafting requests. Item and fluid cells, ME Drives, controllers, smart cables and energy machines build the powered network. Import and Export Buses transfer items to adjacent inventories, and the Network Tool displays channels and power use. The Pattern Encoding Terminal, crafting CPUs, Pattern Providers and Molecular Assemblers automate crafting and processing. Wireless terminals access the network through nearby access points. Portable cells store items or fluids without a network. P2P tunnels and quantum bridges connect more distant parts of an installation. The Inscriber prints circuits and processors. Meteorites in new Overworld chunks contain Certus Quartz and a Mysterious Cube, and the Meteorite Compass points to the closest indexed cube.
+
+Mount ME terminals on glass, covered or smart ME cables. Standalone terminals need a compatible cable behind the screen. Placing a terminal directly against an ME Drive no longer connects it.
+
+The in-game guide covers machines, storage and automation. The Spatial IO Port and pylons can store and restore a region using a spatial cell. Preview 14 allows up to 8,192 positions with at most 4,096 distinct pairs. Occupied destinations are refused. Back up your worlds before upgrading.
+
+The Spatial Anchor has a live map and spatial transfers keep a recovery journal. Quantum bridges support transfers within a dimension and read-only remote stock across dimensions. Pattern Providers have separate blocking and crafting locks. Crafting CPUs preserve their status display and use separate pause and resume commands.
+
+[Add-on API 0.6](https://github.com/gtlux34/ae2-horizon/blob/22c9027d59ba5016c8fce2540cd9bfa2c1dda4b5/docs/API_06.md) supports custom resources, storage cells and transactional transfers. Horizon's ITEM_STORAGE can read counts for known keys on standard item cells. Direct writes are disabled. Wasm consumers must avoid page() on this SDK. Buses check sided extraction. Processing patterns with custom resources stay inactive until exact delivery is supported. Chemical cells and ME Requester Lite are separate add-ons. Rebuild linked WebAssembly add-ons against the exact installed AE2 module.
+
+Tested on Horizon Nightly `nightly-2026-12-29-fbf1ec3`. Built with the SDK from `nightly-2026-12-27-050b304` for Minecraft 26.4.1. Update the client and server together. For Minecraft 26.3 use 0.8.7-preview.6.1.
+
+### Credits and licenses
+Original Applied Energistics 2 by TeamAppliedEnergistics, AlgorithmX2 and the [AE2 contributors](https://github.com/AppliedEnergistics/Applied-Energistics-2/graphs/contributors). The Rust implementation builds on [Joeypc6's AE2-Sunrise](https://github.com/Joeypc6/AE2-Sunrise/tree/a5c364f). The code is distributed under LGPL 3.0 or later.
+
+The [AE2 26.3.3-alpha](https://modrinth.com/mod/ae2/version/xByGLM4z) and [26.4.1-alpha NeoForge](https://modrinth.com/mod/ae2/version/4pgZQmq7) textures and models are credited to Ridanisaurus Rid (copyright 2020) and AlgorithmX2 et al. (copyright 2013–2020), including the Inscriber, Import Bus, Export Bus and flat ME Interface models by Sea_Kerman. The art and Horizon adaptations are distributed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). The catalog icon uses the original Applied Energistics 2 artwork, credited to TeamAppliedEnergistics and AlgorithmX2 et al. under the same license. The AE2 text and translations are under CC0 1.0, as described in the [upstream notices](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/v26.3.3-alpha/README.md#license).
+"""
+authors = ["TeamAppliedEnergistics", "AlgorithmX2 et al.", "Joeypc6"]
+owners = ["gtlux34"]
+owner_ids = [123337524]
+icon = "icons/ae2_horizon.png"
+license = "LGPL-3.0-or-later AND CC-BY-NC-SA-3.0"
+source = "https://github.com/gtlux34/ae2-horizon/tree/22c9027d59ba5016c8fce2540cd9bfa2c1dda4b5"
+categories = ["storage", "technology"]
+tags = ["ae2", "me-storage", "inscriber", "certus-quartz", "meteorites"]
+
+[[versions]]
+version = "0.8.7-preview.14"
+published = "2026-12-30"
+game = "26.4.1"
+file = "ae2_horizon-0.8.7-preview.14.hmod"
+sha256 = "7986c508ca10bf71f4c48edff824d09106c39a4860187334d4adca646f07ac48"
+changelog = "Fixes delayed Shift deposits, missing cable arms and overlapping connectors. Terminals need a compatible ME cable behind them or must be mounted on a cable. Raises crafting requests to 65,535 units and adjusts idle energy, recipes, block properties and terminal layouts. Rebuild linked Wasm add-ons."
+
+[[versions]]
+version = "0.8.7-preview.13.2"
+published = "2026-12-28"
+game = "26.4.1"
+file = "ae2_horizon-0.8.7-preview.13.2.hmod"
+sha256 = "e59727172ba0e78b1485a800f57bfc94beb6c7e72cea38a3c349c199c1f18445"
+changelog = "Adds provider crafting locks, CPU status fixes, spatial and visual improvements and API 0.6 for sided resource adapters. Rejects unsafe chemical patterns. Speeds up cell indexing, terminal pattern lists and stock queries. Adds read-only ITEM_STORAGE for standard item cells on Nightly 050b304. Rebuild linked add-ons before upgrading."
+
+[[versions]]
+version = "0.8.7-preview.12.1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "ae2_horizon-0.8.7-preview.12.1.hmod"
+sha256 = "4f4b10fa6c335d0215e5762290925ea1a586043296df9eb23e2126560e7ff952"
+changelog = "Adds the Spatial Anchor map, safer spatial recovery, read-only stock across dimensions and API 0.4. Improves crafting, Certus reactions, the bilingual guide and terminal performance. Fixes the Condenser, menu scaling, block occlusion, plane models and item animations. Powder colors now use the built-in sprites at runtime. Rebuild linked add-ons for this version."
+
+[[versions]]
+version = "0.8.7-preview.10"
+published = "2026-12-24"
+game = "26.4.1"
+file = "ae2_horizon-0.8.7-preview.10.hmod"
+sha256 = "7f62fc77cd228f45e5da3e6889875946137574dd29b15c109741f3b3800abad5"
+changelog = "Adds API 0.2.0 for stock and energy notifications, crafting previews, CPU selection, job controls, custom storage cells, upgrade effects, cable parts and resource types. Rebuild optional add-ons against this AE2 module before upgrading."
+
+[[versions]]
+version = "0.8.7-preview.9"
+published = "2026-12-24"
+game = "26.4.1"
+file = "ae2_horizon-0.8.7-preview.9.hmod"
+sha256 = "65b8db0bb8c8f250467df1580925214b617277b4cd9cd56707778b353769e3db"
+changelog = "Updates to Minecraft 26.4.1. Adds spatial storage, the Spatial Anchor, an add-on API, an in-game guide, tools, paint, upgrades, the Name Press, creative cell, chests and Tiny TNT. Spatial transfers check power and protected blocks before committing."
+
+[[versions]]
+version = "0.8.7-preview.6.1"
+published = "2026-12-23"
+game = "26.3"
+file = "ae2_horizon-0.8.7-preview.6.1.hmod"
+sha256 = "7ac636d2590bb4b4dda4f27d6efbe164c45b99f3481e2ff91920dc9e1ef380a2"
+changelog = "Adds fluid storage, wireless terminals, portable item and fluid cells, P2P tunnels, the Memory Card, quantum bridges, the Matter Condenser, panels, toggle buses, planes, monitors, cable anchors and tools. Improves terminal controls and charges P2P transport fees only for completed transfers. Fixes the Matter Condenser recipe."
+
+[[versions]]
+version = "0.8.6-preview.8"
+published = "2026-12-18"
+game = "26.3"
+file = "ae2_horizon-0.8.6-preview.8.hmod"
+sha256 = "c15a49f69ae91dd1e8e3af8da003b840c185ece246612734aef58855a56ca037"
+changelog = "Adds ME crafting and pattern terminals, JEI recipe transfer, automatic crafting CPUs and machines, import/export buses, controllers, smart and dense cables, network diagnostics, upgrade cards, quartz tools, and connected glass. Improves machine GUIs, upgrade interactions, cable models and stock counts. Automatic crafting now opens the amount selection and ingredient/CPU plan before confirmation."
+
+[[versions]]
+version = "0.8.2-preview.6"
+published = "2026-12-16"
+game = "26.3"
+file = "ae2_horizon-0.8.2-preview.6.hmod"
+sha256 = "dc7ac7ec89a38b4cff7c3d47c95f1d4882d637e216e174a50a8437be03c4c8c4"
+changelog = "Adds the Charger, Wooden Crank, Crystal Growth Accelerator and aqueous Fluix. Improves ME Terminal feedback, Inscriber animation and meteorite craters. The Meteorite Compass now has 64 needle angles, proximity feedback and corrected alignment."
+
+[[versions]]
+version = "0.8.0"
+published = "2026-12-15"
+game = "26.3"
+file = "ae2_horizon-0.8.0-catalog.hmod"
+sha256 = "43b0705f300ee4fb78f75d64af25cc39745ebedde270025a39b9d03f4bccf9bf"
+changelog = "Adds the powered Inscriber, recipes for the four reusable presses and three processors, sided automation, output export and input capacity settings."

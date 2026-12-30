@@ -1,0 +1,55 @@
+id = "stackoptimized"
+kind = "native-mod"
+name = "Progress: Stack Sizes"
+summary = "Per-item maximum stack sizes from one config file, with item-safety rules. Install on the server and every client."
+description = """
+Part of **Progress**, the client mods of the Progress server: install the mod `progress` to get them all at once.
+
+Sets the maximum stack size of any item or group of items, as a server owner chooses (`config/stackoptimized.toml`, `/stackgui`, `/setmaxstacksize`). A Horizon port of the idea of the Spigot plugin StackOptimized; new code, nothing of the plugin is copied.
+
+- Changes the items' **default** `max_stack_size` component, so the game treats the new size as the normal one.
+- From 2.3.0 every other item stacks to 64 by default, including potions, filled buckets, bundles and enchanted books; the sizes are built in, so a client without a config matches a server with the defaults. The one item used from such a stack is split off first, so nothing is doubled or lost.
+- Tools, weapons and armour stay at 1 by default: the game refuses to upgrade or create damageable items that stack. Create packages with contents stay at 1.
+- Changes apply at the next start.
+
+**Install on the server and on every client** that joins it, with the same config: a client with other stack sizes shows wrong counts.
+
+## What it does and doesn't do
+- **Files:** reads and writes only `config/stackoptimized.toml` and `config/stackoptimized-applied.json` (sizes already applied, so they never shrink under existing stacks).
+- **Network:** no connections of its own.
+- No telemetry, no downloads, nothing started.
+
+MIT licensed.
+"""
+authors = ["roman25565"]
+owners = ["roman25565"]
+owner_ids = [94702486]
+license = "MIT"
+source = "https://github.com/roman25565/stackoptimized-horizon"
+icon = "icons/stackoptimized.png"
+categories = ["utility", "management"]
+tags = ["stack-size", "items", "server", "config", "progress"]
+
+[[versions]]
+version = "2.3.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "stackoptimized-2.3.0.hmod"
+sha256 = "a54b89331c9296c3f007f060bb557260002688d3fa850f834c3829b1a51ded66"
+changelog = "Every item stacks to 64 by default (all_items), with the sizes built in so clients match without a config. A used item is split off a stack first (buckets, potions, bundles, anvil books), so nothing is doubled or lost. Tools, weapons and armour stay at 1 by default (the game refuses to upgrade stacked damageable items); Create packages with contents stay at 1. New file: config/stackoptimized-applied.json."
+
+[[versions]]
+version = "2.2.1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "stackoptimized-2.2.1.hmod"
+sha256 = "9a8fb879837a734d7f8fe73bee509e927ccd5d4e9f422938f18c203e9e3b4d60"
+changelog = "For Horizon 26.4.1: rebuilt on the public mod API only (pinned to fe2aeab), so it carries forward to later builds; checked on Nightly 2026-12-24 (ee172b7). No feature changes."
+
+[[versions]]
+version = "2.2.0"
+published = "2026-12-22"
+game = "26.3"
+file = "stackoptimized-2.2.0.hmod"
+sha256 = "18f4e1c3e9413f36fc7899831fb5ef5ef0518b6b5f2677e457a0436a2824f6ac"
+changelog = "First registry release, for Horizon Nightly 2026-12-06 (11cd443)."

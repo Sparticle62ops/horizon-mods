@@ -1,0 +1,123 @@
+id = "fluxxy_pvp"
+kind = "mod"
+name = "Fluxxy's PvP Pack"
+summary = "PvP helpers in one mod: low fire, food info, armour HUD, item counters, damage indicator and elytra pitch."
+description = """
+Client-side helpers for PvP, each with its own switch in Options > Mods > Fluxxy's PvP Pack.
+
+- **Low fire**: while you burn, the fire overlay is drawn lower on the screen, so it hides less of the view (Low,
+  Lower or Lowest).
+- **Food info**, as AppleSkin shows it: the saturation outlines over the hunger bar and the exhaustion bar under it,
+  both from the server; with food in hand, the hunger, saturation and hearts eating it would give, flashing; a food's
+  hunger and saturation in its tooltip. The exhaustion bar needs the mod on the server too (single player has it).
+- **Elytra pitch**: while gliding, the angle you look at under the crosshair.
+- **Armor HUD**: the armour you wear and its durability in slots left of the hotbar (only drawn, never clickable).
+- **Item counters**: golden apples, ender pearls, totems, arrows, potions and cobwebs you carry, bottom right.
+- **Damage indicator**: how many hearts a hit took, above your hearts, for a moment.
+
+It only draws on your screen: nothing changes how the game plays. Food info is ported from
+[AppleSkin](https://github.com/squeek502/AppleSkin) by squeek502 (public domain, the Unlicense): its pixels and its
+layout. The other helpers are this mod's own code, on ideas from PVP Essentials, "low fire" packs and elytra HUD mods. English and French.
+
+A WebAssembly mod: install it from the launcher's Mods page, with nothing to build.
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack"
+icon = "icons/fluxxy_pvp.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["utility"]
+tags = ["pvp", "hud", "fire", "hunger", "saturation", "elytra", "armor", "counter"]
+
+[[versions]]
+version = "1.0.7"
+published = "2026-12-25"
+game = "26.4.1"
+file = "fluxxy_pvp-1.0.7.hmod"
+sha256 = "c455965bf6b47d7d3036fceb4ec38eb1f00d3b266876aca81f2506f81960cc3d"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIoESEglz44wS6j1zvjEE3DXGCEh/EOjLIrzs3DcMXMWYWXu62WPltLYaCHOXthjVOLa+XopHc8TJ/PrQW/q04AE=
+trusted comment: timestamp:1798225290	file:fluxxy_pvp-1.0.7.hmod	hashed
+oG1eXF+FsJZLgtNaMjV/9BRayzZBomYkY5uvjN05m65svZA8N6Z9FVUjvz8rmcB3S3Xm9pliXkXrPepU6Q+bAg=="""
+changelog = "Rebuilt for Horizon's 2026-12-25 (0342a42bd8279d6d5ba4b06ef6f3271b797f5667). No other change."
+
+[[versions]]
+version = "1.0.5"
+published = "2026-12-23"
+game = "26.4.1"
+file = "fluxxy_pvp-1.0.5.hmod"
+sha256 = "3dcc8dbe6887e54f6641d432719bea21016529f0d9ec49fd2909087e562becaf"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIgrZKmCMaBdnmXKeCvT9tOcDqa6atBEMB2V1S7E37m5ctxkwAdcAa5RWvfdhiK21gvMlQ2ZzsXDVbvI/bF5dvQc=
+trusted comment: timestamp:1798068590	file:fluxxy_pvp-1.0.5.hmod	hashed
+SFzpvl4zpB55FOpV1LaPOfEnYpkjVBgshfMYMM0NkbHDWYRub+Idf+e2EKlzFCnqksBx5ZYpUcIZT+ug9gqpAA=="""
+changelog = "Rebuilt for Horizon's 2026-12-23 (fe2aeab55844548807f4d4569ef6d4eae54906b1). No other change."
+
+[[versions]]
+version = "1.0.4"
+published = "2026-12-23"
+game = "26.3"
+file = "fluxxy_pvp-1.0.4.hmod"
+sha256 = "439b00f4d2f48cd08af81e3971dbbbc97a6241206d503b610f3d3a538f3aa5f3"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIqDmwfCLSBq7vd8f8Fwsc11me6esHieaSgG5nYyBTA+xfe5Ftpby7LzeLW4oHx73xucMWg+EAUOekj8T0tPlhQ4=
+trusted comment: timestamp:1798017198	file:fluxxy_pvp-1.0.4.hmod	hashed
+zFWjDgzXMZfcaC3f3EX/JxTFkjIaKUkgxw2E7CsUx7f3ir7VdjO10jIGJNRL+koo5DLOHEUM5zruFNQozx/5Cg=="""
+changelog = "Rebuilt for Horizon's 2026-12-20 Nightly (c666da0). No other change."
+
+[[versions]]
+version = "1.0.3"
+published = "2026-12-14"
+game = "26.3"
+file = "fluxxy_pvp-1.0.3.hmod"
+sha256 = "53113c78e712d3b2e2e3676b0b48bb7e275fa2611dbbf3e41a0ac9293cd6a143"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIuf1Km3Wi6uUdSJaG0ihB3N+ydZE4Abpqk3Gg1+bpO/GDQ25ItGYrpqCqsEtR+TbP7ZwObh5JZqeYBNNi0/FhA8=
+trusted comment: timestamp:1797264904	file:fluxxy_pvp-1.0.3.hmod	hashed
+z41Op0e1BaNNqRtVMeDS44qwzbztR+6lgHlBPUx7UVossWhCVJ0H817o6rJ38qT4i3IdigniMDhDmd6+I3lNCg=="""
+changelog = "Rebuilt for Horizon's 2026-12-13 Nightly (7ec3f5b), which refused 1.0.2 (it imported ClientHost::clipboard_text). No other change."
+
+[[versions]]
+version = "1.0.2"
+published = "2026-12-10"
+game = "26.3"
+file = "fluxxy_pvp-1.0.2.hmod"
+sha256 = "9efd35f26accd05a347b6143437b5342831c42f0630d64877d7b43ac7edd4545"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIlNsK3n78NB97dc8U021DMlnC8IFazSMEbqkcOFEldgYuhqGsl+kMV28hRUl1qDVD1eFCdK7WA+SQv/c7phn/Q0=
+trusted comment: timestamp:1796919630	file:fluxxy_pvp-1.0.2.hmod	hashed
+7whwr57AK6lGXyo4cWQGIlhFoKsnxTMEpKFEKr87B2MdwLuC/vM16Zfv/u0e6/E5332N7WkN9qt+wB74sXIhDg=="""
+changelog = "Rebuilt for Horizon's 2026-12-06 Nightly (11cd443), which refused 1.0.1 (built against another version of Backend::level_datapack_read). No other change."
+
+[[versions]]
+version = "1.0.1"
+published = "2026-11-22"
+game = "26.3"
+file = "fluxxy_pvp-1.0.1.hmod"
+sha256 = "0c765746ebdfc8737495861af2ea93c4e15cc0c7b3df4049f2fa7047b47bab1b"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIrQDRaxDz1QyxMDdg/7d+MZuobDUwLHyuJBUE68fVzyn9sjtK5FchyTcHSgf7cSNduWvZgCIuyDYzr9U/7WAcwo=
+trusted comment: timestamp:1795339964	file:fluxxy_pvp-1.0.1.hmod	hashed
+WoJ85k7OYY+3RjFMeue6IQ9xabfp3QXqv9ApaMTvsPkuDUySop09bQKtZTRdSPz98i6LWglEwxmF8MI2I/kECA=="""
+changelog = "The health estimate ends on a food with next to no saturation (a data pack's), where it could loop until the sandbox stopped the mod."
+
+[[versions]]
+version = "1.0.0"
+published = "2026-11-20"
+game = "26.3"
+file = "fluxxy_pvp-1.0.0.hmod"
+sha256 = "437aa0fccaf9d39f56d7c3bfaa0b5dd98af56735e9de5a9cbe0848507b77d61c"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIiZZMxsEl7zqKt8UlxT0XRMt6/i63/+EYj+u/G/Ie07oAmUf+BE7Sajgli00P7u4ywG88KrV2gC4SJnn0YzhigU=
+trusted comment: timestamp:1795268093	file:fluxxy_pvp-1.0.0.hmod	hashed
+SgVfVxq7JG3CJFXSGlaUsuGQcCLPwLTOvjpYWrNtWLCS6Nhs19LxAoI3Deen9mrk0cby5HQQx+7XkhXo9IJKBQ=="""
+changelog = "First version: low fire, food info, elytra pitch, armour HUD, item counters and damage indicator."

@@ -1,0 +1,85 @@
+id = "techreborn"
+kind = "native-mod"
+name = "Tech Reborn"
+summary = "Solid Fuel Generator, Copper Cable and Electric Furnace, with the jar's own energy numbers."
+description = """A port of [Tech Reborn](https://github.com/TechReborn/TechReborn) by modmuss50 and the Tech Reborn contributors for Horizon. This first slice is the mod's own energy loop, built from its 26.3 build.
+
+**Implemented so far**
+
+- **Solid Fuel Generator** — `cooking_fuel / 4` steps of **10 E/t** into a 10,000 E buffer, so one coal is **4,000 E**; output capped at 32 E/t.
+- **Copper Cable** — **128 E/t** a side with a 512 E buffer, a six-way pipe that connects to `#techreborn:cables`.
+- **Electric Furnace** — the vanilla smelting recipe at **1 E/t** (raw iron: 200 ticks, **200 E**), a 1,000 E buffer, 32 E/t input, three slots and the furnace menu.
+
+**Not yet ported**
+
+- The rest of the machines and multiblocks (grinder, compressor, industrial electrolyzer, blast furnace, vacuum freezer), the storage units and tanks.
+- The cable tiers above copper, and the mod's own ore/metal chain beyond the items this slice consumes.
+- Redstone control, upgrades and the mod's GUIs (the furnace uses the vanilla menu).
+
+Original copyright and licence notices are kept in this repository (MIT, modmuss50 and contributors). Pinned to Horizon `0b14f8a` and horizon-mixins `e59da90` for game 26.3."""
+authors = ["Team Reborn", "modmuss50", "drcrazy", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/techreborn"
+icon = "icons/techreborn.png"
+categories = ["technology"]
+tags = ["port", "energy", "machines"]
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "techreborn.hmod"
+sha256 = "1e354bb0e305d7b5355235ee6b578721ad226351078fecf3d9677d0fddeda7a7"
+changelog = """- Slice 16: generator upgrade panel — energy_storage dynamic capacity gated blocked(no-dynamic-energy-capacity) (ModEnergyBuffer fixed struct containers.rs:241-251, block_energy registration-time, native_energy clamps to buffer.capacity, no mutator; transformer blocked(no-dynamic-energy-capability)); fallback delivered generator upgrade panel: 4 upgrade slots in menu (menu JSON 6 slots, Screen.slots -18/12+18i), panel sprite, tab strip, menu_slot_rules filter shared upgrade_may_place, upg=/speed=/power= readback.
+- Hosted TDD red run 50148960255: fmt EXIT:0, test EXIT:101 E0425 GENERATOR_MENU_SLOTS/upgrade_may_place vs 104-test baseline. Final run 50160216258 SUCCESS (backend=github kind=full runner_label=ubuntu-24.04): 106 tests, clippy 0, native-build EXIT:0, package x2 byte-identical, check/fits EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1 incl two overclockers read speed=0.50 power=3.06 expected 0.25/1.75.
+- In game phase W: 42 slots (6 container), dirt refused, two overclockers in 302/303, -53 burn steps +530 E = 10 E/step (overclocker inert on generator as upstream).
+- Package 0.2.15: 101,159 B, sha256 1e354bb0e305d7b5355235ee6b578721ad226351078fecf3d9677d0fddeda7a7, README drift fixed via branch push + hosted rerun, verify-sdk-package 18/18 exit 0; gates check-slice strict0, e2e 21/21, skills notes/vision/ci all0; 24 frames read-open, verdicts recorded, PNGs deleted.
+- Next slice: the grinder (techreborn:grinder) — first processing machine after furnace: block, menu, screen, own recipe type, one dust output, E/t tick reusing UpgradeMultipliers; raw iron in grinder with 1,000 E becomes iron_dust, buffer drops EU/t x ticks, two overclockers halve cook total while tripling EU/t."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-17"
+game = "26.3"
+file = "techreborn.hmod"
+sha256 = "3734809a48080a036ec21cf2078b03e463db3d705203f7efb647575f1ef398d5"
+changelog = """- Slice 15: machine upgrade handler (overclocker) — jar's 6.2.1 GuiTab.TABS has no upgrade tab; upgrade system is `IUpgradeable`/`IUpgradeHandler` with 4 slots under `Upgrades`, additive speed (cap 0.99), multiplicative power, overclocker 0.25/0.75, 24x81 panel at screen left; artefact overrode notes' "tab" wording.
+- Built overclocker item (assets, item declaration, lang, creative tab), 4 upgrade slots on furnace menu (7 container slots, menu JSON), upgrades panel sprite, full speed/power formula in tick (cook total, truncated EU/t), `/techreborn info` `upg=/speed=/power=`, `menu_slot_rules` filter.
+- Two in-game findings fixed: tab strip sits 86 px below panel (`GuiBase` offset) because press over slot never reaches mod; `ItemKey::id(host)` is item-id API.
+- Hosted TDD: red run 50121236128 (unit `EXIT:101` missing `UpgradeMultipliers`/`upgrade_multipliers`/`OVERCLOCKER_ITEM`/`SPEED_CAP`, baseline 95); green run 50136844465 (GitHub ubuntu-24.04): 104 tests, fmt/clippy/native-build 0, package x2 byte-identical, check/fits 0, e2e PASS `EXIT:0`, inverted SELFTEST `EXIT:1` `FAIL: selftest V: two overclockers read speed=0.50 power=3.06, expected one overclocker's 0.25/1.75`.
+- In game phase V: 43 slots / 7 container, dirt click refused in upgrade slot, `upg=2 speed=0.50 power=3.06`, cook total 100 at 3 E/tick vs 200-tick 1 E/tick control, ingot produced where control had none.
+- Delivered package 0.2.14: 99,300 B, sha256 `3734809a48080a036ec21cf2078b03e463db3d705203f7efb647575f1ef398d5`, check/fits0, verify-sdk 17/18 known README drift; all other gates exit 0.
+- Next slice: remaining upgrade behaviours — energy_storage first (gated against ModEnergyBuffer static capacity, `blocked(no-dynamic-energy-capacity)` if cannot grow)."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "techreborn.hmod"
+sha256 = "db0df393e57e8cf77d029d668c2c6dfa969b5d72534abf15e63a686bc1deb9bc"
+changelog = """TechReborn 0.2.13 machine screen slot-configuration tab @7ec3f5b MIT? rank0 dispatch0 OURS-on-main Update main0.2.3 PR #2634 branch head 0.2.12 (0.2.12+0.2.11+... on PR #2634): upstream SlotConfigGui overlays machine slots slot press opens popup Auto Input/Auto Output/Filter toggles sending IoSavePayload SlotConfiguration saves under slotConfig.slot_<i> gates hopper IO; honest subset saved lock plus can_place_item Part hook asked on shared insertion path gates automation inserts per-side IO and extract gating blocked(no-dynamic-container-gating/-extract-gating); ctl container measured to write slots directly blockctl.rs so e2e proves gate with /loot insert instead. TDD hosted red run 50093006247 EXIT:101 40 missing-symbol errors; green run 50104313497 Groundbox ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404 fmt/test 95/clippy/native-build0 package x2 byte-identical check/fits0 e2e PASS EXIT:0 inverted SELFTEST EXIT:1 naming U lock readback. CI: backend=groundbox (ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404 run=50104313497); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 f0c544bc b89ac90f verdict recorded PNGs deleted. Package techreborn.hmod 92,968 B sha db0df393e57e8cf77d029d668c2c6dfa969b5d72534abf15e63a686bc1deb9bc 0.2.13 deployed root verify-sdk 17/18 known README drift; gates slice strict0 e2e strict0 skills notes vision ci 0. Next upgrade tab UpgradesGui third tab GuiTab.TABS upstream; machines screen widget + menu_button proved twice; gate first IUpgradeable/MachineBaseBlockEntity.getUpgradeHandler needs upgrade ItemStackHandler Upgrade behaviours speed energy overclock and tick speedMultiplier/powerMultiplier; smallest honest slice one carried upgrade item one measurable effect; in-game upgrade in declared slot raw iron cooks fewer ticks for more energy than without /techreborn info prints multipliers SELFTEST=1 inverts multiplier readback EXIT:1."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "techreborn.hmod"
+sha256 = "c7aba9259677fac2d199787f6e41e7d3f7a7bd165442a4ab3c07f2d8cce8e37d"
+changelog = """TechReborn 0.2.3 battery slots @7ec3f5b rank0 dispatch0 OURS-on-main Update hosted GREEN Circle a67df6a6 route circle spend-first (reds e8778b86 17 compile errors EXIT101, 7f91aba1 fmt+2xE0308 host Copy BlockEntityRef not &ModBlockEntityView, b98b73db ladder green e2e red phase directions backwards): gate notes-tail battery-slots row licence0 dispatch0 manifest already at pin no recut main only0.2.1 open PR #2569 holds0.2.2 0.2.3 unused repo resolved. Family gate ITEM_ENERGY Registrar::item_capability ItemComponentEnergy component_types stamped ItemPlace::BlockEntity unreachable during machine own tick scratch_stack/scratch_take transaction deviation recorded artefact charge(2) battery->furnace discharge(1) generator->battery notes swapped artefact won. Evidence 38 tests (29+9) clippy0 EXIT0 e2e PASS EXIT0 inverted SELFTEST EXIT1 naming C H J battery holds0 E expected800. In-game generator1000->0E battery0->1000E empty-slot control1000 furnace0->800E battery800->0E empty battery0 no screenshots. Package52674B c7aba925 version0.2.3 inside x2 byte-identical check/fits0 verify1of1 gates slice strict0 e2e strict0 skills PASS. Cleanup target52K upstream clone16M symlink build copies removed. Next redstone control gate LevelRef::has_neighbor_signal."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-16"
+game = "26.3"
+file = "techreborn.hmod"
+sha256 = "4ccd66fbc2b0ed0ed4e2877926c5b420963872daf7f4286d382664e54e9edd3d"
+changelog = """TechReborn 0.2.2 recut + cable electrocution @7ec3f5b rank0 dispatch0 OURS-on-main Update hosted run49803262315 SUCCESS route github override (Circle probe refused token invalid/suspended one Circle dispatch attempt failed recorded GH same branch; test branch @AdLf0208/techreborn): gate notes Gaps cable row entityInside setEnergy(0) trigger living gate 1 damage jar electric_shock damage type pin-provable drain next tick touch queue recorded deviation network pooling blocked(no-network-helper) waterlogged/covered/wrench content gaps port at external/techreborn ledger row brief path template text symlink temporary removed after. Recut manual-flip [native] horizon 0b14f8a retired -> 7ec3f5b version0.2.1->0.2.2 unused SDK restaged repin-port no external support. TDD red new tests not found exit101 -> green29 (26+3) clippy0 fmt0. Evidence ladder fmt/test29/clippy EXIT0 native0 e2e PASS EXIT0 health20.0->19.0 cable0E empty-cable differential unchanged inverted SELFTEST EXIT1 naming both observed. Package47932B 4ccd66fb version0.2.2 inside x2 byte-identical deployed root check0 fits0. Gates verify1of1 e2e strict ok slice strict ok skills PASS. Cleanup target803M scratch48K deleted headless no screenshots no visual claim."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "techreborn.hmod"
+sha256 = "5bc5a327a1715b600b641b4569abfea46de6639da17c863f38b3a971a9604b70"
+changelog = "First release"

@@ -1,0 +1,118 @@
+id = "bellsandwhistles"
+kind = "native-mod"
+name = "Bells & Whistles"
+summary = """Bells & Whistles' decorative station, metro and train blocks for Horizon: 36 blocks — the andesite/brass/copper grab rails, bogie steps and door steps,…"""
+description = """Bells & Whistles' decorative station, metro and train blocks for Horizon: 36 blocks — the andesite/brass/copper grab rails, bogie steps and door steps, the headlight, the ornate iron trapdoor, the station platform, the metro casing/panel/trapdoor/window set and eighteen pilots — with their block items, self-drop loot tables, 44 carried recipes, the climbable and mineable/pickaxe tags and one creative tab. The blocks copy vanilla templates (ladder, lever, iron trapdoor, carved pumpkin, end rod, iron block), because the original's Create classes do not exist here; the headlight therefore keeps a lever's powered state and toggles on right click, and the nine Create-only polished-cut pilots have no recipe. There is no block entity, entity, menu, renderer, config or network code: the original mod at 0.4.7 ships none.
+
+**Implemented so far:** the slice in the package, as described above.
+
+**Not yet ported**
+
+- **Create is not ported.** The wrench behaviour, Create's panel placement helper and copycat face-hiding, and the train-door forms (`folding_metro_door`, `sliding_metro_door`) are deferred — the two door forms are not registered by `ModBlocks` at 0.4.7 anyway.
+- **The headlight uses `minecraft:lever`.** Its `powered` state and right-click toggle are a template artefact; the light is constant 15.
+- **Custom shapes** for the rails, headlight and pilots are not declared.
+- **Nine pilots have no recipe** (Create's polished-cut stones).
+- **Recipe materials are substituted**; the recipes are not upstream's exact ingredients, because Create is absent.
+- **Stonecutting recipes are carried but not crafted in the e2e.** The crafting path is proved for six recipes; the stonecutter menu path is not exercised.
+- **The creative tab's position** differs from upstream, which inserts into vanilla tabs; Horizon content mods cannot.
+- **Map colour** is the template's (upstream copied mossy cobblestone/stone colours) and was not visually checked headless.
+
+**Licence:** `GPL-3.0`, not "or later" — the pinned jar's own `neoforge.mods.toml` declares `license="GPL-3.0"`, its `LICENSE` is the GPL version 3 text, and the "or any later version" wording appears only in that text's generic application example, not in a project-specific grant.
+
+Ported to Horizon 0.2 from the upstream mod; pinned to game 26.3, Horizon SDK `0b14f8a` and horizon-mixins `e59da90`. The full corresponding source ships in this repository beside the artifact.
+
+Based on the original project: https://github.com/aesefficio/BellsAndWhistlesMod
+"""
+authors = ["lev", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "GPL-3.0"
+source = "https://github.com/AdLf0208/create_bells_and_whistles"
+icon = "icons/bellsandwhistles.png"
+categories = ["decoration"]
+tags = ["port", "blocks"]
+
+[[versions]]
+version = "0.3.15"
+published = "2026-12-18"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "8012dc5da65f758b89344c82ac221ed80b253a71d9478b2faed26a9f9cc7281e"
+changelog = """Add live creative-tab listing proof (gap 11): ctl ui item pages resolved through creative_screen.shown; pure tab_order_error rule; 35 unit tests, in game exactly one tab (page 2/2 top/0) lists exactly the 36 declared ids while another tab lists none; fix vacuous scan with inventory-tab reset.\n\nProven hosted: red 50393955904 E0425 tab_order_error EXIT:101; green 50397044986 at 7ec3f5b: 35 tests pass, fmt/clippy/check/fits exit 0, two builds byte-identical, default e2e PASS/EXIT:0, generic SELFTEST EXIT:1; named-inversion run 50400022715 SELFTEST=creative-tab FAIL/EXIT:1 (expected 0 tabs listing 36 ids, got 1) with read-open frame deleted. Package 212,628 B sha256 8012dc5da65f758b89344c82ac221ed80b253a71d9478b2faed26a9f9cc7281e."""
+
+[[versions]]
+version = "0.3.13"
+published = "2026-12-17"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "4dfdcb6359d30e9e442ffab1a2ea5a4c172e9f1fb96a19982f312b124edd1a9c"
+changelog = """Add the south-vs-up headlight face ordering: south (301,102,1) and up (301,103,0) both publish in a two-mod game, with source line read back.
+
+Proven hosted in run 50272253080 at 7ec3f5b: 33 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=headlight-face-order-up FAIL/EXIT:1. Package 209,401 B sha256 4dfdcb6359d30e9e442ffab1a2ea5a4c172e9f1fb96a19982f312b124edd1a9c."""
+
+[[versions]]
+version = "0.3.12"
+published = "2026-12-17"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "97df0c5a95383a8779328cec529c16ac7d36b93e2d4b37236c73142c13f0a767"
+changelog = """Prove the headlight's north-vs-south face pair in a real two-mod game: a bellsandwhistles headlight reading a Create shaft's published NetworkStatus prefers north over south, and only-south publishing flips the source to south.
+
+The 7ec3f5b crossmod gate is now possible because both ports are at the pin; the hosted workflow native-builds bellsandwhistles + create (1 of 2, 2 of 2) and asserts source=301,102,-1 with both shafts publishing, source=301,102,1 with only south publishing (red), and the SELFTEST=headlight-face-order-s inversion. Run 50209619894: 32 tests, fmt/clippy clean, two builds byte-identical, check/fits exit 0. Package: 209,072 B, sha256 97df0c5a95383a8779328cec529c16ac7d36b93e2d4b37236c73142c13f0a767.
+"""
+
+[[versions]]
+version = "0.3.11"
+published = "2026-12-16"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "936cacfc658d1e90a066941613271d8736edfa60b6ffed4e3a7251318cfc2cf4"
+changelog = """BellsAndWhistles 0.3.11 map colours declarations @7ec3f5b GPL-3.0 rank1 dispatch0 OURS-on-main Update hosted run49704878954 SUCCESS route github (circle suspended probe) released0.2.110: gate gap9 verbatim licence0 dispatch0 PR #2455 OPEN-at-gate merged-by-publish main0.3.10 0.3.11 unused upstream ids rails0 headlight6 metro/platform/ornate11 pilots6 27/36 blocks wrong inherited colours readout re-gate no map command horizon-ctl 0 map hits docs/commands.rs declarations landed inert-safe check/fits green filled-map leg blocked(no map-colour readout) cites no fake proof TDD RED30p/1f -> GREEN31. Evidence PASS panel-light0/0 headlight0/f north+rotated resting-y recipes EXIT0 inverted SELFTEST EXIT1 no screenshots text-only. Package208573B 936cacfc x2 identical deployed root 0.3.11 map_color inside delivered bytes check/fits0 gates slice0 e2e79strict0 verify1of1 skills PASS cleanup target703M tmp lock deleted report var/migration/slice-bellsandwhistles-mapcolours.md publishable yes Update fresh manual gh (#2455 MERGED checked)."""
+
+[[versions]]
+version = "0.3.10"
+published = "2026-12-16"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "dd9e1a3d7666c598e120603de7485e17d68295e2a5b267e33ee70d3572fc591d"
+changelog = """BellsAndWhistles 0.3.10 metro panel light 0 @7ec3f5b GPL-3.0 rank1 dispatch0 OURS-on-main Update hosted run49697522890 SUCCESS route circle quoted spend-Circle-first same SSH-key refusal recorded -> GH backend released0.2.110: gate next-slice verbatim licence0 dispatch0 PR #2455 OPEN main0.3.8 0.3.10 unused upstream FINDINGS58 mossy-cobble copy no emission vs port END_ROD template inheriting14. Landed declare light:0 generator + both panel JSONs verified sync TDD baseline29 RED29p/1f -> GREEN30. Evidence metro_panel light0 corrugated0 end_rod twin e headlight0/f door-step90.03125 pilot90.875 headlight-floor90.1875 PASS378 EXIT0 inverted SELFTEST EXIT1 named panel-light standalone leg no screenshots text-only. Package207663B dd9e1a3d x2 identical deployed root 0.3.10 check/fits0 gates slice0 e2e75strict0 verify1of1 skills PASS cleanup target703M tmp lock deleted report var/migration/slice-bellsandwhistles-panels.md publishable yes appended retained #2455 state checked manual gh."""
+
+[[versions]]
+version = "0.3.9"
+published = "2026-12-16"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "14efd9b7ad0f7404ff439bc43db6823af032778e8e08545075b6ba2db06d8ced"
+changelog = """BellsAndWhistles 0.3.9 custom shapes gap3 @7ec3f5b GPL-3.0 rank1 dispatch0 OURS-on-main Update hosted run49689334303 SUCCESS route github/full override (ROUTE circle/full spend-Circle-first refused project has no SSH key recorded) released0.2.110 (fails49686902432 rest_y tp-reply capture, 49688222077 ladder control plate-top91.0 kept): gate gap3 verbatim licence0 dispatch0 PR #2443 OPEN-at-gate merged by publish main0.3.8 0.3.9 unused upstream shapes v0.4.7 fb2e040 rotation validated4/4 platform precedent per-part bogie/door-step/headlight/pilots declared out-of-cell accepted pin grab rails already correct no upstream getShape ladder template differential-proven. Landed declared shapes bogie/door-step/headlight/pilots TDD baseline24 RED25p/4f -> GREEN29 clippy/fmt0. Evidence door-step resting y90.03125 pilot90.875 vs pumpkin91.0 headlight-floor90.1875 vs lever88.0 bogie-steps91.0 grab-rails91.0=vanilla ladder PASS378 states EXIT0 inverted SELFTEST EXIT1 no screenshots text-only. Package207462B 14efd9b7 x2 identical deployed root version0.3.9 check/fits0 gates slice0 e2e73strict0 verify1of1 skills PASS cleanup target797M tmp clone lock deleted report var/migration/slice-bellsandwhistles-next.md publishable yes Update fresh manual gh (#2443 MERGED checked)."""
+
+[[versions]]
+version = "0.3.8"
+published = "2026-12-16"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "371b07caf64827cf8750671ae4697452286f4d69b9985c64a3ae20a118a991f7"
+changelog = """BellsAndWhistles 0.3.8 recut + headlight powered light @7ec3f5b GPL-3.0 rank1 dispatch0 OURS-on-main Update hosted run49681591732 SUCCESS route github/full GHcore87 Circle29631/30000 released0.2.110 (fail-capable priors49665076055 panels inherited end_rod emission14 masks stored light isolated-cell fix, 49679630402 player-left tp-back fix kept): gate gap2 verbatim powered state template artefact light constant15 assertion powered=false light0 interact powered=true light15 SELFTEST=headlight-powered inverts licence0 dispatch0 merge #1911 MERGED main0.3.7 0.3.8 unused repo AdLf0208/create_bells_and_whistles manifest0.3.7@11cd443 retired recut repin-port.sh --bump patch --apply 0.3.8@7ec3f5b. Landed state_light{powered:true=15,default:0} on headlight pin Per-state light recorded deviation upstream always-lit no powered state also fixed pre-existing gen_content.py:270 defect TDD baseline23 RED23p/1f -> GREEN24 clippy/fmt0. Evidence PASS 378 states accepted headlight light powered=false:0 toggled powered=true light f EXIT0 inverted SELFTEST FAIL false-claim EXIT1 named headlight-powered inversion in standalone harness leg stated honestly no screenshots harness none shots empty text only. Package196794B 371b07ca x2 identical deployed root version0.3.8 check/fits0 gates slice0 e2e71strict0 verify1of1 skills PASS cleanup target798M tmp lock deleted report var/migration/slice-bellsandwhistles-topup.md publishable yes Update fresh manual gh (main head0.3.7 checked, no open PR)."""
+
+[[versions]]
+version = "0.3.7"
+published = "2026-12-10"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "290134818cfc13eece46b5e77719d47526039465fafbe8f167499accd7084e37"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be after the retired 0a875da assets became unavailable. No behaviour change from 0.3.6; rebuilt and re-proved the ladder and both in-game default and SELFTEST legs on the exact published bytes."""
+
+[[versions]]
+version = "0.3.0"
+published = "2026-11-21"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "f0ed2230ec123b016e617b0132f56f71c29e5e1c6090c9ded967e564dde0d0ca"
+changelog = """Slice 2, the carried-recipe family: 44 files were carried and only 6 had ever been crafted, with all 10 stonecutting files unexercised. Every one now crafts in a real game — 30 through a crafting table and 10 through the stonecutter menu — asserting the output id and count and that the inputs were consumed. Four real defects surfaced on the way. Upstream names `c:ingots/brass` and `c:ingots/copper`, and the carry mapped both to copper, so four brass grids were byte-identical to their copper counterparts and one could never win; brass now maps to gold, one-to-one with copper. Four `*_pilot_from_cut` files were byte-duplicates of their base file and are dropped. Andesite's door step filled vanilla's `andesite_slab` grid, which is the vanilla-shadow class, and now uses a two-wide pattern; the validator gained a rule that fails any such grid. And the headlight pair is kept as one grid with a test pinning it. The harness fact is recorded too: a station must be opened with `interact` beside it, not `use`, or every slot click silently misses."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-18"
+game = "26.3"
+file = "bellsandwhistles.hmod"
+sha256 = "b0b240ef02790d9da2d5ebafe1e07b0ceecde0aafb45bad84c1d50b885cdb986"
+changelog = """First publication in the SDK format."""

@@ -1,6 +1,6 @@
 id = "enderio"
 kind = "native-mod"
-name = "enderio"
+name = "Ender IO"
 summary = "A Horizon port of enderio."
 description = """
 A port of [Ender IO](https://github.com/Team-EnderIO/EnderIO) (Unlicense, by Team-EnderIO) for Horizon. This first slice is the **item conduit** and its network.
@@ -10,7 +10,7 @@ A port of [Ender IO](https://github.com/Team-EnderIO/EnderIO) (Unlicense, by Tea
 - `enderio:conduit` (the `minecraft:stone` template: hardness 1.5, blast resistance 10, no occlusion, a 3 px core outline) with six boolean state properties — `down`, `up`, `north`, `south`, `west`, `east` — and a `multipart` blockstate that draws the 3 px core plus one 2 px arm per connected side. The block carries a self-drop loot table.
 - Connections: a face connects to another `enderio:conduit` or to a block with an item container reachable from the touching side (the pin's `native_container_slots`, API 48). The connection state is recomputed when a neighbour changes.
 - Per-side configuration (input / output / disabled), the network cycle that groups connected conduits, and item transfer along it, all through the hopper-rule helpers so a refused item stays where it is.
-- `/enderio info|config` readout and configuration commands, with the carried texture, models, language and loot inside the one `.hnmod`.
+- `/enderio info|config` readout and configuration commands, with the carried texture, models, language and loot inside the one `.hmod`.
 
 **Not yet ported**
 
@@ -31,9 +31,276 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.42"
+published = "2026-12-25"
+game = "26.4.1"
+file = "enderio.hmod"
+sha256 = "447264208c0b7ceb302593f345d5bc78861c082201293a064bfc4cd9174c00b9"
+changelog = """Re-cut to the 2026-12-24 campaign pin (Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1) with the same shipped behaviour and no product-code changes; re-pointed the e2e harness at the ee172b7 control binary and 26.4.1 resources, and fixed three harness races exposed by 26.4.1 (marker-bounded chat reads requiring the unique marker before accepting a line, and bounded interact retries when opening the crafting table). Hosted ladder (fmt/clippy/196 unit tests), package build x2 byte-identical, check/fits (ee172b7 made for), full e2e across all carried conduit/machine/recipe families and inverted SELFTEST (EXIT:1) passed, with 38 screenshots read-open against parsed assertions. Package: 258 entries, 310762 bytes, sha256 447264208c0b7ceb302593f345d5bc78861c082201293a064bfc4cd9174c00b9."""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-22"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "96842b24ce9da3b2195d9234fa43c0c1ddeccb23aee02649372e2483dbb12608"
+changelog = """The soul binder and the soul vial (0.2.41): enderio:soul_binder 5-slot menu with 128,000 FE input buffer + enderio:soul_binding recipes/screen; enderio:soul_vial capture/release/tooltip over enderio:soul component; AZ leg (infested cobblestone bound 1; energy 64000->54000; soul slot 0, cobblestone left 0, empty vial in output 1; no-energy control keeps inputs); 196 tests (+3). Red 50922746934 (193 passed 3 failed EXIT:101); green 50944361928 (fmt/clippy EXIT:0, 196 passed, 0 warnings, package x2 identical 309,708 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 96842b24ce9da3b2195d9234fa43c0c1ddeccb23aee02649372e2483dbb12608.
+"""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-21"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "0e5e38a1ee5877bd32e2e5ae11f5f02e5389466e01011878039dc5ca8915ff8f"
+changelog = """Stirling generator activity indicator: Stirling screen draws upstream's ActivityWidget at (154, 64) 16x16 from the generator's menu data slot 7 (menu data_slots 7->8); MachineState::FullPower (bit 32), stirling_states (ACTIVE, EMPTY_INPUT, FULL_POWER with capacitor, REDSTONE when blocked; never NO_POWER), STIRLING_ACTIVITY_WIDGET/stirling_activity_at, STIRLING_DATA_STATES/SLOTS; leg AX in game active indicator count=1602 while burning, after burn coal 0 powered=false idle active count=0 idle count=1665. Red hosted 50797368320 (185 passed 3 failed EXIT:101); green 50809902452 (188 passed 0 failed, clippy 0 warnings, package x2 identical 292,904 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 2 frames read-open/deleted). Package sha256 0e5e38a1ee5877bd32e2e5ae11f5f02e5389466e01011878039dc5ca8915ff8f."""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-21"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "bbad3b37c87ba919684784a25025cdad329e5c7ac1f8861d5f3c0f2488582c9c"
+changelog = """Alloy smelter activity indicator: runtime ALLOY_DATA_STATES (8) + ALLOY_DATA_SLOTS 9, AlloyMenuData.states written by alloy_write_data, ALLOY_ACTIVITY_WIDGET [153,89,16,16] + panel bounds + alloy_activity_at, sag_states renamed machine_states; support draw_activity_widget shared with SAG screen, smelter state tooltip, alloy_smelter_tick builds candidates once and writes state mask; alloy_smelter.json data_slots 8->9; e2e leg AW. 2 new runtime tests (185 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50777897530 (182 passed 3 failed EXIT:101), fmt-red 50770669421, clippy-red 50780418269, green 50786461824 (185 passed, BUILD_CMP=identical 290,861 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=33 read-open/deleted; leg AW panel origin 125,16, active indicator count=1602 while crafting red dye 12, after craft inputs consumed; idle indicator active count=0 idle count=1665; inverted SELFTEST FAIL EXIT:1). Package sha256 bbad3b37c87ba919684784a25025cdad329e5c7ac1f8861d5f3c0f2488582c9c."""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-21"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "e874002f223aa21d2e0e77741df0df87c6ec3ae8a1d564484535c978ffe2d1ad"
+changelog = """IO config overlay generalized from the SAG mill to the alloy smelter and Stirling generator: io_button_at/io_cell_at, smelter geometry (154,25) and Stirling (154,24), IO data slots (ALLOY_DATA_SLOTS 8, STIRLING_DATA_SLOTS 7), AlloyMenuData/StirlingMenuData, MachineKind slot policies; shared draw_io_widgets/io_press/io_tooltip/io_menu_button on all three screens; MachineItems/MachineEnergy face-gated handlers for smelter and generator; IO:/IO overlay: lines in /enderio info. 183 tests, 0 clippy warnings; hosted red 50734164214 (177 passed 5 failed EXIT:101), green 50759483388 SHOT_GATE=PASS frames=31 (5 read-open/deleted), default e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1 (Stirling generator read powered=true while burning, selftest must fail). Package built twice byte-identical (289,668 B, sha256 e874002f223aa21d2e0e77741df0df87c6ec3ae8a1d564484535c978ffe2d1ad), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-21"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "387031ce259aa021cd7dfdc794234e3803144d5b5f9e8340a79e9aaf4554b98e"
+changelog = """SAG mill IO config overlay: IOConfigOverlay/IOConfigButton on SAG mill screen, button at (154,43), per-face strip cycling IOMode (none, push, pull, both, disable), saved io_config, three new menu data slots (10 total), /enderio info IO:/IO overlay:, obeyed by mill item/energy handlers registered before_game over block entity type; 178 tests, 0 warnings; hosted red 50698605764 (171 passed 7 failed), green 50718925908 SHOT_GATE=PASS frames=28 (4 read-open/deleted), default e2e PASS EXIT:0 (overlay closed/open panel pixels 0->846 frame 0->3087; north none->push->pull and right press pull->push; hopper coal enters under pull refused under push; energy push 1000 FE under pull 0 under push) and SELFTEST EXIT:1. Package built twice byte-identical (285,781 B, sha256 387031ce259aa021cd7dfdc794234e3803144d5b5f9e8340a79e9aaf4554b98e), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "274d3d5c32957d2b976fd86990878699daa2b90f8103329904eafb2180c42255"
+changelog = """SAG mill activity indicator: highest-priority machine state (ACTIVE 0 / IDLE 1 / ERROR 2 / DISABLED 3 with ACTIVE/EMPTY_INPUT/NO_POWER/FULL_OUTPUT/REDSTONE) computed from can_act/buffer/task/input matching/output room, crosses menu data slot 7 as mask, 16x16 framed colour square at (153,89) with state initial and upstream en_us tooltip, idle when none; 170 tests, 0 warnings; hosted red 50670648572 (165 passed 5 failed), green 50680409311 SHOT_GATE=PASS frames=24 (read-open/deleted), default e2e PASS EXIT:0 (active count=1602 while grinding; 100 ticks later active count=0, idle count=1665; coal consumed powered=false) and SELFTEST EXIT:1. Package built twice byte-identical (273,833 B, sha256 274d3d5c32957d2b976fd86990878699daa2b90f8103329904eafb2180c42255), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "38d6b9dd1d977aa0b5c825637075f8c0e14520207dfa425aa641f0ec9a459556"
+changelog = """SAG mill grinding-ball durability widget: SAG_DATA_BALL wear per-mille slot 4 and SAG_DATA_BALL_KIND slot 5 (6 data slots), ball kind/tooltip, top-down bar at (142,39) 4x16 with offset ceil(height*(1-durability)), tick passes saved ball into menu data; 164 tests, 0 warnings; hosted red 50655587109 (161 passed 3 failed), green 50662632260 SHOT_GATE=PASS frames=22 (read-open/deleted), default e2e PASS EXIT:0 (ball worn 1680/125000 -> bar rows=15 top=1 vs no-ball rows=0) and SELFTEST EXIT:1. Package built twice byte-identical (268,730 B, sha256 38d6b9dd1d977aa0b5c825637075f8c0e14520207dfa425aa641f0ec9a459556), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "a0f702b12edbd9903f9b3c8fa6e792b08a415e8149c0aed474e16e5d43af0106"
+changelog = """SAG mill redstone picker: RedstoneControlPicker at (154,61), menu data slot + /enderio info Redstone line, 4-slot sag_mill menu content, picker cycles four modes and hits its square; 162 tests, 0 warnings; hosted red 50644431668 (159 passed 2 failed), green 50646936380 SHOT_GATE=PASS frames=21, default e2e PASS EXIT:0 (leg AR never_active: powered=false over 100 ticks, powdered coal 0, energy 64000; left-click always_active: powered=true mid-grind, powdered coal 1, energy 61600 = exactly 2400 FE spent) and SELFTEST EXIT:1. Package built twice byte-identical (266,298 B, sha256 a0f702b12edbd9903f9b3c8fa6e792b08a415e8149c0aed474e16e5d43af0106), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "011cb0375b41ea0393ef55e57d30dc34bef6e4db0ed1e4c67e7a105d3ff53998"
+changelog = """SAG mill powered state + active front: powered blockstate set from isActive (canAct && hasEnergy && hasTask) every 5 ticks, sag_has_task/sag_powered rules, sag_mill_tick with level binding/redstone can_act/powered writes, 8-variant blockstate + active model and jar active front texture; 160 tests, 0 warnings; hosted red 50635909325 (159 passed 1 failed), green 50637014832 SHOT_GATE=PASS frames=20, default e2e PASS EXIT:0 (leg AH idle powered=false; grinding powered=true, powdered coal 1, 64000->61600, coal 0; after craft powered=false; no input/no energy powered=false) and SELFTEST EXIT:1. Package built twice byte-identical (266,359 B, sha256 011cb0375b41ea0393ef55e57d30dc34bef6e4db0ed1e4c67e7a105d3ff53998), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "9dc71a7036ed03f7cd886675ed650c31d766e4127ab9abeebcb9ee8fe91732de"
+changelog = """Alloy smelter redstone picker: RedstoneControlPicker at (154,43), canAcceptTask = hasEnergy && !isRedstoneBlocked, server tick gated by canAct, picker cycles never_active/always_active with /enderio info mode readout; 159 tests, 0 warnings; hosted red 50625600412 (156 passed 3 failed), green 50629174169 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 (leg AQ never_active keeps red dye 0, beetroot 1, 64000 FE for 100 ticks; always_active makes 12 red dye for 1600 FE leaving 62400) and SELFTEST EXIT:1. Package built twice byte-identical (264,151 B, sha256 9dc71a7036ed03f7cd886675ed650c31d766e4127ab9abeebcb9ee8fe91732de), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "ab73d7e09982c783968a7bf380087dba144c7e51abafde83769462cd44d3505d"
+changelog = """Alloy smelter mode widget: AlloyCraft/alloy_craft, mode type/rules and 4th menu data slot, /enderio info reports mode, real click cycles all->alloys->furnace, 1500 FE vanilla constant, mode-filtered tick and smelting conversion; 157 tests, 0 warnings; hosted red 50612234031 (72 errors), green 50618652099 SHOT_GATE=PASS frames=18, default e2e PASS EXIT:0 (leg AP: mode all -> click alloys -> raw iron 1 iron ingot 0 64000 FE/100 ticks -> click furnace -> output iron_ingot x1, energy 62500, raw iron 0) and SELFTEST EXIT:1. Package built twice byte-identical (262,223 B, sha256 ab73d7e09982c783968a7bf380087dba144c7e51abafde83769462cd44d3505d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "7d713aff8399fbdb51f946512fa687e76ca14ae5e81164a25112c767ae557d28"
+changelog = """Stirling generator redstone picker: STIRLING_REDSTONE_KEY/DEFAULT, stirling_redstone/can_act/powered rules, canAct gate on fuel intake (burn in progress continues), picker widget 16x16 left/right cycle saving RedstoneControl + data slot 4, /enderio info Redstone line; 150 tests, 0 warnings; hosted runs 50606403962 SHOT_GATE=PASS frames=17, default e2e PASS EXIT:0 (AO panel origin 125,37 always_active -> right click never_active powered=false bank 0 coal left 1 over 100 ticks -> left click always_active powered=true bank 2360 FE) and SELFTEST EXIT:1. Package built twice byte-identical (257,298 B, sha256 7d713aff8399fbdb51f946512fa687e76ca14ae5e81164a25112c767ae557d28), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "56b916fcc4c8ac75f524946d5eaf765b990e7da12a03133fe7905b4af1bcf2b5"
+changelog = """Stirling generator powered block state + active front: stirling_powered rule (canAct && burnTime > 0), tick writes powered, powered boolean in block declaration + 8-variant blockstate + active model/texture; 145 tests, 0 warnings; hosted run 50597504091 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (leg AN ctl block powered=false -> true after ignition -> false after 480-tick burn) and SELFTEST EXIT:1. Package built twice byte-identical (252,552 B, sha256 56b916fcc4c8ac75f524946d5eaf765b990e7da12a03133fe7905b4af1bcf2b5), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "afcd6fc46dad8b231e9d27e0f5eca15a553e2c672fefa480d59905d90cf7c7d1"
+changelog = """Capacitor family: octadic/double-layer capacitor items + recipes and Stirling slot 301 capacitor install; generation modifier 140% (120 FE/t), capacity 576,000 FE and burn 840 -> bank exactly 100,800 FE vs control 19,200; 144 tests, 0 warnings; hosted run 50589616457 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (248,900 B, sha256 afcd6fc46dad8b231e9d27e0f5eca15a553e2c672fefa480d59905d90cf7c7d1), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "ad8cb2486e1e095a92b530b561feae0578466353f5eb2b695d4599b31aab3d43"
+changelog = """Stirling generator menu and screen: 37-slot menu (fuel + player), coal fuel burn 478/480->274/480 over 200 ticks, bank 12,920 FE (323x40), fuel slot readback; 138 tests, 0 warnings; hosted run 50577401889 SHOT_GATE=PASS frames=13, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (237,379 B, sha256 ad8cb2486e1e095a92b530b561feae0578466353f5eb2b695d4599b31aab3d43), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "2ae2faac77cbcfef290b48e31fe4613f53804ed4469b724c4e38d8d588828d01"
+changelog = """Stirling generator: stirling_burn_ticks floor(burnTime*0.375*0.8), 40 FE/burning tick, 64,000 FE output buffer, stirling_tick/energy_share rules and push_energy evenly to adjacent handlers; 135 tests, 0 warnings; hosted run 50569021796 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (bank 0 -> 4160 at 100 ticks -> 19200 after coal; coal left 0; buffer 0; no-fuel control 0; 100 ticks later 19200) and SELFTEST EXIT:1. Package built twice byte-identical (235,604 B, sha256 2ae2faac77cbcfef290b48e31fe4613f53804ed4469b724c4e38d8d588828d01), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "da80f6a3a5bdbf90758b1fbe5c8765f44081b89cfb03c33a14d8c81690b2c452"
+changelog = """SAG mill grinding ball: 9 ball entries incl flint, cost = energy*powerUse, outputMultiplier passes scaled by bonusMultiplier, claim and wear at craft end; 130 tests, 0 warnings; hosted run 50562659322 SHOT_GATE=PASS frames=11, default e2e PASS EXIT:0 (24 balls in slot 305, first grind 2400 FE claims ball, second 1680 FE = 2400*0.7, worn 1680/125000 123320 FE left; no-ball control 2400; 6 sugar-cane crafts >=4 sugar; final wear 11760) and SELFTEST EXIT:1. Package built twice byte-identical (228,645 B, sha256 da80f6a3...c452), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-19"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "5761c4c21ade81e68018b4481765b7d0ed384817009d9b1c241316cec7dbc78d"
+changelog = """SAG Mill menu and screen: enderio SAG Mill block entity now exposes a 41-slot menu with its 5 machine slots and emits 4 data slots; screen opens and renders; 120 tests, 0 warnings; hosted run 50528721822 default e2e PASS EXIT:0 (coal into input, 64,000 FE pushed, powdered coal x1 output, energy 64000 -> 61600, input left 0) and SELFTEST EXIT:1. Package built twice byte-identical (202,420 B, sha256 5761c4c21ade81e68018b4481765b7d0ed384817009d9b1c241316cec7dbc78d), check/fits EXIT:0; 10 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-19"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "d004f2974f5bf1561bc1c3aea185f9f405d85ae9fc313e76e1261031be6f4ed5"
+changelog = """SAG mill: runtime/support/lib SAG machine + powdered coal assets/data, sag_milling coal/stone recipes, alloy_smelting dark steel recipe, tags c:dusts/coal c:obsidians c:stones; 117 tests. In game coal to powdered coal for exactly 2,400 FE from 64,000 FE buffer leaving 61,600, stone to cobblestone exactly 1 leaving 59,200, no-energy mill kept coal; powdered coal travelled by item conduit into alloy smelter and made 2 dark steel ingots for 3,200 FE with iron and obsidian consumed; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming SAG mill ground 1 powdered coal check alive. Red 50480051619 114 passed 3 failed new SAG tests EXIT:101; green accepted 50487814064 after README commit: 117 passed, clippy 0 warnings, package x2 byte-identical 201,026 B sha256 d004f2974f5bf1561bc1c3aea185f9f405d85ae9fc313e76e1261031be6f4ed5, check/fits EXIT:0; 9 frames read-open."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-19"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "6e436b697fcba9946e2c96092a359f11bfae13e6dd2f826ab974d66c4abf0b84"
+changelog = """Alloy smelter menu and screen: data/enderio/horizon/menu/alloy_smelter.json mod menu type with 4 container slots 2 data slots output take-only; runtime ALLOY_MENU data-slot/screen constants alloy_progress_fraction alloy_screen_layout alloy_write_data + 3 tests and compile-time screen bounds; support AlloySmelterClick opens menu on right-click, AlloySmelterScreen screen layout + screen_draw arrow, tick writes data slots; lib part registrations; leg AG; 110 tests. In game screen title Alloy Smelter menu_slots 40; iron/copper into slots 300/301 with 64,000 FE pushed; menu output conductive alloy 2 energy 60800; output clicked into player slot and inventory counts 2; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming alloy smelter menu read 2 conductive alloy. Red 50460763656 107 passed 3 failed new tests EXIT:101; green 50471859464: 110 passed, clippy 0 warnings, package x2 byte-identical 189,388 B sha256 6e436b697fcba9946e2c96092a359f11bfae13e6dd2f826ab974d66c4abf0b84, check/fits EXIT:0; 8 frames read-open."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-19"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "b51859650c9197c9aa36e2429e557a8485bd005b4a0d46bc19bf67ee0b63aef1"
+changelog = """Alloy smelter first machine: recipe_ingredient JSON string decoder fixed for item id/tag, facing hook split into own BlockPart, ticking part empty supertrait impl, fmt fixed. In game red dye 12 from a pushed 64000 FE buffer, all inputs consumed exactly 1600 FE spent, no-energy control kept inputs; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50266396579 failed EXIT:101 43 errors missing surface; green acceptance 50446692907: 104 tests, clippy 0 warnings, package x2 byte-identical 158,565 B sha256 b51859650c9197c9aa36e2429e557a8485bd005b4a0d46bc19bf67ee0b63aef1, check/fits EXIT:0; 6 frames read-open."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-17"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "555cf6b02386167027a53b612eee9a9f08c45d1b608aac86c05fc20ebec7258d"
+changelog = """EnderIO 0.2.17 Yeta Wrench @7ec3f5b Unlicense rank0 dispatch0 OURS-on-main Update main0.2.12 (0.2.16+0.2.15+0.2.13 on PR #2655): upstream v8.2.12-beta 9d35cace YetaWrenchItem cycles block SIDE_CONFIG capability conduit bundle onWrenched cuts hit connection ConnectionStatus.DISABLED forces cut face back on where something reconnects sneaking removes conduit #enderio:hide_facades hides facades changes break rule ConduitBundleBlock.onDestroyedByPlayer; landed carried enderio:yeta_wrench item jar texture/model max_stack_size 1 lang tab c:tools/wrench tag saved per-face disabled mask in BE applied drawn state network walk all four conduit kinds ports wrench click cuts/restores face screen stays shut under wrench loot_drops filter withholds facade item while hide_facades item held /enderio info names cut faces; deviations one-sided cut no sneak-remove/facade-only bundle one conduit per block hidden facade lost with block per-player plate hiding needs renderer no recipe needs enderio:grains_of_infinity no upstream defect. TDD hosted red run 50083303872 80 passed 7 failed EXIT:101 6 new tests not yet implemented + probe readout first red push 50081473103 compile failed LevelRef::state_block fixed; green runs 50084770378 86/1 damaged-mask assertion corrected 50087399161 pre-bump 50092443486 stale README refused verify-sdk final 50095616135 ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 (earlier greens github/groundbox queue moved) ladder 87 passed0 fmt/clippy0 native0 e2e PASS EXIT:0 inverted SELFTEST EXIT:1 package x2 BUILD_CMP=identical check/fits0; leg AB wrench click east=false info Conduit: links west; disabled east screen playing second 5 stone held second click reconnected target 5->10 break with wrench drops conduit:1 vs control conduit:1 facade:1. CI: backend=sengi (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404); single backend: no other backend tried. Visual: screenshots read-open 4 frame(s) sha256 2eb0ffeb 05cbd0c6 e3f7f09a 3fba3871 verdict recorded PNGs deleted. Package 134,451 B sha 555cf6b02386167027a53b612eee9a9f08c45d1b608aac86c05fc20ebec7258d 0.2.17 deployed; gates slice/e2e/skills notes vision ci verify-sdk1/1 all0. Next waterlogging gap line bundle facades Yeta Wrench waterlogging Conduit Probe ported 0.2.12; one waterlogged block-state property + pin fluid-state plumbing state_fluid_state/fluid_state no new capability; in-game place conduit into water ctl block waterlogged=true break water returns dry control waterlogged=false; after bundle."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-16"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "6f78d52eb1ae40dfa501b04cc0a8a908c4f95c7ca7dde215780d1361f52e5d70"
+changelog = """EnderIO 0.2.12 conduit probe @7ec3f5b Unlicense rank0 dispatch0 OURS-on-main Update main0.2.11 no recut: notes-tail Next slice gap 3 Conduit Probe gated expressible via ItemPart::on_item_use_first BlockClick reachable as /enderio info; upstream v8.2.12-beta PROBE stub and COPY_PASTE one-face dump, state switch client input, two lang keys swapped; port implements readback the eight lines /enderio info prints does not port COPY_PASTE deviation recorded. Hosted Circle: RED f3496759 55 passed 1 failed the_probe_reads_back_the_same_eight_lines_as_info EXIT:101; four failed green attempts kept 4a1c2af6 6a9ef4fa 3541a75f cfcf5ca1; GREEN ebde0a51 CircleCI 8 branch 2a25ae6: fmt/56 passed 0 warnings/clippy0 native-build0 e2e PASS EXIT:0 A-W+F SELFTEST FAIL probe tier line Conduit tier enderio:enhanced_item 64 per 20 ticks so check alive EXIT:1; in game probe chat == /enderio info eight lines on configured conduit fresh conduit nothing on stone no conduit screen opens under probe leg T proves opens with empty hand; one exported screen-t.png read-opened hashed 80b82384 recorded deleted. Package 87,963 B sha 6f78d52e x2 byte-identical deployed check/fits0; gates slice strict0 e2e21/21 strict skills PASS. Next gap 4 redstone conduit."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-16"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "43658bc8d98e71ae48ccf3223dce14968ad6293d381472f40d16a5889292197a"
+changelog = """EnderIO 0.2.11 Gap3 tier items @7ec3f5b Unlicense rank0 dispatch0 OURS-on-main Update hosted run49705408853 SUCCESS route github/full override (route said github; RED49702473768 unit101 53p/1f placed-tier; 49703927099 e2e green fmt-only kept) released0.2.110 direct: gate Next-slice+Gap3 verbatim licence0 dispatch0 manifest0.2.10 74d8367d 75745B no recut PR #2466 OPEN main0.2.9 0.2.11 unused upstream one conduit item tier=enderio:conduit component data32/20 64/20 64/10 binder vanilla-only pin route PRESENT component_types registration + ItemPart::on_block_placed_by stack read + BE write config path + recipe result components alloy tags vanilla stand-in deviation gap7 upgrade recipes not ported component-typed ingredient unverified. Landed tier component save on place + crafted tier conduits. Evidence unit55 fmt/clippy0 PASS legV composite shapedx8 smelt+blast binderx2 basic/enhanced/vibrant craftedx8 output+consumed exact enhanced placed info tier line exact first jump64 basicE32 differential screen legs green EXIT0 SELFTEST FAIL tier line check alive EXIT1 3 shots read-opened final625eae7e PNGs deleted. Package85595B 43658bc8 40entries x2 identical deployed root 0.2.11 check/fits0 gates slice0 e2e19strict0 verify1of1 skills PASS cleanup target88K tmps shots deleted report var/migration/slice-enderio-next.md publishable yes appended retained #2466 state checked manual gh."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-16"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "74d8367d272c52e168261071fc406d87266b3f44b21b3ce12fb0bc95e5b5e2b6"
+changelog = """EnderIO 0.2.10 conduit screen boolean subset @7ec3f5b Unlicense rank0 dispatch0 OURS-on-main Update hosted run49698905282 SUCCESS route github/full override (route said circle, Circle403 x2 recorded; RED49690994345 unit101 50p/3f screen tests; kept49688832170 fmt, 49695886448 fmt+E0382, 49697016432 clippy101 e2e PASS there) released0.2.110 direct: gate notes-tail Next slice verbatim Gap2 conduit screen licence0 dispatch0 precheck3 continuation manifest already7ec3f5b 0.2.9 no recut PR #2401 MERGED main0.2.9 e6dc2af9 0.2.10 unused repo AdLf0208/ender_io screen expressible open_menu/menu_set_items menu_clicked use_item_on/use_without_item BE write=command path. Landed right-click opens Ender IO Conduit 3-row chest menu slots0-5 insert 6-11 extract 12-17 self-feed per face 18 round robin lime=on gray=off clicks write same BE config as commands redstone/tier/channels/priority/filter remain operator commands deferred subset recorded not pin-blocked. Evidence unit53 fmt/clippy/native0 PASS EXIT0 T slot5 gray->lime info insert east 5 stone moved U east self-feed slot17 lime [32,32] prior A-S+F green SELFTEST FAIL east insert slot lime_dye check alive EXIT1 screenshots exported read-opened title/dye agree hashes2e6ae6f2/091d8157 PNGs deleted. Package75745B 74d8367d x2 identical deployed root 0.2.10 check/fits-made-for0 gates slice0 e2e17strict0 verify1of1 skills PASS cleanup target76K+388K tmp shots deleted report var/migration/slice-enderio-topup.md publishable yes Update fresh manual gh (#2401 merged checked do not append)."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-15"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "e6dc2af97c121d6a9fe67f61057639ac35fb63b39621ea4d1c18499de61809d7"
+changelog = """EnderIO 0.2.9 self-feed @7ec3f5b Unlicense rank0 dispatch0 OURS-on-main Update hosted run49651753758 SUCCESS route github/full released0.2.110 (RED49648493540 ladder override backend Circle403x2 47passed3failed101 push-triggered b15ce76 after sparse403): gate priority insert destinations ItemConduitConnectionConfig20-27,134-137 self-feed extract side ItemConduitTicker65,122-127 default false25-26 landed runtime537-548,577,756-772,787,830,955 support143-150,205 pin BE mask persist tick tick_network/Port ctl container readback crux move_resources extracts FIRST resource651,656 same-handler nets zero unobservable upstream inserts BEFORE real extract Ticker76,150-155 expressible insert-first self-move self endpoint only OBSERVABILITY EXPRESSIBLE not blocked no upstream gametest merge #2386 OPEN at gate (merged by publish check main0.2.8) 0.2.9 unused. Landed per-side isSelfFeed + insert-first self-move. Evidence 50passed (46+priority) fmt/clippy/native0 self-feed off every side slots slot064 slot10 total64 west on slots32/32 total64 off again32/32 east on32/32 first arrival south32 north0 source32of64 PASS EXIT0 SELFTEST FAIL self-fed slots32/32 alive EXIT1 no e2e-shots headless stated. Package70696B e6dc2af9 x2 identical deployed root 20entries version0.2.9 check/fits0 gates slice0 e2e15strict0 verify1of1 skills/licence/dispatch PASS cleanup target72K upstream gate43M tmp72K deleted report var/migration/slice-enderio-next10.md publishable yes Update fresh manual gh (main head0.2.8 checked)."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-15"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "bba47b24ebedac6a533fb92ad32ebe7503d99cebc897e173e5fb3b3ced620f80"
+changelog = """EnderIO 0.2.8 priority insert destination @7ec3f5b Unlicense rank0 dispatch0 OURS-on-main Update hosted run49619917670 SUCCESS route github/full GHcore97 released0.2.110 direct (resume: prior49608011066 failure E0308 unit82 superseded before death; final run success notes0.2.8+package already landed resume close-out mirror/gates only no redispatch): gate licence0 dispatch0 manifest0.2.8@7ec3f5b/e59da90 merge no open PR main head0.2.6 0.2.8 unused (0.2.7 local-only bump step, never published record). Evidence ladder46passed mirror PASS priority-10 insert destination took first cycle exact32stone EXIT0 SELFTEST FAIL high-priority target holds32stone EXIT1 no e2e-shots headless stated no fallback. Package68624B bba47b24 resume rebuild x2 cmp identical deployed root 20entries version-inside0.2.8 check/fits0 gates slice0 e2e13strict0 verify1of1 skills PASS cleanup tmp copy target68K deleted flake attempt renamed byte-identical e3b2f96c disclosed verdict report var/migration/slice-enderio-repop.md publishable yes Update fresh manual gh (main head0.2.6 checked)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-11"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "2556cce6d5fbc8bef09cac156120e3fcd707fa7bc31bb5fd12e34a7a674dd6fc"
+changelog = """Adds dye channels (gap 1 remainder): per-side insert/extract channels saved in the conduit BE (`insert_channel`/`extract_channel`, all 16 vanilla DyeColors), default GREEN both directions, preserved across reconnect/disconnect; the ticker gates outermost on channel match (source extract channel == destination insert channel) with filters applied inside, and network ticking runs per channel. Derivation from jar/upstream (ItemConduitConnectionConfig, ItemConduitTicker, ConduitNetworkImpl): independent per-side fields, paths only between matching channels. Recorded blocked: `blocked(extractRedstoneChannel)` — the separate RED-default redstone-conduit signal colour is unobservable under this port's plain neighbour signal (gap 4); the dye-picker screen stays gap 2, with the operator `/enderio channel` command as the stand-in (unknown side/direction/colour refused pre-write). Proved in game on the exact bytes: extract red vs insert green moves 0 stone in 3 cycles (source 5, target 0 parsed); setting insert red delivers the 5 stone; green/green control moves throughout; bad channel commands refused before writing; SELFTEST inverts at the channel leg to FAIL/EXIT:1; tier/filter/redstone legs green same run. Ladder at Horizon 11cd443: 41 unit tests pass (red-first 3 failed), clippy/fmt clean, check + fits green (fits via the scoped local step), package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-11"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "eabcb41c1c47d58a9927305f907d4331ed8e5b4760c8a411d7d7612d96802733"
+changelog = """Adds item filters (gap 1 remainder): per-side extract/insert filter lists saved in the conduit BE (`extractFilter<face>`/`insertFilter<face>`), set through `/enderio filter <x> <y> <z> <side> <extract|insert> <allow|deny> <item>` (op 2; unknown side/direction/mode/item refused pre-write, mode-switch-without-clear and full-list refused, `/enderio info` prints the lists; empty list = absent filter). Upstream derivation (Team-EnderIO @ ff72695a): filters are per-node filter items (extract slot 0 / insert slot 1), both the extract filter and the destination's insert filter must accept, allow/deny lists with item-identity matching, capacities 9/18/36/36 by type, no tag matching, no redstone interaction. Deviation recorded: per-side BE lists instead of filter items (same operator-command stand-in class as `/enderio tier`). Blocked parts recorded: component-matching mode, damage-filter mode, and the filter item types themselves. Proved in game on the exact bytes: with dirt placed first, an extract allow-stone filter lands exactly 32 stone / 0 dirt and no dirt on later cycles, the mirror dirt filter moves dirt instead, an insert deny-dirt filter holds dirt at the destination, bad filter commands refused before writing; SELFTEST inverts the filtered dirt count to FAIL/EXIT:1; tier (32/64) and redstone legs green same run. Ladder at Horizon 11cd443: 37 unit tests pass (red-first 3 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-11"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "cc37ebc6db10975196ebda6c9f425e74f5edc2267b41d368b7844c86e59cc876"
+changelog = """Recut from retired pin 0a875da to Horizon 11cd443 (0.2.2 -> 0.2.3 repin), then the recorded gap-1 defect fix (0.2.4): the port moved SPEED = 4 items/cycle — the codec fallback for pre-8.x conduit data — while the jar's own conduit data declares transfer rates the ticker actually uses. Tier table now derived from the jar data files (`item.json` 32 @ 20 ticks, `enhanced_item.json` 64 @ 20, `ender_item.json` 64 @ 10): per-tier budget + cycle gate, tier saved in the block entity, `/enderio info` names the tier, new `/enderio tier` operator command (unknown tier refused pre-write). Fallback explicit: 4/20 only for present-but-unknown tier ids; no tier key reads as basic. Proved in game on the exact bytes at 11cd443: first cycle moves exactly 32 (basic) and exactly 64 (ender) items, fresh never_active conduit moves 0, redstone control legs re-proved, bad tier refused, control game refuses enderio:conduit; SELFTEST=1 ends FAIL/EXIT:1. Ladder: 31 unit tests pass (red-first `left: 4, right: 32`), clippy/fmt clean, check + fits green (fits via scoped local lease — remote drops the signed SDK channel), package built twice byte-identical. Recorded under Upstream defects fixed in reverse: this was a port defect (fallback leaked into modern data), now fixed."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-21"
+game = "26.3"
+file = "enderio.hmod"
+sha256 = "50b385b1b648cfd837394b7444ac0e79e33fe1762601ddd4b579f99eaba516c0"
+changelog = """Per-side redstone control, the gap line 'the conduit screen ..., the redstone control'. The four upstream modes (never_active, active_with_signal, active_without_signal, always_active) are stored per side beside the insert/extract toggles and applied to extraction, read from the conduit's neighbour signal. A fresh conduit now extracts nothing until its control is set, which is what the jar does — slice 1 copied the toggle and ignored the gate. Proven in game: default control moves nothing for 45 ticks; active_with_signal moves a full stack only while a redstone block is above the conduit and stops when it is removed; active_without_signal is its mirror."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "enderio.hmod"
 sha256 = "d85004c41de5abca2b7e9b7e8a892449c40edf0c6a835328dc95ef165e12f3ee"
-changelog = "First release"
+changelog = """First release"""

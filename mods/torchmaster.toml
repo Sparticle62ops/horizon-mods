@@ -1,6 +1,6 @@
 id = "torchmaster"
 kind = "native-mod"
-name = "torchmaster"
+name = "Torchmaster"
 summary = "A Horizon port of torchmaster."
 description = """
 A port of [Torchmaster](https://github.com/Xalcon/TorchMaster) for Horizon.
@@ -30,9 +30,73 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.18"
+published = "2026-12-22"
+game = "26.3"
+file = "torchmaster.hmod"
+sha256 = "457c6e4485ea4a5a6dc455c2da12fb987b8b089727899aa01449f097a8a9dc6e"
+changelog = """The flare's clamp shape (0.2.18): runtime flare_column/flare_surface/flare_clamp_y with unit tests (63->66); e2e phase S proves high lantern at y=240 writes 0 in its draw box 225..256 and 30 new blocks at clamp line 213, below-clamp differential 7, both cleared to 0; SELFTEST=flare-clamp inverts it. Red 50921375515 (E0425 EXIT:101); green 50931961530 (fmt/clippy EXIT:0, 66 passed, 0 warnings, package x2 identical 65,179 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=flare-clamp FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 457c6e4485ea4a5a6dc455c2da12fb987b8b089727899aa01449f097a8a9dc6e.
+"""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-21"
+game = "26.3"
+file = "torchmaster.hmod"
+sha256 = "c02c2b2fe59076bb4d3a282dfe9bd3ba971f1ef4987b0c65a8abf6ff1e32865c"
+changelog = """Feral Flare Lantern random cell choice: LevelRef::with_random draws three bounded ints per attempt and targets radius-draw per axis (FeralFlareLanternBlockEntity.java:78-84), resolving the old 0.2.3 deviation; /flare phase R placement offsets differ between placements (-1 8 -1 then 1 -10 -4) and cube cleared 0. Red hosted 50767421547 (7x E0425 flare_cell EXIT:101); green 50786974506 (63 passed 0 failed, clippy 0 warnings, package x2 identical 63,573 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=flare-random FAIL EXIT:1 expected same first cell twice, saw 8 0 2 then 1 -6 6). Package sha256 c02c2b2fe59076bb4d3a282dfe9bd3ba971f1ef4987b0c65a8abf6ff1e32865c.
+"""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-18"
+game = "26.3"
+file = "torchmaster.hmod"
+sha256 = "b90a98476baa815c85d038ac1528a36e6838faf663155f44d4fd5786b99a444f"
+changelog = """Apply entity-list overrides at the phantom veto and widened artificial-spawn path, not just natural path (upstream consults one entity list at every spawn gate, FilteredLightManager.shouldBlockEntityType); override phantom 1 with -minecraft:phantom, skeleton 0->0->4 with widened path.\n\nProven hosted in run 50296607327 at 7ec3f5b: 64 unit tests pass (red run 50294241561 failed 12 compile errors in new tests), fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 63,530 B sha256 b90a98476baa815c85d038ac1528a36e6838faf663155f44d4fd5786b99a444f."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "torchmaster.hmod"
+sha256 = "9ec5b654ea05a71823099725232f28b6970707125e8b0b80ab62547f3c54c32c"
+changelog = """Torchmaster 0.2.13 flare pearl config keys @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.11 PR #2726 branch head 0.2.12 (0.2.12+0.2.11+10+9 on PR #2726): product all five remaining flare/pearl config keys carried through Settings feralFlareRadius feralFlareTickRate feralFlareMinLightLevel feralFlareLanternLightCountHardcap frozenPearlDurability parsed/clamped to upstream defineInRange bounds written back default config text consumed by flare tick and frozen-pearl Part store shared Arc<Mutex<Store>>. TDD red first 30 compile errors local exact-toolchain log + hosted red run 50055300594 EXIT:101 then green 50 tests (44->50) clippy 0 warnings; in game hosted run 50097412525 PASS EXIT:0 phase M measured cap 2 -> exactly 2 lights still 2 later restored 255 -> 61 broken -> 0 with port flares.tsv child record quoted inverted SELFTEST=flare-config FAIL expected cap ignored saw exactly 2 selftest must fail EXIT:1. CI: backend=github (ROUTE_DECISION backend=github kind=full; queue offered groundbox overridden to GitHub-hosted free-plan 60-min cap below harness e2e leg Sengi at capacity); single backend: no other backend tried. Visual: headless (harness runs --offscreen no ctl screenshot step no pixel assertion), no frames, no visual claim. Package 56,372 B sha 9ec5b654ea05a71823099725232f28b6970707125e8b0b80ab62547f3c54c32c built twice byte-identical hosted check/fits0 deployed mirror verify-sdk1/1; gates slice strict0 e2e45/45 strict skills notes vision ci verify-sdk all0. Next blockVillageSieges/blockOnlyNaturalSpawns toggles with concrete siege-rig assertion."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-16"
+game = "26.3"
+file = "torchmaster.hmod"
+sha256 = "21b5cd5cf54df2ac109e5f158e6eaf121be4268fd35fec918e3ec8678e8abdf7"
+changelog = """Torchmaster 0.2.11 recut @7ec3f5b rank0 dispatch0 OURS-on-main Update hosted run49790789599 SUCCESS route github (branch test/github-actions-torchmaster @8b9de5b; run1-22 history in notes): gate recut at pin, licence0 dispatch0. run19 exact FAIL phase EXIT:124 workflow timeout2400 around e2e while in J13 no assertion failed 27578 of 29842 tick waits before J13 reaching J13 at 40min cap normal pacing runner 13-15TPS. Harness-only fixes applied (no mod assertion changed): e2e step timeout 2400->9000s job120->240min template-pipeline.yml, e2e timeout 2400->9000s template-circle.yml [NOTE orchestrator: template files are campaign tooling, edit recorded in HANDOVER]; stale K assumption exposed pin gates guest /list behind guest command access lan_actions/commands.rs:58 absent at11cd443 /list now recorded pin policy /me probe hard level-0 liveness assertion src untouched throughout. Package51416B 21b5cd5c two builds byte-identical; hosted in-workflow package 9cc140ab same size differs only README.md pin line because gh-slice prepare never copies README swapping only that file reproduces 9cc140ab exactly. Evidence ladder/job success native0 package0 default e2e PASS EXIT0 inverted SELFTEST FAIL expected spawn with torch in range saw none EXIT1. Gates skills notes PASS slice strict0 e2e45/45 strict0 verify1of1. Cleanup target1.4G hmodtool-target901MB old tool backup clone scratch removed."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-12"
+game = "26.3"
+file = "torchmaster.hmod"
+sha256 = "38afd9527fc500b3ed551869a01028d73fe136be81c22d7bf96c918f281aeace"
+changelog = """
+Torchmaster readout authorisation: the usages and read_lights commands are now operator-only (level 2) at registration via Command::op with a denied message, and the handler re-checks event.source.permission() server-side for both usages. A level-0 guest is refused with the parsed reply operators only, with no light count, coordinates or paths; the guest differential first proves /help and /list are answered. All six player-facing file-problem sites now report bare file names via file_problem (for example read lights.tsv: Is a directory), never a full path, socket or directory. Operator wording is unchanged. Proved in game on the exact bytes: operator readout unchanged before and after the guest left, guest refused both usages, problem trigger shows a bare file name; default PASS EXIT:0 with phases J and J10 re-run green on 0.2.10 inside the default leg, SELFTEST counterfactual FAIL EXIT:1. Ladder at pin 11cd443: 39 unit tests pass (red-first 16xE0425), clippy and fmt clean, check and fits green, package built twice byte-identical.
+"""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-21"
+game = "26.3"
+file = "torchmaster.hmod"
+sha256 = "3b9a1d5f46d1d790522b62ab528d763f7a23115e8ea802a91cf016b3d2665e86"
+changelog = """
+Carry-dialect repair: two recipes and two loot tables were in the 1.21.1 dialect. `megatorch` used the object ingredient form 26.3 rejects, so the mod's centrepiece could not be crafted, and both tables carried the array `"conditions"`, so the blocks dropped nothing. Converted. Proven in game: `megatorch` crafts with a diamond consumed and drops itself, while the pre-fix package failed both — `expected 1 torchmaster:megatorch, got None` and `dropped 0 of torchmaster:megatorch`.
+"""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
 file = "torchmaster.hmod"
 sha256 = "b06aa76f34b344b9ba3834b09ec8a6e73a6eeb39ddb01d244ec4e74793025707"
-changelog = "First release"
+changelog = """
+First release
+"""

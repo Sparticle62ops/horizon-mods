@@ -29,9 +29,51 @@ categories = ["technology"]
 tags = ["port", "energy"]
 
 [[versions]]
+version = "0.2.7"
+published = "2026-12-19"
+game = "26.3"
+file = "dysoncubeproject.hmod"
+sha256 = "695d8d23b864c140dc6e64ce412c41328a9d145c657e8985042a16e903a01cd6"
+changelog = """Ejector menu data slots on the server: Ejector::menu_data() = [progress, energy/1000] (MENU_POWER_SCALE for the 16-bit wire slot), written to ModBlockEntityFields.data by the ejector tick and declared as data_slots: 2; /dysoncubeproject status reads data [bar, kFE]. Red 50298384915 (84 passed 1 failed), green 50419479702: 85 tests, fmt/clippy 0 warnings, package x2 byte-identical 97,070 B sha256 695d8d23b864c140dc6e64ce412c41328a9d145c657e8985042a16e903a01cd6, check/fits EXIT:0, e2e PASS + EXIT:0 with data slots [2,399] tracking bar 2->27 and buffer 399->398, inverted SELFTEST=menu-data FAIL + EXIT:1; 2 frames read-open."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-17"
+game = "26.3"
+file = "dysoncubeproject.hmod"
+sha256 = "ecc0171feacd660634ae46aac88a721c047999c0da794270e477e4400f78df0e"
+changelog = """Add the advancement tree at the pin's new advancement APIs: root done at join, 5% granted only after 6%, 15% only after 18%, milestones independent and earned entries persisted in the player file on quit.
+
+Proven hosted in run 50273477512 at 7ec3f5b: 81 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1. Package 92,526 B sha256 ecc0171feacd660634ae46aac88a721c047999c0da794270e477e4400f78df0e."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-17"
+game = "26.3"
+file = "dysoncubeproject.hmod"
+sha256 = "20dd6ae248d4e0122f44488426886d96e6acc284b450aceb383302cff8a90805"
+changelog = """DysonCubeProject 0.2.4 subscribe/unsubscribe pair @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.2 (0.2.3 on PR #2675): /dysoncubeproject subscribe <sphere> / unsubscribe level-0 commands operator forms level4 backed SphereOp::Subscribe/Unsubscribe Spheres::set_subscribed/unsubscribe CommandSource-aware handlers; non-player source refused subscription maps player only like upstream ClientSubscribeSphereMessage. TDD red 6x E0599 EXIT:101 then 77/77 clippy -D warnings fmt clean glue mutation-proved. Hosted GH run 49925468033 ROUTE_DECISION backend=github kind=full ladder0 77 tests native build selected e2e PASS EXIT:0 inverted SELFTEST FAIL EXIT:1 guest own sphere 404198aa -> subscribe host sphere c8632c91 -> unsubscribe 404198aa. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 555aa34a verdict recorded PNG deleted. Package 87,279 B sha 20dd6ae2 70 entries x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e15/15 strict skills PASS vision PASS ci PASS. Next advancements pin-gated blocked(no advancement-grant API)."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-16"
+game = "26.3"
+file = "dysoncubeproject.hmod"
+sha256 = "0c66efa92edfe4beeaa4845e6111abf52f692b81c3d3315be30106a4f15c1847"
+changelog = """DysonCubeProject 0.2.2 recut + EM Rail Ejector @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49779304102 SUCCESS route github (earlier49768881180 recut re-proof green 49777008245 ejector first green): gate notes Gaps first row EM Rail Ejector licence0 dispatch0 manifest0a875da retired recut repin-port --bump patch 0.2.2 at pin+e59da909 no source fix pin. Landed 3x3x3 multiblock 10 placeholders shared shell/teardown receiver 400000FE fill-only buffer one input slot ITEMS capability 120-tick bar costs rampup^2 x40 FE on completion consumes up to rampup beam/sail components grows shared sphere sail1 sail package8 beam1 beam package4 status reads either machine tests57->72. Evidence ladder fmt/test72/clippy0 e2e PASS EXIT0 ejector recipe crafted blocked/clear placement 10 placeholders hopper-fed slot beams1->2 full-sphere control inverted SELFTEST EXIT1. Package84375B 0c66efa9 70entries version0.2.2 x2 byte-identical check0 fits made-for0 verify1of1. Gates slice0 e2e9/9 skills PASS. Gaps in-game FE path blocked(no FE source pin content) ejector GUI/menu client half advancements. Next add feasible FE source in harness assert buffer fill+ramp-up cost in game. Cleanup target896M upstream1.9M removed. Report var/migration/slice-dysoncubeproject-topup.md."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-18"
 game = "26.3"
 file = "dysoncubeproject.hmod"
 sha256 = "063195efbfe9cf23791c1147642aa47eab9c7c23a612146a803cfee90a6c07dc"
 changelog = "First publication in the SDK format."
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-21"
+game = "26.3"
+file = "dysoncubeproject.hmod"
+sha256 = "dbdc5aa7bb629c6caabc16b6e476493bf5170c830f13711d25e620f38c9e6b94"
+changelog = """Slice 2, the shared per-player sphere. Slice 1 gave each controller its own sphere because the old pin had no level saved data; at this pin the sphere is a dimension-scoped attachment, so receivers subscribe to a sphere named by the placing player's UUID, several receivers share one reservoir, and the store survives a save, a quit and a relaunch. Proven in game: two receivers on one sphere grow it 2,000 FE a tick together rather than 4,000, roofing one moves that power to the other at the same rate, a second sphere id stays independent, the rate is flat at night and 2,000 by day, the caps hold at a billion FE a tick into a hundred million FE with nothing overflowing, and the sphere survives a relaunch. Five carried recipes craft with their ingredients consumed. The slice also fixed two of its own defects: a local enum named `Command` made `fits` against another build report the package as not fitting, and the run needed `--offscreen` for its menu legs. The sync packet stays a client gap, and the EM Rail Ejector is now possible because there is a sphere to land beams into."""

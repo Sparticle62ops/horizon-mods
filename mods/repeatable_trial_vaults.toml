@@ -1,6 +1,6 @@
 id = "repeatable_trial_vaults"
 kind = "native-mod"
-name = "repeatable_trial_vaults"
+name = "Repeatable Trial Vaults"
 summary = "A Horizon port of repeatable_trial_vaults."
 description = """
 A port of [Repeatable Trial Vaults](https://github.com/Buuz135/Repeatable-Trial-Vaults) by Buuz135 for Horizon — the key-reset slice.
@@ -30,9 +30,51 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.5"
+published = "2026-12-20"
+game = "26.3"
+file = "repeatable_trial_vaults.hmod"
+sha256 = "2335f3840c832a55bd22330a7b424ac3bf1a75b35058f15683c9de0ff6c54980"
+changelog = """tr_tr translation: carried assets/repeatable_trial_vaults/lang/tr_tr.json and extended carried-lang unit test; 16 tests, 0 warnings; hosted run 50549980924 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (options-set lang tr_tr hover gold Sınama Zindanlarını Sıfırlar vs en_us Can Reset Trial Vaults; pt_br retained) and SELFTEST EXIT:1 (18 inversions). Package built twice byte-identical (14,887 B, sha256 2335f3840c832a55bd22330a7b424ac3bf1a75b35058f15683c9de0ff6c54980), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-19"
+game = "26.3"
+file = "repeatable_trial_vaults.hmod"
+sha256 = "231152f9e87d66ef922355b9b97c327dbd96dfaf9406aef6f19bc4a3cd172e47"
+changelog = """Carried pt_br translation in gold tooltip line: assets/repeatable_trial_vaults/lang/pt_br.json from jar plus unit test the_carried_lang_files_translate_the_tooltip_key; 16 tests, 0 warnings; hosted run 50544749826 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 (pt_br hover shows Pode Resetar os Cofres de Teste vs en_us Can Reset Trial Vaults; 18 inversions) and SELFTEST EXIT:1. Package built twice byte-identical (14,561 B, sha256 231152f9e87d66ef922355b9b97c327dbd96dfaf9406aef6f19bc4a3cd172e47), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-19"
+game = "26.3"
+file = "repeatable_trial_vaults.hmod"
+sha256 = "e99670eb2f58e6565095b0ccc2a4a2ff892ba65e3dde61db3d1145b993216f5c"
+changelog = """Datapack-added reset key resets the vault: reset tests #repeatable_trial_vaults:can_reset_trial_vaults via host tag service in_reset_tag == Some(true), old RESET_KEYS path removed; pure rule + test. In game pack-added minecraft:stick consumed exactly one stick, ejected no loot, inactive -> active exact; pack disabled same click inert. Red 50441112756 failed exactly a_tag_member_resets_even_when_it_is_not_a_vanilla_key (15 passed 1 failed) EXIT:101; green 50444876081: 15 tests, clippy 0 warnings, package x2 byte-identical 13,799 B sha256 e99670eb2f58e6565095b0ccc2a4a2ff892ba65e3dde61db3d1145b993216f5c, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST tagkey=held(1 consumed) EXIT:1; 4 frames read-open."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-16"
+game = "26.3"
+file = "repeatable_trial_vaults.hmod"
+sha256 = "0c7673b5cff43bc3b34195bc5b04498f06873f0254096ac0b0638db73a589ba0"
+changelog = """RepeatableTrialVaults 0.2.2 recut + ominous persistence proof @7ec3f5b rank0 dispatch0 OURS-on-main Update hosted run49808587271 SUCCESS route github override (Circle route produced no workflow recorded -> GH; red first49806390979 kept root cause harness-only fix; branch 94be57a6): gate recut0.2.1->0.2.2 at pin+mixins repin-port refused exit65 stale owned entry manual flips from SDK 0.2.2 unused main0.2.1/0.2.0 PR #2120 merged no open PR. Ominous persistence leg proved hosted reset save quit reopen third loot with ominous key exact state ominous=true vault_state=active key counts across reload loot63->72. Readback re-gate swing still blocked deltas0/0 measured data-get still blocked list unchanged ominous reply saved config view raw tails quoted rows updated fresh evidence. Package13735B 0c7673b5 x2 byte-identical version0.2.2 inside deployed fits made-for0 verify1of1 runtime unchanged 4a70b0a8. Hosted run ladder fmt/test15/clippy EXIT0 released launcher direct acff61380413 default e2e PASS EXIT0 inverted SELFTEST FAIL EXIT1. Gates slice strict0 problems0 e2e16/16 strict ok skills strict PASS. Cleanup target624K temp copy deleted screenshots read-opened hashed verdict recorded deleted. Next keyless-vault reset 0 keys consumed + sneak-click gate in game. Report var/migration/slice-repeatable_trial_vaults-topup.md."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-14"
+game = "26.3"
+file = "repeatable_trial_vaults.hmod"
+sha256 = "3bea12874b69f7f87bf290aad5f30c56d3fb5690447cdf9406277366d5c5190a"
+changelog = """Repeatable Trial Vaults 0.2.1 recut at 11cd443 + first in-game run (gap1 closed): gate first repin-gate.log slot status first no orphan lease none duplicated census old147 entries all same-hash11cd443 block_part parts/blocks.rs:53 item_part_tag parts/items.rs:101 BlockEntityRef::data/merge_data mod_api_generated_host.rs:50,87 SuccessServer item/types.rs:879 carried tag/lang intact no blocked symbol at gate. Deviation glue only tooltip Part attached by tag item_part_tag(repeatable_trial_vaults:can_reset_trial_vaults) instead per-key+runtime id filter gap3 route pack-added tag keys now get line runtime untouched src/runtime.rs byte-identical4a70b0a8. Ladder forwarded first BUILD_LOCAL unset unit15 passed clippy0 warnings fmt clean buildx2 identical check exit0 native-1/11cd443/e59da909 fits exit0 verify-package1/1 all forwarded launcher forwarded FAILED exit10 remote lacks ALSA/libudev logged scoped-local only native-11cd443-1ff502954631 e2e forwarded FAILED no launcher CTL/GAME remotely EXIT:1 logged scoped-local only package13735B 3bea1287 10 entries no packed Cargo.lock removed before build R10 uses.json143 entries made_for11cd443 incl handle:Registrar::item_part_tag supersedes0.2.0 369653ec 16048B @0b14f8a. Proved in game EMBEDDED=0 launcher-built default EXIT:0 CONTROL_GAME unmodded second key click inert keys7->7 stays inactive loot1 (8->7) rewarded list parsed exact before stick control inert reset keys7->6 exact no loot state exact minecraft:vault[facing=north,ominous=false,vault_state=active] loot2 (6->5) save/reopen loot3 (4->3 loot23->33) Counterfactual EXIT:0 Negative EXIT:1 Selftest EXIT:1 reset leg inverted assertion blocked(no-live-be-data-get-readback) data get block rewarded_players returned pre-reset list twice+after save while live vault reactivated/consumed/re-looted both strings quoted transcript clear asserted exact state/key/loot readbacks red runs1-4 evidence Swing gap4 blocked(no-swing-readback-in-ctl-state) parsed reply+key delta prove SuccessServer answer no swing field ctl state reset-swing.png read back no isolable swing frame no visual claim Tooltip gaps3+5 blocked(no-ctl-hover-over-slot) tag attach delivered bytes tooltip-inventory.png read back inventory open8 keys present no tooltip box without hover no visual claim. Gates check-e2e7/7 exit0 check-slice exit0 skills PASS fresh."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
 file = "repeatable_trial_vaults.hmod"
 sha256 = "369653ec25879ba3d38dc4ce7cda2c785b72ecd3f2c2b7bd20d35b57c34cc079"
-changelog = "First release"
+changelog = """First release"""

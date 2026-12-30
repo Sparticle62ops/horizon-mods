@@ -1,0 +1,148 @@
+id = "mekanism_horizon"
+kind = "native-mod"
+name = "Mekanism: Horizon Edition"
+summary = "All of Mekanism for Horizon: machines, ore processing, chemicals, energy, generators, reactors, QIO, MekaSuit and tools. In testing."
+description = """
+A native Rust port of [Mekanism](https://github.com/mekanism/Mekanism) (10.8) for Horizon on Minecraft 26.4.1 (version 0.2.1 for 26.3), by Aidan C. Brady and the Mekanism contributors, with all four modules in one mod: **Mekanism**, **Generators**, **Additions** and **Tools**. Mekanism's own textures, models, sounds, translations, recipes and loot tables are converted from its source, and everything keeps Mekanism's ids (`mekanism:`, `mekanismgenerators:`, `mekanismadditions:`, `mekanismtools:`).
+
+**Testing wanted.** Version 0.7.0 matches Mekanism's code on 412 of the 427 audited features (13 wait for Horizon's mod API) and passes 92 in-game tests, but this is a large port and it is still being tested, and nobody has tried it with two players yet: please play it and [report what breaks](https://github.com/thomasxd24/horizon-mekanism/issues/new/choose) on GitHub, not to the Mekanism team.
+
+### What's ported
+
+- **Ore processing** up to 5x: enrichment chamber, crusher, purification and injection chambers, chemical washer, dissolution chamber, crystallizer, and the factories (basic to ultimate) with auto-sort.
+- **Energy and logistics**: energy cubes, universal cables, mechanical pipes, pressurized tubes, logistical transporters and sorters, thermodynamic conductors, with shared transmitter networks and per-side configuration, redstone control and upgrades.
+- **Chemicals**: oxidizer, infuser, electrolytic separator, rotary condensentrator, pigment machines, nucleosynthesizer, SPS, chemical tanks.
+- **Generators and reactors**: solar, wind, heat, bio and gas-burning generators, industrial turbine, thermoelectric boiler, fission and fusion reactors.
+- **Multiblocks and storage**: dynamic tank, induction matrix, evaporation plant, bins, QIO (drives, dashboard, importer, exporter, portable QIO), teleporter, digital miner, security desk.
+- **Gear**: MekaSuit and Meka-Tool with modules, jetpack, atomic disassembler, configurator, flamethrower, the Robit, Tools' armour, tools and paxels, Additions' balloons, baby mobs, plastic blocks, glow panels and obsidian TNT.
+
+The port's [parity audit](https://github.com/thomasxd24/horizon-mekanism/blob/main/docs/PARITY.md) tracks every block, item, screen and config option against Mekanism's source.
+
+### Not there yet
+
+Machines, personal chests, cables, pipes and plastic fence gates can't hold water or lava ([#69](https://github.com/thomasxd24/horizon-mekanism/issues/69)). A few features wait for Horizon's mod API ([API gaps](https://github.com/thomasxd24/horizon-mekanism/blob/main/docs/API_GAPS.md)): voice chat on the walkie-talkies, the MekaSuit's boots on powder snow, and the enchantment glint of gear on armour stands.
+
+### Good to know
+
+- It is a native mod: the launcher compiles it for your instance and its code runs with your rights.
+- Don't turn it on together with the registry's other Mekanism entries (`mekanism`, `mekanismgenerators`, `mekanismtools`...): that is a different, independent port using the same namespaces, and the game won't load both.
+- No network access. The only files it opens itself, all read-only: its own saved settings (`horizon-mods/.horizon-mod-data/mekanism_horizon`), the game's `options.txt` (for the high contrast block outline option) and the world's `level.dat` (for whether the world is hardcore). The rest goes through the game's APIs. Pasting in its text fields reads the clipboard.
+
+### Credits and licence
+
+Based on Mekanism by Aidan C. Brady and the Mekanism contributors (MIT, Copyright (c) 2017-2025 Aidan C. Brady). Textures and models by CyanideX, Ridanisaurus, Cheapshot and Archadia. Mekanism's licence travels in the package (`LICENSE-MEKANISM`); this port is MIT too. Unofficial: not made or supported by the Mekanism team.
+"""
+authors = ["Aidan C. Brady", "Mekanism contributors", "thomasxd24"]
+owners = ["thomasxd24"]
+owner_ids = [11338924]
+license = "MIT"
+source = "https://github.com/thomasxd24/horizon-mekanism"
+icon = "icons/mekanism_horizon.png"
+screenshots = ["screenshots/mekanism_horizon/1.jpg", "screenshots/mekanism_horizon/2.jpg", "screenshots/mekanism_horizon/3.jpg"]
+categories = ["technology"]
+tags = ["mekanism", "port", "machines", "energy", "ore-processing", "chemicals", "generators", "multiblock", "automation", "testing"]
+key = "RWQE/aH0Z+eq1xhK0sU6Pgxu5QVgPXPMCST8ZVeMSIMYeZ5vzSuXQ0tH"
+
+[[versions]]
+version = "0.7.0"
+published = "2026-12-28"
+game = "26.4.1"
+file = "mekanism_horizon-0.7.0.hmod"
+sha256 = "81e009141fabfeb00d50cab23b9160eb4b79eeef61416e47c6c837a640a11867"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQE/aH0Z+eq16qQVW/Nhbf+KKuUDJdp9FIsi3ecapPMsG4vwQat5W77Sibwmy7f0j86+WFz4W29bqbwN/aVgRA4UQDTDJOvDQQ=
+trusted comment: mekanism_horizon 0.7.0 (thomasxd24/horizon-mekanism@15aa210)
+eB6PZJnYETEXJjV6NoUuToxgONfBJySAnFmEvDTfG97FCroll8D6TSS7T7yw4JSSOnl7RW9WMdsdshpMzqXhCg=="""
+changelog = """New: other mods, WebAssembly ones included, can move Mekanism's chemicals in and out of its tanks, machines, multiblock ports and items (docs/CHEMICAL_API_V1.md in the source). Nothing changes in the game until another mod uses it. Needs Nightly 2026-12-27 or newer. Worlds, items and settings stay the same. Known limits: machines and other blocks can't hold water or lava yet, walkie-talkies have no voice chat, gear on armour stands has no glint, and it hasn't been tried with two players. Built by CI from thomasxd24/horizon-mekanism@15aa210 (Horizon 32847fd)."""
+
+[[versions]]
+version = "0.6.1"
+published = "2026-12-26"
+game = "26.4.1"
+file = "mekanism_horizon-0.6.1.hmod"
+sha256 = "f5c43801730fdc2a4b4aaeee1ed665a92844263be5a12025035b457698b7857b"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQE/aH0Z+eq1xyR/jjOZ4OiRrsaJiWorwGTtL3vTQVFaBLhXsIMDiTV93QsrVZkCQEBPF8JVo9nZmYsDK3sRbvCv+a6tjzz+g4=
+trusted comment: mekanism_horizon 0.6.1 (thomasxd24/horizon-mekanism@864924e)
+I/DRs7OmO4B3G8eOW/pAE62WC4uUFIVMkdyj0nxyih8wL+ITelrkj48i9euboqqc0weuMmKYGs8xCnb5/tHkDg=="""
+changelog = """Fixed: machine sounds that kept playing after the machine was broken or you left its area. Fixed: machine screens that flickered while a pressurized tube filled the machine. Fixed: baby wither skeletons that filled the log with errors; the sword a baby mob holds now counts in its attacks. Worlds, items and settings stay the same. Known limits: machines and other blocks can't hold water or lava yet (water waits for a fix in Horizon), walkie-talkies have no voice chat, gear on armour stands has no glint, and it hasn't been tried with two players. Built by CI from thomasxd24/horizon-mekanism@864924e (Horizon 4d72ee1)."""
+
+[[versions]]
+version = "0.6.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "mekanism_horizon-0.6.0.hmod"
+sha256 = "e5f1ea3a5665b05c56d8fc778581e70f0d2999a5c8624387a4332cd982a964a1"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQE/aH0Z+eq14n8LkP7zbu51T0lG8TCLcYIS7reAKzj6OKANkTeY79e83j/JtqODYqG0RxkxPlgyC1urdp1j1kPCBNJ75AmDwg=
+trusted comment: mekanism_horizon 0.6.0 (thomasxd24/horizon-mekanism@7f65c14)
+/1ok89V+r1yB+cdv3nShJZGCA4Uod25WZZTiiguBoQ/dIHQV9n8U5XCba9oObI4UcYtVoiX2wywxt9FgvvyyDw=="""
+changelog = """New: the Robit, with its chargepad, menus, names and skins. QIO dashboards have Mekanism's floating crafting windows and item viewer. The MekaSuit, jetpacks, scuba gear and free runners show on other players, mobs and armour stands. Tied balloons are visible. Plastic roads push you at Mekanism's speed. Fluid tanks go above 1,000,000 mB. Filter lists for the QIO importer and exporter, Mekanism's frequency list for teleporters, a choice of temperature unit, and nearly all of Mekanism's config options as settings. Multiblocks keep their contents when rebuilt or joined. Fixed: transporter lines that stopped for good, and `#c:ores` filters that skipped Mekanism's ores. Many smaller fixes to machines, gear and screens. Changed: jetpacks and scuba tanks fill in a tank's slots, not by clicking the block, and frequency items in teleporter and QIO slots become public frequencies. Textures that were Minecraft's pictures are gone from the package: the mod makes them from your own game's textures, so resource packs show in them, and liquids, the portal and the dye base look a little different. Known limits: blocks can't hold water or lava, walkie-talkies have no voice chat, gear on armour stands has no glint, and it hasn't been tried with two players. Built by CI from thomasxd24/horizon-mekanism@7f65c14 (Horizon 4d72ee1)."""
+
+[[versions]]
+version = "0.5.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "mekanism_horizon-0.5.0.hmod"
+sha256 = "bdd751710e7e6cbb1074bd20ce124182a59e0683a8223d236924bf5ee10866b4"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQE/aH0Z+eq1zOiHFUW8V5KNX59rvE3uIcvshujKYRScoE0LCKqXIY8czYjRScsZwLAueCr4nneRmHi7d8tKbogL6aD1pck9QA=
+trusted comment: mekanism_horizon 0.5.0 (thomasxd24/horizon-mekanism@4c817d5)
+3GEk2Co9luW/URbceB38x2a3CE8MAvONyLsqzrss/ZQB64o3dHo+q86GocbsfPyJ8VVuUTykZr9SjxbS/ER8Cw=="""
+changelog = """Check your base: the electric pump, seismic vibrator, fluidic plenisher and laser now take energy at their back only, as in Mekanism, so move cables that fed another side. New: baby mobs, Mekanism's upgrade window with counts per type, public, trusted and private frequencies, QIO scrolling, sorting and shift-crafting, filter windows for the logistical sorter and Oredictionificator, flying flamethrower flames, visible balloons, experience containment, 64-bit energy, and many of Mekanism's config options as settings. Machines, bins and tanks keep their contents when broken or crafted up a tier. Screens follow Mekanism's layouts. Includes the unpublished 0.4.0. Built by CI from thomasxd24/horizon-mekanism@4c817d5 (Horizon 4d72ee1)."""
+
+[[versions]]
+version = "0.3.0"
+published = "2026-12-24"
+game = "26.4.1"
+file = "mekanism_horizon-0.3.0.hmod"
+sha256 = "bb41a8b664d75669130444e216c32100d474ca75f8cd3df58d637324028fd865"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQE/aH0Z+eq1zvIbXFZtx3JBKu54wYK0n28tAMP8uuJ+EazbckFEhE20wRQ+ZF0cDEaYavAP4uXDm3jClmRnfe0ixKkqVVtuA4=
+trusted comment: mekanism_horizon 0.3.0 (thomasxd24/horizon-mekanism@987a224)
+QB4t3j86CWHT3jejPC0wxjbALFWM6fSS0XzjDVHg+TmKuiJcf1PjrOCdlxoITZo4Tm2ux+kWCEbmVuUwOXYhCw=="""
+changelog = """Runs on Horizon Nightly 2026-12-23 (Minecraft 26.4.1), whose mod API changed; 0.2.1 stays the version for Nightly 2026-12-20 (26.3). No gameplay changes. Port to the new API by @NikitaMGrimm. Built by CI from thomasxd24/horizon-mekanism@987a224 (Horizon 4d72ee1)."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-24"
+game = "26.3"
+file = "mekanism_horizon-0.2.1.hmod"
+sha256 = "b959e665123836ca723f165bee553780b11bc2be142d5325850ab3eb8ed6ceff"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQE/aH0Z+eq12bgWtx0EcPrpv2p3ClL01ayVGoy1Z7IOh2HHnRQeJI5vIHJ4jqe0WZ4EYNZeZTi9UbndSw2qlXH8uLWrhYr/Q0=
+trusted comment: mekanism_horizon 0.2.1 (thomasxd24/horizon-mekanism@19556a2)
+XILQdi2jqIc2iEhLBqpr3H5XhRe2AVbUplpbw/0ZID2BX0k5HYaw9xvhxEgXZCwGOXOquvEHyNXoDChBJq0nAw=="""
+changelog = """The creative tab and search list every upgrade and module type with its own icon and type tooltip, instead of one plain Upgrade and Module. Creative fluid and chemical tanks prefilled with each fluid and chemical. Gauges draw the fluid's or chemical's own texture instead of a flat colour. Pigments have their colours. Mekanism's buckets show their fluid instead of a white square. Built from thomasxd24/horizon-mekanism@19556a2 (Horizon c666da0)."""
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanism_horizon-0.2.0.hmod"
+sha256 = "9a4acbe55ae46ba458ac42902c9e83736d4454803d52d6f5218245b2d2aae2a3"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQE/aH0Z+eq19O2G3wXYrXRQvbexRvS3QIJ+m+8A/wH4AfpYBpIRP2nJMXPBEr54VwbbqwXZe+L7/evlao+RYygChyzm50yKQY=
+trusted comment: mekanism_horizon 0.2.0 (thomasxd24/horizon-mekanism@9914e5c)
+FBaqoFx3AYeOFx9A13fVjDaKR0dSpDjaXMpIHOcgXrKR6jqJZDI+FfIXA0aNoO8vCX5q8QyieDpuJhPO0Sq0AA=="""
+changelog = """Secured blocks can't be dug by other players. Modification station fixed. Upgrades install over 20 ticks. Module Tweaker and helmet options. SPS effects. Jetpack, scuba tank and free runners drawn on the player. QIO drive array drives, Meka-Tool blast outline, fluid tank light. Digital miner config screen. QIO crafting grids, sorting, exporter round robin and the portable dashboard's frequency list. /mek build. Teleporter portal and particles, radial menu icons. Other players' gear sounds. Security desk with no cap on trusted players. Screens laid out like Mekanism, with each label drawn once. Multiblock rendering, settings and more parity fixes. Built by CI from thomasxd24/horizon-mekanism@9914e5c (Horizon c666da0)."""
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanism_horizon-0.1.0.hmod"
+sha256 = "49d629f5930ee56371bbe270b3052c9454ceafd34068866222b30907bda0ff29"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQE/aH0Z+eq1/HF4SugJkEbtLNUyb1BlzR0jAzJTX+5+DBvSh6a/RofnW1jjY/GNvQWt+eiXV+4z6C7GrbY3qihGc5qtiq//gE=
+trusted comment: mekanism_horizon 0.1.0 (thomasxd24/horizon-mekanism@8ebb8cf)
+z0cxowjgvcCU+8YMrc6l5giDa+7vwMmoxB2m+rOC50fZmgHl4Yzc15Tjheoaup4DYG/itycrcef2jQAhxYfIAg=="""
+changelog = "First registry release, built by CI from thomasxd24/horizon-mekanism@8ebb8cf (Horizon c666da0, Mixins 4b21053). All four Mekanism modules; in testing."

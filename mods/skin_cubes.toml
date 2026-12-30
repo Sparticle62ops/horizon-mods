@@ -1,0 +1,57 @@
+id = "skin_cubes"
+kind = "native-mod"
+name = "Skin Cubes"
+summary = "3D skins: hats, jackets, sleeves and worn player heads drawn as real cubes, in first person too."
+description = '''
+**Your skin, in 3D.** The outer layer (hat, jacket, sleeves, legs) is drawn as solid cubes, one per pixel, instead of a flat sheet.
+
+- On every player around you.
+- On your own sleeves in first person.
+- On worn player heads too.
+- Past 32 blocks the layer stays flat, to spare your frame rate.
+
+Install and play: nothing to set up.
+
+## Before and after
+
+Worn player heads, flat above and cubed below:
+
+![Player heads before and after](https://horizon-rust.github.io/horizon-mods/screenshots/skin_cubes/1.png)
+
+Whole skins:
+
+![Skins before and after](https://horizon-rust.github.io/horizon-mods/screenshots/skin_cubes/2.png)
+
+![One skin up close, front and back](https://horizon-rust.github.io/horizon-mods/screenshots/skin_cubes/3.png)
+
+These pictures are rendered with the mod's own cube code, not taken in game.
+
+## Multiplayer
+
+**Servers may forbid some of this.** Read your server's rules first and turn off what they do not allow. Nothing is drawn through walls. Not affiliated with Hypixel or Mojang.
+
+## Network
+
+None.
+
+## Credits
+
+An original take on the effect of [3D Skin Layers](https://github.com/tr7zw/3d-Skin-Layers) by tr7zw, with none of its code. Developed with Claude: Sonnet 5.6.
+'''
+authors = ["Kriby45"]
+owners = ["Kriby45"]
+owner_ids = [357443224]
+license = "MIT"
+source = "https://github.com/Kriby45/skincubes-horizon"
+icon = "icons/skin_cubes.png"
+categories = ["utility"]
+tags = ["skin", "cosmetic", "3d", "skin-layers", "player", "visual", "first-person"]
+screenshots = ["screenshots/skin_cubes/1.png", "screenshots/skin_cubes/2.png", "screenshots/skin_cubes/3.png"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "skin_cubes-1.0.0.hmod"
+sha256 = "5cf7690114b3dc0dcb3e3d93680d1490793bdb3e03977fb53acc3b38d9058da4"
+changelog = "First version."

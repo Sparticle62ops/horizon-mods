@@ -1,0 +1,73 @@
+id = "dawnoftime_jp"
+kind = "native-mod"
+name = "Dawn of Time"
+summary = "Complete Horizon port of all 638 Dawn of Time 1.11.0 blocks with smart clicked-face placement, 638 unique recipes, and 7 localizations."
+description = """
+Complete Horizon port of **all 638 blocks** from Dawn of Time 1.11.0 (MIT License), built as a clean, pure-trait **API 0.2** native mod (**0 mixins**, **0 unsafe**).
+
+### Features
+- **All 638 Blocks:** Japanese, Roman, Medieval, German, Persian, Pre-Columbian, Egyptian, and General architectural sets (tatami, shoji paper walls, sliding doors, roofs, lattices, emblems, futons, lanterns, teapots, mosaics, reliefs, sculptures, columns, and more).
+- **Smart Placement (`BlockPart::state_for_placement`, 0 mixins):** 166 directional blocks snap flush to the clicked wall face, nearest floor/ceiling block edge under the crosshair, or fall back to player yaw.
+- **Exact Hitboxes & Auto-Connecting Parts:** Proper non-occluding shapes/collisions (`occludes: false` on non-cube/protruding models), axis-rotating beams/pergolas/support beams, and auto-connecting paper walls, railings, fences, and walls.
+- **Survival-Ready Crafting & Drops:** **638/638** unique crafting recipe signatures (`0` collisions, `100%` reachable from vanilla items) and **638/638** self-dropping block loot tables.
+- **Multilingual Localization (`639/639` keys each, 0 BOM):** `en_us`, `ru_ru`, `pl_pl`, `pt_br`, `es_es`, `de_de`, `fr_fr`.
+- **Clean Assets:** Zero errors and zero warnings in Horizon resource loading (`2297` block textures).
+
+Original mod: [Dawn of Time](https://modrinth.com/mod/dawn-of-time) by Poulpinou & TheGoldenWorld (MIT).
+"""
+authors = ["Poulpinou", "TheGoldenWorld", "glitchsnake"]
+owners = ["glitchsnake"]
+owner_ids = [204201845]
+license = "MIT"
+source = "https://github.com/glitchsnake/dawnoftime_jp"
+icon = "icons/dawnoftime_jp.png"
+categories = ["decoration"]
+tags = ["japanese", "building", "architecture", "furniture", "roofs", "tatami", "port", "dawn-of-time"]
+
+[[versions]]
+version = "0.4.10"
+published = "2026-12-30"
+game = "26.4.1"
+file = "dawnoftime_jp-0.4.10.hmod"
+sha256 = "bfd4638aae83102d3c634d2f3bcf49d463fdbb874715bc0a072a0056325d97e3"
+changelog = """Fixed iron_column orientation: switched to minecraft:stripped_spruce_log (axis=x/y/z) with exact rotated shapes so it stands vertically by default (iron_column_lone)."""
+
+[[versions]]
+version = "0.4.9"
+published = "2026-12-30"
+game = "26.4.1"
+file = "dawnoftime_jp-0.4.9.hmod"
+sha256 = "0353580cab9ecc40964d7167bb5246ceeef7f69553c091ec0cc3068773fd04f5"
+changelog = """Fixed double-block duplication and aligned paper door hitboxes:
+- Fixed loot tables for all 8 doors (drop only when half=lower) and light_gray_futon (drop only when part=head).
+- Aligned all 16 models and 64 blockstate variants of paper_door and spruce_paper_door to exact minecraft:spruce_door geometry ([0,0,0]..[3,16,16]) targeting Horizon 0ee5716."""
+
+[[versions]]
+version = "0.4.7"
+published = "2026-12-30"
+game = "26.4.1"
+file = "dawnoftime_jp-0.4.7.hmod"
+sha256 = "64151961cffa4edca84aceb4e10f64ae671384c9b27047fbb3df4d91af67d99a"
+changelog = """Updated SDK pin to nightly-2026-12-29-fbf1ec3 and fixed sliding paper door hitboxes:
+- Added exact 16-state multi-property shapes (["facing", "open", "hinge"]) for paper_door and spruce_paper_door (centered z=7..9 when closed, slid to 0..4 / 12..16 when open).
+- Includes all 0.4.6 mineable tool tags (data/minecraft/tags/block/mineable/{axe,pickaxe,shovel,hoe}.json for all 638 blocks)."""
+
+[[versions]]
+version = "0.4.5"
+published = "2026-12-30"
+game = "26.4.1"
+file = "dawnoftime_jp-0.4.5.hmod"
+sha256 = "5123ae06f927f79b977790e25372549f2b59ce08e6df77079580afd1321710ff"
+changelog = """Added 638 recipe unlock advancements (data/dawnoftime_jp/advancement/recipes/*.json) so all recipes automatically unlock and appear in the Survival recipe book when obtaining any ingredient."""
+
+[[versions]]
+version = "0.4.4"
+published = "2026-12-29"
+game = "26.4.1"
+file = "dawnoftime_jp-0.4.4.hmod"
+sha256 = "6c175c3078ce145c279d58147390e4c35f8f40ed7a97e5934219ec00fd3f3473"
+changelog = """Removed/replaced all 49 Mojang-derived textures flagged in review (0 Mojang pixels in package):
+- Deleted 4 exact copies (candle, candle_lit, chain, sandstone_column_top) and rewrote 15 model files to reference minecraft:block/*.
+- Replaced 16 recolours and iron_fancy_lantern_light with fresh procedural original textures matching local average palettes.
+- Cleaned all 29 pasted-piece textures via 4x4 patch matching against vanilla textures (preserving non-vanilla artwork and alpha masks).
+- Verified 638/638 unique recipes, 638/638 self-dropping loot tables, 639/639 keys in 7 languages, 0 warnings/errors in Horizon."""

@@ -3,27 +3,35 @@ kind = "mod"
 name = "Simply Light"
 summary = "160 decorative light-emitting blocks and panels in every colour."
 description = """
-A port of [Simply Light](https://github.com/Flanks255/simplylight) by Flanks255 for Horizon: ten families of decorative light blocks — lamps, slabs, panels, wall lamps, bulbs, rods, posts and edge lights — in all sixteen colours, 160 blocks and 2048 block states.
+A Horizon port of [Simply Light](https://github.com/Flanks255/simplylight) by **Flanks255** (MIT): the blocks, states, models, textures, recipes and tags are data in the package, and it has no native code and no hooks. 160 blocks in ten families, 2,048 blockstates, the jar's light levels, self-drop loot, six recipes and the climbable/mineable tags.
 
-**Implemented so far**
-
-- Lamps emit light 15; bulbs and edge lights emit 14; an unlit lamp emits none.
-- Every block drops itself and is craftable from its family's recipe.
-- Builders get the same shapes as upstream: panels and slabs that sit flush, wall-mounted lamps, and edge lights for ceilings and floors.
-
-**Not yet ported**
-
-- Redstone toggling, the lamp-post column and the edge-light editor are later slices.
-
-A content-only carry: no native code and no hooks. MIT: the original copyright and licence travel inside the archive (`data/simplylight/license/`), not only in the source repository. Pinned to Horizon 1d63e0a and horizon-mixins 5a64af93. The artifact the entry pins is `content/simplylight.hmod` in the source repository; the release asset must be re-uploaded from that file so the two hashes agree."""
+MIT: the original copyright and licence travel inside the archive (`data/simplylight/license/`), not only in the source repository. Built for mod API 0.2 on Minecraft 26.3.
+"""
 authors = ["Flanks255", "AdLf0208"]
 owners = ["AdLf0208"]
 owner_ids = [107615167]
 license = "MIT"
-source = "https://github.com/AdLf0208/simplylight"
+source = "https://github.com/AdLf0208/simply_light"
 icon = "icons/simplylight.png"
 categories = ["decoration"]
 tags = ["port", "decoration", "lighting", "blocks"]
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-21"
+game = "26.3"
+file = "simplylight.hmod"
+sha256 = "c86a2de6af650d1a1cabf17ace2e27bc697247938717561067b8e1bef4de43a2"
+changelog = """Block items behave like items, carried as item components: every block item is equippable in the HEAD slot (minecraft:equippable slot=head, upstream BaseBlockItem implements Equipable), and lamp-post items add +4.0 attack damage and -2.0 attack speed in the mainhand (minecraft:attribute_modifiers, upstream LampPostItem.createAttributes). Proved in game: using the lamp post in air wears it on the head while vanilla template item mangrove_roots wears nothing, and lamp post takes a cow from 10 to 5 health where a stick takes it to 9. Same blocks, states, recipes, loot tables, tags and assets as 0.2.2. Content-only mod (kind unchanged). Hosted proof run 50445883213 (twin 50440730683), package 697,366 B sha256 c86a2de6af650d1a1cabf17ace2e27bc697247938717561067b8e1bef4de43a2.
+"""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-16"
+game = "26.3"
+file = "simplylight.hmod"
+sha256 = "884c5dc49a3823d100c6d7a7eb3f7537fd22d6a4bcf98c09bd96422fa407cbf9"
+changelog = """SimplyLight 0.2.2 per-position light declarations @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update local shared-pair proof hosted Tier G skipped(no-crate) gh-slice prepare refuses Cargo.toml missing template reads [native].horizon crate ladder native-build check-slice INCOMPLETE manifest pin none structural recorded: gate no Next-slice tail next workable gaps row verbatim 3-block lamp-post column place/remove cascade + per-position light licence0 dispatch0 no [native] pin package689910B 7bbf9c31 main0.1.0/0.2.0/0.2.1 owners AdLf0208 no open PR repo resolves no recut. Landed per-position light data at pin state_light content-mods Per-state light SDK StateLight107 Block.state_light206 carried 32 lamp declarations on true->15 default0 + 16 lamp_post position top->15 default0 48 declaration files assets/recipes/loot/tags unchanged. Evidence build x2 byte-identical 691382B 884c5dc4 check0 simplylight 0.2.2 mod API0.2 both no code content only in-game shared pair default PASS EXIT0 SELFTEST=light FAIL lamp_post[position=top] reads light=f vs wrong0 EXIT1 NEGATIVE=1 FAIL EXIT1 check-e2e strict12 ok verify1of1 no screenshot harness no visual claim. Gates e2e12strict0 verify1of1; slice structural INCOMPLETE quoted. Next none workable all remaining gaps blocked(kind=mod) content-only hosted pipeline campaign-level tooling gap."""
 
 [[versions]]
 version = "0.1.0"
@@ -31,3 +39,19 @@ published = "2026-11-12"
 game = "26.3"
 file = "simplylight-0.1.0.hmod"
 sha256 = "179023199bb17d8079010d3c6617bd83e8a08f13d4630b39e39f541028058b7a"
+
+[[versions]]
+version = "0.2.0"
+published = "2026-11-19"
+game = "26.3"
+file = "simplylight.hmod"
+sha256 = "433705de1d8467c0ab076ae02a0b7ed447e65b068032414db694dc46992c5c50"
+changelog = "Content-only package for mod API 0.2: assets/ and data/ with a content manifest, no native half. The 160 blocks, 2048 states, light levels, drops, recipes, tags and creative tab are unchanged."
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-21"
+game = "26.3"
+file = "simplylight.hmod"
+sha256 = "7bbf9c31943b0641ff313178d0ce479426339879b528bdb47c959ef65b99118b"
+changelog = """Slice 2, carried-data parity and the waterlogging gap. Every one of the 234 carried recipes is now crafted in a real table and every one of the 160 loot tables is broken and checked: all 234 craft their declared id and count with the grid emptied and the result in the inventory, all 160 blocks drop exactly themselves, and an unknown table is refused. The ten `any_*` tags and the `c:` tags resolve through those recipes. The fluid gap is closed too: 8 of 8 waterloggable families bind `waterlogged=true` from a real placement into water, and 4 of 4 stay false in air, with the stateless illuminant block carrying no such property. No carried-data defect was found and none was invented — the first red run was the harness's own expectation, which counted a dye recipe's result as an ingredient it consumes, and the corrected assertion still catches an unconsumed grid."""

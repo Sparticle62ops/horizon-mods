@@ -1,0 +1,392 @@
+id = "chisel"
+kind = "native-mod"
+name = "Chisel Reborn"
+summary = "The chisel tool and the whole andesite block family, with 32 variants that convert in place."
+description = """
+A Horizon port of [Chisel Reborn](https://github.com/matthewperiut/Chisel-Fabric) (GPL-2.0-only, by **matthewperiut**; the original Chisel by **ttterrag1098** and contributors) for Horizon. This first slice carries the whole **andesite** block family and the **chisel** tool that converts between its members.
+
+**Implemented so far**
+
+- **The chisel converts on a mining attempt**, as upstream's `ChiselItem.canMine` does: with a chisel in hand, left-clicking a block that belongs to a chisel group replaces it with the next member of that group and cancels the break, so the chisel never mines. One press converts exactly one block (implemented on the dig's start event, which is cancellable).
+- **The andesite family, carried whole:** 32 variants — 30 plain cubes, the two `axis` variants (`pillar`, `twist`) and the three weighted-model variants (`chaotic_bricks`, `cut`, `french`) — with their blockstates, 58 block models, 32 item models and item definitions, 61 textures, 32 loot tables, the language file, the chisel item and its recipe, and the pickaxe tag.
+- **Group order** is upstream's 34 members: `minecraft:andesite`, `minecraft:polished_andesite`, then the 32 `chisel:<style>/andesite` in registration order.
+- **Block shapes follow upstream's registration:** `PillarBlock` (an `axis` property, default `y`) for the `pillar`/`twist` styles, a plain `Block` for the rest, both copying andesite's settings; the item is a single-stack tool with a mining-speed bonus and one shaped recipe (iron ingot + stick).
+
+**Not yet ported**
+
+- the other block materials and their families (only `andesite` is carried in this slice);
+- the chisel GUI, the "chiseled" templates and the remaining styles of other materials;
+- the mod's own advancement/tab beyond the carried creative tab entry.
+
+Original copyright and licence notices are kept in this repository (GPL-2.0 text and a NOTICE naming the authors). Pinned to Horizon 1d63e0a and horizon-mixins 5a64af93. Help with the remaining slices is welcome.
+"""
+authors = ["AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "GPL-2.0-only"
+source = "https://github.com/AdLf0208/chisel_reborn"
+icon = "icons/chisel.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.2.76"
+published = "2026-12-26"
+game = "26.4.1"
+file = "chisel.hmod"
+sha256 = "3c60fba02f0accd1d85f6e9df4ef456f82665afd45f6c2965c5493d29498f872"
+changelog = """**0.2.76 - texture compliance: the four Minecraft-derived pillar faces replaced.** Review of PR #4136 blocked 0.2.75 because `block/pillar/blackstone.png` and `blackstone_top.png` were Minecraft's quartz pillar recoloured; a full scan of the carried tree also found `nether_brick.png` / `nether_brick_top.png` derived from purpur pillar. All four are replaced with the port's own drawings from `tools/gen_assets.py`, the tree + package scan reports zero vanilla-derived textures (exact, recolour, shift, overlay, crop), and the 0.2.75 record is removed from PR #4136. Hosted proof (run 51973539989 on test/github-actions-chisel, pin ee172b7 / game 26.4.1): fmt `EXIT:0`, clippy `EXIT:0` (0 warnings), 236 unit tests `EXIT:0`, package built twice byte-identical (3,782,736 B, sha256 `3c60fba02f0accd1d85f6e9df4ef456f82665afd45f6c2965c5493d29498f872`), `CHECK_EXIT=0`, `FITS_EXIT=0`, default e2e `PASS` + `EXIT:0`, inverted `SELFTEST=1` `FAIL` + `EXIT:1`, `SHOT_GATE=PASS` (33 frames read-open, verdict MATCH, PNGs deleted). Old -> new texture sha256: `blackstone.png` ffa3ba1ae8ff35f6e7cb12b994b0342278414317eb21bce154fb4b4e8743dfaa -> 17eddfc11c9895b5f8251758b465244d4f10be18d53350e3f63b1eaa64f3d89e; `blackstone_top.png` dc308660f3204110631dd5e167d7d1fe8571ab60a3c51ba63ddce20fb80e5313 -> 85463ab0ca74a2945b2af41031b7fd2753894557c477267a602092b7d64056d8; `nether_brick.png` bc53dbfe26ccf7e09b655817b8c60dbfbe7f7fc46302cdc5c1fd1b2f8d97fc25 -> fd2fa745277e2fc45b6b460bf96a39e2efb4fa5b6d33acd683e0ef3a8215280c; `nether_brick_top.png` 19356d13646c78fca29e4a65928fa792046a67fc9eb9620acc148d16beefa4ad -> 63035a4d8a77ec033c3e7a9930643221ab33084b19fd06dfe4ad1f70d5b95a60."""
+
+[[versions]]
+version = "0.2.74"
+published = "2026-12-25"
+game = "26.4.1"
+file = "chisel.hmod"
+sha256 = "2e462f4c1d778fcbaa45b3b078da0f43dc0835a8c731ac16dcdafccdc12f49fe"
+changelog = """**0.2.74 - the creative-tab Append edit lane.** Slice 82 adds the remaining `CreativeTabEdit::Append` mode on the port's own tab and `minecraft:search`, behind `/chisel creativetabedit append` (plus a Search-only `searchappend` mode): a plain `minecraft:flint` control stack is appended at the end of the chisel tab and a distinct named flint stack at the end of Search, with `off` (default) leaving the declared catalog untouched. Hosted proof (run 51691645930, pin ee172b7 / game 26.4.1): fmt/clippy (0 warnings)/236 unit tests `EXIT:0`, package built twice byte-identical (3,783,292 B, sha256 2e462f4c1d778fcbaa45b3b078da0f43dc0835a8c731ac16dcdafccdc12f49fe), check/fits `EXIT:0`, default e2e `PASS` + `EXIT:0`, inverted `SELFTEST=creativetabappend` `FAIL` + `EXIT:1`, `SHOT_GATE=PASS` (30 frames read-open, verdict MATCH, PNGs deleted). Phase 79d reads `built 1295 first chisel:chisel second chisel:array/andesite` and `search 3330 chisel 1 andesite 1` while `tab 1294` stays, and `off` restores `built 1294` / `search 3329`."""
+
+[[versions]]
+version = "0.2.73"
+published = "2026-12-25"
+game = "26.4.1"
+file = "chisel.hmod"
+sha256 = "b5149091aae83fd4b174fa5404ec7f8edcdd9a09579aea9806719138f1b18a2a"
+changelog = """chisel 0.2.73: the creative-tab Search edit lane — /chisel creativetabedit searchafter|searchremove|off now drives edit_creative_mode_tab_contents for minecraft:search only, pushing InsertAfter anchored on the pre-hook catalog's chisel:chisel stack with a distinct custom-named flint (so Search never deduplicates it against the vanilla flint and chisel/andesite membership stays 1/1) and Remove of that named stack, while the category-tab edit lane and declared tab stay untouched; phase 79c proves search 3329 -> 3330 -> 3329 through F3+T client reloads with built 1294 and tab 1294 unchanged, and SELFTEST=creativetabsearchedit inverts the Search count to EXIT:1. Hosted green run 51673699326 (GitHub ubuntu-24.04, head aa89a8c1): 235 tests, fmt/clippy EXIT:0 with 0 warnings, package built twice byte-identical 3,782,868 B sha256 b5149091aae83fd4b174fa5404ec7f8edcdd9a09579aea9806719138f1b18a2a, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 29 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.72"
+published = "2026-12-24"
+game = "26.4.1"
+file = "chisel.hmod"
+sha256 = "78d8d461ac13f210292889430e7c2bf303930c45ff5500684216901b6e9b424f"
+changelog = """chisel 0.2.72: ee172b7 re-cut and the creative-tab edit lane — /chisel creativetabedit drives edit_creative_mode_tab_contents InsertBefore/InsertAfter/Remove/off on the port's own chisel:creative tab, with the client catalog reloaded through F3+T (ctl key chord) rather than /reload so the edit is reflected in the built catalog and tabs_showing; phase 79b proves tab 1294 unchanged, built 1295 first minecraft:flint second chisel:chisel on insert, built 1293 on remove, and off restores 1294, with SELFTEST=creativetabedit inverting the count. Hosted green run 51629500839 (GitHub ubuntu-24.04, head a71fe0d0): 234 tests, package 3,781,965 B sha256 78d8d461ac13f210292889430e7c2bf303930c45ff5500684216901b6e9b424f, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 28 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.70"
+published = "2026-12-23"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "bc486bad35c56dcaece5f818f2511ac0f58196984d8953f784f691404e14fdab"
+changelog = """Creative catalog readback at c666da0: `/chisel creativetabs` reads creative_tabs(), built_creative_tabs(), tabs_showing() and creative_search_items() with parsed per-line facts plus runtime catalog_request/CatalogInputs/CatalogReadback pure rules and 4 tests; gen_content.py walks item-model parents (+117 block models, 11,321 content files); phase 79 asserts against the carried tab file with a flint control and SELFTEST=creativetab inverts it (phase 77 grid inversion renamed creativetabgrid); c666da0 re-cut. Hosted green run 51370964619 (GitHub ubuntu-24.04, dispatch selftest_name=creativetab): 231 tests, fmt/clippy 0 warnings, package built twice byte-identical 3,778,758 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=creativetab EXIT:1, 26 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 bc486bad35c56dcaece5f818f2511ac0f58196984d8953f784f691404e14fdab.
+"""
+
+[[versions]]
+version = "0.2.69"
+published = "2026-12-22"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "bcb7b45811b4149c49cc6d67a0d5b191353d7c120fc08d367552396b913b1506"
+changelog = """The mod's conversion sound (0.2.69): carried assets/chisel/sounds.json + sounds/chisel_sound.ogg + subtitle key, runtime::CHISEL_SOUND + carried-data test, LevelRef::play_sound after successful conversion write, e2e phase 78 + SELFTEST=sound; 227 tests (+1); red 50956483706 (226 passed, 1 failed EXIT:101); fixed candidates 50958603842 clippy and 50959316742 occlusion; green 50962362569 on Sengi (fmt/clippy EXIT:0, 227 passed, 0 warnings, package x2 identical 3,742,096 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 with sound heard 287->288 and refused dig 288->288, SELFTEST=sound FAIL EXIT:1, 25 frames read-open/deleted); finding recorded: 117 item models parent missing chisel:block base models (next slice item icons). Package sha256 bcb7b45811b4149c49cc6d67a0d5b191353d7c120fc08d367552396b913b1506.
+"""
+
+[[versions]]
+version = "0.2.68"
+published = "2026-12-21"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "a567bba3c9d1870850072ede2ba3b84ed26d860231da47e6f575537cd9a549ae"
+changelog = """Jar es_mx translations: the exact jar ships only en_us and es_mx (no ru_ru/zh_cn); es_mx carried through the same D1 key normalisation as en_us - all 1,293 carried styles have a Spanish name under all four key spellings the game derives plus general keys (assets/chisel/lang/es_mx.json; all other 11,201 content files byte-identical). Phase 76 in game: en_us give [Array Andesite] -> options-set lang es_mx -> give [Formación Andesita] -> restored en_us. Red hosted 50803887909 (224 passed 2 failed EXIT:101; fmt-only 50801085651); green 50816813967 (226 passed 0 failed, clippy 0 warnings, package x2 identical 3,732,012 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=translations FAIL EXIT:1, SHOT_GATE=PASS 24 frames read-open/deleted). Package sha256 a567bba3c9d1870850072ede2ba3b84ed26d860231da47e6f575537cd9a549ae."""
+
+[[versions]]
+version = "0.2.67"
+published = "2026-12-21"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "c909462d5b235fb345673a316a782b15eae6aedeb7226238fc71ad3264f547de"
+changelog = """Jar's remaining tool tags: gen_content carries the five remaining block tags verbatim (TOOL_TAGS + tool_tag(), replace:false, refuses uncarried id, cross-checks generated mineable/pickaxe against jar); runtime tag-data tests (6 new, 224 total); e2e phases 75/75b/75c/75d/75e + SELFTEST=tooltags + one vision frame. Content 11196->11201 files (+5), pre-slice files byte-identical. fmt/clippy EXIT:0 (0 warnings); hosted red 50755234238 (218 passed 6 failed EXIT:101; earlier reds 50749110954/50753675224), green 50782738295 (224 passed, BUILD_CMP=identical 3,703,404 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=23 read-open/deleted; dirt style in mineable/shovel not pickaxe mined by wooden shovel dropped 1; chisel:brick/iron_block in needs_stone_tool not needs_iron_tool wooden pickaxe dropped 0 stone pickaxe dropped 1; chisel:bismuth/diamond_block in needs_iron_tool not needs_stone_tool stone pickaxe 0 iron pickaxe 1; c:glass_blocks thin/glass member dungeon/glass not; inverted SELFTEST=tooltags FAIL EXIT:1). Package sha256 c909462d5b235fb345673a316a782b15eae6aedeb7226238fc71ad3264f547de."""
+
+[[versions]]
+version = "0.2.66"
+published = "2026-12-21"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "33497c646e55b9a39cb6949476a046368fe53b22780ce79d482ab01ec6d970d5"
+changelog = """Deepslate family (65th carried family): DEEPSLATE_FAMILY 42 members, FAMILIES 65; 35 deepslate styles regenerated (+298 files to 11,196; lang, creative tab, pickaxe tag), pillar/twist axis styles, 35 self-drop loot tables; 218 tests, 0 warnings; hosted red 50732440448 (E0425), green 50734476864 SHOT_GATE=PASS frames=22 (read-open/deleted), default+control e2e PASS EXIT:0 (phase 74 deepslate->polished->bricks->cracked bricks->tiles->cracked tiles->chiseled->array->...->zag->deepslate) and SELFTEST=deepslate EXIT:1. Package built twice byte-identical (3,699,552 B, sha256 33497c646e55b9a39cb6949476a046368fe53b22780ce79d482ab01ec6d970d5), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.65"
+published = "2026-12-21"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "cd0826736e87699ad5d14343b68ba4bcc854d1aa38487fcbfc976ce1e1d2c109"
+changelog = """Red_sandstone family (35 styles): VanillaChisel registration order 4 vanilla forms first then 35 styles (bevel_skeleton) -> group 39; 35 blockstates/item defs/models/plain loot tables, 96 block models, 64 textures, pillar/twist axis states, mineable/pickaxe; 215 tests, 0 warnings; hosted red 50722490562 (E0425 RED_SANDSTONE_FAMILY), green 50725472992 SHOT_GATE=PASS frames=21 (read-open/deleted), default e2e PASS EXIT:0 (array->bevel_skeleton; red_sandstone->chiseled_red_sandstone->cut_red_sandstone->smooth_red_sandstone->array; zag wraps to red_sandstone; quartz still converting; sandstone no leak; pillar/twist axis) and SELFTEST=redsandstone EXIT:1. Package built twice byte-identical (3,610,222 B, sha256 cd0826736e87699ad5d14343b68ba4bcc854d1aa38487fcbfc976ce1e1d2c109), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.64"
+published = "2026-12-21"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "0cecb9ef017090a0e87fb4b644ac988f3e4275dbcd84dd1803acc20dc0989cc4"
+changelog = """Sandstone family (35 styles): VanillaChisel registration order 4 vanilla forms first (group 39), 35 blockstates/item defs/models/plain loot tables, pillar/twist axis states, mineable/pickaxe; regenerated assets/data 10298->10598 files (+300, 0 removed); 212 tests, 0 warnings; hosted red 50712614766 (E0425 SANDSTONE_FAMILY), green 50714689815 SHOT_GATE=PASS frames=20 (read-open/deleted), default e2e PASS EXIT:0 (all 35 styles placed, pillar/twist axis bind/default, array->bevel_creeper, four vanilla forms walking into array, zag wrap, quartz still converting, red_sandstone left alone, control refuses) and SELFTEST=sandstone EXIT:1. Package built twice byte-identical (3,511,495 B, sha256 0cecb9ef017090a0e87fb4b644ac988f3e4275dbcd84dd1803acc20dc0989cc4), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.63"
+published = "2026-12-21"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "1c5969c46d2cb9b4a1db12fc42c62ec9815db5d77c5d48c56438f16c23d99048"
+changelog = """stone family (41 members = 35 jar styles + 6 vanilla stone forms): VanillaChisel registration order large_tile before largeornate, EzReg base minecraft:stone, pillar/twist axis states, mineable/pickaxe; FAMILIES 61->62, content 9998->10298 files; remaining sandstone/red_sandstone/deepslate 35 styles each; 209 tests, 0 warnings; hosted red 50683922922 (E0425 STONE_FAMILY), green 50688060956 SHOT_GATE=PASS frames=19 (read-open/deleted), default e2e PASS EXIT:0 (array->braid, minecraft:stone->smooth_stone->stone_bricks->chiseled->cracked->mossy->array, zag wraps, 35 placements) and SELFTEST=stone EXIT:1. Package built twice byte-identical (3,415,229 B, sha256 1c5969c46d2cb9b4a1db12fc42c62ec9815db5d77c5d48c56438f16c23d99048), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.62"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "91bb8c769246c35ce22437952d6444057f9d91394e24d0c2465d74894d75e061"
+changelog = """coal_block family: 33 jar styles plus minecraft:coal_block = 34 members (census corrected from 32 styles), EzReg base minecraft:coal_block, pillar/twist axis states, mineable/pickaxe; FAMILIES 60->61, content 9688->9998 files; remaining stone/sandstone/red_sandstone/deepslate 35 styles each; 206 tests, 0 warnings; hosted red 50673792453 (E0425 COAL_BLOCK_FAMILY), green 50675555731 SHOT_GATE=PASS frames=18 (read-open/deleted), default e2e PASS EXIT:0 (0z36 placements/axis, phase 70 array->braid, minecraft:coal_block->array, zag wraps, quartz control) and SELFTEST=coalblock EXIT:1. Package built twice byte-identical (3,325,508 B, sha256 91bb8c769246c35ce22437952d6444057f9d91394e24d0c2465d74894d75e061), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.61"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "2734373bf71b5cfe00159358b6f909e1c9edf8b3b3f58d376fb868a9ff0788df"
+changelog = """yellow_concrete family (32 styles): 32 blockstates/items/models/loot/textures/optifine entries with EzReg base minecraft:yellow_concrete, pillar/twist axis states, mineable/pickaxe; FAMILIES 59->60, content 9409->9688 files; census now coal_block 33 left, stone/sandstone/red_sandstone/deepslate 35 each; 203 tests, 0 warnings; hosted red 50656896606 (E0425 YELLOW_CONCRETE_FAMILY), green 50667924751 SHOT_GATE=PASS frames=17 (read-open/deleted), default e2e PASS EXIT:0 (array->braid, minecraft:yellow_concrete->array, zag wraps, control, 32 place/axis) and SELFTEST=yellowconcrete EXIT:1. Package built twice byte-identical (3,228,576 B, sha256 2734373bf71b5cfe00159358b6f909e1c9edf8b3b3f58d376fb868a9ff0788df), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.60"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "8b50202e9e904dabb4bbf0251790c6260581463b23acd6549a5e17735d1aaf45"
+changelog = """white_concrete family (32 styles): 32 blockstates/declarations/loot/item defs/models/textures/optifine entries carried with EzReg base minecraft:white_concrete, pillar/twist axis states, mineable/pickaxe; census corrected to 65 materials (59 carried, 6 remain); 200 tests, 0 warnings; hosted red 50644136537 (E0425 WHITE_CONCRETE_FAMILY), green 50650423493 SHOT_GATE=PASS frames=16 default e2e PASS EXIT:0 (phase 0z34 all places + axis; phase 68 array->braid, walk white_concrete->array, zag wraps, quartz isolation; control refusal) and SELFTEST=whiteconcrete EXIT:1. Package built twice byte-identical (3,139,301 B, sha256 8b50202e9e904dabb4bbf0251790c6260581463b23acd6549a5e17735d1aaf45), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.59"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "498fe1045228e87d7a992ca1feaafad7fd480d9bb826d394f74307d61792a4be"
+changelog = """red_concrete family (32 styles): 32 blockstates/models/loot/textures/optifine entries carried with group 33 (base minecraft:red_concrete + 32 styles), pillar/twist axis states, mineable/pickaxe; 197 tests, 0 warnings; hosted red 50632142222 (E0425 RED_CONCRETE_FAMILY), green 50638202549 SHOT_GATE=PASS frames=15 default e2e PASS EXIT:0 (phase 0z33 placements + axis; phase 67 array->braid, walk red_concrete->array, zag wraps, control refusal) and SELFTEST=redconcrete EXIT:1. Package built twice byte-identical (3,049,895 B, sha256 498fe1045228e87d7a992ca1feaafad7fd480d9bb826d394f74307d61792a4be), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.58"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "41a43eeb33b6872963ef5915a2160f00f2822cfa1627f3da6af49ba75abb49e7"
+changelog = """quartz family (32 styles): 32 blockstates/declarations/loot/item defs/90 models/61 textures carried with group 37 (base quartz_block + 5 vanilla forms + 32 styles), pillar/twist axis states, mineable/pickaxe; 194 tests, 0 warnings; hosted red 50626422629 (E0425 QUARTZ_FAMILY), green 50627752280 SHOT_GATE=PASS frames=14 default e2e PASS EXIT:0 (phase 0z32 all place/readback + axis; phase 66 array->braid; quartz_block walk chiseled/quartz_bricks/quartz_pillar/smooth_quartz/array; zag wraps; control refusal) and SELFTEST=quartz EXIT:1. Package built twice byte-identical (2,962,603 B, sha256 41a43eeb33b6872963ef5915a2160f00f2822cfa1627f3da6af49ba75abb49e7), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.57"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "04104683e97bf435fb669ca94b58ba59f726d4b4c5e7f44a9fd2052f853c88f9"
+changelog = """purpur family (32 styles): 32 purpur blockstates/models/loot/textures/optifine entries carried with group base purpur_block + vanilla pair (34 members), pillar/twist axis states, mineable/pickaxe tags; 191 tests, 0 warnings; hosted red 50619432084 (E0425 PURPUR_FAMILY), green 50620507249 SHOT_GATE=PASS frames=13 default e2e PASS EXIT:0 and SELFTEST=purpur EXIT:1 (left braid/purpur expected array/purpur). Package built twice byte-identical (2,879,890 B, sha256 04104683e97bf435fb669ca94b58ba59f726d4b4c5e7f44a9fd2052f853c88f9), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.56"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "ba18be5f91cb0ecdd22b0a73d3a9194dd4764587b46b693418c5bc75e722ebbf"
+changelog = """purple_concrete family (32 styles): 32 blockstates/block+item models/loot/textures/optifine entries carried with EzReg base minecraft:purple_concrete, pillar/twist axis states, mineable/pickaxe tags; 188 tests, 0 warnings; hosted red 50610636354 (E0425 PURPLE_CONCRETE_FAMILY), green 50611976836 SHOT_GATE=PASS frames=12 default e2e PASS EXIT:0 and inverted 50614631130 SELFTEST=purpleconcrete EXIT:1 (chisel left braid/purple_concrete expected array/purple_concrete). Package built twice byte-identical (2,794,894 B, sha256 ba18be5f91cb0ecdd22b0a73d3a9194dd4764587b46b693418c5bc75e722ebbf), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.55"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "1cdc898cbb4d3dc54a8404df160067092e3b7d63715d56db14fae846f7efd8fe"
+changelog = """Prismarine family (55th material): 32 styles + base group, regenerated content 7735->8014 files (+279), phases 0z29/63; 185 tests, 0 warnings; hosted run 50606339305 SHOT_GATE=PASS frames=11, default e2e PASS EXIT:0 (array->braid, vanilla->array, zag wraps to vanilla) and SELFTEST=prismarine EXIT:1. Package built twice byte-identical (2,705,871 B, sha256 1cdc898cbb4d3dc54a8404df160067092e3b7d63715d56db14fae846f7efd8fe), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.54"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "a8ac6ed0e6a85fd7d061a2b3a2c04367b4b482e19842bcbf60b4fe34fd243183"
+changelog = """Pink concrete family (54th material): 32 styles + base group, regenerated content +279 files, phases 0z28/62; 182 tests, 0 warnings; hosted run 50601898858 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (array->braid, vanilla->array, zag wraps to vanilla, orange isolation) and SELFTEST=pinkconcrete EXIT:1. Package built twice byte-identical (2,610,658 B, sha256 a8ac6ed0e6a85fd7d061a2b3a2c04367b4b482e19842bcbf60b4fe34fd243183), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.53"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "801ffe52653d3975da016d206c39bab948350f817b58e8eebde374d3175396a1"
+changelog = """Orange concrete family (52nd material): 32 styles + base group, regenerated content (+279 files), phases 0z27/61; 179 tests, 0 warnings; hosted run 50597079707 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (array->braid, vanilla->array, zag wrap) and SELFTEST=orangeconcrete EXIT:1. Package built twice byte-identical (2,521,919 B, sha256 801ffe52653d3975da016d206c39bab948350f817b58e8eebde374d3175396a1), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.52"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "58ec49199afdb9e27293518c5340536070080fe4b77c1965f6be7811ea1c4a5c"
+changelog = """Magenta concrete family (51st material): 32 styles + base group, regenerated content 6898->7177 files (+279), phases 0z26/60; 176 tests, 0 warnings; hosted run 50591919852 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (array->braid, vanilla->array, zag wraps to vanilla, lime still converts) and SELFTEST=magentaconcrete EXIT:1. Package built twice byte-identical (2,432,893 B, sha256 58ec49199afdb9e27293518c5340536070080fe4b77c1965f6be7811ea1c4a5c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.51"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "fcc9ae0f68fa5e69f71c557c5cfc725da97ebc21c7190fbafc8df504298c6459"
+changelog = """Lime concrete family (50th material): 32 styles + base group, regenerated content 6619->6898 files (+279), phases 0z25/59; 173 tests, 0 warnings; hosted run 50587411278 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (array->braid, vanilla->array, zag wraps to vanilla, light_gray still converting) and SELFTEST=limeconcrete EXIT:1. Package built twice byte-identical (2,342,918 B, sha256 fcc9ae0f68fa5e69f71c557c5cfc725da97ebc21c7190fbafc8df504298c6459), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.50"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "2c8794442ed23115339b9905b397aed811215f1c6ca4ad89d77b1d0d66e0cf02"
+changelog = """Light gray concrete family (49th material): 32 styles + base group, regenerated content (6340->6619 files +279), phases 0z24/58; 170 tests, 0 warnings; hosted run 50582111270 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (array->braid, vanilla->array, zag wraps to vanilla) and SELFTEST=lightgrayconcrete EXIT:1. Package built twice byte-identical (2,254,792 B, sha256 2c8794442ed23115339b9905b397aed811215f1c6ca4ad89d77b1d0d66e0cf02), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.49"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "fe1d1b991a8affd2402d19a83a01aaf7563003e568a4627316d36dcfda2ac419"
+changelog = """Light blue concrete family (48th material): 32 styles + base group, regenerated content (+279 files), phases 0z23/57; 167 tests, 0 warnings; hosted run 50577544616 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (array->braid->...->zag->minecraft:light_blue_concrete wrap) and SELFTEST=lightblueconcrete EXIT:1. Package built twice byte-identical (2,162,874 B, sha256 fe1d1b991a8affd2402d19a83a01aaf7563003e568a4627316d36dcfda2ac419), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.48"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "4998e91c2edda24ac1933e38077f9f58305129ba8dc5a2faba1b86873d2ef11e"
+changelog = """Ice family (47th material): ICE_FAMILY 32 styles + base group 33, silk-touch loot gating, regenerated assets/data (6069 entries), phases 0z22/55/56 with SELFTEST=ice; 164 tests, 0 warnings; hosted run 50572709456 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (array/ice->braid/ice, minecraft:ice<->array/ice wrap, stone pickaxe drops 0 and silk-touch drops 1) and SELFTEST=ice EXIT:1. Package built twice byte-identical (2,070,991 B, sha256 4998e91c2edda24ac1933e38077f9f58305129ba8dc5a2faba1b86873d2ef11e), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.47"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "6a158b983d92ef3f989680b93fd605686ee72cd74a45f0a143b0a3a7988a6652"
+changelog = """Green concrete family (46th material): GREEN_CONCRETE_FAMILY 32 styles + base group 33 members, regenerated assets/data (5782 files), e2e phase 0z21/54 with vision frame and SELFTEST=greenconcrete; 161 tests, 0 warnings; hosted run 50565059900 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (array/green_concrete -> braid/green_concrete, wrap to minecraft:green_concrete, control refusal, loot) and SELFTEST EXIT:1. Package built twice byte-identical (1,984,746 B, sha256 6a158b983d92ef3f989680b93fd605686ee72cd74a45f0a143b0a3a7988a6652), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.46"
+published = "2026-12-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "d2c6a352e3d22277078ea9a9810fb950f4271a9d9a3ed42be7c4989861a8b7e7"
+changelog = """Gray concrete family: 32 chisel styles added as GRAY_CONCRETE_FAMILY (33 members, FAMILIES 45), regenerated assets/data, harness phase 0z20/53 with SELFTEST=grayconcrete; 158 tests, 0 warnings; hosted run 50549813498 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (braid/gray_concrete -> array/gray_concrete, control refusal, counterfactual loot) and SELFTEST EXIT:1. Package built twice byte-identical (1,896,362 B, sha256 d2c6a352e3d22277078ea9a9810fb950f4271a9d9a3ed42be7c4989861a8b7e7), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.45"
+published = "2026-12-19"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "a4220955c0cf6919fa203eb478561ec260aef9db0328d79cf13f2f97e17ee422"
+changelog = """Granite family: 32 chisel granite styles generated with pillar/twist axis states, granite group/family conversion and control refusal; 155 tests, 0 warnings; hosted run 50540746467 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 and SELFTEST=granite EXIT:1. Package built twice byte-identical (1,808,466 B, sha256 a4220955c0cf6919fa203eb478561ec260aef9db0328d79cf13f2f97e17ee422), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-19"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "e747964b9d471de24c414c5829c8908cd53fb60ac028a7f6a87eaba6fddd78e6"
+changelog = """Glowstone family: 32 chisel glowstone styles generated with jagged axis states (pillar/twist), glowstone group/family conversion, dust + silk-touch loot mode and one visual frame; 152 tests, 0 warnings; hosted run 50533659686 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 and SELFTEST=glowstone EXIT:1. Package built twice byte-identical (1,720,801 B, sha256 e747964b9d471de24c414c5829c8908cd53fb60ac028a7f6a87eaba6fddd78e6), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-19"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "c7ab77b02857187224765b62578a033c8077068ab14d0f4c57d9622d78503399"
+changelog = """End stone family (32 styles plus end_stone and end_stone_bricks): runtime END_STONE_FAMILY 34 FAMILIES 42 2 tests; gen_content 4614? files +279; e2e endstone family read back braid/end_stone vs array; 149 tests. In game default PASS + EXIT:0 control, inverted SELFTEST=endstone EXIT:1 naming chisel left chisel:braid/end_stone expected chisel:array/end_stone. Red 50494651424 E0425 END_STONE_FAMILY EXIT:101; green 50499691789: 149 passed, clippy 0 warnings, package x2 byte-identical 1,649,587 B sha256 c7ab77b02857187224765b62578a033c8077068ab14d0f4c57d9622d78503399, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-18"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "069578fe5ef3f92b4e8fd727df212b7cab550566a6fd43c281c171d7e65add5a"
+changelog = """- Slice 21: the `lapis_block` family (9 styles in order: chunky, large_tile, masonry, ornate, ornatelayer, panel, panelclassic, smooth, zelda) — upstream re-derived (`GeneratedRegister.java:695-703`, `EzReg.java:55-56,79`, base `minecraft:lapis_block` joins the group first, no lapis entry in `VanillaChisel`); jar lists the nine in `mineable/pickaxe` and `needs_stone_tool`; census 65 materials, 46 remaining, smallest family is 9.
+- Hosted TDD: red run 50195529464 (`E0425: cannot find value LAPIS_BLOCK_FAMILY`, `EXIT:101`); final green run 50196842122 (manual template dispatch `-f selftest_name=lapis -f runner_label=ubuntu-24.04`; route probe preferred groundbox but its 60-min cap does not fit this harness): fmt/clippy `EXIT:0`, 84 passed (81 baseline + 2 runtime + 1 glue), package x2 `BUILD_CMP=identical` 216,488 B, check/fits `EXIT:0`, e2e PASS `EXIT:0` incl. control leg, inverted `SELFTEST=lapis` `FAIL: vanilla lapis_block became chisel:chunky/lapis_block, expected minecraft:lapis_block` `EXIT:1`. Phases 0t/26: `minecraft:lapis_block -> chisel:chunky/lapis_block ... chisel:ornate/lapis_block -> chisel:ornatelayer/lapis_block`, `chisel:zelda/lapis_block -> minecraft:lapis_block`, braid/andesite still converts.
+- Delivered package 0.2.21: 216,488 B, sha256 `069578fe...`, built twice byte-identical, deployed by mirror; gates check-slice strict0, check-e2e-logs 5/5 + chisel-e2e 44/44, skills notes/vision/ci, verify-sdk-package 1/1; headless, no frames, no visual claim.
+- Next slice: `diamond_block` (12 styles: bismuth, cells, crushed, embossed, four, fourornate, gem, ornatelayer, simple, space, spaceblack, zelda; tied at 12 with `dirt`, alphabetical first) with `SELFTEST=diamond`."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-18"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "5fea6e18a34db33bdcd61a928c92c290c68c401a225b61c8ff28f6a5c12b18c6"
+changelog = """- Slice 20: the yellow_wool family (2 styles: legacy, llama) — the last coloured wool; all 16 wool colours are now carried. Upstream re-derived at the gate (GeneratedRegister.java:1301-1302, EzReg.java:55-56,79); 0 yellow-wool hits in the jar's five block tag files. Content 529 -> 543 files (+14); no mineable tag.
+- Hosted TDD: red run 50158502241 (`E0425: cannot find value YELLOW_WOOL_FAMILY`, `EXIT:101`); final green run 50168002388 (`backend=github kind=full runner_label=ubuntu-24.04`): 81 passed, fmt/clippy/native-build `EXIT:0`, package x2 `BUILD_CMP=identical`, e2e PASS `EXIT:0` (yellow walk legacy -> llama -> vanilla; red wool still converts), inverted `SELFTEST=yellowwool` `FAIL: vanilla yellow_wool became chisel:legacy/yellow_wool, expected minecraft:yellow_wool` `EXIT:1`.
+- Delivered package 0.2.20: 195,639 B, sha256 `5fea6e18...`, built twice byte-identical, check/fits `EXIT:0`; gates check-slice strict0, e2e 5/5 + chisel-e2e 42/42, skills notes/vision/ci, verify-sdk-package 1/1; headless, no frames, no visual claim.
+- Next slice: lapis_block (9 styles: chunky, large_tile, masonry, ornate, ornate layer, panel, panel classic, smooth, zelda)."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-17"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "48297dc13af9da5a3a297b814660d6cc87744fb86915027f5f0b84972b4fbf16"
+changelog = """- Slice 19: the red_wool family (2 styles legacy, llama) — jar/upstream re-derived (GeneratedRegister.java:1122-1123, EzReg.java:55-56,79); red-wool absent from jar's six block tag files (0 hits).
+- Hosted TDD red run 50140606330: `E0425 cannot find value RED_WOOL_FAMILY in this scope` `EXIT:101` (e2e skipped by ladder gate).
+- Green run 50151300815 (`kind=full`, GH queued fallback): fmt 0, clippy 0 warnings, 78 unit tests, package x2 byte-identical, native build 0; e2e PASS `EXIT:0`; inverted `SELFTEST=redwool` `FAIL: vanilla red_wool became chisel:legacy/red_wool, expected minecraft:red_wool` `EXIT:1`.
+- Landed `RED_WOOL_FAMILY` + `FAMILIES` 18 in runtime.rs (2 runtime tests, older uncarried case moved red->yellow), 1 glue test, `red_wool` family in tools/gen_content.py (content 515->529 files, +14), phases 0r/24 + SELFTEST=redwool + control refusal + legacy loot, leg 21 in e2e-all.sh, manifests 0.2.19.
+- Package 0.2.19: 191,496 B, sha256 `48297dc13af9da5a3a297b814660d6cc87744fb86915027f5f0b84972b4fbf16`, 537 entries, deployed by mirror, check/fits `EXIT:0`, verify-sdk-package 1/1; all gates exit 0. README drift fixed by hosted branch commit + rerun (never local rebuild).
+- Next slice: yellow_wool (2 styles legacy, llama; last remaining coloured wool)."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-16"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "429f464010f9efdaf567ac7ba2dabc7c0c45ac3f8c1475baec92b869c74ee7d5"
+changelog = """Chisel 0.2.7 blue wool family @7ec3f5b GPL-2.0-only rank1 dispatch0 OURS-on-main Update hosted run49810828254 SUCCESS route github override (Circle selected first spend-first accepted but both jobs died 2s at checkout checkout key has zero length recorded -> GH same branch e95b78c; TDD red49806279170 E0425 BLUE_WOOL_FAMILY EXIT101): gate licence0 dispatch0 precheck3 manifest0.2.6 at current pin matching main no recut main0.2.6 PR2470 merged no open PRs repo exists 0.2.7 unused gate log slice7. Change BLUE_WOOL_FAMILY3 FAMILIES6 runtime upstream EzReg base minecraft:blue_wool GeneratedRegister137-138 legacy->llama 1 glue test gen_content family no mineable tag jar lists none e2e phase0f/12 SELFTEST=bluewool phase10 isolation blue->red control leg counterfactual loot e2e-all ninth leg manifest/Cargo0.2.7 README. Evidence green fmt0 clippy0 0 warnings unit42/0f package build0 native 94ccb40e2e77 built selected0 e2e blue->legacy->llama->blue black still converting PASS EXIT0 inverted FAIL braid/andesite expected array/andesite EXIT1 no screenshots text logs only no visual claim. Package138981B 429f4640 369entries version0.2.7 at pin x2 byte-identical check0 fits made-for0 verify1of1. Gates slice strict green e2e14/14 strict skills strict PASS. Gaps 93 families remain 13 coloured wools smallest sound CTM translations/tags custom GUI mapped. Cleanup target796M Cargo.lock tmp scratch deleted. Next brown_wool SELFTEST=brownwool. Report var/migration/slice-chisel-topup.md."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-16"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "823958997011b30c67e2712cd5e6fd3b155f582aaaa069de83e238bd25cc166b"
+changelog = """Chisel 0.2.6 black wool family @7ec3f5b GPL-2.0-only rank1 dispatch0 OURS-on-main Update hosted run49706313117 SUCCESS route github (Circle suspended GHcore96; push-triggered @0aa4e71a) released0.2.110: gate census-first notes-tail verbatim smallest remaining 2styles jar blockstates1293 files65materials 15 coloured wools tied alphabetical first black_wool GeneratedRegister102-103 EzReg55-57 base minecraft:black_wool 0 black-wool hits six jar tag files licence0 dispatch0 manifest0.2.5 db0b20db 130396B at pin no recut PR #2470 OPEN main0.2.4 0.2.6 unused baseline36. Landed BLACK_WOOL_FAMILY FAMILIES->5 content333->347 +14 only lang/tab changed old files pickaxe byte-identical jar no wool mineable per-family flag e2e phase0e/11 SELFTEST=blackwool loot/control legs phase10 isolation colour black->blue. TDD red E0425 EXIT101 -> green39 clippy/fmt0. Evidence PASS black_wool->legacy/black_wool->llama/black_wool->black_wool white cross-check green EXIT0 inverted SELFTEST FAIL braid/andesite expected array EXIT1 no shots text only. Package134554B 82395899 x2 identical deployed root 0.2.6 check/fits/verify0 gates slice0 e2e12strict0 skills PASS cleanup target1.8G deleted report var/migration/slice-chisel-next.md publishable yes appended retained #2470 state checked manual gh."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "db0b20db7aeb5587624cb5e96049f1a51d76f1397b96009e9f3eb14f3d335544"
+changelog = """Chisel 0.2.5 white wool family @7ec3f5b GPL-2.0-only rank1 dispatch0 OURS-on-main Update hosted run49702262575 SUCCESS route github (Circle token invalid; dispatch delay GH API secondary403 sparse, push-triggered run) released0.2.110: gate notes-tail Next slice verbatim smallest remaining wool family legacy/llama or lapis_block licence0 dispatch0 precheck3 manifest already7ec3f5b 0.2.4 125884B fa74e46b=main no recut 0.2.5 unused main0.2.1-0.2.4 repo AdLf0208/chisel_reborn baseline33. Landed WHITE_WOOL_FAMILY vanilla white_wool->legacy->llama GeneratedRegister1267-1268 EzReg base minecraft:white_wool content319->333 files +14 pickaxe tag byte-identical jar lists no wool mineable per-family pickaxe flag e2e phase0d/10 SELFTEST=whitewool counterfactual loot control refusal bump0.2.5. Evidence red E0425 WHITE_WOOL_FAMILY EXIT101 -> green36 clippy/fmt0 PASS white_wool->legacy/white_wool legacy->llama llama->white_wool black_wool left alone EXIT0 inverted FAIL braid/andesite expected array EXIT1 no shots text only. Package130396B db0b20db x2 identical deployed root 0.2.5 check/fits0 gates slice0 e2e10strict0 verify1of1 skills PASS cleanup target1.8G deleted report var/migration/slice-chisel-topup.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "fa74e46bab572c2f324a51fceb368debfc63c63c6efbe86117a9bc679e3d7717"
+changelog = """Chisel 0.2.4 recut + nether_brick family @7ec3f5b GPL-2.0-only rank1 dispatch0 OURS-on-main Update hosted run49667290070 SUCCESS route github/full GHcore86 released0.2.110 (run1 49664925927 phase9 phase8d lock carried harness bug fixed re-prepared7359180): gate no Next-slice heading scoped Gaps row quoted other98 material families1376blocks not ported slice boundary chosen nether_brick 3 styles upstream VanillaChisel group[nether_bricks,chiseled,cracked] GeneratedRegister mosaic/pillar/slant EzReg special template Blocks.NETHER_BRICKS plural styles singular group plural licence0 dispatch0 manifest0.2.3@0a875da retired sha a4169ab7 118046B recut repin-port.sh --bump patch --apply 7ec3f5b46c 0.2.4 unused main0.2.1-0.2.3 merge only no open author PR [] repo AdLf0208/chisel_reborn exists resume none per-part nether landed all expressible sound blocked(native_play_sound plays registered vanilla events only) CTM not ported unchanged. TDD red101 E0425 NETHER_BRICK_FAMILY baseline28 ->33passed content319files(+23). Evidence PASS nether_bricks->chiseled (items0->0) cracked->mosaic/nether_brick pillar->slant slant->nether_bricks walked group without leaving family nothing mined/dropped EXIT0 SELFTEST FAIL chisel left braid/andesite expected array/andesite EXIT1 phases green no e2e-shots text only. Package125884B fa74e46b x2 identical deployed root version0.2.4 pin-inside7ec3f5b gates slice0 e2e8strict0(agent forms) verify1of1 skills PASS cleanup target798M tmp Cargo.lock deleted report var/migration/slice-chisel-topup.md publishable yes Update fresh manual gh (main head0.2.3 checked)."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-11-21"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "a4169ab73a4e04b427d2fc0f0eb834c72fd70182891f88d5a7bca1bed6c44dd5"
+changelog = """The chisel's bundle contents. The item now carries `minecraft:bundle_contents`, and a block inside it locks the conversion to that block's material: a chisel holding `minecraft:polished_andesite` converts andesite to `panel/andesite`, a blackstone lock refuses an andesite block, and the array family wins when the lock names another variant of the same family. The custom 1.21.1 window is mapped to the game's own bundle inventory at this pin — the port ships the component and no screen, recorded in notes.md. Proven in game: a locked chisel writes the locked variant, a mismatched material is left alone, and an unlocked chisel still walks the family."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-20"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "57f859dabdcf79db3808c3c411c8c78fca41454c62204bd5f561a522d9f06206"
+changelog = """Slice 2: the blackstone family. Its variants are carried and the chisel walks the whole group — blackstone, polished, chiseled polished, polished bricks, cracked bricks and the mod's pillar — on a different base template, while the andesite family keeps converting and a block can never leave its own family. The chisel's own recipe is crafted in game with its ingredients consumed, and an id the jar never registers is refused. 1,376 of the mod's 1,409 blocks remain the recorded slice boundary."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "chisel.hmod"
+sha256 = "bc38ee783e5d5e17183bf6843f16f1f005a940b7fe61af49545657fd04f08ac5"
+changelog = """First release"""

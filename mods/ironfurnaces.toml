@@ -1,0 +1,151 @@
+id = "ironfurnaces"
+kind = "native-mod"
+name = "Iron Furnaces"
+summary = "A Horizon port of ironfurnaces."
+description = """
+A port of [Iron Furnaces](https://github.com/Qelifern/IronFurnaces) for Horizon.
+
+**Implemented so far**
+
+- The eight furnace tiers with vanilla-only recipes in the jar: **copper, iron, gold, diamond, emerald, obsidian, crystal and netherite**.
+- Smelting with fuel, the tier speed, the coal-scaled burn time, the vanilla furnace menu (input, fuel, output, plus the flame and arrow data slots), the `lit` state and the tier-upgrade items.
+- Vanilla-furnace → copper/iron upgrades work (read through the vanilla furnace block entity, its three slots restored).
+
+**Not yet ported**
+
+- **Eight tiers only.** Silver, allthemodium, vibranium, unobtainium and the rainbow furnace need other mods' materials; their assets are carried but inert.
+- **Augments, the factory, the generator, the wireless heater, the settings GUI, auto IO, redstone modes and XP** are deferred; the furnace branch only.
+- Lit light is 13 (the `minecraft:furnace` template) where upstream is 14.
+- The e2e exercises only the copper → iron upgrade.
+
+**Licence: Apache-2.0**, from the exact jar this port was written against (`ironfurnaces-neoforge-1.21.1-4.3.2.jar` declares `license="Apache License Version 2.0"`); upstream's GitHub default branch is the 1.20.1 tree, whose `LICENSE` says GPL-3.0, so the provenance follows the jar. The original copyright (Qelifern (pizzaatime), XenoMustache) and the licence travel inside the bundle: `LICENSE` and `LICENSE-NOTICE.md` at the package root, with the same texts in the source repository. Pinned to Horizon 0b14f8a and horizon-mixins e59da90.
+"""
+authors = ["Qelifern", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "Apache-2.0"
+source = "https://github.com/AdLf0208/iron_furnaces"
+icon = "icons/ironfurnaces.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-22"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "39c538201eb442f821dabe9c202235699d881d3a5a61271a772a26c8b24ebcfa"
+changelog = """Rainbow generator multi-furnace check (0.2.30): FurnaceList attachment/codec, rainbow scan/ready/split/generating rules, placed/destroyed tracking, rainbow_tick + push_rainbow; in-game million rainbow=true target energy 600000->1000000 over 16 ticks, breaking silver turns rainbow=false; 108 tests (+5); red 50937152411 (99 passed 5 failed EXIT:101); green 50966391490 GitHub (fmt/clippy EXIT:0, 108 passed, 0 warnings, package x2 identical 359,563 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 10 frames read-open/deleted). Jar rainbow_generation=50,000 FE/t split among targets. Package sha256 39c538201eb442f821dabe9c202235699d881d3a5a61271a772a26c8b24ebcfa.
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-22"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "dcd41ff5999f0e274173f24258f8826fdf8f4af80c0807f618b8004b863d6df6"
+changelog = """The rainbow furnace (0.2.29): thirteenth tier BlockMillionFurnace with rainbow blockstate property and animated front; test the_million_furnace_is_the_rainbow_tier; three rainbow recipes. In game placed million_furnace rainbow=false, chromatic front (0.213/0.191/0.596, spread 0.405) vs neutral iron front, cooked raw iron 17/20 while iron furnace read 17/160, finished iron_ingot:1 xp=0.70, three rainbow recipes crafted with exact outputs and consumed inputs. Red 50844629904 (98 passed 1 failed EXIT:101); green 50849778022 (99 passed 0 failed, clippy 0 warnings, package x2 identical 351,643 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 10 frames read-open/deleted); queued dispatch 50847236669 cancelled after 900 s. Package sha256 dcd41ff5999f0e274173f24258f8826fdf8f4af80c0807f618b8004b863d6df6."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-21"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "4794ff402517b36e11e6f0e0b17d05587b2a99ed75b8756529e1f7225184de56"
+changelog = """0.2.27+0.2.28: type block state follows the RED augment (smoking 1, blasting 2, else 0, synced every 24 ticks in every branch); jovial holiday state follows spooky/xmas interaction (spooky 1, xmas 2, sneaking empty hand 0; upstream interactJovial guard defect fixed) with all twelve block declarations jovial 0/1/2; 98 tests, 0 warnings; hosted red 50716037746 (97 passed 1 failed), green 50717859789 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (jovial 0 -> stick 0 -> spooky 1 -> xmas 2 -> sneaking empty hand 0, plain control 0; type smoking 1/blasting 2/plain 0; 29/40 recipes) and SELFTEST=jovial EXIT:1. Package built twice byte-identical (349,109 B, sha256 4794ff402517b36e11e6f0e0b17d05587b2a99ed75b8756529e1f7225184de56), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-19"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "eb8ff91664df862907549442530979f2d20281d4f4b5efa15fb4583c5fb74013"
+changelog = """Generator push direction: runtime generator_push(energy,max_extract,target_amount,target_capacity) clamping offer to neighbour room; support run_generator queues position, push_energy moves FE to DOWN neighbour via move_energy one transaction, on_level_tick_post runs pushes then pulls; 96 tests. In game charged generator beside plain furnace (no factory augment) moved FE down: plain furnace below rose 0 -> 80000 while generator fell 80000 -> 2480; default PASS + EXIT:0, inverted SELFTEST=generator-push EXIT:1 naming no FE in neighbour false because push works. Red 50468103085 new test not implemented 95 passed 1 failed EXIT:101; green 50468936081: 96 passed, clippy 0 warnings, package x2 byte-identical 345,713 B sha256 eb8ff91664df862907549442530979f2d20281d4f4b5efa15fb4583c5fb74013, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-17"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "65243e457a45f875826aa83ebb774603d196a53302b4e8b9d0429a53b313e3ca"
+changelog = """Add the factory auto-split toggle (split/fillEmptySlots, settings id 8, getSplitCounts rounding): auto-split on spreads raw_iron as 2,2,2,2,1,1 across six slots (1/6 non-empty off vs 6/6 on) and cooks all six.
+
+Proven hosted in run 50282841580 at 7ec3f5b: 94 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 2 read-open frames. Package 343,726 B sha256 65243e457a45f875826aa83ebb774603d196a53302b4e8b9d0429a53b313e3ca."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-17"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "a092ec7139f611a6347504297e9d45dd91709e1648e899cccf5f5c053b362c29"
+changelog = """- Generator's blasting red branch (`GeneratorRecipe` / jar type+serializer id `ironfurnaces:generator_blasting`; jar ships 12 generator_blasting recipes, not 8; `Registration.java:128,136,142`, `getGeneratorBurn:412-436`).
+- `runtime.rs`: `generator_raw_burn` takes matched recipe energy and burns `energy / 20` under blasting. `support.rs`: `declare()` registers recipe type + raw serializer; `blasting_energy` matches fuel through `recipes_of_type` → `ingredient_text` → `recipe_ingredient` → `Ingredient::test`; generator tick/fuel-slot rule use it. Jar's 12 JSONs carried (BOM stripped); manifest 0.2.22; e2e blasting leg `SELFTEST=generator-blasting`.
+- Hosted TDD reds: 50109284010 fmt; 50121004218 `FAILED. 81 passed; 5 failed` `not yet implemented: 0.2.22`; 50133197333 `FAIL: the blasting burn total is 0 ticks` (pin recipe_ingredient refuses object-form ingredients, fixed with ingredient_text). Final green 50148149775 (`kind=full runner_label=ubuntu-24.04`): 86 tests, fmt/clippy `EXIT:0`, package cmp identical, CHECK/FITS `EXIT:0`, e2e PASS `EXIT:0`, inverted SELFTEST `EXIT:1`.
+- In game: `generator+blasting on iron ingot: ... red=ironfurnaces:augment_blasting:1 ... energy=3160`; `generator only on iron ingot: ... red=none ... energy=0`; `burn total with blasting: 1000 (want 1000 = iron ingot energy 20000 / 20)`; inverted leg `FAIL: SELFTEST generator-blasting: the inverted demand (no blasting burn) is false because the blasting branch works (selftest, must fail)` `EXIT:1`.
+- Package 0.2.22: 339,237 B, sha256 `a092ec7139f611a6347504297e9d45dd91709e1648e899cccf5f5c053b362c29`, deployed by mirror, verify-sdk-package 1/1; gates all 0; 2 frames read-open, hashes recorded, PNGs deleted.
+- Next slice: factory-mode comparator slot set (7..18)."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-17"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "a93bdc4744ffb8ea6a9ef18ad4ec0a72971d3643a042457b79113b0edb6f24ab"
+changelog = """IronFurnaces 0.2.21 generator red-slot burn source smoking half carried @7ec3f5b MIT rank0? dispatch0 OURS-on-main Update main0.2.14 PR #2704 branch head 0.2.20 (0.2.20+... on PR #2704): pin 7ec3f5b item_default_component register_recipe_type register_raw_recipe_serializer recipes_of_type recipe_ingredient stamped no blocked symbol; landed runtime::smoking_burn(nutrition)=nutrition x 800 and generator_raw_burn(cooking,fuel_time,nutrition) smoking -> nutrition burn blasting -> 0 because GeneratorRecipe type/data not carried else fuel burn time; RED slot wired into run_generator and generator fuel-slot admission GeneratorStep::started flame denominator whole burn readout generator-mode burn= from saved generator keys; honest subset blasting half scoped out follow-up slice pin can express it. TDD hosted red unit 50087927140 FAILED 79 passed 3 failed not yet implemented 0.2.21 EXIT:101 e2e reds 50090799603 slot 306 reads ok true ticks 5640 and 50095428470 burn total is 2398 want 2400; final green 50097850811 ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 unit 82 passed fmt/clippy/package/check/fits/native-build0 e2e PASS EXIT:0 inverted SELFTEST EXIT:1; in game generator+smoking on beef burn=2240/2400 energy=3200 vs generator only on beef burn=0/0 energy=0 burn total with smoking 2400 (beef nutrition 3 x 800). CI: backend=sengi (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 0ce16a0f a9c81c10 verdict recorded PNGs deleted. Package ironfurnaces.hmod 332,988 B sha a93bdc4744ffb8ea6a9ef18ad4ec0a72971d3643a042457b79113b0edb6f24ab built twice byte-identical deployed mirror; gates slice strict0 e2e strict0 skills notes vision ci verify-sdk all0. Next blasting half generator red slot GeneratorRecipe gap line red slot blasting on generator GeneratorRecipe not carried; declare ironfurnaces:generator register_recipe_type + register_raw_recipe_serializer carry jar 8 generator_blasting JSONs match fuel recipe_ingredient assert /ironfurnaces info iron ingot under blasting augment burn total = energy/20 same ingot without RED reads 0 SELFTEST=generator-blasting inversion; cheaper alternative factory-mode comparator slot set 7..18 tier-gated."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-16"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "c7f3ff7af9145589086b3a2e34f3956d70e1df4ad7d088540c75cb4a0f5c8da7"
+changelog = """IronFurnaces 0.2.14 XP collection @7ec3f5b Apache-2.0 rank0 dispatch0 OURS-on-main Update hosted run49779658178 SUCCESS route github: gate notes-tail augments/factory/generator gate verbatim per part all implementable at pin symbols cited registrar block_energy register_recipe_type hopper hooks RecipeMatch.experience exp_drop LevelRef::award_experience carried subset XP collection smelt experience hundredths Experience NBT released orbs result slot empties answered exp_drop break xp= in info red49p/3f not-yet-implemented baseline intact -> green53p/0f 4 new tests. Evidence unit53 clippy/fmt/package/native0 PASS take xp=0.00 points0->1 break xp=1.00 points1->2 inverted SELFTEST EXIT1 output=none xp=0.70 two real reds kept49774068003/49777769462 SELFTEST=xp manual, shots mirrored parsed lit=4/lit=0 frames opened hashes recorded PNGs deleted no new visual claim. Package308422B c7f3ff7a 517entries x2 cmp identical deployed root 0.2.14 no packed lock check0 fits7ec3f5b0. Gates slice ok e2e28/28+24/24 verify1of1 skills PASS. Cleanup target892M first-build copy PNGs deleted pre-existing export caches untouched. Next augments three slots one speed effect cook differential SELFTEST=augments."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-15"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "4f870e4e4495e7e1971f1d0b2a4ccc5f7dd8ad32b5924abb07e446b978e269b0"
+changelog = """IronFurnaces 0.2.13 allthemodium recipes @7ec3f5b Apache-2.0 rank0 hosted headline run49608705815 SUCCESS route github/full + licensed local three-package leg: gate MI0.2.31@7ec3f5b46c 801243B dcb97ae silver tag present; allthemodium content20,823B 8845604b 63entries content-only api0.2 no pin version1.21.1-3.2.1 ingot/block+c:tags present LOADS current pin never edited/recut PR#2358 OPEN 0.2.12 title 0.2.13 unused. Route hosted one-mod licensed local three-package folder native-build ironfurnaces+MI Compiling1of2/2of2 launched allthemodium.hmod read-only --dev-mod tools/e2e-three-materials.sh. Red no-devmod give allthemodium_ingot count0 EXIT1 -> green0.2.13: allthemodium_furnace grid block4 ingot4 netherite_furnace1 -> furnaces x1 slot200 consumed0 tested; upgrade_allthemodium block4 ingot4 netherite_ingot1 -> upgrade x1 consumed0 tested; lone ingot nugget9 no upgrade/furnace; lone stick null; silver regression5/5 same launch PARENT_SELFTEST=1 FAIL expected stonex1 got allthemodium_furnace EXIT1. Hosted unit49 default PASS EXIT0 SELFTEST EXIT1 shots read-opened button4 sub3 1f5c744b button0 sub0 4d5d7acb agree PNGs deleted. Package306212B 4f870e4e cmp x2 deployed root check/fits0 gates slice0 e2e28+24strict0 verify1of1 skills PASS cleanup staging20M export333M PNGs deleted report var/migration/slice-ironfurnaces-allthemodium.md publishable yes Update appended retained #2358 state checked OPEN title0.2.12 manual gh."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-15"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "d867e45ff8a19dc04802e89a7bcefb7003cca75a6ebe46099d7d13b6e07bf4af"
+changelog = """IronFurnaces 0.2.12 silver remaining three @7ec3f5b Apache-2.0 rank0 hosted headline run49601717663 SUCCESS route github/full + licensed local both-mod folder leg: MI re-measured 0.2.30@7ec3f5b46c 786345B 77b9b9fe c:ingots/silver=[silver_ingot] staging current0.2.30 bytes (concurrent MI0.2.31 mid-slice recorded) PR#2358 OPEN retitled0.2.11 0.2.12 unused grids re-verified JSON. Route hosted one-mod licensed local folder-of-them released0.2.110 native-build Compiling ironfurnaces1of2/MI2of2 no fake silver. Per-recipe both game 0.2.12 bytes consumed0: silver_furnace2 grid silver8+copper_furnace1 -> silver_furnace x1 slot200 tested; upgrade_silver silver7+cobble1+copper1 -> upgrade_silver x1 tested; upgrade_gold2 gold7+silver1+gold_block1 -> upgrade_gold2 x1 tested; first two re-crafted same run 5/5; lone gold nugget9 vanilla not null no-silver asserted; lone stick null SELFTEST=parent-materials FAIL expected stonex1 got silver_furnace EXIT1 red ironfurnaces-only silver give refused EXIT1. Hosted unit49 default PASS EXIT0 SELFTEST EXIT1 shots read-opened button4 sub3 5b994c31 button0 sub0 215f0cc9 agree PNGs deleted. Package306212B d867e45f cmp identical deployed root check/fits0 gates slice0 e2e23+22strict0 verify1of1 skills PASS cleanup stagings11M+20M exports323M+333M PNGs target deleted report var/migration/slice-ironfurnaces-silver3.md publishable yes Update appended retained #2358 state checked OPEN title0.2.11 manual gh."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-15"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "39060f2600b94695177a220851093550bdba26ac4319c92b5d14e91dd71fad98"
+changelog = """IronFurnaces 0.2.11 silver recipes craft @7ec3f5b Apache-2.0 rank0 hosted headline run49595322676 SUCCESS route github/full GHcore98 + licensed local both-packages leg: MI gate re-measured built package read-only MI0.2.29@7ec3f5b46c 774456B 2530dfa3 1882entries manifest agrees c:ingots/silver=[modern_industrialization:silver_ingot] decl present vibranium/unobtainium0 ironfurnaces 5 silver recipes re-verified PR#2358 OPEN 0.2.11 unused; concurrent MI slice advanced MI0.2.30 mid-slice same pin/tag sha77b9b9fe staging used gated0.2.29 bytes recorded. Both-packages route honest: hosted template one mod only licensed local folder-of-them both trees one released0.2.110 native-build Compiling ironfurnaces(1of2)/modern_industrialization(2of2) one game both mods no fake silver give MI own ingot MI source never edited. Red ironfurnaces-only give silver count0 FAIL register EXIT1 -> green both 0.2.11 bytes craft silver_furnace grid silver4+glass4+iron_furnace1 result count1 silver_furnace slot200 consumed0 output1; upgrade_silver2 result1 consumed0 output1; lone gold nugget9 vanilla NOT null asserted no-silver-output quoted; lone stick null PASS EXIT0 SELFTEST=parent-materials FAIL expected stonex1 got silver_furnace EXIT1. Hosted unit49 ladder/native0 default PASS EXIT0 SELFTEST EXIT1 shots read-opened button4 sub3 47fa0548 button0 sub0 02dfcc7b agree PNGs deleted. Package306212B 39060f26 check/fits0 gates slice0 e2e18+20strict0 verify1of1 skills PASS cleanup exports323M+333M stagings11M+20M PNGs target deleted launcher cache retained report var/migration/slice-ironfurnaces-silvercraft.md publishable yes Update appended retained #2358 state checked OPEN title0.2.10 manual gh."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-15"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "70be75df9b5fe6127931f0af81de1520cd9fa29b042c38c9156c7b3dba03c032"
+changelog = """IronFurnaces 0.2.10 recut @7ec3f5b Apache-2.0 rank0 dispatch0 OURS-on-main Update route GH-primary run49581060569 SUCCESS route github/full GHcore98 Circle29859/30000 released0.2.110 direct (run49578992843 ladder green 49tests, failed only GUI click race '+' press subtract3 mode4 subtract2 vs same click worked 0.2.6 leg same run renderer race; reopen leg re-presses while parsed unchanged assertion unchanged): gate notes-tail quoted silver recipes once silver surface exists grep c:ingots/silver lone gold differential SELFTEST=parent-materials no fake member; manifest was0.2.9@11cd4438 delivered f1e841ed 306180B; merge state gh pr list [] main owners AdLf0208 head0.2.9 f1e841ed; repo AdLf0208/iron_furnaces exists Tier G. Recut repin-port.sh --bump patch --apply horizon7ec3f5b46c mixins e59da909 unchanged version0.2.10 manifest+Cargo no src change, harness-only e2e reopen fix. Evidence unit49 clippy/fmt/package/native0 default PASS two tiers smelted EXIT0 recipes21/32 comparator0/5/3/0/5 reopen wire2 vs default0 pixel lit4/lit0 inverted SELFTEST FAIL expected output=none ironfurnaces netherite EXIT1 first attempt kept. Screenshots exported read-opened reopened panel button4 yellow sub3 21c81caf default button0 yellow sub0 70dbde76 agree parsed pixels PNGs deleted hashes retained. Next-family silver5 blocked(no-parent-surface-at-pin) MI member only native11cd443 package; vibranium/unobtainium4 blocked(no-parent-surface); allthemodium2 previously combined; audit-closed recut lands. Package306212B 70be75df 517entries check/fits0 gates slice0 e2e13+18strict0 verify1of1 skills PASS cleanup PNGs758K target1.2M deleted report var/migration/slice-ironfurnaces-recut.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-10"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "f1e841edbbf47428c7d5e52c23f7f786ec1b5efbcef82a1e678cc9df9842b9b5"
+changelog = """First publication at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be, incorporating voltzz900's extra-tiers contribution (PR #2 on AdLf0208/iron_furnaces, merged with authorship preserved): silver (140 ticks), allthemodium (5), vibranium (3) and unobtainium (1) furnace tiers with the jar's six upgrade recipes, four block and six item declarations, twelve recipes and material tags — speeds verified against jar Config.java, NeoForge recipe conditions dropped to the 26.3 form. The earlier screenshot-leg harness failure is fixed (floored pocket, verifiably-open screen per attempt, reopen-on-miss; the Unknown item line was the unmodded control's expected chat). Proved in game on the exact bytes: new tiers give/place/smelt with unobtainium instant and silver at cook=21/140, the netherite->unobtainium upgrade chain keeps its input, held upgrade_silver2 upgrades iron->silver and is consumed, recipe sweep 21/32 with 11 parent-material recipes SKIP-named for the absent c:ingots/silver surface; SELFTEST=tiers inverts to FAIL/EXIT:1. Ladder: 49 unit tests pass (red-first), clippy/fmt clean, check + fits green."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-21"
+game = "26.3"
+file = "ironfurnaces.hmod"
+sha256 = "71590264a3b1857466ff1b032856e1990fc2427ab564667e247438662b1250d7"
+changelog = """Review repair. Two upgrades before the furnace ticks no longer lose the contents: the transfer is atomic now — the captured inventory and the four burn/cook counters are written into the replacement in the same server call, inside one transaction, all-or-nothing, and the deferred queue keeps one entry per position and carries the earlier snapshot forward. The game mode is checked before anything is read, replaced or consumed: a spectator changes nothing, adventure only where the item may be used. The package carries upstream's third-party credits (NOTICE.txt verbatim at the root, Apache-2.0). Proven in game: two upgrades in one server call report the input, fuel and output in the replacement; a spectator's click leaves the block unchanged while a survival player's upgrades it."""

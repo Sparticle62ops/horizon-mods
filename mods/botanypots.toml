@@ -26,8 +26,8 @@ Not yet ported
 
 Licensed **LGPL-2.1-only**, the original's licence, with the complete corresponding source
 in the port repository, so the licence obligations are met: original copyright
-and licence notices travel with it, inside the bundle (`mixins/botanypots/LICENSE`
-and `data/botanypots/license/`) as well as in its LICENSE and LICENSE-NOTICE.md. Help with
+and licence notices travel with it: `LICENSE` and `LICENSE-NOTICE.md` at the
+package root, with the same texts in the source repository. Help with
 the gaps above is welcome.
 """
 authors = ["Darkhax", "AdLf0208"]
@@ -40,9 +40,302 @@ categories = ["game-mechanics", "food"]
 tags = ["port", "farming", "crops", "machines"]
 
 [[versions]]
+version = "0.2.43"
+published = "2026-12-24"
+game = "26.4.1"
+file = "botanypots.hmod"
+sha256 = "4aed4d4c9a20e4054cb72db0ae0067bfdfb50b31c47c660e94fa57056432f1e7"
+changelog = """botanypots 0.2.43: ee172b7 re-cut and the gameplay config file — runtime GameplayConfig/CONFIG_DEFAULT/parse_config/required_growth_ticks_with/tool_growth_modifier_with/harvest_tool_damage with six tests, src/pot.rs live config static and apply_config_text wiring global/efficiency growth modifiers and damage_harvest_tool into reading and harvest, register_configs/config_loading/config_reloading in lib.rs, and the config e2e phase proving required growth 1200 -> 600 at global 2.0, bone meal at growth 600 ready, efficiency 0.10 -> 800, damage flag false keeping the hoe at damage 1 and default_harvest_stack accepted; ee172b7 adaptation updates Screen.slots and drops ModContainer.facing. Hosted green run 51615869203 (GitHub ubuntu-24.04, head d73c6c5): 84 tests, package 553,408 B sha256 4aed4d4c9a20e4054cb72db0ae0067bfdfb50b31c47c660e94fa57056432f1e7, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with all 39 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-23"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "71ffd07267f1b63166392cfc47dd1cc9a353dc7d9b60fe186c51774d4dfabb2f"
+changelog = """botanypots 0.2.42: remaining four crops — runtime Crop table 69->73 with bamboo (dirt), chorus_flower (#botanypots:soil/end + carried loot table as drops), pitcher_plant (dirt, flower-or-pod seeds), sea_pickle (water), plus new unit test and coral census updated to 14 water crops; carry now 1378 files 0 pending incl data/botanypots/loot_table/botanypots/minecraft/crop/chorus_flower.json; e2e five new pots/phases + chorus-flower-pot frame and wider apron. Hosted green run 51434519572 (GitHub ubuntu-24.04): 78 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 550,063 B sha256 71ffd07267f1b63166392cfc47dd1cc9a353dc7d9b60fe186c51774d4dfabb2f, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 1 frame read-open/deleted, SHOT_GATE=PASS; red 51411435621 (77 passed/1 failed).
+"""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-23"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "c6b251552f0a54d77d20a9c5e49bade31706082754c183ccd1dff5ab548a6944"
+changelog = """Five more crop rows at c666da0: moss_block on #botanypots:soil/moss plus pink_petals, spore_blossom, small_dripleaf and big_dripleaf on the dirt tag (each 1200 ticks, no drops override), CROPS [Crop; 64] -> [Crop; 69] with a new unit test; a seven-pot e2e phase covering the moss block + sand control, spore blossom full cycle + frame + stone control, pink petals, small dripleaf harvest and big dripleaf; recorded README count drift fixed (sixty-one -> sixty-nine), carried content unchanged (1377 files). Red 51384986023 (76 passed; 1 failed, exactly the new test); hosted green run 51388678821 (GitHub ubuntu-24.04): 77 tests, fmt/clippy EXIT:0, package built twice byte-identical 548,679 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 (moss +44/40 ticks with sand control 0; spore blossom +44, bone meal to ready, harvest exactly one and reset keeping seed, stone control 0; pink petals +46; small dripleaf +45; big dripleaf +44), SELFTEST EXIT:1, frame read-open/deleted, SHOT_GATE=PASS. Package sha256 c6b251552f0a54d77d20a9c5e49bade31706082754c183ccd1dff5ab548a6944.
+"""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-23"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "b90bafa6336d58db3e67810fe748bfff01f9d8cb74e0f423db4e70e98c402e76"
+changelog = """Nether roots trio for the crop table (crimson_roots, warped_roots, nether_sprouts) on nylium-or-nether soil, plus the c666da0 re-cut (mixins 4b21053b, launcher 0.2.114; ModContainer.facing and ScreenSlot fixes). Hosted green run 51343281896 (GitHub): 76 tests, fmt/clippy clean, package built twice byte-identical 548,017 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 36 frames captured with shot gate PASS (new nether-roots-pot frame read-open/verified, PNGs deleted). In game crimson roots read soil=minecraft:netherrack seed=minecraft:crimson_roots required=1200 and grew +46/40 ticks (stone control 0, harvest one and pot reset); warped roots +47 on warped nylium; nether sprouts +46. Package sha256 b90bafa6336d58db3e67810fe748bfff01f9d8cb74e0f423db4e70e98c402e76.
+"""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-22"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "91c46dfe23c86a91205675d01b11a90b073b052171ab3487c4f47754b243d1b1"
+changelog = """Tall flowers and azalea pair (0.2.39): six crop rows added (lilac, rose_bush, peony, sunflower, azalea, flowering_azalea), CROPS 55->61; in-game lilac on dirt growth 14/1200 -> 80 (+50) over 40 ticks with stone control 0; bone meal to ready and harvest returns x1 and resets; azalea and flowering azalea likewise; 75 tests (+1, red 51023192487 74 passed/1 failed, green 51030499848 Sengi; fmt/clippy/package x2 546,924 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS frames=35). Package sha256 91c46dfe23c86a91205675d01b11a90b073b052171ab3487c4f47754b243d1b1."""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-22"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "0d659550c0f3336d0822fcbd68db56a76849b8e17c7ec3627a36a8a0de548a94"
+changelog = """Grass and fern crop family plus seagrass (0.2.38): 5 crop rows added, CROPS now 55, water census 13; carried grass/ferns/seagrass tables with 1.20->26.3 condition normalization; 74 tests (+2); red run 50937043304 (72 passed, 2 failed EXIT:101); green 50953783009 (74 passed, fmt/clippy EXIT:0, package x2 identical 546,264 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE frames=34, 1 frame read-open/deleted). Package sha256 0d659550c0f3336d0822fcbd68db56a76849b8e17c7ec3627a36a8a0de548a94.
+"""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-22"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "3f8c2e0b0f14a97e40466849c1b5d8a4bd782e5e9b81eb0b77f50f6df0d61f96"
+changelog = """The vine and lichen crops (0.2.37): 4 rows (cave_vines with glow_berries seed/produce, twisting_vines, weeping_vines, glow_lichen), [Crop; 50], 3 tests; glow_lichen loot table carried (1374 files, 0 pending); e2e vine phase five pots; manifests 0.2.37. In game: pot with dirt+glow_berries reads soil=minecraft:stone seed=minecraft:glow_berries growth=0/1200 on stone control; vine crops grow on nylium/netherrack and glow lichen on dirt with harvest cycle. Red 50922199381 (69 passed 3 failed EXIT:101; fmt 50921408196, 50923682125); green 50925225094 (72 passed 0 failed, clippy 0 warnings, package x2 identical 543,939 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 33 frames, 1 frame claimed read-open/deleted). Package sha256 3f8c2e0b0f14a97e40466849c1b5d8a4bd782e5e9b81eb0b77f50f6df0d61f96."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "eba895fcd5b9f21601ab0c215c55ec1c668a3d390f980c56ac271511375f04f4"
+changelog = """The twelve flower crops: CROPS is now [Crop; 46] adding 12 flower rows (each flower its own seed and produce, 1200 default, dirt tag; wither rose Soil::AnyOf([dirt, soul_sand]) in jar order); no glue change (crop.soil.accepts walks AnyOf); new flower e2e phase on fresh z=PZ-15 row (poppy full cycle, stone control, wither rose on soul sand and dirt) with new flower-pot screenshot in same default leg. In game: poppy readout growth=8/1200 soil=minecraft:dirt seed=minecraft:poppy ready=false; required growth 1200; growth over 40 ticks 16->60 (+44); stone control 0; harvest 1 poppy; post-harvest growth=48/1200 seed=minecraft:poppy; wither rose on soul sand 15->60 (+45) and dirt 12->56 (+44). Red hosted 50840602307 (67 passed 2 failed EXIT:101); green 50845782601 (69 passed 0 failed, clippy 0 warnings, package x2 identical 542,423 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS frames=32, new frame read-open/deleted). Package sha256 eba895fcd5b9f21601ab0c215c55ec1c668a3d390f980c56ac271511375f04f4."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "a50e6f7687474703e42cf42446bad762e0562e817fc67b3800fdf6b2fcddfe60"
+changelog = """Melon crop row (CROPS [Crop; 34]): melon seeds as seed/produce, minecraft:melon_stem as block, age 7, 1200 default, dirt soil tag, drops = vanilla minecraft:blocks/melon table. In game melon readout growth=8/1200 soil=minecraft:dirt seed=minecraft:melon_seeds ready=false; required growth 1200; growth over 40 ticks 15->60 (+45); stone control 0; melon harvest 6 melon slice(s); after harvest growth=36/1200 seed kept ready=false. Red hosted 50820912650 (66 passed 1 failed EXIT:101); green 50825346726 (67 passed 0 failed, clippy 0 warnings, package x2 identical 541,192 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 31 frames read-open/deleted). Package sha256 a50e6f7687474703e42cf42446bad762e0562e817fc67b3800fdf6b2fcddfe60."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "445fd6397fee78ce70e43aff1ea1cf8b4df42859a42b4e7de258497fa611fc3f"
+changelog = """Nether fungus pair: crimson_fungus and warped_fungus crops (CROPS [Crop; 33]) with soil bookshelf:either of minecraft:nylium OR botanypots:soil/nether, 1200 default, carried jar fungus tables (carry_content.py 1373 files 0 pending), declared data/minecraft/tags/item/nylium.json (26.3 ships #minecraft:nylium only as a block tag). In game: crimson pot soil=crimson_nylium seed=crimson_fungus required 1200 growth 20->65 harvests 1 crimson fungus resets keeping seed; warped 20->66 harvests 1 warped fungus; stone control 0; netherrack 20->66 proving soil/nether. Red hosted 50780490061 (64 passed 2 failed EXIT:101); green 50781303368 (66 passed 0 failed, clippy 0 warnings, package x2 identical, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1; e2e rerun passed after lily-pad flake); final package run 50801605587 (540,855 B, SHOT_GATE=PASS 30 frames, 1 read-open). Package sha256 445fd6397fee78ce70e43aff1ea1cf8b4df42859a42b4e7de258497fa611fc3f."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "a330f21dbeec6c2e99591457519ede85818ba9d19a0896ec2828340b2691b803"
+changelog = """Sculk family remainder: sculk_catalyst/sculk_sensor/sculk_shrieker at 6000 sharing the carried bloom table; sculk_vein at 1200 rolling its newly carried table; CROP_LOOT_TABLES gains sculk_vein.json; new e2e phase X50-X52 at z=PZ-12 with bone_meal_to_ready_long and a new frame. 64 tests, 0 clippy warnings; hosted red 50745315270 (62 passed 2 failed EXIT:101), green 50747915378 SHOT_GATE=PASS frames=29 (1 read-open/deleted), default e2e PASS EXIT:0 (catalyst pot growth=11/6000 soil=minecraft:sculk seed=minecraft:sculk_catalyst required 6000 +47 over 40 ticks; stone control 0; bone meals to ready and one click harvested exactly 1 sculk, reset to 46/6000 keeping seed; vein pot required 1200, click harvested 1 sculk vein, reset keeping seed), inverted SELFTEST=1 FAIL EXIT:1 (ready pot comparator read 15, not inverted 0). Package built twice byte-identical (539,093 B, sha256 a330f21dbeec6c2e99591457519ede85818ba9d19a0896ec2828340b2691b803), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "942337225eea5825d60b2de91fcd00a8b365bd8a54cee01b8dea899f8dbab787"
+changelog = """Coral family: ten coral crop files (fire/tube/brain/bubble/horn, each coral + fan) on #botanypots:soil/water, each rolling its colour's carried botanypots-namespace table; 10 Crop rows CROPS: [Crop; 27], 5 new tables; 62 tests, 0 warnings; hosted red 50724120938 (60 passed 2 failed), green 50726898766 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (coral readout soil=minecraft:water_bucket seed=minecraft:fire_coral ready=false; required growth 1200; growth 16->60 +44; harvest fire_coral x1, pot reset, seed kept; fan pot harvest fire_coral_block x1; stone control 0 after 40 ticks) and SELFTEST EXIT:1. Package built twice byte-identical (537,888 B, sha256 942337225eea5825d60b2de91fcd00a8b365bd8a54cee01b8dea899f8dbab787), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-21"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "e0ce84cdb36bfb94cbf1c032883af707ead4e614928b4d79ede4f4e0ee743ee7"
+changelog = """Sculk crop: 17th Crop row (block minecraft:sculk, soil #botanypots:soil/sculk, grow_time 2400 first non-default, drops botanypots:botanypots/minecraft/crop/sculk_bloom carried in 26.3 predicate shape type key); 60 tests, 0 warnings; hosted red 50685880663 (59 passed 1 failed), green 50709931108 SHOT_GATE=PASS frames=28 (1 read-open/deleted), default e2e PASS EXIT:0 (growth 15->60 +45/40 ticks, stone control 0, ready 2400/2400, harvest 1 in inventory, seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (534,797 B, sha256 e0ce84cdb36bfb94cbf1c032883af707ead4e614928b4d79ede4f4e0ee743ee7), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "884b0e21742cfef408e5c8e96b191edeb60c2b6c9d4f4b466a67407ef1a87afe"
+changelog = """Torchflower crop: Crop.seeds slice accepts torchflower_seeds or torchflower; crop_for_seed accepts any member; torchflower row seeds both, block/produce minecraft:torchflower, age 0, 1200 ticks, dirt tag; CROPS 16; 59 tests, 0 warnings; hosted red 50670177767 (58 passed 1 failed), green 50677116808 SHOT_GATE=PASS frames=26 (1 read-open/deleted), default e2e PASS EXIT:0 (torchflower_seeds pot grows/harvests, torchflower flower grows same crop, stone soil control 0) and SELFTEST EXIT:1. Package built twice byte-identical (533,811 B, sha256 884b0e21742cfef408e5c8e96b191edeb60c2b6c9d4f4b466a67407ef1a87afe), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "a2bed5540b79e4af510fb210ddd38fc5a0fe12a124e4ad76ca14ae128a5bc167"
+changelog = """Pumpkin crop row: 15th compiled crop with stem block minecraft:pumpkin_stem, display pumpkin, seed pumpkin_seeds, 1200 ticks and explicit harvest override to loot table minecraft:blocks/pumpkin (first crop not dropping planted block's own table); 58 tests, 0 warnings; hosted red 50658584260 (57 passed 1 failed), green 50662888913 SHOT_GATE=PASS frames=1 (1 read-open/deleted), default e2e PASS EXIT:0 (growth 16->60 +44, stone control 0, bone meal ready 1200/1200, one click harvests 1 pumpkin, pot reset 43/1200 seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (533,369 B, sha256 a2bed5540b79e4af510fb210ddd38fc5a0fe12a124e4ad76ca14ae128a5bc167), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "d010e7b11b3960f10a992049d1f8647d9c3b7f52818b930e34263f527074d26e"
+changelog = """Dandelion crop row: 14th compiled Crop for minecraft:dandelion on default dirt tag, seed dandelion, 1200 ticks, single-state block, own loot table harvest; 57 tests, 0 warnings; hosted red 50648795064 (56 passed 1 failed), green 50651424689 SHOT_GATE=PASS frames=24 (1 new read-open/deleted), default e2e PASS EXIT:0 (readout dirt/dandelion required 1200, growth 24->71 +47, stone control 0, harvest ground 1, pot reset 56/1200 seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (532,349 B, sha256 d010e7b11b3960f10a992049d1f8647d9c3b7f52818b930e34263f527074d26e), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "45641c87c6d465da94ce2566bf9be5f681472c74f5691a0970a226575ad3cc45"
+changelog = """Lily pad crop row: 13th compiled Crop for minecraft:lily_pad on Soil::Tag water (water_bucket first), seed lily_pad, 1200 ticks, single-state block; 56 tests, 0 warnings; hosted red 50641560021 (55 passed 1 failed), green 50642520180 SHOT_GATE=PASS frames=23 (1 new read-open/deleted), default e2e PASS EXIT:0 (readout water_bucket/lily_pad required 1200, growth 19->64 +45, stone control 0, ready 1200/1200, click harvest 1 lily pad ground, pot reset 45/1200 seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (532,148 B, sha256 45641c87c6d465da94ce2566bf9be5f681472c74f5691a0970a226575ad3cc45), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "e255f4ff53bf58fd60389213626b363a88ef95cfde5f7ed338fcac4841b73cde"
+changelog = """Kelp crop row: 12th compiled Crop for minecraft:kelp on Soil::Tag water (water_bucket first), seed kelp, grow time 1200, harvest state age 25 from pin plant_head_bonemeal; 55 tests, 0 warnings; hosted red 50631819869 (54 passed 1 failed), green 50632364875 SHOT_GATE=PASS frames=22 (1 new read-open/deleted), default e2e PASS EXIT:0 (water bucket + kelp growth 17->61 +44 required 1200, stone control 0, bonemeal ready 1200/1200, click harvest kelp ground 1 pot reset 53/1200 seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (531,945 B, sha256 e255f4ff53bf58fd60389213626b363a88ef95cfde5f7ed338fcac4841b73cde), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "78fa32b1ba9236830e13ae9d1a19d42e5145a19b74969c63a422dfb86cd2db96"
+changelog = """Cocoa crop row: 11th compiled Crop for minecraft:cocoa (seed/produce cocoa_beans, block cocoa age 2, 1200 ticks, Soil::AnyOf(minecraft:jungle_logs, botanypots:soil/jungle_log), yield 1); 54 tests, 0 warnings; hosted red 50627348285 (53 passed 1 failed), green 50627897708 SHOT_GATE=PASS frames=21 (1 new read-open/deleted), default e2e PASS EXIT:0 (cocoa on jungle_log growth 8/1200 required 1200, +44 over 40 ticks, stone control 0, bonemeal ready 1200/1200, harvest ground 1 seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (531,675 B, sha256 78fa32b1ba9236830e13ae9d1a19d42e5145a19b74969c63a422dfb86cd2db96), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "b7436441c350edde1e058a214887a556cfd0c0c80c979c48b34318119feb785b"
+changelog = """Sweet berry bush crop row: 10th compiled Crop for minecraft:sweet_berry_bush (seed/produce sweet_berries, age 3, 1200 ticks, dirt tag, yield 1); 53 tests, 0 warnings; hosted red 50620977058 (52 passed 1 failed), green 50622058609 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 (readout growth 8/1200 required 1200, growth 16->60 +44 over 40 ticks, stone control 0, harvest inventory 1 ground 0, growth 41/1200 stored) and SELFTEST EXIT:1. Package built twice byte-identical (531,364 B, sha256 b7436441c350edde1e058a214887a556cfd0c0c80c979c48b34318119feb785b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "6b9c468314fd811999d4f8a7ae937ba73daa9aeaf35f59d9fb42d713eb174cf2"
+changelog = """Mushroom crops: brown_mushroom and red_mushroom compiled Crop rows (CROPS 7->9) with declared minecraft:mushroom_grow_block item tag (4 members) since 26.3 ships no such block tag; required 1200 on netherrack/mycelium/netherrack, growth +44 over 40 ticks, stone control 0, harvest drops 1; 52 tests, 0 warnings; hosted red 50616796326 (50 passed 2 failed), green 50617309185 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (531,146 B, sha256 6b9c468314fd811999d4f8a7ae937ba73daa9aeaf35f59d9fb42d713eb174cf2), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "39e60936068d0739eb6f81e220209cf6c3869b5bfaf14a8aa37c87bd4bed0fc8"
+changelog = """Sugar cane crop with either soil tag (#minecraft:sand or #minecraft:dirt): Crop.soil Tag|AnyOf seventh CROPS row and pot growth gate; 50 tests, 0 warnings; hosted run 50560037518 SHOT_GATE=PASS frames=1 read-open, default e2e PASS EXIT:0 (sugar cane 15->59 on sand, 15->60 on dirt, required 1200, harvest 1, pot reset, seed kept) and SELFTEST EXIT:1. Package built twice byte-identical (530,340 B, sha256 39e60936068d0739eb6f81e220209cf6c3869b5bfaf14a8aa37c87bd4bed0fc8), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-19"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "d9ea1aefe0e185feffa3000235c86a8dd8a5389662cda2f2a61889015d4a7f60"
+changelog = """Cactus crop row: botanypots sixth crop row (seed/produce/block minecraft:cactus, mature_age 0, 1200 ticks, botanypots:soil/sand, yield 1.0) with unit test and e2e cactus phase; 49 tests, 0 warnings; hosted run 50541870234 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (growth 18->63 over 40 ticks, harvest inventory 1 pot reset) and SELFTEST=1 EXIT:1. Package built twice byte-identical (529,719 B, sha256 d9ea1aefe0e185feffa3000235c86a8dd8a5389662cda2f2a61889015d4a7f60), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-19"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "0ac3ccdec9b201d0048629616e1b20aed9d529712e262f2cd87d940a2528f814"
+changelog = """Nether wart crop on soul sand: the crop table now includes minecraft:nether_wart at 1200 default growth ticks on #botanypots:soil/soul_sand; 48 tests, 0 warnings; hosted run 50503046910 default e2e PASS EXIT:0 (growth 12/1200 -> 1200/1200, harvest drops minecraft:nether_wart x1, pot resets) and SELFTEST=1 EXIT:1. Package built twice byte-identical (529,484 B, sha256 0ac3ccdec9b201d0048629616e1b20aed9d529712e262f2cd87d940a2528f814), check/fits EXIT:0; 1 frame read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "8f34dfcfeb2342007575a79155a90623acf20a1835d7b343afea1d05929e9ca0"
+changelog = """Pot interactions: six carried interaction recipes from jar recipe/minecraft/interaction; runtime rule test the_six_carried_pot_interactions_swap_the_soil_they_name; support pot validation and e2e interaction phase (hoe->farmland required 1090, shovel->dirt_path, lava bucket->stone, water bucket->obsidian; stick control stays dirt; wooden hoe damage 0->1); 47 tests. In game dirt pot needs 1200 ticks, stick control soil dirt required 1200, wooden hoe damage 0->1 then soil farmland required 1090, after shovel dirt_path, lava bucket stone required 1200 with 40-tick growth 0->0, water bucket obsidian; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming ready pot comparator 15 not inverted 0. Red 50460879122 46 passed 1 failed new interaction test not implemented EXIT:101; green 50470304324: 47 passed, clippy 0 warnings, package x2 byte-identical 529,167 B sha256 8f34dfcfeb2342007575a79155a90623acf20a1835d7b343afea1d05929e9ca0, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-18"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "1c87191c5108abd9a0b4ab5c5d49900f11c4321784b6021084f08c6b7920b962"
+changelog = """- Slice: the twelve brick-material basic pots (`botanypots:<material>_botany_pot`: bricks, deepslate_bricks, end_stone_bricks, mossy_stone_bricks, mud_bricks, nether_bricks, polished_blackstone_bricks, prismarine_bricks, quartz_bricks, red_nether_bricks, stone_bricks, tuff_bricks) on the shared pot type with basic container/menu, carried blockstate/models/loot/recipe/lang/tags/tab; 1,207 package entries.
+- Hosted TDD: red run 50193040820 (exactly `twelve_brick_pots_are_basic_pots_on_the_shared_type` failed 0 != 12, baseline 41 passed); green run 50194495117 (`ubuntu-24.04`, push-triggered): 42 passed, fmt/clippy `EXIT:0`, package x2 `BUILD_CMP=identical`, check/fits `EXIT:0`, e2e PASS `EXIT:0` (placed `botanypots:stone_bricks_botany_pot`, `TAG_BRICK`, growth 10/1200, brick growth 16 -> 62 over 40 ticks vs waxed control 0, unknown brick id refused, `stone bricks + flower pot` crafts 1 with ingredients consumed), inverted `SELFTEST=1` `FAIL` `EXIT:1`.
+- Delivered package 0.2.15: 464,999 B, sha256 `1c87191c...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 13/13, skills notes/vision/ci, verify-sdk-package 1/1; 10 frames read-open, verdicts recorded, PNGs deleted.
+- Next slice: the twelve brick hopper pots (`botanypots:<material>_hopper_botany_pot`) with hopper container/menu, self-harvest into twelve storage slots and downward export."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-17"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "c1d331f2ac5c7de72995498cc8fcedac575dd9410f2f798c881c9e418baf91af"
+changelog = """- Slice: sixteen glazed terracotta waxed pots (GLAZED_WAXED_PATHS in src/pot.rs, 112 carried jar content files, blockstate/models/loot/shaped recipe/lang/tags/tab) — 147 of 183 jar pot variants now registered; 36 left = twelve brick materials x 3 basic/hopper/waxed.
+- Hosted TDD red run 50154009802: exactly `sixteen_glazed_waxed_pots_are_waxed_pots_on_the_shared_type` failed (40 passed 1 failed), fmt EXIT:0, e2e skipped by ladder gate. First green 50155403155 superseded because README embedded in package edited after; final green 50163109951 (backend=github kind=full runner_label=ubuntu-24.04): 41 passed, fmt/clippy EXIT:0, package x2 BUILD_CMP=identical, check/fits EXIT:0; e2e PASS EXIT:0 (`glazed waxed growth after 200 ticks: 0 (basic control beside it: 1200)`, craft output+consumed, glazed-basic-pot-alone control null, unknown id refused); inverted SELFTEST FAIL waxed pot stayed at growth 0 (selftest must fail) EXIT:1.
+- Package 0.2.14: 433,321 B, sha256 c1d331f2ac5c7de72995498cc8fcedac575dd9410f2f798c881c9e418baf91af, deployed by mirror; gates check-slice strict0, e2e 11/11, skills notes/vision/ci, verify-sdk-package 1/1; 9 frames read-open, verdicts recorded, PNGs deleted.
+- Gaps: 36 brick-material pots remain (bricks, deepslate_bricks, end_stone_bricks, mossy_stone_bricks, mud_bricks, nether_bricks, polished_blackstone_bricks, prismarine_bricks, quartz_bricks, red_nether_bricks, stone_bricks, tuff_bricks; each basic/hopper/waxed); comparator blocked(dispatch_analog_output never reached from comparator refresh at pin 7ec3f5b).
+- Next slice: twelve brick basic pots (botanypots:<material>_botany_pot); in-game place stone_bricks_botany_pot assert ctl block id and #botanypots:botany_pots membership, plant dirt+wheat seeds, growth_of rises over 40 ticks while waxed control beside stays 0; craft jar recipe assert output id/count and ingredients consumed; unknown brick pot id refused by give and setblock."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "0ce063cf6a361fa59897b2a0874ecd19ed0152b89ff5cf389a5146b58acf1aae"
+changelog = """- Coloured waxed pots (16): `botanypots:<colour>_terracotta_waxed_botany_pot` from coverage row other 52/68 pot variants; shared pot type block list + basic container/menu + jar content.
+- Hosted TDD red run 50140922419 (`kind=full runner_label=ubuntu-24.04`): exactly `sixteen_coloured_waxed_pots_are_waxed_pots_on_the_shared_type` failed, 39 baseline passed; e2e skipped by `needs: ladder`. In-game red run 50142101867: content-load refusal `botanypots:white_terracotta_waxed_botany_pot is not a block` `EXIT:3`.
+- Hosted green run 50146053443 (head `569c8ff`): 40 tests, fmt/clippy `EXIT:0`, package x2 byte-identical, check/fits `EXIT:0`; e2e PASS `EXIT:0`; inverted `SELFTEST=1` `FAIL: the waxed pot stayed at growth 0 (the check is alive) (selftest, must fail)` `EXIT:1`.
+- In game: `coloured waxed readout: …white_terracotta_waxed_botany_pot: growth=0/1200 soil=minecraft:dirt seed=minecraft:wheat_seeds ready=false`; growth after 200 ticks 0 vs basic control 1200; bone meal left 0; unknown id refused; craft honeycomb + white terracotta pot -> 1 white terracotta waxed pot both consumed, control null.
+- 8 frames read-open, hashes recorded, verdict recorded, PNGs deleted.
+- Delivered package 0.2.13: 392,899 B, sha256 `0ce063cf6a361fa59897b2a0874ecd19ed0152b89ff5cf389a5146b58acf1aae`, deployed by mirror; verify-sdk-package 1/1 (40 tests); all gates exit 0.
+- Remaining gaps: 52 of 183 pot variants; comparator blocked on `dispatch_analog_output` until next pin re-gate.
+- Next slice: sixteen glazed terracotta waxed pots."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "999375f4e3e9cb51358d37a7a110bdb710f686f0a942ac274712801e969c3db8"
+changelog = """BotanyPots 0.2.12 sixteen coloured terracotta hopper pots @7ec3f5b LGPL-2.1-only rank1 dispatch0 OURS-on-main Update main0.2.5 PR #2691 branch head 0.2.11 (0.2.11+0.2.10+0.2.9+... on PR #2691): jar fcb58dfa 16 variants x5 files = 80 entries coloured hopper pots on shared pot type. TDD hosted red run 50109203620 ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 exactly new test sixteen_coloured_hopper_pots_are_hopper_pots_on_the_shared_type failed 38 baseline passed e2e failed only new phase FAIL cannot give botanypots:white_terracotta_hopper_botany_pot EXIT:1; green run 50117584679 ROUTE_DECISION backend=github kind=full branch head ab734ca after README carried by hand unit 39 passed fmt/clippy0 package x2 identical check/fits0 e2e PASS EXIT:0 tag fifteen-slot menu self-harvest wheat1 no click export into chest below unknown id refused craft consumed hopper + white terracotta pot inverted SELFTEST=1 EXIT:1 marker selftest must fail. CI: backend=github (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04); single backend: no other backend tried. Visual: screenshots read-open 7 frame(s) sha256 3c9219c0 db3de058 49f69942 cba021ad 1be02dd0 76bf6981 c56196b6 verdict recorded PNGs deleted. Package 354,619 B sha 999375f4e3e9cb51358d37a7a110bdb710f686f0a942ac274712801e969c3db8 0.2.12 mirror deployed verify-sdk1/1 package matches tree; gates slice strict0 e2e11/11 strict skills notes vision ci verify-sdk all0. Gaps 68 of 183 pot variants remain comparator blocked dispatch_analog_output re-gate next pin. Next coloured waxed pots botanypots:<colour>_terracotta_waxed_botany_pot 16 coverage row other 68 pot variants; machines same shape as concrete waxed; in-game white_terracotta_waxed_botany_pot dirt+wheat seeds 200 ticks growth_of 0 while basic control >0 bone meal leaves 0 craft honeycomb + white terracotta basic pot -> 1 waxed pot both consumed basic pot alone empty unknown coloured waxed id refused give/setblock."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "820bdfe8378bfce01f6332a96370ebb90b4e8436479878a84b2d6a942e48b67f"
+changelog = """BotanyPots 0.2.5 waxed pot @7ec3f5b LGPL-2.1-only rank1 dispatch0 OURS-on-main Update hosted run49693141540 SUCCESS route github (auto printed circle/full, Circle dispatch HTTP401 x2 recorded, adopted GH run byte-identical blob-verified) released0.2.110 (RED49688836448 30p/1f exactly new waxed test): gate notes-tail Next slice verbatim waxed pots machines licence0 dispatch0 manifest already7ec3f5b no recut main0.2.4 a2463730 0.2.5 unused comparator final49687638146 adopted gate. Landed terracotta_waxed_botany_pot shared BE type tick never grows growth forced0 reading.grows=false clicks None first (no harvest/bonemeal menu opens) basic 2-slot container/menu jar-carried blockstate/models/item/loot/lang/tags + shapeless honeycomb+pot recipe carry_content 44files deviation upstream Float.MAX_VALUE fully-grown renderer = existing unported renderer gap counter stays0. Evidence unit32 fmt/clippy/package0 waxed growth200t:0 basic control721 honeycomb+pot->1 waxed consumed PASS EXIT0 SELFTEST=1 FAIL waxed stayed growth0 EXIT1 no shots parsed-text. Package67652B 820bdfe8 55entries x2 identical deployed root version0.2.5 check/fits0 gates slice0 e2e11+17strict0 verify1of1 skills PASS cleanup target695M lock pycache deleted clone left concurrent session disclosed report var/migration/slice-botanypots-topup.md publishable yes NOTE collision: parallel waxed resume session also live on this tree — orchestrator publishes disk bytes 820bdfe8; resume agent reconciles at its gate. Update fresh manual gh (main0.2.4 checked)."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "a2463730350167b7f9cdc675470c99df772171fda70625c0d8e7bfa5780a3c2c"
+changelog = """BotanyPots 0.2.4 tool slot effects @7ec3f5b LGPL-2.1-only rank1 dispatch0 OURS-on-main Update hosted run49618816325 SUCCESS route github/full GHcore99 Circle29631/30000 released0.2.110 (red49609734402 exactly3new FAILED 27baseline; green-attempt49617510755 iron_hoe not-inventory component-syntax give fixed give+enchant held): gate coverage row quoted tool slot effects damage/enchantments/growth-yield not ported slot holds item changes nothing upstream Helpers81-90 required=floor(cropTime/(global1+soil+efficiency+pot)) Helpers140-144 efficiency highest increase_pot_growth x0.05 Gameplay20 +botanypots:growth attribute tag=[efficiency] BlockEntity118 hurtAndBreak1/self-harvest unless negate_harvest_damage idle_hands yield Helpers92-102 VANILLA IRON HOE NO EFFECT BY ITSELF landed subset EfficiencyV 1200->960 +damage landed slot2 runtime30 TOOL_SLOT inert 15-slot menu declared tick never read items[2] pin present menu click-slot302 tick read enchantments component info required readback damage write blocked(botanypots:growth attribute-modifier read on BE slot stacks) blocked(botanypots:idle_hands enchantment not registered) 0.2.4 unused registry main. Evidence unit30 clippy/fmt/native/package0 required growth no tool1200 EfficiencyV iron hoe slot2:960 after self-harvest slot2 enchantments efficiency5 damage1 count1 Slot2b PASS EXIT0 guest lines whisper/list/refusal preserved SELFTEST FAIL tool pot still needs1200 observed960 EXIT1 no e2e-shots parsed text boundary tolerance30..50/40 unchanged not loosened PORT script-relative intact. Package64596B a2463730 x2 identical deployed root 48entries version0.2.4 check0 verify1of1(30tests) gates slice0 e2e15+11strict0 skills PASS cleanup target64K Cargo.lock clone11M tmp deleted report var/migration/slice-botanypots-toolslot.md publishable yes (LGPL source travels) Update fresh manual gh (no open PR checked; main head0.2.3)."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "df7ee8b49f744122cb70a3f00b8c82e373fe89dad19eecb7614fb5cf76c9abb8"
+changelog = """BotanyPots 0.2.3 recut 0b14f8a->7ec3f5b + guestpoll harness carried @7ec3f5b released0.2.110: audit gate-recut.log first 386 frozen uses present-identical 11cd443+7ec3f5b 0 missing/changed breaking subset none touched 0 grep hits entity_inside/living_breathe/server_list_ping/scaffolding_collision/attachment_direction/GeneralEntityCategory/SceneBlock.light/item_transform/PoseOp.Rotate/Datapack no Block literal no blocked; registry owners AdLf0208 kind native-mod 0.2.2 frozen sha 0.2.3 unused; flip repin-port --apply --bump patch + Cargo bump + README pin x2 recorded src byte-identical tools/e2e.sh sha07438422 identical before/after guestpoll verbatim; before62403B f76388af @0b14f8a after62518B df7ee8b4 @7ec3f5b 48 entries rebuild x2 identical scoped-local landing disclosed pipeline compared synced root; ladder forwarded unit27 clippy-D fmt PASS remote check PASS fits 7ec3f5b made-for full hash verify1/1; launcher forwarded e2e EXPORT_BUILD_EXIT:7 Nightly gap scoped-local released0.2.110 primary all legs override unset BUILD_EXIT:0 no screenshot harness none; in-game default PASS EXIT:0 incl guestpoll /help answer whisper botanyguestpoll owner receipt owner /list naming Guest refusal no readout phase-14 overflow flake 1st attempt named identical rerun PASS SELFTEST FAIL storage holds1 wheat check alive EXIT:1 CONTROL_GAME FAIL cannot give terracotta_botany_pot EXIT:1; gates check-slice0 repin-7ec3f5b form e2e11+11 strict0 skills PASS verify1/1 changelog0 backslashes report var/migration/slice-botanypots-recut7ec3f5b.md LGPL-2.1 rank1 publishable yes Tier R compiles forwarded. Publish carries fixed tools/e2e.sh guestpoll harness to repo main = Tier G reprobe trigger."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-20"
+game = "26.3"
+file = "botanypots.hmod"
+sha256 = "f76388afda5f28434323247b9e95d237de925de741cc806f6d8a78839e7f23f9"
+changelog = """Repair, slice 2, and the operator gate. 0.2.0 could not load: it carried 131 crop, soil, interaction and fertilizer recipe files whose serializers do not exist at this pin, so Horizon refused the pack and the game exited (those files are dropped: 168 content files down to 37). Slice 2 adds the hopper pot: 15 slots, self-harvest on the tick with no click, and the storage pushed into the container below, with the harvest's overflow no longer destroyed. `/botanypots info` was level 0, so any player could read any pot's soil, seed and growth at coordinates of their choosing, and a non-pot position echoed that block's id; it is now `Command::op(…, 2)` with a body re-check, and a position holding no pot answers only that it is not a botany pot. Proven in game: an operator reads the pot, a non-pot position answers `not a botany pot`, and a level-0 LAN guest is refused `/botanypots info` while `/help` and `/list` answer that same guest — so the refusal is the gate, not guest commands being switched off."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
 file = "botanypots.hmod"
 sha256 = "18218cafb9ad6fc5d2c5de49c93311efef4cb912c1e68bc20a4a287f9556e515"
-changelog = "First release: slice 1 of the port, with the full licence and corresponding source in the port repository"
+changelog = """First release: slice 1 of the port, with the full licence and corresponding source in the port repository"""

@@ -1,6 +1,6 @@
 id = "pneumaticcraft"
 kind = "native-mod"
-name = "pneumaticcraft"
+name = "PneumaticCraft: Repressurized"
 summary = "A Horizon port of pneumaticcraft."
 description = """
 A port of [PneumaticCraft: Repressurized](https://github.com/TeamPneumatic/pnc-repressurized) (GPL-3.0-only, by desht, MineMaarten and the PNC:R contributors) for Horizon. This first slice is the **Flux Compressor**, the machine that turns FE into compressed air.
@@ -10,7 +10,7 @@ A port of [PneumaticCraft: Repressurized](https://github.com/TeamPneumatic/pnc-r
 - `pneumaticcraft:flux_compressor` with a **100,000 FE buffer**. It spends FE a tick to make **16 mL of air a tick** at 100 % heat efficiency (`40 × eff/100 × fluxCompressorEfficiency/100`, the config default 40 air per 100 FE).
 - A 10,000 mL air handler with `PressureTier.TIER_TWO` (danger 20 bar, critical 25 bar), and the heat exchanger: capacity 100, `addHeat(air/20)` a tick, ambient 300 K and `(T − 300)/101` lost a tick — so it settles at about 300.8 K and stays at 100 % efficiency.
 - With nothing connected the compressor **leaks** `(int)(pressure × 40) + 20` mL a tick, as upstream does, so a lone compressor never accumulates air (measured: 16 mL after 118 ticks).
-- Every 5 ticks the compressor refreshes its rates; `/pneumaticcraft` readout commands expose the buffer, the air and the temperature for the harness, and the carried model, texture, language and recipe ride inside the one `.hnmod`.
+- Every 5 ticks the compressor refreshes its rates; `/pneumaticcraft` readout commands expose the buffer, the air and the temperature for the harness, and the carried model, texture, language and recipe ride inside the one `.hmod`.
 
 **Not yet ported**
 
@@ -31,9 +31,155 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.22"
+published = "2026-12-26"
+game = "26.4.1"
+file = "pneumaticcraft.hmod"
+sha256 = "e1a6f0c1eb1c7e0bf03bf7bb21e7ecfac8b8eafd145a1826b40666ffdc14e13c"
+changelog = """pneumaticcraft 0.2.22: the storage/transport tanks family — adds pneumaticcraft:small_tank, medium_tank, large_tank and huge_tank, one fluid tank each of 32,000 / 64,000 / 128,000 / 512,000 mB reached on every face through the real fluid capability, with wrench-toggled up/down vertical connections and a per-tick capacity/32 mB transfer down a connected stack (upwards for lighter-than-air fluids). Hosted green run 51760919581 (GitHub ubuntu-24.04, head e823a1d99c5bcfa78745628f99b52e910e892500): fmt/clippy EXIT:0, 172 tests (6 new fluid_tank::tests), package built twice byte-identical 582,028 B sha256 e1a6f0c1eb1c7e0bf03bf7bb21e7ecfac8b8eafd145a1826b40666ffdc14e13c, CHECK_EXIT=0, FITS_EXIT=0, 30 e2e phases PASS EXIT:0, inverted SELFTEST fails at the small-tank assertion EXIT:1, SHOT_GATE=PASS with 8 frames read-open against parsed assertions (sha256 hashes and verdict in ports/_shared/evidence/pneumaticcraft/shots-51760919581/VISUAL-VERDICT.txt), PNGs deleted."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-24"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "a1cc589967a49b907822ab8a7b008214c0440973870922f4a7c537c63ec88e29"
+changelog = """pneumaticcraft 0.2.21: the assembly system — adds pneumaticcraft:assembly_controller, assembly_platform, assembly_drill and assembly_laser plus the assembly_program_drill and assembly_program_laser items; the controller is a 2,000 mL tier-one air handler (3.5 bar minimum, 2 mL per executing tick) that finds the platform and its drill or laser beside it, runs the installed program and drives the six-step drill or 105-step laser arm until the platform's stack matches one of the jar's four drill or four laser recipes and is replaced by its output. Hosted green run 51448692661 (GitHub ubuntu-24.04): 166 tests, 29 e2e phases, package 538,107 B sha256 a1cc589967a49b907822ab8a7b008214c0440973870922f4a7c537c63ec88e29, default e2e PASS EXIT:0, inverted SELFTEST fails at the drill PASS/EXIT:1, SHOT_GATE=PASS with 7 frames read-open against parsed assertions (sha256 hashes and verdict in VISUAL-VERDICT.txt), PNGs deleted."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-23"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "cec526050544c062b0d7d678e5b6d650406761c7aa6cf0bed96f0df3da6f9db0"
+changelog = """PneumaticCraft fluid mixer family at c666da0: two 16,000 mB input tanks plus one output tank, one output slot, 3,000 mL tier-one air handler and no heat exchanger; carried recipes biodiesel (25 + 25 mB -> 50 mB + glycerol at 2 bar/300 ticks) and obsidian (1,000 water + 1,000 lava -> 1 obsidian at 0.5 bar/40 ticks); fill routed between inputs, progress 100*(1+min(p-req,1.5)), 2.5 mL air per bar, batch completes when outputs fit; c666da0 re-cut fixes (neighbor_changed LevelWriteHost, ModContainer/ModEnergyBuffer facing None). Hosted green run 51379708954 (GitHub ubuntu-24.04): 154 tests, fmt/clippy clean, package built twice byte-identical 463,032 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 cec526050544c062b0d7d678e5b6d650406761c7aa6cf0bed96f0df3da6f9db0.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-23"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "1e3f7038e7363f56204f95aac530a65c737f3df7b699c8dc311c81a34101d0c7"
+changelog = """Thermopneumatic processing plant (0.2.19): carried block/recipe/tanks/heat; turns 100 mB lpg + coal into 1,000 mB plastic when heated while the same feed unheated stays untouched, and 50 mB plastic + pressure tube into a reinforced pressure tube only once it has air pressure (2.441 bar); 144 tests (+9, red 51025909869 135 passed/9 failed, intermediates 51024995568/51029507274/51033714009, green 51034764049 Sengi + final 51040629588 GitHub; fmt/clippy/package x2 443,824 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 5 frames read-open/deleted). Package sha256 1e3f7038e7363f56204f95aac530a65c737f3df7b699c8dc311c81a34101d0c7."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-22"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "cfba80e0d377316fdf79a8aae7a567efc2bacb6c94cb709882c9555b5da49e41"
+changelog = """Refinery machine (0.2.18): refinery multiblock/block with crude oil heating and diesel+LPG output (150 mB -> 60 mB diesel + 30 mB LPG over 15 batches), tank/heat readouts; 134 tests (+11); red 50853339745 (123 passed, 8 failed EXIT:101); green 50968624732 (Sengi; fmt/clippy EXIT:0, 134 passed, 0 warnings, package x2 identical 425,556 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 phase Y, SELFTEST FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 cfba80e0d377316fdf79a8aae7a567efc2bacb6c94cb709882c9555b5da49e41.
+"""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-21"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "eaea8f49abf0b31c702b8908859d5d406cceb1e17f06b084a91e43722e34922c"
+changelog = """Thermal compressor (pneumaticcraft:thermal_compressor): 5,000 mL tier-one-half air handler connecting only on Y axis, four capacity-2 hull exchangers (one per horizontal side), two resistance-200 connectors, pair rule >10 K difference -> 0.05 mL air per kelvin while equalising pair by fifth; src/thermal.rs new with 8 tests + support glue; assets/data 132 files via assemble_content.py. In game phase X fresh air=0 bar=0.000 temp=300.0; beside fed vortex air=516 bar=0.103 temp=360.4; isolated control bar=0.000 temp=300.0; vortex tube hot side warmer/cold side cooler than ambient with zero-air control at ambient. Red hosted 50772252604 (116 passed 6 failed EXIT:101); green 50816509716 (122 passed 0 failed, clippy 0 warnings, package x2 identical 401,169 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 3 frames read-open/deleted). Package sha256 eaea8f49abf0b31c702b8908859d5d406cceb1e17f06b084a91e43722e34922c."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-21"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "90f6fc59fdec8b57d2f837b2f078e5a8ee7bdced02fbb0c52cf75d32479e9661"
+changelog = """Vortex tube: 2,000 mL TIER_TWO handler on four sides, hot default exchanger on back / cold on front (resistance 0.01), 100-resistance connector; each tick spends (int)(pressure*10) mL and moves usedAir/10 K from cold to hot; src/vortex.rs (6 tests), support handler/heat-link/tick/cold= readout/six-way wrench rotation; 113 tests, 0 warnings; hosted red 50732723383 (105 passed 6 failed), green 50750850991 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 (fed air=11915 bar=5.957 temp=718.4 cold=0.0; control 300.0/300.0) and SELFTEST EXIT:1. Package built twice byte-identical (388,494 B, sha256 90f6fc59fdec8b57d2f837b2f078e5a8ee7bdced02fbb0c52cf75d32479e9661), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-21"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "f28c65254b2f5cd3c44ebcf4e7b3bf7c8ac747bd44dba302b5ff035844e4b4b9"
+changelog = """Heat pipe and heat sink: heat_pipe exchanges temperature with adjacent heat handlers at capped pairwise rule and shows six connections; heat_sink attaches to facing block and vents to 300 K ambient through capacity-5 hull and resistance-14 air exchanger; e2e switched to --offscreen with ctl screenshot; 105 tests, 0 warnings; hosted red 50461251758 (98 passed 5 failed), green 50718259411 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (alone 395.9 K/eff 76 vs networked 330.2 K/eff 98; pipe links=2 @329.0 K; sink links=1 @327.7 K) and SELFTEST EXIT:1. Package built twice byte-identical (377,173 B, sha256 f28c65254b2f5cd3c44ebcf4e7b3bf7c8ac747bd44dba302b5ff035844e4b4b9), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-19"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "fbb29314eb2cde4a88ea1a27d7ffa5c453a681ead4e0841309bd9ab62cb7bb32"
+changelog = """Dispenser upgrade charge pad: charging station with dispenser upgrade charges a player manometer standing on its pad and a dropped one, station without upgrade charges neither; one upgrade item, saved count, entity-scan branch, charging.rs logic; 102 carried files rerun byte-identical. In game phase U pad station true/control false, standing manometer 731 mL vs 0 on control, dropped 731 mL; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming charged manometer 460. Red 50295202294 91 passed 3 failed not yet implemented EXIT:101; green 50453197579: 95 tests, clippy 0 warnings, package x2 byte-identical 351,510 B sha256 fbb29314eb2cde4a88ea1a27d7ffa5c453a681ead4e0841309bd9ab62cb7bb32, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "ee44ac3704083f74bae6705040993b04669c460372e073126556f0a9e2724498"
+changelog = """Add the wrench's own air and the canister charging-mode distribution (slice 13): charging station fills the wrench (4020->4260), the wrench spends 50 mL (4260->4210), canister 9000->7000 conserves with manometer 1000->3000 and mode cycles to armor.
+
+Proven hosted in run 50220740707 at 7ec3f5b: 88 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 327,359 B sha256 ee44ac3704083f74bae6705040993b04669c460372e073126556f0a9e2724498."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-17"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "4731c9ed954f56e421ac65c2d92b07ab756e980a7decee5c34eb03b74fcaec81"
+changelog = """- Slice: the charging station and the air canister — pure `src/charging.rs` (upstream charge/discharge/drain branches with caps and >15 bar boost; manometer 30 mL gate); glue for charging_station block entity saved air + one charge slot (`ModContainer`), connection rules (facing/down), dispersion, overpressure, vent, charge loop, `slot=`/`slot_air=` readout, `item_air` on `minecraft:custom_data`, manometer survival-only 30 mL spend via `ItemPlace::edit`; station block and air canister content; e2e phase R with SELFTEST inversion.
+- Hosted TDD red run 50120050219: `test result: FAILED. 76 passed; 6 failed` (`not yet implemented: the charging station's charge rule` / `the manometer's air use`) `EXIT:101`.
+- Hosted green run 50150282131 (Groundbox `groundbox-2vcpu-ubuntu-2404`): fmt `EXIT:0`, 82 passed, clippy clean, package x2 byte-identical, check/fits `EXIT:0`, e2e PASS `EXIT:0`, selftest FAIL `EXIT:1`.
+- In game: slot 192 → exactly 30,000 mL; held stack `{"pneumaticcraft:air": 30000}`; survival click `Pressure: 2.0 bar` and stack fell to 29,970; drained printed `The Manometer is out of air!`; canister charged to 1,250 mL; no-air differential stayed 0.
+- Delivered package 0.2.11: 321,597 B, sha256 `4731c9ed954f56e421ac65c2d92b07ab756e980a7decee5c34eb03b74fcaec81`, verify-sdk-package 1/1; gates all 0. Deviations recorded: no menu (click fills slot), item air on custom_data, only manometer/basic canister chargeable, canister modes/tooltips and station GUI/upgrades/redstone/charge pad not carried; discharge/drain/boost unit-tested only; vent not asserted.
+- Next slice: pneumatic_wrench air / canister charge-mode distribution or station speed upgrade."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-17"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "1e28ca0adeef19ee032d53c4bc8d1710de1fc3e05e70c75c97eb31a6a58dcb73"
+changelog = """PneumaticCraft 0.2.10 manometer slice @7ec3f5b GPL-3.0-only rank1 dispatch0 OURS-on-main Update main0.2.5 PR #2678 branch head 0.2.9 (0.2.9+0.2.8+0.2.7+0.2.6 on PR #2678): notes tail named pressure_gauge as handheld gauge but jar registers tool as manometer ManometerItem and pressure_gauge is plain crafting component; manometer ported component not carried; product pneumaticcraft:manometer with ItemPart::on_item_use_first prints clicked block name and for an air handler flux compressor dynamo any tube junction its pressure as Pressure: X bar rounded one decimal upstream BigDecimal HALF_DOWN src/manometer.rs 4 tests; content model texture 26.3 item definition declaration creative-tab entry 81 carried files; deviations no item air no canister/charging station no module-info lines no temperature lines no ambient use or entity measurement. TDD hosted red run 50040575842 four manometer tests panicked not yet implemented 71 passed 4 failed EXIT:101; green 50092127974 first full green sengi and 50108188498 final harness bytes groundbox ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404 75 passed fmt/clippy0 package BUILD_CMP=identical check/fits0 e2e PASS EXIT:0 inverted SELFTEST FAIL selftest manometer read tube pressure selftest must fail EXIT:1; phase Q in game tube air=2000 bar=2.000 links=0 -> Pressure Tube + Pressure: 2.0 bar emptied -> 0.5 bar stone -> Stone only dynamo -> Pneumatic Dynamo + Pressure: 0.3 bar empty hand no manometer line. CI: backend=groundbox (ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404); first tried github -> failed harness click flakes at P6/P4/L3/M/N runs 50082504792 50074327690 50076103635; fallback groundbox. Visual: headless (harness --headless no screenshots no --offscreen/ctl screenshot), no frames, no visual claim. Package 296,392 B sha 1e28ca0adeef19ee032d53c4bc8d1710de1fc3e05e70c75c97eb31a6a58dcb73 0.2.10 deployed mirror verify-sdk1/1; gates slice strict0 e2e strict0 skills notes vision ci verify-sdk all0. Next charging station and air canister pneumaticcraft:charging_station pneumaticcraft:air_canister first item-air family restores manometer 30 mL use and out of air message deviation47; gap Upgrades and their items; machines one block + item BE saved air item slot charge rule no renderer/GUI needed basic half; in-game manometer in station slot station filled by /pneumaticcraft air manometer air component rises to 30,000 mL max right-click reads pressure again drained prints out of air differential same station with no air."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "285631cda6a877593f42a93beb442b438fd80eeabb836cf9153ab977bc7ff349"
+changelog = """PneumaticCraft 0.2.5 safety-valve tube module @7ec3f5b GPL-3.0-only rank1 dispatch0 OURS-on-main Update main0.2.3 (0.2.4 on open PR #2613): safety-valve tube module. TDD red Circle 0945621a 50 passed 4 failed four new safety_valve tests not yet implemented EXIT:101 -> green GH run 49861949534 SUCCESS 54/54 unit clippy clean e2e PASS EXIT:0 inverted SELFTEST FAIL selftest safety-valve tube did not explode as expected EXIT:1 at L1 new assertion; in game 9 bar module tube survived at 4,698 mL while same fill without module exploded, advanced tube settled 19.541 bar (19.9 threshold), sneak wrench detached module drop 1->2 keeping tube. Package 249,039 B sha 285631cd x2 cmp-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e8/8 strict skills PASS vision PASS. Visual: headless no frames no visual claim. Next pressure-gauge tube module."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-16"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "e0dac71602e4452c56468a113dd4a2a4dc220119bc8cd88662a6a3f2e410a488"
+changelog = """PneumaticCraft 0.2.4 slice 5 overpressure explosion @7ec3f5b GPL-3.0-only rank1 dispatch0 OURS-on-main Update main0.2.3: pure overpressure rule (6 tests), check both ticks after dispersion before leak (prev_air saved), blast via LevelRef::explode + remove_block, harness ceiling raised to 2x critical. Hosted Circle run c1e6164e success ROUTE_DECISION backend=circle kind=full (spend-Circle-first): 49 passed (44+5), fmt/clippy/native x2/check/fits green, e2e PASS EXIT:0 phase K PCE overpressure at [309,101,12] blast=ok removed=true tube 8 bar and machine 26 bar exploded controls 4 bar and 19 bar survived, inverted SELFTEST FAIL 8 bar tube exploded as expected EXIT:1; red Circle a5fb7d25 44 passed 5 failed EXIT:101; package 243,605 B sha e0dac716 x2 cmp-identical check/fits 0; gates slice strict 0 e2e 6/6 strict skills PASS. No screenshots headless no visual claim."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "3edcb12a48ea28c5f7fcccc4600bb168693999f7d02be9ee8648e82c16659ba1"
+changelog = """PneumaticCraft 0.2.3 wrench rotate/dismantle @7ec3f5b GPL-3.0-only rank1 dispatch0 OURS-on-main Update hosted run49804575209 SUCCESS route github override (auto route Circle spend-first, Circle dispatch HTTP401 suspended recorded, GH same branch; TDD red hosted49790110718 40p/3f -> green43): gate notes-tail Next slice wrench other half verbatim licence0 dispatch0 manifest already at pin no recut 0.2.3 unused main0.2.2 PR #2420 merged repo resolves last hosted 0.2.2 acceptance merged nothing in flight redone. Landed plain right-click rotate machine (compressor around Y, six-way dynamo around clicked face axis, axis rule) sneak-right-click dismantle (machine always drops carrying minecraft:block_entity_data, tube drops only survival as upstream overrides) pure src/wrench.rs + WrenchPart glue support.rs + e2e phase J SELFTEST inversion moved to wrench phase. Evidence fmt/unit/clippy EXIT0 e2e PASS EXIT0 inverted SELFTEST FAIL wrench turned east->south as expected EXIT1. Package239925B 3edcb12a version0.2.3 at pin x2 cmp-identical check0. Gates e2e11/11 strict ok slice strict ok skills PASS verify1of1. Cleanup target236K upstream clone42M deleted. Next overpressure explosion in notes. Report var/migration/slice-pneumaticcraft_repressurized-topup.md."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-15"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "e1f9fef2e3ea4932b35e50bab776f6465ac7ceb1968650f9bc144ca799bb4eb0"
+changelog = """PneumaticCraft 0.2.2 recut + pneumatic wrench @7ec3f5b GPL-3.0-only rank1 dispatch0 OURS-on-main Update hosted run49667256468 SUCCESS route github/full GHcore87 Circle29631/30000 released0.2.110 (resume prior attempts49599475448 interact EXIT1 49606356867 rc1 49609362367 links2 49611646659 compile101 49617762106 launch EXIT3 + this session49642869580 TubePart attached twice dump 49644217356/49646912561/49649495730 PCW core-south closed8/49654555998/49656028714/49657481621 PCW east closed32 links1/49658851343/49660578351 PCT diag/49662309000 PASS template SELFTEST env bug kept; first green49664305475 identical bytes): gate no Next heading scoped first Gaps row wrench expressible modules blocked(menu/BE-inventory) camouflage blocked(custom model loader) waterlogging blocked(pipe template) junction not carried licence0 dispatch0 manifest0.2.1@0a875da retired recut repin 0.2.2@7ec3f5b46c/e59da909 merge only #1994 MERGED main0.2.1 0.2.2 unused repo AdLf0208/pneumaticcraft_repressurized. Landed split TubePart/TubeBlockPart duplicate refused BE-only never reaches use_item_on ctl look-at arm+use-item merged-outline centre tube-tick CLIENTS|KNOWN_SHAPE Pipe neighbour updates flipped closed fixed control socket-death wait REGFILTER_SELFTEST->SELFTEST alias FAIL re-print after dump. Evidence fmt/unit40/clippy0 PASS FE/air pair + wrench closes tube side links2->1 next tube auto-closes links1 closed tube does not vent EXIT0 SELFTEST FAIL ring kept4000mL expected EXIT1 no e2e-shots headless. Package234682B e1f9fef2 x2 cmp identical deployed root version0.2.2@7ec3f5b check0 gates slice0 e2e9strict0 verify1of1 skills PASS cleanup target1.8G tmp230K deleted report var/migration/slice-pneumaticcraft-repop.md publishable yes (GPL source travels) Update fresh manual gh (no open PR checked; main head0.2.1-at-gate; 0.2.2 record anchored on latest main)."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-21"
+game = "26.3"
+file = "pneumaticcraft.hmod"
+sha256 = "5daf76015e34001b741b9dfbc7f7d656c779d63d6bed0371c10f323674f53fbd"
+changelog = """Slice 2, pressure tubes and the network between them: the three tubes, their six-sided connection state, per-tube volumes and tiers, network dispersion by volume, and the dead-end leak. Deferred within the same gap line: the pneumatic wrench and closed sides, tube modules, camouflage, waterlogging and the junction. One trap is recorded for every future cable-like port: a block-entity write made **during** a tick is overwritten by that entity's own write-back — a four-handler network at 25 bar lost about 200,000 mL in 40 ticks that way — so the port now applies writes in `level_tick_post` as deltas on the target's current value. Proven in game: a pair moves 2,216 mL for 5,560 FE in 139 ticks; a chain at 24.90 bar feeds a dynamo from 3,648 to 9,490 FE; a ring of four splits 4,000 mL into four 1,000 mL tubes; a dead end vents to 16 mL over 221 ticks; and each tube tier keeps upstream's volume when it is alone."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
 file = "pneumaticcraft.hmod"
 sha256 = "d10319383b43121399194569ac1faf8e1e7800e53677725a98abfd12e74f56eb"
-changelog = "First release"
+changelog = """First release"""

@@ -1,0 +1,76 @@
+id = "betterdungeons"
+kind = "native-mod"
+name = "YUNG's Better Dungeons"
+summary = """YUNG's Better Dungeons for Horizon, slice 1: the small dungeon. The port registers its own structure type (betterdungeons:small_dungeon_type), which…"""
+description = """
+A Horizon port of [YUNG's Better Dungeons 1.21.1-NeoForge-5.1.4](https://github.com/YUNG-GANG/YUNGs-Better-Dungeons) by **YUNGNICKYOUNG and Acarii** (**LGPL-3.0-only**), slice 1: the small dungeon.
+
+**Implemented so far**
+
+- The mod's structures are assembled by `yungsapi:yung_jigsaw`, a Java structure type 26.3 does not have, so the port registers its own type, `betterdungeons:small_dungeon_type`, which does the assembly the Java type did: it draws a start element from the jar's carried template pool by the jar's rules, rotates and places the pieces and hands the result to the engine.
+- It carries sixteen `.nbt` shells and loot piles, two template pools with their weights and `max_counts`, and four processor chains, and it decorates the result with the eleven `betterdungeons:*` processors the data calls — the dungeon banners, the mob spawner, the chest and banner caps, the ceiling props, the support legs, and the rule processor that turns air into cave air.
+- A saved bounding box's span is checked in 64-bit and clamped per axis before any allocation, so a malformed save cannot make the support leg scan to the void.
+- The port was proven in game at 0.2.1: the launcher-built package passes, and a game without it fails at the first step.
+
+**Not yet ported**
+
+- **Only one of the five structures.** `skeleton_dungeon`, `zombie_dungeon`, `small_nether_dungeon` and `spider_dungeon` are not carried; the last two use the mod's own Java structure types with hand-written pieces, so they are a later slice with their own structure types.
+- **The two `remove_*_feature_in` biome modifiers** are not carried: they remove vanilla dungeons by tag, which is a separate feature the engine's biome-modifier registrar would express.
+- **The config file** is not carried — the defaults are compiled in, so there is no config screen and no `enableHeads` / `enableNetherBlocks` / `enableOreProps` toggle at run time.
+- **`start_height`'s `x_offset_in_chunk` / `z_offset_in_chunk`** are not implemented beyond the default 0 the jar omits; a pack that sets either is refused.
+- **Saved pieces are re-derived from the template**, not from a stored block list, so a structure saved by a different mod version loads its template through this port's processor chain.
+- **Liquid settings**: the jar's `liquid_settings: ignore_waterlogging` is carried and reported, but the port writes the template's own states rather than implementing waterlogging behaviour, so the engine's liquid handling is what applies.
+- **`spawn_overrides`** are carried empty and not read, because the engine ignores them for a mod's structures.
+
+Upstream's licence and notice travel inside the package. Pinned to Horizon `0b14f8a` and horizon-mixins `e59da90`.
+"""
+authors = ["YUNGNICKYOUNG", "Acarii", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "LGPL-3.0-only"
+source = "https://github.com/AdLf0208/yungs_better_dungeons"
+icon = "icons/betterdungeons.png"
+categories = ["adventure"]
+tags = ["port", "worldgen", "dungeons"]
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-25"
+game = "26.4.1"
+file = "betterdungeons.hmod"
+sha256 = "92de328f9472117b2e999c31b7a77c4a034ede05f0337f2ddda9fdf4146e781f"
+changelog = """Re-cut at the current campaign pin Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1 (from 7ec3f5b / 26.3). Package: betterdungeons.hmod, 537103 bytes, sha256 92de328f9472117b2e999c31b7a77c4a034ede05f0337f2ddda9fdf4146e781f (built twice byte-identical, cargo horizon-mod check and fits --build ee172b7 exit 0). Hosted proof: GitHub Actions run 51681962984 (ladder success, 66 unit tests, 0 clippy warnings, fmt clean; e2e success, PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS frames=2 read-open and deleted). In-game at 26.4.1: /place structure betterdungeons:small_dungeon assembles the carried jigsaw templates (20 stone bricks, 4 polished andesite, 107 mossy cobblestone, 331 cave air, 1 skeleton spawner, 2 chests with minecraft:chests/simple_dungeon, yellow/cyan glass processed away), /betterdungeons status reports the registered types and 227 templates / 33 pools / 12 processor lists / 5-piece sample, and the unmodified control game refuses the structure with 26.4.1's registry message and places nothing. The e2e harness now captures offscreen frames in the default leg and accepts 26.4.1's control-refusal wording. The two known blocked rows (set_block outside chunk_box; yungsapi structure-tag consumer) were re-gated at ee172b7 and remain absent. Licence: LGPL-3.0-only (complete corresponding source in the port)."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-15"
+game = "26.3"
+file = "betterdungeons.hmod"
+sha256 = "38d5aac27c42ca9da6f5632bde9c7d3337e49785eb7531b5f76ccc2f27f35ec7"
+changelog = """BetterDungeons 0.2.10 recut @7ec3f5b LGPL-3.0-only rank1 dispatch0 OURS-on-main Update hosted runs49669586161+49667797763 SUCCESS route github/full released0.2.110 (run1 49664058946 + 49666084964 harness-env only identical main PASS in second kept): gate scoped blocked-symbol re-verification at next pin quoted PieceContext::set_block outside chunk_box parsed+named only + yungsapi namespace not owned consumer modifier absent re-gated7ec3f5b set_block outside chunk_box still skipped silently structure_type305-307 yungsapi 0 hits surface/SDK both blocked none expressible no TDD audit-close licence0 dispatch0 precheck3 manifest0.2.9@11cd4438 retired 4b903360=main recut repin-port.sh --bump patch --apply 0.2.10@7ec3f5b46c tools/check.sh fits pin fixed tools/e2e.sh CLONE->PWD + SELFTEST REGFILTER honor harness fixes not packaged packaged src/content unchanged apart pin/version merge #2135 MERGED main0.2.9 0.2.10 unused repo AdLf0208/yungs_better_dungeons. Evidence unit66 fmt/clippy/native0 PASS shell20 stone bricks 4 polished andesite 107 mossy cobble 331 cave air 1 spawner 2 chests EXIT0 SELFTEST FAIL dungeon in box alive EXIT1 no e2e-shots headless. Package536805B 38d5aac2 x2 identical deployed root version0.2.10 check/fits0 gates slice0 e2e19+40strict0 verify1of1 skills PASS cleanup target528K tmp528K deleted report var/migration/slice-betterdungeons-topup.md publishable yes Update fresh manual gh (main head0.2.9 checked)."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-14"
+game = "26.3"
+file = "betterdungeons.hmod"
+sha256 = "4b9033607034843c86f9459cb2cc20aa46759b699c3060bee102b87956ec5d2e"
+changelog = """BetterDungeons 0.2.9 spawner-drop toggles slice11 finish-only adoption: adopted predecessor gate/TDD-red/implementation/manifests verified vs tree + run9/selftest/regression logs redone on final bytes after fixing ladder clippy failure support.rs:1147 single-element loop test code only ladder launcher spawnerdrops PASS+SELFTEST all7 regressions fixed canonical e2e-spawnerdrops.log held truncated selftest FAIL removed two 0-byte stale slot logs resurrecting via forwarded pulls slot status first no orphan lease. Gate verdict GATED generation-time stamping not death-hook filtering upstream SmallNetherDungeonMobSpawner.java:94-100,:141-147 stamps DeathLootTable=minecraft:empty into spawner SpawnData toggle off entity_drop_item listen-only (entity,item,count,pos) LootDrops item/types.rs:122 no SpawnReason/spawner origin death hooks cannot discriminate need not pin consumes stamp entity_nbt.rs:1997 mobs/drops.rs:747-757 slice-8 config paths re-read runtime.rs:1199-1208 lib.rs:50-55 zombie-staircase yungsapi blocked rows unchanged. Ladder forwarded remote66 unit/clippy/fmt/check/fits pass content fails only known remote-zlib drift scoped-local CHECK_EXIT:0 byte-identical launcher forwarded failed remote ALSA exit10 scoped-local native-11cd443-e300912c646e forwarded e2e failed exact step remote missing game binary scoped-local legs verify-package1/1. Proved in game final bytes headless toggles ON unstamped 3 blaze_rod/3 kills bones2 (+coal1) in2 wither kills toggles OFF mid-run flip both spacers stamp minecraft:empty 0 rods/4 blaze kills 0 bone/coal/skull/4 wither kills summoned controls drop both settings unmodded control refuses SELFTEST FAIL EXIT:1 regressions PASS identical nether2082 skeleton615 zombie+2869 spider514 cobwebs gap2 config liquid. Gates check-slice exit0 e2e40/40+19/19 exit0 skills PASS package536742B 4b903360 v0.2.9."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-11"
+game = "26.3"
+file = "betterdungeons.hmod"
+sha256 = "d30f3cd72c458fa95ac4d86177dcabea80cdc61048918c80ec12fdd4fd6bd97b"
+changelog = """Slice 9 (gaps 6+7) closes both remaining definition families. Liquid: the engine jigsaw route honours `liquid_settings`, but all five structures are own Mod types whose writes are verbatim — the port now carries `LiquidSettings` in Config+Piece (refused by config_supported when not carried) and applies `ignore_waterlogging` in decorate (spider palette has no waterloggable block, its ignore is vacuous). Spawn overrides: 0 hits in horizon-world/surface.json on re-measure, but the client consumes them (`spawn_selection` load + mobs_at, natural_spawning) — a real surface exists, and a count defect was found and fixed: the loader parses only `count`, so carried 1.21.1 minCount/maxCount degenerated every pack to 1; packs are now converted to 26.3 uniform count in the carry scripts and pinned per definition in check_content (artefact correction: zombie also carries a pack — skeleton/zombie 4..15, spider 4..15/4..8, small/nether {}). Proved in game on the exact bytes: small_dungeon placed into a probed water column reads back 8 blocks waterlogged=false (wet 0); the built bundle parses the skeleton pack (uniform 4..15) and >=4 skeletons (5 observed) spawn inside the placed skeleton dungeon; unmodded control refuses with 0 bricks/stairs; SELFTEST=1 and control-only runs FAIL/EXIT:1; slices 1/3/5/6/7/8 regressions identical (one SIGPIPE-under-pipefail harness pattern fixed to here-strings and re-run green; one invalid 131,769-cell-fill first run caught and re-run with banded fills). Still blocked, re-checked: PieceContext::set_block outside chunk_box. Ladder at Horizon 11cd443: 63 unit tests pass (red-first), clippy/fmt clean, check + fits green, local CONTENT CHECK PASS (remote fails only on known zlib drift), package built twice byte-identical.
+"""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-18"
+game = "26.3"
+file = "betterdungeons.hmod"
+sha256 = "f065f52799f61ba46b71738abf115d8393d4d7fdf9fa4b1124e3025a5675ce8c"
+changelog = """First publication in the SDK format.
+"""

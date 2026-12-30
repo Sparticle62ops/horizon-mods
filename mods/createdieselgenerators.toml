@@ -1,0 +1,95 @@
+id = "createdieselgenerators"
+kind = "native-mod"
+name = "Create Diesel Generators"
+summary = "Diesel engines producing FE for Horizon, wired to create_reborn."
+description = """
+Create Diesel Generators for Horizon — a clean-room first slice: the normal
+diesel engine as a standalone fuel-burning generator. One axial diesel engine
+block with a 1,000 mB fuel tank (filled with a diesel bucket), burning diesel
+at the upstream rate of 0.05 mB per tick into a Forge Energy buffer, with a
+/cdg readout. Upstream's Create-coupled rotation output, the modular and huge
+engines, oil processing and every other family are not in this slice; see
+notes.md. Ported from Create Diesel Generators 1.21.1-1.3.16 (MIT).
+"""
+authors = ["george8188625", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/createdieselgenerators"
+icon = "icons/createdieselgenerators.png"
+categories = ["utility"]
+
+[[versions]]
+version = "0.1.14"
+published = "2026-12-23"
+game = "26.3"
+file = "createdieselgenerators.hmod"
+sha256 = "5f7dcf1853ffc7d354d2ecb19da9af22185c5b70c86959ed3e3c09c1fe0d5299"
+changelog = """Oil scanner client half: item_model_property oil_scanner_state -> rotating/none/medium/high range_dispatch models driven by stored scan state, plus c666da0 re-cut (PlacementSource helpers, neighbor_changed LevelWriteHost, ModEnergyBuffer.facing). Hosted green run 51348336440 (GitHub): 74 tests, fmt/clippy clean, package built twice byte-identical 168,211 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=1 EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS; scanner_model family inversion 51352877607 FAIL EXIT:1. In game states: searching 0 rotating, high 3 high, empty 1 none, low 2 medium, stick/empty hand refused. Package sha256 5f7dcf1853ffc7d354d2ecb19da9af22185c5b70c86959ed3e3c09c1fe0d5299.
+"""
+
+[[versions]]
+version = "0.1.13"
+published = "2026-12-22"
+game = "26.3"
+file = "createdieselgenerators.hmod"
+sha256 = "c4567d55d14465c3fef8c883da2941b88149ef154391bd1cfb6f2318fad1c1ec"
+changelog = """Oil scanner (0.1.13): per-chunk oil map via AttachmentType (persisted with chunk, readable while loaded), clean-room Perlin implementation matching the Java OilOracle on 6,561 chunks with 0 mismatches; scanner click reads Searching for Oil -> progress/state -> Loads of Oil / No Oil and /cdg oil reports amount/state/override; oil set override and removal; 73 tests (+5, red 51010928920 18 errors, green 51025582210 GitHub, SELFTEST=scanner 51034631186 FAIL EXIT:1; fmt/clippy/package x2 162,981 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 4 frames read-open/deleted); 225 regenerated assets (gen_assets --check; 48 new PNGs, 0 identical to jar). Package sha256 c4567d55d14465c3fef8c883da2941b88149ef154391bd1cfb6f2318fad1c1ec. Gaps: client halves/recipes not ported; high-oil/deny biome caps unit-tested only."""
+
+[[versions]]
+version = "0.1.12"
+published = "2026-12-22"
+game = "26.3"
+file = "createdieselgenerators.hmod"
+sha256 = "7989aa61b85861ec543fee2d54a4523d0c8445ddff78823b9d1c315cf758f7d3"
+changelog = """Diesel generator turret (0.1.12): turret placement/aim/tank clamp 1200->1000, 3 mB shot 0.5 dmg, lighter upgrade consumed in survival and fiery 2.0 dmg+fire, break drops turret and lighter (lighter ItemKey registered), stopped turret spends nothing; 68 tests; red 50738881712 (compile errors unit EXIT:101); green 50968180870 GitHub (fmt/clippy EXIT:0, 68 passed, 0 warnings, package x2 identical 150,173 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 3 frames read-open/deleted). Package sha256 7989aa61b85861ec543fee2d54a4523d0c8445ddff78823b9d1c315cf758f7d3.
+"""
+
+[[versions]]
+version = "0.1.10"
+published = "2026-12-19"
+game = "26.3"
+file = "createdieselgenerators.hmod"
+sha256 = "0f4d71e72022fc71e4ce57c2e1b38d61de3847269b5e9211789b797ef37c2783"
+changelog = """Standalone decorative content set: nine template-backed blocks (asphalt slab/stairs/block, chip wood block/beam/slab/stairs, sheet metal panel, andesite girder) carry their blockstates, loot and the jar asphalt recipe (8 blocks from sand, stick control empty). In game 11 setblock variants bind every declared property; panel roll only follows a vertical x-axis look; 9 loot breaks drop 1 each (double slabs 2 via slab_drop_count pin workaround); 59 tests. Red 50404955407 (9 compile errors in exactly the new test), green 50420750098: fmt/clippy 0 warnings, package x2 byte-identical 139,518 B sha256 0f4d71e72022fc71e4ce57c2e1b38d61de3847269b5e9211789b797ef37c2783, check/fits EXIT:0, e2e PASS + EXIT:0, inverted SELFTEST FAIL + EXIT:1; 2 frames read-open."""
+
+[[versions]]
+version = "0.1.7"
+published = "2026-12-17"
+game = "26.3"
+file = "createdieselgenerators.hmod"
+sha256 = "44dd166a8d0fc6e2a2ab9720be9abb0b9fb54c6f78e7fcdd456ab86529680ea3"
+changelog = """Add the lighter item (max stack 1, ItemPart) with a 200 mB tank and mode in custom_data: air toggle ignites on fuel (1 mB), lights campfires/candles/lighter_lightable blocks, places fire on clicked solid faces, crude oil never ignites, inventory-tick reset, /cdg lighter readout and fill harness write; fixed the client-prediction double-use packet.
+
+Proven hosted in run 50283066405 at 7ec3f5b: 46 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 2 read-open frames. Package 69,676 B sha256 44dd166a8d0fc6e2a2ab9720be9abb0b9fb54c6f78e7fcdd456ab86529680ea3."""
+
+[[versions]]
+version = "0.1.5"
+published = "2026-12-17"
+game = "26.3"
+file = "createdieselgenerators.hmod"
+sha256 = "0752d4d23e6d0bd1607ccb74eb4bc690eccf4e8c76c11f8819dbeacc9a8e6536"
+changelog = """- Oil barrel family: `oil_barrel` block on beacon template with `axis` (x/y/z) + `color` (17 values) states, 8,000 mB tank (Create's 8-bucket per-block default), bucket fill/drain, dye interaction (creative no-consume; survival consumes exactly one; repeat does nothing), item carry across break→place via `minecraft:block_entity_data`, `/cdg barrel` readout + harness fill.
+- `runtime.rs`: one `TankState<const CAPACITY_MB>` now serves canister (4,000) and barrel (8,000); `colour_for_dye` maps all 16 dye items.
+- Upstream defect fixed: jar's loot table loses `TankContent` even though block item is built to restore it; port supplies drop data (canister route), proved in game.
+- Hosted TDD red run 50076960579 (`E0425`/`E0433`, `EXIT:101`); green run 50157923788 (`test/github-actions-createdieselgenerators` @`adaf03f`, `ROUTE_DECISION backend=github kind=full`): 33 tests, fmt/clippy0, e2e PASS `EXIT:0`, inverted SELFTEST FAIL `EXIT:1`.
+- Package 0.1.5: 58,994 B, sha256 `0752d4d23e6d0bd1607ccb74eb4bc690eccf4e8c76c11f8819dbeacc9a8e6536`, built x2 identical, deployed by mirror, check/fits `EXIT:0`, verify-sdk-package 1/1; 1 frame read-open, verdict recorded, PNG deleted; all gates exit 0.
+- Recorded gaps: multiblock formation blocked(no per-instance tank capacity)+blocked(parent-surface); connected colour textures, wrench, goggle, mounted storage, recipes not ported.
+- Next slice: crude-oil fluid family (register crude_oil as non-fuel fluid + bucket the barrel stores/drains, in-game fill/drain/refusal assertions); oil scanner when pin gains saved-data/PerlinNoise; kinetic binding when cross-mod surface exists."""
+
+[[versions]]
+version = "0.1.4"
+published = "2026-12-17"
+game = "26.3"
+file = "createdieselgenerators.hmod"
+sha256 = "63a16523dea3187a0bda0b94eb50835226da8a8107cd605415cce7bed492527b"
+changelog = """CreateDieselGenerators 0.1.4 canister family @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.1.0 (0.1.3+0.1.2+0.1.1 on PR #2712): three candidates gated first canister workable oil worldgen/scanner deferred blocked(no saved-data API)+blocked(no PerlinNoise helper) kinetic blocked(parent-surface); landed createdieselgenerators:canister beacon template six-way facing upstream per-axis shapes 4,000 mB tank every face bucket fill/drain whole-bucket rule item carry drop gets minecraft:block_entity_data vanilla placement restores tank /cdg canister /cdg canister fill pure CanisterState in runtime.rs red 10 compile errors green 28 passed clippy0 fmt clean. Hosted run 50047186185 GitHub ROUTE_DECISION backend=github kind=full SUCCESS PASS canister family EXIT:0 inverted SELFTEST FAIL inverted burn identity diesel EXIT:1; parsed four buckets -> diesel 4000 different-fuel refusal four drains -> 0 partial-tank refusal clamp 5000->4000 carried payload biodiesel 2000 restored plain-canister 0 differential. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 546160b5…dbe1 verdict recorded PNGs deleted. Package 53,415 B sha 63a16523dea3187a0bda0b94eb50835226da8a8107cd605415cce7bed492527b x2 byte-identical final tree deployed check green fits0 verify-sdk 1/1; hosted artifact from later Sengi-routed run 50058111602 not adopted packs stale author README prepare does not carry README and e2e flaked recorded package-deployed-local-0.1.4.txt/notes; gates slice strict0 e2e strict skills PASS vision PASS ci PASS brief PASS verify-sdk 1/1. Next canister remaining halves parent/client-bound; next workable oil barrel as fluid storage block (place/fill/break/re-place with colour variants) or oil scanner readout with documented port-defined noise blocked PerlinNoise/no saved data; in-game barrel assertion place fill break place again read tank back."""
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-16"
+game = "26.3"
+file = "createdieselgenerators.hmod"
+sha256 = "57953dc4f634aeb24c3265ccbbf34214eeeda77ecf31d8961f34ff2fafd290ea"
+changelog = """Create Diesel Generators first slice 0.1.0 @7ec3f5b MIT rank0 (Tier G skipped no-repo at slice time local fallback released0.2.110 native-build; repo AdLf0208/createdieselgenerators created owner ruling after): gate licence MIT whole incl assets Modrinth ZM3tt6p1 jar mods.toml MIT upstream LICENSE plain no split assets regenerated anyway provenance 0/5 generated PNGs identical any of 265 jar textures jar e04eba6e licence-cache ledger-> licence0 dispatch0 registry 404 both guesses census 66 blockstates 138 recipes (34 shaped 53 Create-typed 49 CDG-machine) 3 engine tiers 5 fuels 0.05mB/t diesel normal96RPM/6144 strength tank1000mB LOAD-BEARING upstream engines output Create rotation only NO FE anywhere jar brief standalone-FE subset landed disclosed port-defined rate 10FE/tick 200FE/mB deviation1 no jar FE rate quoted parent create_reborn slice1 motor/shaft/cogwheel zero fluid/FE/diesel engine recipe/Create recipes/kinetic/pipe filling blocked(parent-surface) precise standalone binds pin BE/block_energy/block_fluids/tick/data readbacks. Landed diesel_engine furnace-template BE1000mB tank+100000FE buffer pickaxe/needs-iron tags (loot measured nothing without) diesel_bucket whole-bucket fill returns empty pure burn rules runtime /cdg engine|set readouts no recipe carried parent-blocked not faked TDD red4failed/2passed -> green6 clippy/fmt0. In-game PASS bucket fill empty1 burn identity dFE430/43ticks clamp exactly100000 unfuelled fe0 loot1 SELFTEST FAIL fe0=120 fe1=550 EXIT1 control unmodded PASS screenshot read-opened chat fe=100000 fuel_mb=997 rpm=96 engine block not clearly framed no visual claim sha in log PNG deleted check-e2e3/3. Package21857B 57953dc4 x2 identical deployed root version0.1.0 check0 verify1of1 gates slice0 (repin evidence assembled orchestrator-side from mirrored verdict excerpts) skills PASS cleanup clone11M export459M natives320Mx5 target deleted report var/migration/slice-createdieselgenerators-first.md FIRST PUBLICATION kind native-mod."""
+

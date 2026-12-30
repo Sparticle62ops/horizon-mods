@@ -1,0 +1,86 @@
+id = "shulkerboxtooltip_hzn"
+kind = "mod"
+name = "Shulker Box Tooltip"
+summary = "Shows what a shulker box, a bundle or another container holds inside its tooltip, as the original does."
+description = """
+https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon
+Original mod: https://github.com/MisterPeModder/ShulkerBoxTooltip
+
+A Horizon port of [Shulker Box Tooltip](https://github.com/MisterPeModder/ShulkerBoxTooltip) by MisterPeModder, as a WebAssembly mod.
+
+- Hover a shulker box, a bundle, a chest, a barrel, a furnace, a hopper or any item with a `minecraft:container` component and its contents appear in the tooltip, with the original's window, colours and key hints.
+- **Compact preview** while the preview key is held: every distinct item, counts merged, largest stacks first, large counts shortened (`1.2k`, `1M`). **Full preview** shows the whole container grid.
+- Key hints in the tooltip: Shift for the contents, Alt+Shift for the full contents, Ctrl to lock. The window takes the item's dye colour, and the vanilla bundle look is one of the themes.
+- The **Tooltip type** setting decides who draws the tooltip: **Vanilla** keeps the game's tooltip and its preview and adds nothing, **Mod** draws only this mod's lines. A saved value of the old **None** option reads as **Vanilla**.
+- Fifteen settings and 35 window colours, every one with the original's default. They are on the mod's page in Options > Mods, and on the mod's own screen, which opens in a world on F8; that key is a normal binding in Options > Controls.
+- Seventeen language files ship in the package.
+
+It reads item stacks the client already has and draws in tooltips. It changes nothing in the world and sends nothing anywhere. Some servers may disallow client mods: check their rules first.
+
+An unofficial port, not affiliated with MisterPeModder. Original mod: https://github.com/MisterPeModder/ShulkerBoxTooltip (MIT). The port keeps the original's MIT licence text and copyright notice, ships the original's window texture and language files under that licence, and credits the original in `LICENSE`, `NOTICE.md` and `README.md` inside the package. The behaviour the platform cannot reproduce (model-data and entity previews, the ender chest preview and its server half) is listed in the repository's `PARITY.md`.
+"""
+
+authors = ["Xileon-exe", "MisterPeModder"]
+owners = ["Xileon-exe"]
+owner_ids = [193354266]
+license = "MIT"
+source = "https://github.com/Xileon-exe/Shulker-Box-Tooltip_horizon"
+icon = "icons/shulkerboxtooltip_hzn.png"
+categories = ["utility", "storage"]
+tags = ["shulker", "tooltip", "preview", "inventory", "qol", "port"]
+
+[[versions]]
+version = "1.0.6"
+published = "2026-12-28"
+game = "26.4.1"
+file = "shulkerboxtooltip_hzn.hmod"
+sha256 = "c34bf72c2e7fb291491960ece79f95c2924c7a2ea099a6e92ebf889df1182b2b"
+changelog = "Rebuilt for Horizon Nightly 2026-12-28 (`0ee5716`). No behaviour, setting or translation change since 1.0.5."
+
+[[versions]]
+version = "1.0.5"
+published = "2026-12-28"
+game = "26.4.1"
+file = "shulkerboxtooltip_hzn.hmod"
+sha256 = "c932eff0c0ce4052e168c096f42e8810c55f56d95724a20654fc335e0c5e39a9"
+changelog = "Rebuilt for Horizon Nightly 2026-12-27 (`32847fd`). No behaviour, setting or translation change since 1.0.4."
+
+[[versions]]
+version = "1.0.4"
+published = "2026-12-27"
+game = "26.4.1"
+file = "shulkerboxtooltip_hzn.hmod"
+sha256 = "005674427a736fe5e7753773eda4ff2b8f36548f5847e4a722543386058270ef"
+changelog = "Rebuilt for Horizon Nightly 2026-12-27 (`050b304`). No behaviour, setting or translation change since 1.0.3."
+
+[[versions]]
+version = "1.0.3"
+published = "2026-12-24"
+game = "26.4.1"
+file = "shulkerboxtooltip_hzn.hmod"
+sha256 = "380bf7ebcfbc21f890716529484c20a47a0717d640927d888dfe8a592a04a9dc"
+changelog = "Rebuilt for Horizon Nightly 2026-12-23 (`4d72ee1`). No behaviour, setting or translation change since 1.0.2."
+
+[[versions]]
+version = "1.0.2"
+published = "2026-12-21"
+game = "26.3"
+file = "shulkerboxtooltip_hzn.hmod"
+sha256 = "84c753f58f83d70acf133a03552d22b27af7fdd4669964b6a7940d1d8f334f35"
+changelog = "Fixes the settings screen identifier to match the package id, so F8 opens the screen and settings are saved under the correct id. Rebuilt for Horizon Nightly 2026-12-20 (`c666da0`)."
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-20"
+game = "26.3"
+file = "shulkerboxtooltip_hzn.hmod"
+sha256 = "99993da2e9c26e2c2ec587a5b430d8d32fbc7fb951ecf316a800270df0d0e247"
+changelog = "Rebuilt for Horizon Nightly 2026-12-20 (`c666da0`). No behaviour, setting or translation change since 1.0.0."
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-14"
+game = "26.3"
+file = "shulkerboxtooltip_hzn.hmod"
+sha256 = "7a9b20f61e291267ad562458eec6b3d04c702a9974442015afce97966af03122"
+changelog = "First stable release, built for Horizon Nightly 2026-12-13 (`7ec3f5b`). The Tooltip type setting is obeyed: Vanilla keeps the game's tooltip and preview, Mod draws only this mod's lines, and the old None value is gone. The game's own preview image no longer stays over the mod's window. Seventeen language files. The tooltip behaviour is the one 0.2.2 shipped. The package id is shulkerboxtooltip_hzn: shulkerboxtooltip is an archived id of another project, so this port is listed under its own id."

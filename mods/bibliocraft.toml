@@ -31,9 +31,159 @@ categories = ["decoration"]
 tags = ["port", "furniture"]
 
 [[versions]]
+version = "0.2.28"
+published = "2026-12-26"
+game = "26.4.1"
+file = "bibliocraft.hmod"
+sha256 = "440333ef16dd956750907243e954431b7884a9f28a3234353d6305a3957a3996"
+changelog = """Texture compliance fix for the reviewer-blocked 0.2.27 PR: the package no longer ships any Mojang-derived texture bytes. The typewriter page, gold chain and fancy-crafter glass textures are now the port's own deterministic generated art painted by tools/gen_content.py (own palettes and silhouettes; old sha256 typewriter_page 382f144dbcd068ce69d9aac11800baf82610cfcb85da5e335b416b8c45f1a3d1 -> new fcc54ad719404c677fc8ef4173c01ba7db6390235bf6ae976813746a48f159ff; gold_chain 3694ae06d2ca83c2ed37c7c18af6f883be86305c1e2d15712bb090b188f1c5a5 -> d46a08aac98606edd60d30afe3a137206ff523f78a27601dc39c13609f7cf134; fancy_crafter_glass c5068d89db8de36ccf66cb2accbeaf778f8f64180f662ba90e79d70956f7bbd9 -> d7f20ded76ceef4c1f4b6b55c780047c8a810e3382335bce35185c65930f0587), with tools/gen_content.py --check reproducing assets/ and data/ byte-for-byte; all 26 delivered textures were scanned against Minecraft 26.4.1 assets and none is byte- or pixel-identical to vanilla. Also fixes a pre-existing e2e lamp-placement fall race in place_lamp_at (stand on the y=80 platform). Proven hosted on AdLf0208/bibliocraft_legacy run 51895394887: fmt EXIT:0, 126 tests passed / 0 failed, clippy EXIT:0 with 0 warnings, package build twice byte-identical 5,026,423 B sha256 440333ef16dd956750907243e954431b7884a9f28a3234353d6305a3957a3996, CHECK_EXIT=0, FITS_EXIT=0, default e2e PASS + EXIT:0, inverted SELFTEST EXIT:1 naming the slotted book, SHOT_GATE=PASS with 24 frames read-open and deleted. No product behaviour changed since 0.2.27 (126 tests, same families). Package sha256 440333ef16dd956750907243e954431b7884a9f28a3234353d6305a3957a3996."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "9fe6c3e60bc56d8fcd22fa69ff3fe6cc8d2591e08d8ec9a4ac4a729715ee5684"
+changelog = """The clipboard (0.2.26): bibliocraft:clipboard places/clicks as a block with no container menu (deliberate: upstream ClipboardBlockEntity has no Container/MenuProvider), written pages saved and read back, survival break drops the clipboard and pickup returns it with its page content stored in minecraft:custom_data; fixes upstream canHaveNewPage off-by-one. 124 tests (+2); red 50792822154 (122 passed, 2 failed EXIT:101); green 50940391794 (fmt/clippy EXIT:0, 124 passed, 0 warnings, package x2 identical 5,019,285 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 9fe6c3e60bc56d8fcd22fa69ff3fe6cc8d2591e08d8ec9a4ac4a729715ee5684.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "e8ad8f30ce1d9191f04ff634a623aefb1098635b465a08b1ae0f6d9dbd3a7e6a"
+changelog = """Seat backs family: 192 blocks <colour>_<wood>_seat_back (40 states: facing x waterlogged x type), 960 type items that place them, 5 MIT templates + 960 child models, 960 recipes, type-conditioned loot, nested seat_backs tags, mineable/axe; runtime Family::SeatBack, SeatBackType, eight pure helpers + 3 tests; support SeatBackPart (seat-only placement/survival, removal with seat, pick-block) and SeatBackItemPart (type write after placement). 117 tests, 0 clippy warnings; hosted red 50682957576 (new symbols unresolved E0432/E0599 EXIT:101), green 50763240685 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (tall red spruce seat back on black oak seat: bibliocraft:red_spruce_seat_back[facing=south,type=tall,waterlogged=false]; same item above stone refused with item kept; 40 declared states bind; seat back tag entries 192 + five type tags of 192; removing seat removed seat back above it; loot mined fancy=1 small=0; unknown colour refused; five recipes craft), inverted SELFTEST FAIL EXIT:1 (expected seat back to read type=raised, found tall). Package built twice byte-identical (5,003,534 B, sha256 e8ad8f30ce1d9191f04ff634a623aefb1098635b465a08b1ae0f6d9dbd3a7e6a), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "e17956beac56e97951ae269daa6050a44df4113d6127c410da70eda61a846816"
+changelog = """Fancy crafters: 12 <wood>_fancy_crafter blocks (white glazed terracotta template plus powered+waterlogged 16 states, seven-box facing shape, MIT template/wood models, blockstates/items/recipes/loot/tags/lang/creative tab); fancy_crafter block entity 18 slots (3x3 grid/result/8 storage) and menu with pin crafting semantics; comparator filled-cell signal; powered binds from neighbor change and placement; auto-craft while powered every 6 ticks matches recipe and moves whole result to facing container/drop consuming grid with storage paid first; fixes upstream multi-count result duplication defect. 114 tests, 0 warnings; hosted red 50664527973 (14 E0432 + E0599), green 50666950913 SHOT_GATE=PASS frames=21 (1 read-open/deleted), default e2e PASS EXIT:0 (18-slot menu, 8-plank ring -> chest, stone -> none, powered binds, comparator power 8, auto-push chest) and SELFTEST EXIT:1. Package built twice byte-identical (3,299,054 B, sha256 e17956beac56e97951ae269daa6050a44df4113d6127c410da70eda61a846816), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "c8dda52337f754fa825b29793ff52c541a4505344d989f40561a0ab70f321a6f"
+changelog = """Fancy signs: oak fancy sign block/item with facing, wall and hanging forms, waxing/unwaxing, Dinnerbone flip, line-16 refusal, /bibliocraft sign read/write both faces, saved block entity compound, wall-sign break drop, tags and state matrix; editor screen replaced by /bibliocraft sign. 108 tests, 0 warnings; hosted red 50609774951 (missing sign symbols), green 50654729554 SHOT_GATE=PASS frames=20 (1 read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (3,259,986 B, sha256 c8dda52337f754fa825b29793ff52c541a4505344d989f40561a0ab70f321a6f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "794422404b7374416c4f117c80a401115d067a57f7e18c4410019824b0248a93"
+changelog = """Tool racks: 12 tool-rack blocks (facing wall mount) with 4-slot capacity-one tool_rack_tools container, 2x2 hit-grid clicks, access only from facing side, carried #c:tools tag (10 entries), menu 4 slots, 8/8 states bound, recipes/loot/models; 100 tests, 0 warnings; hosted run 50604225281 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 (axe stored via menu, sword cell slot 3 vs slot 0 axe, stone refused, back-side stores nothing, barrel differential) and SELFTEST EXIT:1. Package built twice byte-identical (3,192,824 B, sha256 794422404b7374416c4f117c80a401115d067a57f7e18c4410019824b0248a93), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "1d3e135f30b7e778d4e6ead7326ad6d0204714c53621aa885095926f4887eaaa"
+changelog = """Fancy armour stands: 13 stand blocks (12 woods + iron, half/facing/waterlogged), lower-half block entity with 4 equipment-filtered slots + menu, two-block placement/orphan/survival rules, click-to-menu and hand-swap, label support rule; 96 tests, 0 warnings; hosted run 50590736260 SHOT_GATE=PASS frames=18, default e2e PASS EXIT:0 (both halves place/read back, menu opens, helmet stored/taken, chestplate handed back, hand fills, lower break drops stand + chestplate, 16/16 states bind, label removed with support) and SELFTEST EXIT:1. Package built twice byte-identical (3,158,541 B, sha256 1d3e135f30b7e778d4e6ead7326ad6d0204714c53621aa885095926f4887eaaa), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "c6004064cc5e490c5999e532950b4aac6c3cfdc41a39f6e8944d1acabd9d90db"
+changelog = """Bibliocraft labels: 12 wooden label blocks (facing shape, occludes false, dynamic_light), shared label block entity with 3 one-capacity slots, label menu upstream layout, sneak-click open, plain-click forward to block behind, /bibliocraft label readout; 91 tests, 0 warnings; hosted run 50568911736 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (menu slot read/write, stone->written_book conflict, forward to chest) and SELFTEST EXIT:1 (slot 0 held written_book not stone). Package built twice byte-identical (3,107,932 B, sha256 c6004064cc5e490c5999e532950b4aac6c3cfdc41a39f6e8944d1acabd9d90db), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "a94f92435a69643c25dcf5bd235041e89fae35ecaa341dff8af95ac1a371b693"
+changelog = """Printing table family: bibliocraft printing_table and iron_printing_table blocks share a block entity with an 11-slot menu, bibliocraft:printing_table recipe type/page-binding serializer, and written typewriter pages in the 3x3 grid plus leather -> written book after 200 ticks; upstream line-break defect fixed; 85 tests, 0 warnings; hosted run 50529607124 default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (3,075,695 B, sha256 a94f92435a69643c25dcf5bd235041e89fae35ecaa341dff8af95ac1a371b693), check/fits EXIT:0; 1 frame read-open, 15 frames hashed and PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "7c09da4da34146f7efa2c7649326cdf1e7266ad60ffc3cf1ae9cbfcad603cbee"
+changelog = """Typewriter family: 17 blocks (clear+16 colours) facing x paper enum x waterlogged, 11-box outline and 4-box collision; typewriter block entity paper input/page output with hopper faces; click paper in finished page out; typewriter_page item; typewriter_page_cloning crafting kind serializer; 17 recipes, 17 loot tables, tags, 9 sounds in 5 events, 2 textures, 144 models; /bibliocraft typewriter command, 80 tests. In game placed facing south paper 0 waterlogged false; paper click input minecraft:paper x1; 14 typed lines output bibliocraft:typewriter_page x1 sounds 14/1/1/0; empty hand takes it; cloning result count 3 with LINE0..LINE13 custom_data; lectern control copies nothing; 8 paper stages + 4 states bind; clear and red recipes craft; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming typewriter. Red 50443462495 E0432/E0599 missing seven symbols EXIT:101; green 50462717020: 80 tests, clippy 0 warnings, package x2 byte-identical 3,052,519 B sha256 7c09da4da34146f7efa2c7649326cdf1e7266ad60ffc3cf1ae9cbfcad603cbee, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-17"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "2b93e3e8b867715e6596e48b7c6c476f1793d84155d3cfaec41f76943768b6a1"
+changelog = """Add the disc rack family (floor and wall forms): the disc rack slot behaves as upstream, e2e PASS with a read-open frame after the break; the two blocked rows (start_riding_target, count_bookshelves) stand at 7ec3f5b.
+
+Proven hosted in run 50274232621 at 7ec3f5b: 58 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST EXIT:1 naming the disc rack slot. Package 2,212,654 B sha256 2b93e3e8b867715e6596e48b7c6c476f1793d84155d3cfaec41f76943768b6a1."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "89eac6f1db09036a2b92343db9bbbdb4b7cee7b483f9771828b641124d5fd164"
+changelog = """- Slice 13: the cookie jar family — `BCBlocks.COOKIE_JAR` 8-slot capacity-1 `CookieJarBlockEntity` with `CookieJarMenu`, next machines-tier container after potion shelf; 51 tests; recipe/tags/lang/assets; barrel differential 27 slots.
+- Hosted TDD red run 50147369704 (`ROUTE_DECISION backend=groundbox kind=full`): fmt0, unit `E0432` seven missing cookie-jar imports + `E0599` `Family::CookieJar` ×2 `EXIT:101`; two green cycles found and fixed wrong lenient-family test expectation and clippy doc_lazy_continuation.
+- Accepted hosted run 50152868589 (Groundbox `groundbox-2vcpu-ubuntu-2404`): fmt/clippy `EXIT:0`, 51 tests; e2e PASS `EXIT:0` (8-slot menu, cookie stored, stack clamped to 1, stone refused, `open=true` with wire power 15 while menu open and `open=false` with 0 after, 4/4 states bound, cookie tag 1, broken jar spilled 3 cookies beside its own drop, barrel differential 27 slots, recipe crafts); inverted `SELFTEST=1` `FAIL: SELFTEST: expected the cookie jar slot 0 to hold minecraft:stone, found 'minecraft:cookie' …` `EXIT:1`.
+- Package 0.2.13: 2,201,077 B, sha256 `89eac6f1db09036a2b92343db9bbbdb4b7cee7b483f9771828b641124d5fd164`, built x2 byte-identical, version inside 0.2.13, CHECK/FITS `EXIT:0`, deployed by mirror.
+- Gates: check-slice, check-e2e-logs 24/24, check-skills notes/vision/ci PASS; verify-sdk 0/1 known README drift only; 1 frame read-open, verdict recorded, PNGs deleted.
+- Next slice: disc rack family (`BCBlocks.DISC_RACK`/`WALL_DISC_RACK`, 9-slot capacity-1 DiscRackBlockEntity + DiscRackMenu, music discs, wall form)."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "6e77e4c1ef20416dabef8812ef249300e0d9e6f3060043dbb21c1c52931cf51b"
+changelog = """Bibliocraft 0.2.12 potion shelves slice12 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.6 PR #2622 branch head 0.2.11 (0.2.11+0.2.10+0.2.9+... on PR #2622): 12 potion shelves one per wood facing+waterlogged panel+feet shape MIT models no new texture recipes SSS/P#P/SSS loot potion_shelves/potion_shelf_potions tags lang tab entry; potion_shelf block entity 12 slots every face menu bibliocraft:potion_shelf upstream 3x4 layout; cell click lookingAtSlot swaps hand with that cell slot falling through menu; tick enforces potion filter and one-item slot capacity. TDD hosted red run 50095611093 E0432 four potion-shelf imports EXIT:101 fmt0; three green cycles shift-click merge missing stone pre-existing lantern-placement flake; accepted run 50105703702 ROUTE_DECISION backend=github kind=full fmt/clippy0 46 tests e2e PASS EXIT:0 inverted SELFTEST=1 EXIT:1 FAIL expected potion shelf slot0 stone found glass_bottle selftest must fail; package x2 byte-identical 2,193,711 B sha 6e77e4c1ef20416dabef8812ef249300e0d9e6f3060043dbb21c1c52931cf51b version 0.2.12 check/fits0 mirror deployed; in game 12-slot menu second potion landed clicked cell slot3 slot0 kept first stone refused tick+cell click shift-click stack clamped1 barrel differential 27 slots 8/8 states bound tags 12+12 8 potion kinds. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 9d3ec168 verdict recorded non-blank render no pixel claim others hashed manifest PNGs deleted. Gates slice strict0 e2e22/22 strict skills notes vision ci 0 verify-sdk known 0/1 README drift. Both blocked verdicts re-quoted pin unchanged start_riding_target Target::General count_bookshelves. Next cookie jar BCBlocks.COOKIE_JAR 8-slot capacity-1 CookieJarBlockEntity CookieJarMenu next machines-tier container reusing menu/tick machinery no per-cell hit mapping; in-game place cookie_jar open menu store cookie read back non-cookie refused broken jar spills contents barrel differential SELFTEST=1 inversion."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-16"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "c2301641e9d5a28ae0a3fe0a9d2d85fd308976960daa464514b025847f58f717"
+changelog = """Bibliocraft 0.2.6 table family @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49724917558 SUCCESS route github/full (RED49716219956 E0432 table imports EXIT101 headline PASS baseline20; green cycles cfg(test) model gate set_block_property flags harness craft-take cursor collision pocket platform layout) released0.2.110: gate Next-slice verbatim licence0 dispatch0 manifest0.2.5 28717c45 PR #2445+#2468 MERGED main0.2.5 0.2.6 unused content schema multi-property shapes/collision_shapes present docs+botanypots precedent blocked short-quotes stand (start_riding_target, count_bookshelves). Landed oak_table 48 states MIT models recipe SSS/P/P loot/tags/tab generator zero drift scratch-diffed shapes=collision typexfacing table 24 tuples upstream boxes glue state_for_placement + neighbor 1-tick recompute deferral recorded 2-slot BE display+wool-cloth filter spill break not ported click-swap display cloth tint blocked(cloth ModelData tint) 22 tests. Evidence PASS craft taken grid consumed states lone type=none one/north+one/south curve/east+one/west straight/east collision stone rests y80.1875 foot brace lone vs y80.0 floor straight break drops oak_table1 stone1 red_carpet1 EXIT0 SELFTEST FAIL corner type=three found air EXIT1 screenshots read-opened tops+BIBLIO_BELL/enchanting consistent hashes report PNGs deleted. Package409256B c2301641 x2 identical deployed root 0.2.6 check0 gates slice0 e2e10strict0 verify1of1 skills PASS cleanup target400K tmps55M clone PNGs deleted report var/migration/slice-bibliocraft-table.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "28717c45f7f0f20c27dba815eb9aab7678372bb1766982f62e642b8fbcc3fd12"
+changelog = """Bibliocraft 0.2.5 desk bell sound @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49700203945 SUCCESS route github/full (RED49691916972 after ~40min GH403 backoff E0432 bell_rings_on_use EXIT101; Circle401 -> GH override; clippy cycle is_none_or) released0.2.110: gate licence0 dispatch0 manifest0.2.4 62f380b2 42749B re-measured PR #2445 OPEN-at-gate merged-by-publish main0.2.4 0.2.5 unused upstream tag26.1.2-1.7.1 useWithoutItem rings neighborChanged rings hasNeighborSignal(below) sound bibliocraft:desk_bell 4oggs MIT pin typed play_sound neighbor_changed/tick_block PlayLevelSoundAtPosition present ctl events NO sound kind rings observed PlayLevelSoundEvent + new /bibliocraft bell command count_bookshelves short re-check stands empty leg re-green. Landed empty-hand click rings+consumes neighbour-change-signal rings 1-tick deferral deviation pin neighbour host cannot play sound 4 MIT oggs+sounds.json+subtitle byte-verified gen_content reproduced 20 tests. Evidence fmt/clippy/unit20/native0 BIBLIO_BELL rings0 none -> click rings1 last24,80,16 stone click still1 powered support+neighbour rings2 PASS EXIT0 SELFTEST FAIL expected99 found3 EXIT1 screenshots read-opened bell frame chat hashes e3dd38a3/70088daa PNGs deleted. Package396563B 28717c45 x2 identical deployed root 0.2.5 gates slice0 e2e8strict0 verify1of1 skills PASS cleanup target388K tmp clone54M PNGs deleted report var/migration/slice-bibliocraft-desbell.md publishable yes Update fresh manual gh (#2445 MERGED checked)."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-16"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "62f380b2d314587515e11ff95bda6cdcea2b13a0a66b84326d81a77767538f64"
+changelog = """Bibliocraft 0.2.4 recut + enchanting bonus derivation @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49687533635 SUCCESS route github/full override (route said circle, circle dispatch HTTP403 twice recorded) released0.2.110 (TDD red49666451903 E0432 unresolved super::enchant_power EXIT101 baseline18 intact same run headline e2e PASS recut bytes): gate Gaps verbatim bookcase enchanting-table bonus blocked(enchant_power_bonus never dispatched) licence0 dispatch0 manifest0.2.3@0a875da retired 41697B fe1eba2d recut repin-port.sh --bump patch --apply 0.2.4@7ec3f5b46c/e59da909 Cargo aligned merge author repo AdLf0208/bibliocraft_legacy main registry head re-checked at publish 0.2.4 unused. Landed runtime enchant_power=filledx0.125 + test part answers tick cache comparator pattern 19passed; filled count blocked(count_bookshelves) engine-side: dispatched at pin bookshelves.rs57 but OBSERVED 0 real launches runs49676634486/49678906410/49679943811/49681090308 + unconditional-2.0 diagnostic49684161889 also 0 vanilla0 pin fixture expects1 — code contract-correct unit-proven not faked. Evidence PASS enchanting bonus counts0 empty EXIT0 SELFTEST FAIL expected99 found0 EXIT1 headline green screenshot read-opened enchanting table centred bookcase east no particles consistent sha7a239aa6 PNG deleted. Package42749B 62f380b2 x2 cmp identical deployed root version0.2.4 gates slice0 e2e6strict0 skills PASS cleanup target44K tmp screenshots deleted report var/migration/slice-bibliocraft-topup.md publishable yes Update fresh manual gh unless open PR found at publish."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-11-21"
+game = "26.3"
+file = "bibliocraft.hmod"
+sha256 = "fe1eba2d6982952cdba1041874471857f3cbddfccdda2dfae454e61572e88185"
+changelog = """Slice 2, the bookcase and the shelf become storage. The bookcase takes 16 slots of books only and answers a comparator with the highest slot holding a redstone book; the shelf takes 4 slots of anything; both are reachable by hoppers on every face, spill their contents when broken, and the redstone book item ships with its shapeless recipe. Proven in game with the values read from the world rather than the code: the bookcase menu shows 16 slots, a plain book in slot 5 leaves the wire at 0 while a redstone book in slot 3 raises it to 3 and moving it to slot 1 drops it back to 0, the bookcase refuses stone where the shelf accepts it, a hopper moves three books and the break drops two, and a vanilla barrel beside it shows 27 slots and takes the stone the bookcase refused. The enchanting bonus is left as a measured gap rather than faked: the pin declares the hook but the game never calls it and counts a static tag of provider blocks instead, so putting the bookcase in that tag would make an empty bookcase worth a whole bookshelf — the leg asserts the gap so it fails when the pin fixes it. Two findings are recorded for other ports: opening a mod container needs the mod's own `right_click_block` calling `open_menu`, because a plain click opens nothing even with the menu declared, and a block whose contents the engine already spills must not also carry `block_entity_data` or it double-carries."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-18"
 game = "26.3"
 file = "bibliocraft.hmod"
 sha256 = "48544f9e8306b7ffa4c2934e0f6c46756aaf40eb29540d9dc2f99e9fae33105e"
-changelog = "First publication in the SDK format."
+changelog = """First publication in the SDK format."""

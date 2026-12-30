@@ -1,0 +1,30 @@
+id = "choclite"
+kind = "shaderpack"
+name = "ChocLite Shader"
+summary = "Super lightweight shader for low end devices."
+description = "Super lightweight shader for low end device. See full in source code."
+authors = ["AisyarMC12"]
+owners = ["AisyarMC12"]
+owner_ids = [346432166]
+license = "MIT"
+source = "https://github.com/AisyarMC12/choclite-shader"
+icon = "icons/choclite.png"
+categories = ["bloom", "fantasy", "realistic"]
+tags = ["liteweight-shader"]
+screenshots = ["screenshots/choclite/1.png", "screenshots/choclite/2.png"]
+
+[[versions]]
+version = "1.0.0"
+published = "2026-11-10"
+game = "26.3"
+file = "choclite-1.0.0.zip"
+sha256 = "2c3d7e18d16bd7efb60ec8d9e290f205899cef357cadcc7adf23cad04f29bb04"
+changelog = "Just released."
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-27"
+game = "26.4.1"
+file = "ChocLite-V1.0.1.zip"
+sha256 = "03c69426c1127f8fbda0a3ae7e9b2a23fb065b1fad93e9e20d6a4017cee22627"
+changelog = "Previously, this shader used several files from chocapic13 and light shaders. Now this shader no longer uses some files from those 2 shaders and I recreated them."

@@ -1,6 +1,6 @@
 id = "hostilenetworks"
 kind = "native-mod"
-name = "hostilenetworks"
+name = "Hostile Neural Networks"
 summary = "A Horizon port of hostilenetworks."
 description = """
 A port of [Hostile Neural Networks](https://github.com/Shadows-of-Fire/Hostile-Neural-Networks) by Shadows_of_Fire for Horizon — the Simulation Chamber and the Loot Fabricator.
@@ -33,9 +33,395 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.67"
+published = "2026-12-25"
+game = "26.4.1"
+file = "hostilenetworks.hmod"
+sha256 = "c6265ef1412af126abcbff8ec47f1ba10d59ea824679adc7519438eb8ec2f70c"
+changelog = """hostilenetworks 0.2.67: the winter_wolf host model family — adds the sixty-fifth data model hostilenetworks:winter_wolf (sim cost 1024, Prediction Matrix input, twilight_prediction x1 base drop, one carried twilightforest:arctic_fur x16 row consumed writing nothing), with all gates green on hosted run 51682293354 (GitHub ubuntu-24.04; fmt/clippy/95 tests/package x2 byte-identical/check/fits/e2e PASS/SELFTEST EXIT:1/SHOT_GATE=PASS); package 91,048 B sha256 c6265ef1412af126abcbff8ec47f1ba10d59ea824679adc7519438eb8ec2f70c, 1 frame read-open against parsed assertions with sha256 and verdict recorded, PNGs deleted. Full slice record in ports/hostilenetworks/notes.md and var/migration/slice-hostilenetworks-hy4.md."""
+
+[[versions]]
+version = "0.2.66"
+published = "2026-12-25"
+game = "26.4.1"
+file = "hostilenetworks.hmod"
+sha256 = "2f52f3d2f409a752b5704a47c4495918bb8e5ac2157238d899351b5b313a662c"
+changelog = """hostilenetworks 0.2.66: the troll host model family — adds the sixty-fourth data model hostilenetworks:troll (sim cost 1024, Prediction Matrix input, twilight_prediction x1 base drop, one carried twilightforest:magic_beans x4 row consumed writing nothing), with all gates green on hosted run 51671130371 (GitHub ubuntu-24.04; fmt/clippy/94 tests/package x2 byte-identical/check/fits/e2e PASS/SELFTEST EXIT:1/SHOT_GATE=PASS); package 90,875 B sha256 2f52f3d2f409a752b5704a47c4495918bb8e5ac2157238d899351b5b313a662c, 1 frame read-open against parsed assertions with sha256 and verdict recorded, PNGs deleted. Full slice record in ports/hostilenetworks/notes.md and var/migration/slice-hostilenetworks-hy4.md."""
+
+[[versions]]
+version = "0.2.65"
+published = "2026-12-24"
+game = "26.4.1"
+file = "hostilenetworks.hmod"
+sha256 = "9010ceaa218042aca0c711e9114fb7c5cfdbff03ce821d85402cb759f76982cd"
+changelog = """hostilenetworks 0.2.65: ee172b7 re-cut and the towerwood borer family — the slice adds the towerwood borer host model data and in-game proof on the new pin, with all gates green on hosted run 51608618827 (GitHub ubuntu-24.04); package 90,732 B sha256 9010ceaa218042aca0c711e9114fb7c5cfdbff03ce821d85402cb759f76982cd, 1 frame read-open against parsed assertions with sha256 and verdict recorded, PNGs deleted. Full slice record in ports/hostilenetworks/notes.md and var/migration/slice-hostilenetworks-towerwood_borer.md."""
+
+[[versions]]
+version = "0.2.64"
+published = "2026-12-23"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "c6e3310c0abc0d8f80b710bf65b9d8189e065be0fa2b5218d6dfa94a7c95dcd3"
+changelog = """hostilenetworks 0.2.64: re-cut to c666da0/4b21053b (ModContainer.facing/ModEnergyBuffer.facing None, typed ScreenSlot) and the naga model row (jar twilightforest/naga.json: variants [], sim_cost 1024, matrix input, twilight_prediction x1, rows naga_trophy x4 / naga_scale x16) + table test; e2e phase 70. Hosted green run 51433807177 (GitHub ubuntu-24.04): 92 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 90,378 B sha256 c6e3310c0abc0d8f80b710bf65b9d8189e065be0fa2b5218d6dfa94a7c95dcd3, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 1 frame read-open/deleted, SHOT_GATE=PASS (two runs at 1755264->1510528 FE = -244,736 = 239x1024 each; predictions consumed); red 51431426828 (91 passed/1 failed).
+"""
+
+[[versions]]
+version = "0.2.63"
+published = "2026-12-23"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "b5088e9583ea5102cc34ee6ab94cfa233d57c7fbd5e4c5b578dc18a432557f8d"
+changelog = """Minotaur data model (0.2.63): MINOTAUR row in MODELS with sim_cost 512, Prediction Matrix input, hostilenetworks:twilight_prediction x1 base drop, rows twilightforest:raw_meef x32 and twilightforest:maze_map_focus x1 (both absent items consumed writing nothing); 91 tests (+1, red 51033239189 90 passed/1 failed, green 51034765109 Sengi; fmt/clippy/package x2 89,637 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS frames=1). In game readout exact, FE -122,368 per inference (239x512), base slot x32->x33->x34, each prediction consumed by rows 0/1 with outputs unchanged, both ids refused. Package sha256 b5088e9583ea5102cc34ee6ab94cfa233d57c7fbd5e4c5b578dc18a432557f8d."""
+
+[[versions]]
+version = "0.2.62"
+published = "2026-12-22"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "b1b79c85093a7a8701bd7b36b1373b621e195c6a1d8f7f364622593842c58011"
+changelog = """Raven data model (0.2.62): RAVEN MODELS row with sim_cost 256 and twilight_prediction base drop/twilightforest:raven_feather x16 mod_loaded row recorded; 90 tests (+1, red 51010020775 89 passed/1 failed, green 51011044239 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 89,446 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 1 frame read-open/deleted). Package sha256 b1b79c85093a7a8701bd7b36b1373b621e195c6a1d8f7f364622593842c58011."""
+
+[[versions]]
+version = "0.2.61"
+published = "2026-12-22"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "94b746f738b73a29193a412d9438e562d1810388a521bd8f8f3dd24890f37b81"
+changelog = """Yeti data model (0.2.61): add 59th data model yolker? no - yeti from twilightforest, sim_cost 1024, matrix input, twilight_prediction x1, row twilightforest:arctic_fur x32; 89 tests (+1, red 50992499598 88 passed/1 failed), green 50995908968 GitHub (fmt/clippy/package x2 89,302 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 1 frame read-open/deleted; readout model hostilenetworks:yeti tier self_aware data 1254, FE -244,736 per 240 ticks). Package sha256 94b746f738b73a29193a412d9438e562d1810388a521bd8f8f3dd24890f37b81.
+"""
+
+[[versions]]
+version = "0.2.60"
+published = "2026-12-22"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "89c63abb029e470c3eeebb3afce33ee04ffdb9095efc4d77bc3a6e597fd0a191"
+changelog = """Hydra data model + twilight prediction rows (0.2.60): hydra model row and its twilight prediction table (sim cost 2560, base 1, hydra_trophy x4/hydra_chop x24/fiery_blood x16 rows); in-game self-aware hydra model runs twice (FE -611,840 each; base slot x27 then x28; fabricator consumes predictions with output unchanged; absent IDs refused); 88 tests +1 red run 50979175524 (87 passed / 1 failed), green 50980004209 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE frames=1, 1 frame read-open/deleted). Package sha256 89c63abb029e470c3eeebb3afce33ee04ffdb9095efc4d77bc3a6e597fd0a191.
+"""
+
+[[versions]]
+version = "0.2.59"
+published = "2026-12-22"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "ff6d922e7a04275540435da8103b7e5cafa95ac2e2506868c9b8d193e20899f2"
+changelog = """Lich model prediction (0.2.59): built-in LICH MODELS row, data 1254, 2,000,000 FE, 1024 sim cost; in-game FE drop 244,736 each (239x1024), base slot x25 then x26, ender_pearl x24 then x48 summed, bone x32, lich_trophy refused as not-an-item; 87 tests (+1); red 50946481575 (86 passed 1 failed EXIT:101); green 50959443930 GitHub (fmt/clippy EXIT:0, 87 passed, 0 warnings, package x2 identical 88,901 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 ff6d922e7a04275540435da8103b7e5cafa95ac2e2506868c9b8d193e20899f2.
+"""
+
+[[versions]]
+version = "0.2.58"
+published = "2026-12-22"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "df32c00d708262f96f63dd71ae9dd1992dc145041822080e3b2308d2f71148c9"
+changelog = """The snow_queen model row (0.2.58): SNOW_QUEEN const + MODELS row + table test, e2e phase 64; 86 tests (+1); manifest 0.2.58. Red 50923495677 (table test FAILED, unit EXIT:101); green 50926554818 (fmt/clippy EXIT:0, 86 passed, 0 warnings, package x2 identical 88,581 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 1 frame read-open/deleted). Package sha256 df32c00d708262f96f63dd71ae9dd1992dc145041822080e3b2308d2f71148c9.
+"""
+
+[[versions]]
+version = "0.2.57"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "27f1089ad4add40cb26aefbf3d2e2d2453d2da45d4d562086d1f7d27fa29d41d"
+changelog = """The helmet_crab data model (Gap 3): helmet_crab.json carried (variants [], sim 512, matrix input, twilight_prediction x1, rows armor_shard x8 / cod x24), model table test the_helmet_crab_model_carries_upstreams_table; in game self-aware helmet_crab model tier/data 1254, FE 2,000,000 -> 1,877,632 -> 1,755,264 (-122,368 = 239x512 each), base slot merged x20 -> x21 -> x22, cod x24 -> x48 in one slot, armor_shard row consumed its typed prediction writing nothing and was refused; SELFTEST leg EXIT:1 naming observed slots. Red hosted 50835671396 (84 passed 1 failed EXIT:101); green 50854925728 (85 passed 0 failed, clippy 0 warnings, package x2 identical 88,236 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, SHOT_GATE=PASS frames=1, frame read-open/deleted). Package sha256 27f1089ad4add40cb26aefbf3d2e2d2453d2da45d4d562086d1f7d27fa29d41d."""
+
+[[versions]]
+version = "0.2.56"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "d28c597fa09877f857a28c75caa6b1c61684f9acf67690009119a69bedbf45ab"
+changelog = """Fifty-fourth data model hostilenetworks:carminite_golem (twilightforest; variants [], sim 512, matrix input, twilight_prediction x1, towerwood x32 + iron_ingot x16; name Carminite Golem from Twilight Forest lang). In game readout model hostilenetworks:carminite_golem tier self_aware data 1254, base slot x18; FE 2000000 -> 1877632 -> 1755264 (-122,368 = 239x512 each); base slot x19 then x20; predictions fabricated iron_ingot x16 then x32 merged with every other output unchanged; towerwood row consumed its typed prediction writing nothing and twilightforest:towerwood refused. Red hosted 50812145324 (83 passed 1 failed EXIT:101); green 50816864612 (84 passed 0 failed, clippy 0 warnings, package x2 identical 88,032 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS 1 frame read-open/deleted). Package sha256 d28c597fa09877f857a28c75caa6b1c61684f9acf67690009119a69bedbf45ab."""
+
+[[versions]]
+version = "0.2.55"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "e02c19eabcc8293e1d77bbc5ad28bd251c69fde8a79bf57e89c674f94f98010c"
+changelog = """Skeleton druid prediction model: chamber model table carries skeleton_druid (sim_cost 512, matrix input, twilight_prediction x1 base, rows torchberries x32 / bone x32 / skeleton_skull x4, optional rib_bone excluded). Red hosted 50746755268 (the_skeleton_druid_model_carries_upstreams_table FAILED, 82 passed 1 failed EXIT:101); green 50791794352 (83 passed 0 failed, clippy 0 warnings, package x2 identical 87,815 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, SHOT_GATE=PASS 1 frame read-open/deleted; in game FE 2,000,000->1,877,632->1,755,264, base slot x16->x18, bone x32->x64, skeleton_skull x4, torchberries refused). Package sha256 e02c19eabcc8293e1d77bbc5ad28bd251c69fde8a79bf57e89c674f94f98010c."""
+
+[[versions]]
+version = "0.2.54"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "b05e6fbfa3458f08935372180f8adafdfe1245d5320659d6c6387311a94ca8e0"
+changelog = """death_tome model row: jar model death_tome sim 256, matrix input, twilight_prediction x1, rows paper x32 / book x16 / writable_book x4 / magic_map_focus x1; jar twilightforest folder corrected to 25 models; 82 tests, 0 warnings; hosted red 50729018303 (81 passed 1 failed), green 50730790743 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (chamber exact model death_tome tier self_aware data 1254; four runs at -61,184 FE each 2,000,000 -> 1,755,264; predictions fabricated paper x32->x64, book x16, four writable_book x1 stacks, magic_map_focus consumed prediction writing nothing) and SELFTEST EXIT:1. Package built twice byte-identical (87,516 B, sha256 b05e6fbfa3458f08935372180f8adafdfe1245d5320659d6c6387311a94ca8e0), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.53"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "824cd38985a8e9e9151d2045fb2a9c6ab8a5abca79d3f27e0356a0823b900ec3"
+changelog = """Deer model row (twilightforest): sim_cost 128, matrix input, twilight_prediction x1 base drop, rows raw_venison x32 + leather x24 non-optional (three optional rows excluded; variants naturalist:deer not carried); raw_venison row kept as data so leather keeps row index 1, outputs unchanged and game refuses raw_venison; 81 tests, 0 warnings; hosted red 50712325680 (80 passed 1 failed), green 50717045370 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (readout model hostilenetworks:deer tier self_aware data 1254; FE 2,000,000->1,969,408->1,938,816 = -239x128 each; base-drop slot merged x11/x12; leather x24->x48; raw_venison row consumed outputs unchanged, twilightforest:raw_venison refused) and SELFTEST EXIT:1. Package built twice byte-identical (87,134 B, sha256 824cd38985a8e9e9151d2045fb2a9c6ab8a5abca79d3f27e0356a0823b900ec3), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.52"
+published = "2026-12-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "9519dd1de29d9e3e71107c872aa3a95e5d954379f39a4bb1cff9b025f3ece571"
+changelog = """stable_ice_core model row: 15th built-in table row (variants ice_crystal/unstable_ice_core uncarried, sim_cost 256, matrix input, twilight_prediction x1 base drop, rows snowball x32 and ice x8); 80 tests, 0 warnings; hosted red 50681508296 (79 passed 1 failed), green 50698624199 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (model 2,000,000 FE data 1254; runs -61,184 FE = 239x256 each; base slot x9/x10; predictions snowball x32/x64 and ice x8/x16; earlier stacks unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (86,771 B, sha256 9519dd1de29d9e3e71107c872aa3a95e5d954379f39a4bb1cff9b025f3ece571), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.51"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "d598d37d21c42f24a5d3bd6e2e6f1a2d7ddd7a951541615492dc36185c6b3954"
+changelog = """redcap model row: 14th built-in model table row (twilightforest/redcap.json variants[] uncarried, sim_cost 512, prediction_matrix input, twilight_prediction x1 base drop, non-optional rows coal x32 and iron_pickaxe x1); 79 tests, 0 warnings; hosted red 50657466274 (78 passed 1 failed), green 50672747982 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (model 2,000,000 FE data 1254; runs -122,368 FE = 239x512 each, 2,000,000->1,877,632->1,755,264; base slot x6->x7->x8; predictions coal x32/x64/x96 and typed iron_pickaxe x1/x2 in separate slots; earlier outputs unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (86,474 B, sha256 d598d37d21c42f24a5d3bd6e2e6f1a2d7ddd7a951541615492dc36185c6b3954), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.50"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "fdcde9c63dd33b144648582dbe05b17b29bdcac42d89077f1c34257c4cb6abac"
+changelog = """kobold model row: 13th model (sim_cost 512, matrix input, twilight_prediction x1 base drop, rows wheat x32 / gold_nugget x16 / candle x8); 78 tests, 0 warnings; hosted red 50647133704 (77 passed 1 failed), green 50648960276 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (runs 2,000,000->1,877,632->1,755,264 FE -122,368=239x512 each; base slot x4->x5->x6 asserted base+row+1; predictions wheat x32/x64, typed rows gold_nugget x16/x32 and candle x8/x16, all 16 fabricator stacks unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (86,285 B, sha256 fdcde9c63dd33b144648582dbe05b17b29bdcac42d89077f1c34257c4cb6abac), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.49"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "9094d812f67e15aa377cd094db15ba2d12471d965628de6c4b5673950cf9a8f0"
+changelog = """fire_beetle model row: 12th model (sim_cost 512, matrix input, twilight_prediction x1 base drop, gunpowder x32 fab row; optional reliquary row excluded); 77 tests, 0 warnings; hosted red 50638108704 (76 passed 1 failed), green 50639349303 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (runs 2,000,000->1,877,632->1,755,264 FE (-122,368=239x512 each); base slot x3 then x4; gunpowder x32 then x64 with earlier outputs unchanged (13 checked)) and SELFTEST EXIT:1. Package built twice byte-identical (86,059 B, sha256 9094d812f67e15aa377cd094db15ba2d12471d965628de6c4b5673950cf9a8f0), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.48"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "4c61c6661ce08314775e10cd94ad403437e72acbfc8cd7ae1fc5dee66559611c"
+changelog = """Wraith model row + twilight_prediction item carry: WRAITH 11th model (sim_cost 512, matrix input, twilight_prediction x1 base drop, glowstone_dust x32 fab row) and twilight_prediction item assets/lang/tab; 76 tests, 0 warnings; hosted red 50628085679 (75 passed 1 failed), green 50629202118 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (wraith runs twice 2,000,000->1,877,632->1,755,264 FE (-122,368=239x512 each), base drop twilight_prediction x1/x2, predictions fab glowstone_dust x32/x64, earlier outputs unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (85,827 B, sha256 4c61c6661ce08314775e10cd94ad403437e72acbfc8cd7ae1fc5dee66559611c), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.47"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "ef47c0364ef6c8c35e1b56ac32eaa6f4807880c2486510cc824f251e1ef26160"
+changelog = """redstone_ore model row: 10th block model, sim_cost 256, matrix input, cobblestone x1 base drop, deepslate variant, three fab rows redstone x16/repeater x4/comparator x4; Two predictions FE 2000000->1938816->1877632 (-61184=239x256 each), base drop cobblestone x1/x2, predictions fabricated rows exact x32/x8/x8 with earlier outputs unchanged; 75 tests, 0 warnings; hosted red 50618064013 (74 passed 1 failed), green 50618812734 SHOT_GATE=1 frame, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (84,090 B, sha256 ef47c0364ef6c8c35e1b56ac32eaa6f4807880c2486510cc824f251e1ef26160), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.46"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "2d308c8d8e27690a271e6a730fb3e39fb2541b19849ecfb9ddcc15e231ec2926"
+changelog = """nether_quartz_ore model row: NETHER_QUARTZ_ORE const + MODELS entry + runtime test (jackpot row gemstone x8, self_aware); phase 52 e2e double loop (2,000,000 -> 1,938,816 -> 1,877,632 FE decrement 239x256, netherrack x1/x2, fab quartz x12/x24); 74 tests, 0 warnings; hosted red 50608899998 (73 passed 1 failed), green 50610268484 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (83,901 B, sha256 2d308c8d8e27690a271e6a730fb3e39fb2541b19849ecfb9ddcc15e231ec2926), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.45"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "538562bc9a5fbb5cf6a9ec07b7ddcc4050a77e8c6567e109962117febe47f77b"
+changelog = """Lapis ore block model row: LAPIS_ORE const + MODELS entry (sim_cost 256, matrix input, cobblestone x1 base drop, lapis_lazuli x16), model readout and fabricator outputs; 73 tests, 0 warnings; hosted run 50601263155 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (hostilenetworks:lapis_ore tier self_aware data 1254 FE 2000000->1938816->1877632 base x13/x14 fabricator lapis_lazuli x16 then x32 with earlier outputs unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (83,700 B, sha256 538562bc9a5fbb5cf6a9ec07b7ddcc4050a77e8c6567e109962117febe47f77b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "b7694dcd99b3c3f6ed3dd05ad47d546d392f192b8e578229acef5d51e3064c94"
+changelog = """Iron ore block model row: IRON_ORE const + MODELS entry (sim_cost 256, matrix input, cobblestone x1 base drop, raw_iron x12), model readout and fabricator outputs; 72 tests, 0 warnings; hosted run 50594642276 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (hostilenetworks:iron_ore tier self_aware data 1254 FE 2000000->1938816->1877632 base x11/x12 fabricator raw_iron x12 then x24 with earlier outputs unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (83,536 B, sha256 b7694dcd99b3c3f6ed3dd05ad47d546d392f192b8e578229acef5d51e3064c94), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "635af0f2f35b6c1664c01403a0677e690e39b1dc04baf8839c47a50cb079d0ab"
+changelog = """Gold ore block model row: GOLD_ORE const + MODELS entry (sim_cost 256, matrix input, cobblestone x1 base drop, raw_gold x12), model readout and fabricator outputs; 71 tests, 0 warnings; hosted run 50587585253 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (model hostilenetworks:gold_ore tier self_aware data 1254 FE 2000000->1938816->1877632 base x9/x10 fabricator raw_gold x12 then x24 with earlier outputs unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (83,403 B, sha256 635af0f2f35b6c1664c01403a0677e690e39b1dc04baf8839c47a50cb079d0ab), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "b95e3bc6d46e079fd98c7c1ec14c79e6fa7f574777630189396bbc2c12ae54b6"
+changelog = """Emerald ore block model row: carried model row (sim_cost 256, matrix input, cobblestone x1 base drop, emerald x6), data model row readout and fabricator outputs; 70 tests, 0 warnings; hosted run 50571732176 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (base slot cobblestone x6, model set readout tier self_aware data 1254, FE drops 2000000->1938816->1877632, base x7/x8, fabricator outputs coal x32 raw_copper x32 diamond x12 emerald x6 then x12) and SELFTEST EXIT:1. Package built twice byte-identical (83,250 B, sha256 b95e3bc6d46e079fd98c7c1ec14c79e6fa7f574777630189396bbc2c12ae54b6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "7046b3166aad08a7f6bcaacdb5ffbf4339feb4caa493d810f111314f577aeee6"
+changelog = """Diamond ore block model row: DIAMOND_ORE const (sim_cost 256, cobblestone x1 base drop, diamond x6 row) added to MODELS table; 69 tests, 0 warnings; hosted run 50565241547 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (base cobblestone x4->x5->x6, FE 2000000->1938816->1877632 = 61184 each, fabricator coal x32 raw_copper x32 diamond x6->x12) and SELFTEST EXIT:1. Package built twice byte-identical (83,122 B, sha256 7046b3166aad08a7f6bcaacdb5ffbf4339feb4caa493d810f111314f577aeee6), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-20"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "f3ccd5d97b9527aaf8accf0a3f2c1fb360658756e65080d21ca9cb1365fec16e"
+changelog = """Copper ore block model row: hostilenetworks copper_ore data model (sim_cost 256, cobblestone base drop, raw_copper x16 row); 68 tests, 0 warnings; hosted run 50547367769 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (inference twice -61,184 FE each, base x3/x4, fabricator coal x32+raw_copper x16 -> x32) and SELFTEST EXIT:1. Package built twice byte-identical (82,834 B, sha256 f3ccd5d97b9527aaf8accf0a3f2c1fb360658756e65080d21ca9cb1365fec16e), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-19"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "5a40d60f93520557ab6c1e74ea88edf65242e3267383d92e94458b42fd103b5f"
+changelog = """Coal-ore block model row: hostilenetworks:coal_ore data model with sim_cost 256, matrix input, cobblestone x1 base drop and coal x16 fabricator row; 67 tests, 0 warnings; hosted run 50540546031 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (FE -61,184 per inference, base drop x1 -> x2, coal x16 then x32) and SELFTEST=1 EXIT:1. Package built twice byte-identical (82,717 B, sha256 5a40d60f93520557ab6c1e74ea88edf65242e3267383d92e94458b42fd103b5f), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-19"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "215ca35c5534ad50e5096382bc07df8e12fad1a68598f8a31cb0f285ed29f4b6"
+changelog = """Sheep data model row: hostilenetworks:sheep adds the sheep's overworld_prediction base drop and 17 non-optional fabricator outputs (16 dyed wools x32 and mutton x32); 66 tests, 0 warnings; hosted run 50502037495 default e2e PASS EXIT:0 (FE cost, base drop x1 -> x17, all 16 wools x32 and mutton x32 fabricated) and SELFTEST EXIT:1. Package built twice byte-identical (82,457 B, sha256 215ca35c5534ad50e5096382bc07df8e12fad1a68598f8a31cb0f285ed29f4b6), check/fits EXIT:0; 1 frame read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-19"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "1074ee16f3983266f0bcb39e52cdd03b9f6fd53e4f79caf3b53a776cb16f9b88"
+changelog = """Hoglin data model row: runtime HOGLIN const, MODELS entry appended, table test; e2e phase 43 base-drop slot merged assert base_before + row + 1, chamber recharged to cap, two inference runs at exactly 61,184 FE = 239x256 each, predictions fabricate porkchop x32 then leather x16, earlier outputs unchanged; 65 tests. In game hoglin model set 2,000,000 FE reads model hostilenetworks:hoglin tier self_aware data 1254, runs read 1938816 then 1877632 FE, base slot nether_prediction x3 then x4, fabricator ends porkchop x32 leather x16; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming expected 1 overworld_prediction got 0. Red 50486979675 hoglin is carried test failed 64 passed 1 failed EXIT:101; green 50487921014: 65 passed, clippy 0 warnings, package x2 byte-identical 81,962 B sha256 1074ee16f3983266f0bcb39e52cdd03b9f6fd53e4f79caf3b53a776cb16f9b88, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-17"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "591b820a81a8e51fd000e54cdcee5f6ce5ce323cefbf73a64d593275b34522f6"
+changelog = """Add the magma_cube data model: sim_cost 256, matrix input, nether_prediction base drop and magma_cream x32 (optional reliquary row excluded).
+
+Proven hosted in run 50263700486 at 7ec3f5b: 56 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (self-aware magma_cube model banked a second nether_prediction and fabricated magma_cream x32 while blaze_rod x16 and earlier outputs stayed unchanged) and inverted SELFTEST EXIT:1. Package 80,286 B sha256 591b820a81a8e51fd000e54cdcee5f6ce5ce323cefbf73a64d593275b34522f6."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-17"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "e893a8b8cba0350a96e485dda0433032bd75a8f6cde2aa6e347071f030952e17"
+changelog = """- Rabbit model row (24th data model): `hostilenetworks:rabbit`, sim_cost 64, Prediction Matrix input, `overworld_prediction` base drop x1, three non-optional fabricator rows rabbit_hide x32 / rabbit x32 / rabbit_foot x8; `twilightforest:dwarf_rabbit` variant not carried, attunement stays blocked. No content file changed; manifest 0.2.25→0.2.26.
+- Hosted TDD red run 50139698948 (`kind=full`): 54 tests, `rabbit is carried` FAILED, 53 passed / 1 failed, unit `EXIT:101`; attempted green 50140995305 failed only copied closing-inventory check (fixed).
+- Hosted green run 50146815293: fmt/clippy `EXIT:0`, 54 passed, package x2 byte-identical, check/fits `EXIT:0`, e2e PASS `EXIT:0`, SELFTEST FAIL `EXIT:1` naming observed slots.
+- In game: rabbit runs drained exactly 15,296 FE each (2,000,000 → 1,984,704 → 1,969,408 → 1,954,112), fabricated rows 0–2 while every earlier output stayed unchanged.
+- Delivered package 0.2.26: 68,850 B, sha256 `e893a8b8cba0350a96e485dda0433032bd75a8f6cde2aa6e347071f030952e17`, version inside 0.2.26 at 7ec3f5b, mirrored/deployed; verify-sdk-package 1/1; all gates exit 0.
+- Next slice: blaze model row (`blaze.json`: variants [], sim_cost 256, matrix input, overworld base drop x1, one non-optional row blaze_rod x16; reliquary row optional excluded)."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-17"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "d84ffc9212197b792e5bdfb54749bde6664b523e5806e9b9a11b456321485cfd"
+changelog = """HostileNetworks 0.2.25 elder_guardian model row gap3 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.13 PR #2620 branch head 0.2.24 (0.2.24+0.2.23+... on PR #2620): jar elder_guardian.json L2-L52 variants [] no conditions sim_cost 1024 matrix input overworld base drop seven non-optional rows cod x16 salmon x2 pufferfish x2 tropical_fish x2 prismarine_crystals x8 prismarine_shard x24 wet_sponge x32. TDD hosted red run 50087876206 sengi elder_guardian is carried FAILED 52 passed 1 failed EXIT:101 baseline 0.2.24 52; green run 50107384967 github ubuntu-24.04 success fmt/clippy0 53 unit tests package x2 byte-identical 68,680 B sha d84ffc9212197b792e5bdfb54749bde6664b523e5806e9b9a11b456321485cfd check/fits0 e2e PASS EXIT:0 inverted SELFTEST EXIT:1 naming observed slots; in game seven runs drained exactly 244,736 FE each 2,000,000 -> 286,848 fabricated all seven rows earlier outputs unchanged guardian stacks parked inventory first; attempts 50095637727 failed cargo fmt MODELS line packing, 50101337805 flaked vanilla stone differential 0->0 after ladder/package/e2e-elder passed retried manual gh workflow run fallback. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 bbbda4e1 verdict recorded PNGs deleted. Package 68,680 B 0.2.25 gates slice strict0 e2e strict0 skills notes vision ci verify-sdk all0. Next rabbit."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-16"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "672b1a8b2976e58ebf664d1ce5910e7136b1c847cbaf7761b8cdf3aea1688912"
+changelog = """HostileNeuralNetworks 0.2.13 breeze model row @7ec3f5b MIT rank 0 dispatch 0 OURS-on-main Update. Hosted Circle pipeline 8 success (workflow 25580c22): breeze data model sim_cost 256, input prediction_matrix, base drop overworld_prediction, breeze_rod x16 fabricated, FE -61,184 exact; 41 unit tests (40+1), fmt/clippy 0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1. Package 66,269 B sha 672b1a8b x2 byte-identical deployed; check/fits 0; gates slice strict 0, e2e 7/7 strict, skills PASS, verify-sdk 1/1. No screenshots (headless text). Next chicken row."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-16"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "a2c4ec203efa5d819f3c180bc880a06b317951bdfbdc0af7dd9d3623cff73630"
+changelog = """HostileNetworks 0.2.12 pig model row @7ec3f5b hosted run49737345998 SUCCESS route github released0.2.110: pig census sim_cost64 variants not carried fab row0 porkchop x32 optionals excluded, landed PIG MODELS row mirroring squid/cow, evidence unit40 fmt/clippy0 PASS pig readout1640386FE model hostilenetworks:pig tier self_aware data1254 after run1625090FE (-15296=-239x64 exactly) row0 fabricator ink_sac32 porkchop32 every zombie..squid output unchanged prediction consumed EXIT0 SELFTEST FAIL expected overworld_prediction got0 EXIT1 no shots text only. Package66150B a2c4ec20 54entries x2 cmp identical no packed Cargo.lock deployed root version0.2.12 check0 fits made-for gates slice0 e2e7strict0 verify1of1 skills PASS cleanup target hn-pig tmp deleted report var/migration/slice-hostilenetworks-pig.md publishable yes."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-16"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "5f8f7c0a978126cc9fde702e5a227ec14dbebf46f32cba5855ee9c2b90613087"
+changelog = """HostileNetworks 0.2.11 squid model row @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49731732543 SUCCESS route github/full (probe circle token invalid/suspended; RED49730469299 38p squid FAILED EXIT101 e2e cow model EXIT1) released0.2.110: gate cow-report+notes Next-slice verbatim licence0 dispatch0 manifest0.2.10 7ec3f5b package65858B 731bc720 PR #2448 MERGED main0.2.9 PR #2504 OPEN-0.2.10 0.2.11 unused census sim32 variants[] fab row0 ink_sacx32 croptopia/reliquary optionals excluded baseline39. Landed SQUID MODELS row mirroring cow. Evidence PASS squid readout1648034FE model hostilenetworks:squid tier self_aware data1254 ->1640386FE (-239x32 exact) fab row0 796224FE slots leatherx24 ink_sacx32 prediction consumed zombie..cow unchanged incl beef/leather EXIT0 SELFTEST FAIL EXIT1 naming slots no shots text only. Package66010B 5f8f7c0a 54entries x2 identical deployed root 0.2.11 check/fits0 gates slice0 e2e7strict0 verify1of1 skills PASS cleanup target/tmp68K deleted report var/migration/slice-hostilenetworks-squid.md publishable yes appended retained #2504 state checked manual gh."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-16"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "731bc720cb9d988b4f66ea06630f822ee2b5ce4ab6817007195b6aa4af8388d5"
+changelog = """HostileNetworks 0.2.10 cow model row @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49725784721 SUCCESS route github/full (honest routing incident: RED first Circle pipeline94dd2edc#6 never concluded watcher stuck running await14400s mirror403, route probe then circle token invalid/suspended -> GH, RED bytes redispatch unchanged GH, stalled Circle no artifacts recorded not port failure; RED GH49691554166 37p cow FAILED EXIT101 e2e slime model EXIT1) released0.2.110: gate Next-slice+Gap3 verbatim licence0 dispatch0 manifest0.2.9 7ec3f5b package65712B e5921835 PR #2448 OPEN-at-gate merged-by-publish main0.2.8 0.2.10 unused census cow sim64 prediction_matrix overworld_prediction beef32 leather24 hexerei optional excluded baseline37. Landed COW model row MODELS pattern. Evidence PASS cow readout1678626FE model hostilenetworks:cow tier self_aware data1254 runs1663330->1648034 FE (-239x64 each) row0 beefx32 leather0 row1 leatherx24 beef still32 zombie..slime unchanged incl slime_ball32/slime_block3 EXIT0 SELFTEST FAIL EXIT1 naming slots no shots text only. Package65858B 731bc720 54entries x2 identical deployed root 0.2.10 check/fits0 gates slice0 e2e7strict0 verify1of1 skills PASS cleanup target/tmp68K deleted report var/migration/slice-hostilenetworks-cow.md publishable yes Update fresh manual gh (#2448 MERGED checked)."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "e5921835cabed8348aca501e8b864cb2b7ffc69064cd872a7c5a1e0e26537ba6"
+changelog = """HostileNetworks 0.2.9 slime model row @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted CIRCLE 0d55a41e SUCCESS route circle/full remaining29548 GHcore72 (RED GH49688169807 Circle403 fmt0 baseline36 slime FAILED unit101 e2e model phantom EXIT1): gate notes-tail slime row verbatim jar slime.json L12 cost128 L21-24 slime_ballx32 L25-28 slime_blockx3 L29-33 reliquary optional excluded licence0 dispatch0 manifest already7ec3f5b 0.2.8 no recut delivered sha=main head PR #2428 MERGED main0.2.8 0.2.9 unused repo AdLf0208/hostile_neural_networks baseline phantom49670021346 adopted only. Landed SLIME model row MODELS pattern TDD red->green37 clippy/fmt0. Evidence slime readout1739810FE model hostilenetworks:slime tier self_aware data1254 runs1709218->1678626 FE (-239x128 each) row0 slime_ballx32 slime_blockx0 row1 slime_blockx3 slime_ball stillx32 prior outputs unchanged PASS EXIT0 SELFTEST FAIL expected overworld_prediction got0 EXIT1 no shots text only. Package65712B e5921835 54entries x2 identical deployed root version0.2.9 check/fits0 gates slice0 e2e7strict0 verify1of1 skills PASS cleanup target68K tmp deleted report var/migration/slice-hostilenetworks-topup.md publishable yes Update fresh manual gh (main head0.2.8 checked no open PR)."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-15"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "a85cf8d338225073ffb7c37dcdc7ac74f282b37f18646c6f6349802696dcfbb0"
+changelog = """HostileNetworks 0.2.8 phantom model row @7ec3f5b MIT rank0 hosted run49670021346 SUCCESS route github/full GHcore94 Circle29631/30000 released0.2.110 (RED49662091211 phantom FAILED35passed1failed101 e2e spider-instead EXIT1; attempt49663434075 phantom exact loot-leg flake dropped nothing; attempt49666074936 default PASS SELFTEST vacuous REGFILTER env template drift fixed re-prepare90cf6e0 SELFTEST=1 verified kept): gate Gap3 54entity+10block after-drowned + phantom next verbatim jar phantom.json L2 phantom L3 variants[] L6 sim128 L7-9 prediction_matrix L10-12 overworld_prediction L14-19 row0 phantom_membrane8 only no optional L1-20 landed MODELS ZOMBIE293 SKELETON309 CREEPER324 SPIDER336 DROWNED350 MODELS363 pin no new surface gap1 blocked(no-deep-learner-item-container) gap2 blocked(no-player-handle-on-entity-interact) short merge #2405 OPEN-at-gate merged by publish main0.2.7 0.2.8 unused. Landed PHANTOM const+MODELS entry runtime+e2e phase14. Evidence fmt/clippy0 36passed phantom model set1770402FE model phantom tier self_aware data1254 slots data+overworldx5 after1739810FE -239x128=30592 slots data+overworldx6+prediction Put prediction slot0 x5th carry fabricating row0 slots iron8 bone24 gunpowder32 string32 rotten64 copper8 membrane8 all prior unchanged prediction consumed PASS EXIT0 SELFTEST FAIL expected overworld_predictionx1 got0 EXIT1 prior legs green no e2e-shots text only. Package65499B a85cf8d3 54entries x2 cmp identical deployed root version0.2.8@7ec3f5b check/fits0 gates slice0 e2e7strict0 verify1of1 skills PASS cleanup target64K tmp65499 wf deleted report var/migration/slice-hostilenetworks-next13.md publishable yes Update fresh manual gh (main head0.2.7 checked)."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "6dc8277b505be3c9e753e9576ce42c3a57ab0f1b5298e235d8e0dba9172623b1"
+changelog = """HostileNetworks 0.2.7 drowned model row @7ec3f5b MIT rank0 hosted run49659246952 SUCCESS route github/full GHcore93 Circle29631/30000 released0.2.110 (RED49657774872 drowned-carried FAILED 34passed1failed101 fmt0 pre-applied e2e spider-model-instead EXIT1): gate Gap3+skeleton/creeper/spider quoted jar drowned.json L2 drowned L3 variants[] L15 sim128 L16-18 prediction_matrix L19-21 overworld_prediction L23-27 rotten_flesh64 L28-31 copper_ingot8 no optional L1-33 landed MODELS ZOMBIE293 SKELETON309 CREEPER324 SPIDER336 MODELS350 struct272-289 pin no new surface sim/FE/readout/fabrication proven gap1 blocked(no-deep-learner-item-container) gap2 blocked(no-player-handle-on-entity-interact) short merge #2405 OPEN main0.2.5-at-gate 0.2.7 unused route96. Landed DROWNED const+MODELS entry runtime+e2e phase13. Evidence fmt/clippy0 35passed drowned model set1831586FE model drowned tier self_aware data1254 ->1800994FE -239x128 second1770402FE again Put prediction slot0 x2 row0 rotten64 copper0ok row1 slots iron8 bone24 gunpowder32 string32 rotten64 copper8 copper fabricated rotten still prior unchanged predictions consumed zombie/skeleton/creeper/spider/headline green PASS EXIT0 SELFTEST FAIL expected overworld_predictionx1 got0 EXIT1 no e2e-shots text only. Package65361B 6dc8277b 54entries x2 cmp identical deployed version0.2.7@7ec3f5b check/fits0 gates slice0 e2e7strict0 verify1of1 skills PASS cleanup target64K tmp65361 deleted report var/migration/slice-hostilenetworks-next12.md publishable yes Update appended retained #2405 state checked OPEN title0.2.6 manual gh."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "9b180cb28509fc8933bd50db2831a52e6e942c90bed3941fff467e2e1f7c2819"
+changelog = """HostileNetworks 0.2.6 spider model row @7ec3f5b MIT rank0 hosted run49654588854 SUCCESS route github/full GHcore85 Circle29631/30000 released0.2.110 (RED49648353607 spider-carried FAILED 33passed1failed101 fmt0 no fmt-masked watcher stalled sparse gh run view conclusion logs mirrored): gate Gap3+skeleton/creeper quoted jar spider.json L2 spider L12 sim128 L13-15 prediction_matrix L16-18 overworld_prediction L21-24 string32 L26-28 spider_eye16 L30-32 cobweb4 L33-37 silentgear:fine_silk optional L38-42 reliquary:chelicerae optional EXCLUDED landed MODELS ZOMBIE293 SKELETON309 CREEPER324 MODELS334 pin no new surface sim/FE/readout/fabrication skeleton-proven gap1 blocked(no-deep-learner-item-container) gap2 blocked(no-player-handle-on-entity-interact) short merge #2393 OPEN-at-gate MERGED by publish main0.2.5 0.2.6 unused. Landed one SPIDER const+MODELS entry runtime.rs+e2e phase12+bump. Evidence fmt/clippy0 34passed spider model set1862178FE model spider tier self_aware data1254 slots data_model+overworld_predictionx2 after1831586FE -239x128 Put prediction slot0 (ctl select) slots iron8 bone24 gunpowder32 string32 string32 ok spider_eye0 ok cobweb0 ok skeleton/creeper/headline green PASS EXIT0 SELFTEST FAIL expected overworld_predictionx1 got0 EXIT1 no e2e-shots text only. Package65235B 9b180cb2 54entries x2 identical deployed version0.2.6@7ec3f5b check/fits0 gates slice0 e2e7strict0 verify1of1 skills PASS cleanup target64K tmp65235 Cargo.lock deleted report var/migration/slice-hostilenetworks-next11.md publishable yes Update fresh manual gh (#2393 merged checked; main head0.2.5)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "f0dd447e2ed0096f6b5f7e5cb5436559b6c31ab5b92a094eed257ab5da0497ad"
+changelog = """HostileNetworks 0.2.5 creeper model row @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49644104116 SUCCESS route github/full GHcore98 Circle29631/30000 released0.2.110 (resume RED49621348794 failure only fmt multi-line assert test/clippy skipped e2e pre-phase11 skeleton PASS not designed missing-model red recorded honestly; green-attempt49642622888 second fmt hunk e2e creeper passed both fixed exact rustfmt diffs): gate Gap3+skeleton quoted jar HostileNeuralNetworks-6.5.1 creeper.json L23 sim_cost128 L33-34 gunpowder32 L37-38 creeper_head4 L41-43 reliquary:catalyzing_gland optional EXCLUDED landed skeleton runtime MODELS pin surfaces present no absent gap1 blocked(no-deep-learner-item-container) gap2 blocked(no-player-handle-on-entity-interact) short merge PR#2370 MERGED main0.2.4/0.2.1/0.2.3 0.2.5 unused repo hostile_neural_networks. Evidence ladder fmt/clippy0 33passed creeper model set1892770FE model creeper tier self_aware data1254 ->1862178FE -239x128 Put prediction slot0 slots iron8 bone24 gunpowder32 gunpowder32 ok creeper_head0 ok skeleton headline green PASS EXIT0 SELFTEST FAIL expected overworld_predictionx1 got0 EXIT1 no e2e-shots text only. Package65057B f0dd447e x2 identical deployed root check0 gates slice0 e2e7strict0 verify1of1 skills PASS cleanup target64K tmp64K deleted report var/migration/slice-hostilenetworks-next9.md publishable yes Update fresh manual gh (#2370 merged checked; main head0.2.4)."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "4e21a957c1913d745fb206f2f04d5ee691dac0a8c0f92dde9fbd5c50efc93ac3"
+changelog = """HostileNetworks 0.2.4 recut + skeleton model row @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49607834731 SUCCESS route github/full GHcore97 Circle29631/30000 (49600897199 failed harness put-held-stack fixed ctl select + Put-message assert; TDD red49598409423 31passed skeleton FAILED101): gate notes tail Next absent scoped Gaps row3 quoted other58 entity+10 block models optional drops silk upgrade_conditions subset skeleton gap1 blocked(no-deep-learner-item-container) gap2 re-gated blocked(no-player-handle-on-entity-interact) args no player licence0 dispatch0 precheck3 continuation manifest0.2.3@0a875da retired 64607B 8843ad11 recut 0.2.4 unused main heads0.2.1/0.2.3 merge no open PR owners AdLf0208 repo AdLf0208/hostile_neural_networks exists. Recut repin-port.sh --bump patch --apply 7ec3f5b46c 0.2.4 no pin-breakage fixes + skeleton row128FE/t arrow32 bone24 skull4 optional reliquary excluded. Evidence unit32 fmt/clippy0 skeleton model set1923362FE model hostilenetworks:skeleton tier self_aware data1254 after run1892770FE slots data_model+overworld_prediction+prediction (-239x128) Put prediction slot0 fabricated iron_ingotx8 bonex24 PASS skeleton same loop bone24 arrow/skull untouched EXIT0 SELFTEST FAIL expected overworld_predictionx1 got0 EXIT1 headline legs green no e2e-shots text only. Package64890B 4e21a957 x2 identical deployed version-inside0.2.4@7ec3f5b check0 gates slice0 e2e6strict0 skills PASS cleanup target64K tmp deleted report var/migration/slice-hostilenetworks-repop.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-11-21"
+game = "26.3"
+file = "hostilenetworks.hmod"
+sha256 = "8843ad1134f20f53917ad45fc873348b1cdf65cc4a260442ca09d65ee603c432"
+changelog = """Slice 2, training mode's model-data upgrades. A finished training run now upgrades the model by one data point, produces no base drop and no prediction, and costs the jar's 300 ticks at 1.2x — measured in game as an energy fall of exactly 299 ticks times 154 FE with the finishing tick free, `fail input`, and the model reading 20 to 21. A self-aware model refuses to start (`fail cannot_train`, runtime 0, input not consumed, energy unchanged), which is upstream's own rule. The slice also fixes a real defect: 0.2.1's training run produced the inference loot and left the model's data untouched. A flaw in the unpublished 0.2.2 is corrected too — it stamped an explicit `data: 0` on a model after an inference run, and the data write is now gated on a gain. Two gaps were checked against the artefact and deliberately left: the kill/break data path needs the Deep Learner's item container, and attunement is blocked because the entity-interact hooks carry no player at this pin. Proven in game: all three carried recipes craft with their ingredients consumed and two negative controls stay empty, every carried item gives and reads back with an unknown id refused, and both machines drop to a survival pickaxe beside a vanilla stone-to-cobblestone differential."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "hostilenetworks.hmod"
 sha256 = "c76c0996af962e3d702c40760855aba385e82f954a4aec0e3339377a8f295522"
-changelog = "First release"
+changelog = """First release"""

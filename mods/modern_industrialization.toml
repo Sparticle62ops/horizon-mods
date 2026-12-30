@@ -1,0 +1,234 @@
+id = "modern_industrialization"
+kind = "native-mod"
+name = "Modern Industrialization"
+summary = "A Horizon port of modern_industrialization."
+description = """
+A port of [Modern Industrialization](https://github.com/AztechMC/Modern-Industrialization) for Horizon.
+
+**Implemented so far**
+
+- `modern_industrialization:electric_macerator`, one block: a **32,000 FE buffer** that any face may fill and nothing may drain (upstream's `EnergyComponent.buildInsertable` is insert-only). The mod's own default is 1 EU = 10 FE, so 3,200 EU = 32,000 FE.
+- One item input slot and four item output slots: hoppers insert into slot 0 and pull from slots 1..=4.
+- `CrafterComponent`'s tick in the pure runtime: a run starts when the buffer covers the recipe, is consumed at the machine's EU rate, and overclocks by the mod's own divisor.
+- The jar's macerator recipes that only need vanilla materials, with tag inputs resolved to the vanilla items the tags hold.
+- `/modern_industrialization info|energy|efficiency` (upstream has no commands).
+
+**Not yet ported**
+
+- **No crafting recipe** for the machine or the dusts: the creative tab is the entry point, and the four block recipes are the port's own, using vanilla stand-ins (iron, redstone, glass) until the steel chain, the basic alloy and the circuits this slice does not carry arrive.
+- **34 of the jar's 324 macerator recipes** are carried. The other 290-odd need MI's own ingots, plates, gears, rods and wires, which this slice does not register.
+- **No data-driven recipe type**: the pin offers no machine-recipe registry for a native mod, so the table is a `const` in `runtime.rs`; adding a recipe is a code change.
+- No menu: `ModContainer` has no per-slot rule for a player's menu at this pin, so the machine is driven by hoppers.
+- The energy and efficiency commands refuse any block entity that is not this macerator, and the energy hook leaves another mod's declaration for the same block alone.
+
+MIT: the original copyright (`Copyright (c) 2020 Azercoco & Technici4n`) and licence travel inside the bundle, not only in the source repository. Pinned to Horizon 0b14f8a and horizon-mixins e59da90.
+"""
+authors = ["Azerococo", "Technici4n", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/modern_industrialization"
+icon = "icons/modern_industrialization.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.2.62"
+published = "2026-12-22"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "a6ca9f6849c0614235754c6fb8276621dce2f73a3c77646fbbbf3933c9b536f1"
+changelog = """Tag/list-ingredient smelting rows on the bronze furnace (0.2.62): LoadedSmelting.inputs carries the resolved candidate set; furnace_rows_to_add expands one row per member (multi-member ids recipe#member), carried MI rows still win; smelts oak_log -> 1 charcoal and iron_pickaxe -> 1 iron nugget at 20,000 FE with readout 16000/20000 FE (1600 EU, 1600/2000 mB steam), progress 0/1000, inputs consumed. 238 tests; red 50933243372 (E0560 EXIT:101, plus fmt-only 50932139044); green 50934571566 (fmt/clippy EXIT:0, 238 passed, 0 warnings, package x2 identical 1,624,203 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 12 frames read-open/deleted); family inversion 50943093794 SELFTEST=furnace FAIL EXIT:1. Package sha256 a6ca9f6849c0614235754c6fb8276621dce2f73a3c77646fbbbf3933c9b536f1.
+"""
+
+[[versions]]
+version = "0.2.61"
+published = "2026-12-22"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "a07891147ccd9dc5d59bb45a312c54ed6517cc24523472df36d31b28548ad91c"
+changelog = """The last assembler machine components and tags (0.2.61): 26 new ASSEMBLER_RECIPES covering overdrive_module, redstone_control_module, steel_upgrade, implosion_compressor, large_tank_hatch, industrial_tnt, nuke and tags c:dusts/diamond, c:glass_panes (17), minecraft:wooden_slabs (13); census 291 -> 300 files, 3405 -> 3614 rows, 40 -> 31 blocked (all blocked(conditions)). Red 50819126443 (233 passed 2 failed EXIT:101; fmt 50811088211); green 50838607007 (235 passed 0 failed, clippy 0 warnings, package x2 identical 1,623,267 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 12 frames); SELFTEST=assembler 50851430685 FAIL EXIT:1; failed attempt 50825827195 kept. In game implosion compressor, large tank hatch, industrial TNT and nuke place and read back while overdrive/redstone modules and steel upgrade are give-accepted. 12 frames read-open/deleted. Package sha256 a07891147ccd9dc5d59bb45a312c54ed6517cc24523472df36d31b28548ad91c.
+"""
+
+[[versions]]
+version = "0.2.60"
+published = "2026-12-21"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "6f5a1e9d728745a4cb34d7932745e78ff8b2ebf5cefbf588f04e9632807e0b8e"
+changelog = """Convention-tag assembler recipes: c:stripped_logs, c:stripped_woods, c:glass_blocks (18 members), c:barrels/wooden census expanded 271->291 carried files and 1,995->3,405 assembler rows (40 blocked); runtime table 3,405 rows with pin tuples, 2 new tests (233 total). Red hosted 50758385629 (231 passed 2 failed EXIT:101; fmt attempt 50764343637 superseded); green 50769043586 (233 passed 0 failed, clippy 0 warnings, package x2 identical 1,599,101 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 11 frames read-open/deleted); SELFTEST=assembler run 50788771976 inverted BU42 (assembler made 1 iron_tank from 8 iron plates + 1 red stained glass for 16000 FE, EXIT:1). Package sha256 6f5a1e9d728745a4cb34d7932745e78ff8b2ebf5cefbf588f04e9632807e0b8e."""
+
+[[versions]]
+version = "0.2.59"
+published = "2026-12-21"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "efd66174820f86f28d18690077bb1a13257ec4b9d3af4a41303ec20ba7a1199f"
+changelog = """Iridium casing pipe, steel block, copper/platinum fine wire, ultradense metal ball and blastproof alloy large plate (6 rows, 271 files -> 1,995 rows, 60 blocked): assembler row makes 2 iridium_machine_casing_pipe from three inputs for exactly 16000 FE; 231 tests, 0 warnings; hosted red 50734858817 (230 passed 1 failed), green 50736104841 SHOT_GATE=PASS frames=11 (read-open/deleted), default e2e PASS EXIT:0 (BU41 assembler 16000/32000 FE progress 0/1000, pipe count 2) and SELFTEST=assembler EXIT:1 (50745283587). Package built twice byte-identical (1,569,439 B, sha256 efd66174820f86f28d18690077bb1a13257ec4b9d3af4a41303ec20ba7a1199f), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.58"
+published = "2026-12-21"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "7761d9d83cb1a4617a9766825167d5548bc17f3ad8917505dc487a4cb2b67572"
+changelog = """Machine casing pipes and blastproof casing: bronze_machine_casing_pipe, steel_machine_casing_pipe, blastproof_casing, blastproof_alloy_plate and c:plates/blastproof_alloy tag; table 1,987->1,990 rows (65 blocked assembler files); 230 tests, 0 warnings; hosted red 50689158313 (228 passed 2 failed), green 50713788528 SHOT_GATE=PASS frames=10 (read-open/deleted), default e2e PASS EXIT:0 (BU40 assembler at 44,101,64 makes 2 bronze_machine_casing_pipe for 16000 FE with inputs consumed) and SELFTEST=assembler 50719914858 EXIT:1. Package built twice byte-identical (1,556,631 B, sha256 7761d9d83cb1a4617a9766825167d5548bc17f3ad8917505dc487a4cb2b67572), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.57"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "496df1875b7da5664bff4f8bb6cc96ff0dbddbe25bbf3ee94ede62db69409db9"
+changelog = """Nuclear components batch: nuclear_alloy_machine_casing_pipe cube-all block, nuclear_item_hatch/nuclear_fluid_hatch casing cubes with hatch overlays, five fuel rods (uranium/le_uranium/he_uranium/le_mox/he_mox) items, c:plates/nuclear_alloy tag and 9 regenerated assembler rows (1987 total; 3107 recipes); 229 tests, 0 warnings; hosted red 50673960407 (227 passed 2 failed), green 50675774826 SHOT_GATE=PASS frames=9 (read-open/deleted), default e2e PASS EXIT:0 (BU39 nuclear item hatch made 1 from 8 plates + 1 hatch for exactly 16000/32000 FE, inputs consumed) and SELFTEST=assembler 50681855887 EXIT:1 (BU39 inverts first). Package built twice byte-identical (1,545,468 B, sha256 496df1875b7da5664bff4f8bb6cc96ff0dbddbe25bbf3ee94ede62db69409db9), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.56"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "da885e2df01d909627446ab9283af5f03472889c679839aec66b78e1b041b68e"
+changelog = """Assembler recipe lock: Assembler.locked + Assembler::lock, start scan considers only locked row while set (still requires inputs and eu <= MAX_EU) and never falls back; /modern_industrialization lock <recipe:id> <pos> merges lockedRecipe and refuses non-assemblers/unknown recipes with position, readout shows ", locked <id>"; 228 tests, 0 warnings; hosted red 50655933776 (226 passed 2 failed), green 50657392515 SHOT_GATE=PASS frames=8 (read-open/deleted), default e2e PASS EXIT:0 (BU38 locked black pipe assembles 16 from dyed row for 16000 FE, inputs consumed) and SELFTEST=assembler 50663693545 EXIT:1. Package built twice byte-identical (1,529,928 B, sha256 da885e2df01d909627446ab9283af5f03472889c679839aec66b78e1b041b68e), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.55"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "b84d926efcc5fb2fc24f3eb9dfffe1b8e3e2d4f9b1724da00be81d3e9eb8e16b"
+changelog = """Coloured item pipe rows: 16 c:dyes/<colour> tag resolution in carry_recipes (minecraft:<colour>_dye) + 16 dyes/<colour>/assembler/item_pipe_direct rows; assembler 238->254 files, 1962->1978 rows, blocked 93->77; first-match finding recorded blocked(assembler-first-match) as plain item_pipe row matches first; 225 tests, 0 warnings; hosted red 50636889535 (223 passed 2 failed), green 50640817965 SHOT_GATE=PASS frames=8 and SELFTEST=assembler 50645056273, default e2e PASS EXIT:0 (BU37 plain item_pipe 16, black_item_pipe 0, black_dye x1 kept, plates/gears 0) and SELFTEST EXIT:1. Package built twice byte-identical (1,528,518 B, sha256 b84d926efcc5fb2fc24f3eb9dfffe1b8e3e2d4f9b1724da00be81d3e9eb8e16b), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.54"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "d1b8137aec7af3628e09bca2414dcdd547f9f92bc84eba3a0e2b6b5c64e6b3be"
+changelog = """Remaining machine-loader machines: 25 content blocks registered (steel furnace, bronze/electric water pump, electric quarry, distillation tower, heat exchanger, vacuum freezer, electric blast furnace, fusion reactor, large steam turbine/diesel generator, plasma turbine, pressurizer, nuclear reactor, oil drilling rig, polarizer, replicator, configurable chest, trash can, lv/mv steam turbines, lv/mv diesel generators, lv_mv_transformer, lv_storage_unit); assembler census 213->238 files, 1857->1962 rows, blocked 118->93; 224 tests, 0 warnings; hosted red 50624312777 (222 passed 2 failed), green 50625264665 SHOT_GATE=PASS frames=8 and SELFTEST=assembler 50629673551, default e2e PASS EXIT:0 (BU36 5 steel plates + 1 furnace + 3 fire clay bricks -> 1 steel furnace for 16000 FE; inputs x0) and SELFTEST EXIT:1. Package built twice byte-identical (1,527,457 B, sha256 d1b8137aec7af3628e09bca2414dcdd547f9f92bc84eba3a0e2b6b5c64e6b3be), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.53"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "3b46b6790b4d05fe67aafff574fbc2e76ec78def2fec37b1e37afc6a65198718"
+changelog = """Machine-loader batch + single-file components: 58 new families registered (33 blocks + 25 items) covering steel boiler, HP advanced large steam boiler, steel/output hatches, transformers, storage units, iron/quantum/large/configurable tanks, barrels, drills, nuclear alloy plate, 17 ME wires; census carried 179->213 files (911->1857 rows), blocked 152->118; 223 tests, 0 warnings; hosted red 50611916898 (219 passed 4 failed table 911 vs 1857), green 50612849098 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (BU33 steel_boiler from four inputs for 16000 FE, BU34 BU35 exact; all x0 inputs) and SELFTEST=assembler EXIT:1. Package built twice byte-identical (1,447,239 B, sha256 3b46b6790b4d05fe67aafff574fbc2e76ec78def2fec37b1e37afc6a65198718), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.52"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "37ee3696c5f57af148a4049b1ba98584b32245482ab32eeb8f14d31dcbec362e"
+changelog = """Seven machine-loader machines: bronze_boiler, large/advanced/high_pressure steam boilers, hv_steam_turbine, hv_diesel_generator, steam_quarry registered as content blocks (casing + front/top overlays, declarations, self-drop loot, tags, tab, lang); assembler census 872->911 rows, 152 blocked; 220 tests, 0 warnings; hosted runs 50600431699/50604391304 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (BU32 assembles bronze_boiler x1 for 16000 FE progress 0/1000 inputs consumed) and SELFTEST=assembler EXIT:1. Package built twice byte-identical (1,301,405 B, sha256 37ee3696c5f57af148a4049b1ba98584b32245482ab32eeb8f14d31dcbec362e), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.51"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "4fe3c1fbd7c596ef417ffd10b287c63f71dc8c27b1884c69ebe5327d51bb304f"
+changelog = """Assembler census + 28 machine-block rows (172 carried, 872 rows): fusion chamber, titanium/stainless casings, pipes, barrel, forge hammer, nuclear plate, air intake, aluminum drill, advanced/turbo/highly advanced item+fluid input hatches; BU29-31 assemble from full LV buffer; 219 tests, 0 warnings; hosted runs 50578535138/50582494775 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (casing 16000/32000 FE count 1, forge hammer 16000 FE count 2, advanced hatch 32000/16000 FE count 1) and SELFTEST=assembler EXIT:1. Package built twice byte-identical (1,278,009 B, sha256 4fe3c1fbd7c596ef417ffd10b287c63f71dc8c27b1884c69ebe5327d51bb304f), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.50"
+published = "2026-12-20"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "799a9a6361187ef4f3702db354584b08d874104b6a94c39b960abac787bf3a4d"
+changelog = """Next assembler component batch: 16 families (advanced/highly advanced/quantum/turbo machine casings, copper/platinum/silver cables, basic..quantum upgrades, memory management unit, qubit, cadmium control rod, large heat exchanger), census 801->824 rows; 216 tests, 0 warnings; hosted run 50566206680 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (BU26 advanced casing 16000 FE, BU27 basic upgrade x4, BU28 copper cable rubber 30000 FE) and SELFTEST=assembler 50569763795 EXIT:1 (redstone_battery 16000 FE). Package built twice byte-identical (1,225,441 B, sha256 799a9a6361187ef4f3702db354584b08d874104b6a94c39b960abac787bf3a4d), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.49"
+published = "2026-12-19"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "c4778998f4d2048e410b5791ccf835be5a3a1241fc7f58707a1578bef7f90f26"
+changelog = """Next component batch: 13 families registered (clean stainless steel and plasma handling iridium machine casings, stainless steel tank, capacitor, cooling cell, not/or gates, quantum circuit board, rubber sheet, singularity, sodium battery, cupronickel and kanthal cables), assembler census 765->801 rows; 213 tests, 0 warnings; hosted runs 50541967734 default PASS EXIT:0 (BU23/24/25 rows 16,000 FE exact, cupronickel 30 mB rubber) and 50545807110 SELFTEST=assembler EXIT:1. Package built twice byte-identical (1,180,164 B, sha256 c4778998f4d2048e410b5791ccf835be5a3a1241fc7f58707a1578bef7f90f26), check/fits EXIT:0; 4 frames read-open and deleted."""
+
+[[versions]]
+version = "0.2.48"
+published = "2026-12-19"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "3906af6c1e59a3692aa5b3a976ebe70d5d6fc56367435d16c8e0e9664cf8db22"
+changelog = """Assembler next component batch: registered titanium tank, superconductor coil blocks/items plus redstone battery, silicon battery, small heat exchanger, and gate and arithmetic logic unit items; assembler census 757->765 rows, 210 tests, 0 warnings; hosted run 50532655793 default e2e PASS EXIT:0 (BU20/21/22 16,000 FE rows, exact counts, inputs consumed) and SELFTEST=assembler run 50529188264 EXIT:1. Package built twice byte-identical (1,143,256 B, sha256 3906af6c1e59a3692aa5b3a976ebe70d5d6fc56367435d16c8e0e9664cf8db22), check/fits EXIT:0; 1 frame read-open and deleted."""
+
+[[versions]]
+version = "0.2.47"
+published = "2026-12-19"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "037e4d976f5a4fb2aea7a8555f24b629768321a827b9b9280eda1e440ac8710f"
+changelog = """Assembler component batch: seven newly carried assembler rows (digital_circuit_board, inductor, invar_rotary_blade, op_amp, piston, plutonium_battery, processing_unit_board), table pin 749->757, three new unit tests plus pin, generated assets/data (30 files), phase BU17-BU19 e2e; 207 tests. In game BU17 inductor 16,000 FE 4 inductors, BU18 op amp 1, BU19 piston 1, every input consumed, seven items give-accepted; default PASS + EXIT:0, inverted SELFTEST oven EXIT:1 and SELFTEST=assembler run 50461485422 EXIT:1 naming assembler made hatch from tank+casing for 16000 FE. Red 50453503226 203 passed 4 failed table pin 749 vs 757 plus three rows EXIT:101; green 50458962791 (groundbox): 207 passed, clippy 0 warnings, package x2 byte-identical 1,122,025 B sha256 037e4d976f5a4fb2aea7a8555f24b629768321a827b9b9280eda1e440ac8710f, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-15"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "f3862e2358ab9be31ea482ac73eab8ecb78cf663027567f8fb07073b9d40f1fe"
+changelog = """ModernIndustrialization 0.2.33 unpacker @7ec3f5b MIT rank0 hosted run49651584338 SUCCESS route github/full released0.2.110 direct (dispatch+manual both 403 secondary sparse recorded push-triggered cd429be; TDD red49646910506 E0425 ELECTRIC_UNPACKER_ID fmt-attempt49643181797 kept): gate census found192 exact vs192 cited eu2 1inx1 outputs157x1entry35x2entry 80 carryable->80rows 112 blocked per item create compat conditions+create:* <mat>_block MI inputs cable/hull/casing/tank outputs steel_upgrade coil->cable unregistered tiny-dusts all35 two-entry blocked carried single-entry runtime models1-2 unit pins two-entry apply upstream SingleBlockCraftingMachines148-154 1,2,0,0 STEEL|ELECTRIC no bronze pin PRESENT packer BH/BI precedent absent none licence0 dispatch0 PR#2363 OPEN-at-gate (merged by publish main0.2.32) 0.2.33 unused. Evidence 149passed (143+6 incl insufficient-FE controls) BJ electric_unpacker6000/32000FE600EU iron_ingot9 iron_block consumed 10000-400EUx10=6000 BK steel36000/40000FE3600/4000mB steam 9ingots BA-BI green PASS EXIT0 SELFTEST FAIL EXIT1 hosted SELFTEST=1 material BJ inversion after AU stated no shots headless. Package836950B f3862e23 1949entries x2 identical deployed root version0.2.33 check/fits0 gates slice0 e2e35+67strict0 verify1of1 skills PASS cleanup target820K tmp820K rows/logs deleted report var/migration/slice-modernindustrialization-unpacker.md publishable yes Update fresh manual gh (main head0.2.32 checked)."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-15"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "c04f42f0fc6829a710b74ae2ab4bcc5ba9a01dd83fd1803328a16dd8e6b5efdd"
+changelog = """ModernIndustrialization 0.2.32 packer @7ec3f5b MIT rank0 hosted run49621981816 SUCCESS route github/full GHcore95 released0.2.110 direct: gate PACKER census found290 files (cited295 overstates5) STEEL|ELECTRIC only NO bronze packer artefact corrected brief title 3in/1out 177files carry->179rows incl34 unlocked registering2 packer template catalysts blocked per item create compat eu-1000000 quantum <mat>_block outputs MI cables fuel rods steel upgrades fine-wire/cutting blocked rows stand all pin PRESENT merge PR#2363 OPEN0.2.31 untouched 0.2.32 unused. TDD red29 errors101 -> green143passed (138 baseline +5 packer incl missing-template control) clippy clean. Evidence BH electric_packer6000/32000FE iron_blockx1 packer_block_templatex1 ingots consumed BI steel_packer36000/40000FE 3600/4000mB steam same BA-BG green PASS EXIT0 SELFTEST FAIL EXIT1 no shots headless. Package824050B c04f42f0 root x2 identical version0.2.32 check/fits0 gates slice0 e2e35+65strict0 verify1of1 skills PASS cleanup tmp824050 Cargo.lock deleted report var/migration/slice-modern_industrialization-next9.md publishable yes Update appended retained #2363 state checked OPEN title0.2.31 manual gh."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-15"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "e2b0da12275734de0f1e7ea8c52bb6cd10c9294065bebf5314ab5ebe13ec5a5a"
+changelog = """ModernIndustrialization 0.2.31 cutting machine @7ec3f5b MIT rank0 hosted runs49601651039 FAILED mixer fluid leg (generalized reply minecraft:water vs expected water fixed display only both kept) -> 49608599080 SUCCESS route github/full released0.2.110 direct: gate census113 jar files uniform1in/1out/1mB lubricant 111 carryable ->153 tag-expanded 2 blocked per item create:andesite_alloy/create:shaft compat + monocrystalline_silicon/silicon_wafer wiremill fine-wire unchanged SingleBlockCraftingMachines86-91 pin PRESENT fluid tank declare_fluid lubricant precedent merge PR#2363 OPEN0.2.30 untouched 0.2.31 unused. TDD red39 errors101 -> green138 (133 baseline BD/BE +5 cutting dry-lubricant/steam controls) clippy clean. Evidence BF electric_cutting_machine8000/32000FE lubricant9/16000mB 6oak_planks log consumed BG steel38000/40000FE 3800/4000mB steam lubricant9/16000 6planks BA/BB/BC/BD/BE green PASS EXIT0 SELFTEST FAIL EXIT1 stated form no shots headless. Package801262B e2b0da12 0.2.31 root x2 identical check/fits0 gates slice0 e2e35+63strict0 verify1of1 skills PASS cleanup tmp801243 Cargo.lock deleted report var/migration/slice-modernindustrialization-cutting.md publishable yes Update appended retained #2363 state checked OPEN title0.2.30 manual gh."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-15"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "77b9b9fed7f66951566826e856f6e164c13a7617840f05a5f51d2d5d4fa2b77f"
+changelog = """ModernIndustrialization 0.2.30 wiremill @7ec3f5b MIT rank0 hosted run49595246561 SUCCESS route github/full GHcore98 released0.2.110 direct (gh-slice dispatch direct push twin cancelled recorded): gate census13 jar eu2 10 carryable aluminum annealed_copper copper cupronickel electrum kanthal platinum silver superconductor tin plate->2wire 3 blocked per item copper_fine_wire/electrum_fine_wire/platinum_fine_wire upstream SingleBlockCraftingMachines140-146 STEEL|ELECTRIC 1/1/0/0 pin surfaces PRESENT compressor precedent BA/BB/BC quoted none absent merge PR#2363 OPEN 0.2.29 not duplicated 0.2.30 unused main. Landed TDD red sdk-test-red 28errors101 -> green133passed clippy0 (128 baseline +5 wiremill dry-steam edge). Evidence BD electric_wiremill 6000/32000FE aluminum_wire count2 plate consumed; BE steel_wiremill 36000/40000FE 3600/4000mB steam aluminum_wire2; BA/BB/BC green PASS EXIT0 SELFTEST FAIL EXIT1 hosted SELFTEST=1 material BD inversion after AU stated no shots headless. Package786345B 77b9b9fe 0.2.30 root x2 identical check/fits7ec3f5b0 gates slice0 e2e35+60strict0 verify1of1 skills PASS cleanup tmp786345 Cargo.lock deleted report var/migration/slice-modernindustrialization-wiremill.md publishable yes Update appended retained #2363 state checked OPEN title0.2.29 manual gh."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-15"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "2530dfa37b6644d863615bb98bd3630db0998a420ba04695ced5b81c53e302ec"
+changelog = """ModernIndustrialization 0.2.29 recut @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update route GH-primary run49585237822 SUCCESS route github/full GHcore95 Circle29859/30000 released0.2.110 (gh-slice dispatch twin errored manual gh workflow run both recorded): gate licence0 dispatch0 title Update0.2.29 manifest/delivered confirmed0.2.28/11cd4438/d8061a7e774428B merge gh pr list [] main owners AdLf0208 head0.2.28 0.2.29 unused repo AdLf0208/modern_industrialization exists Tier G slice29 Next quoted; silver inventory data/c/tags/item/ingots/silver.json:3 silver_ingot + full chain decls/tags. Recut repin-port.sh --bump patch --apply 11cd4438->7ec3f5b46c 0.2.29 SDK staged Cargo match e2e PIN_BIN horizon-7ec3f5b no src/content change. Evidence unit128 clippy/fmt/package/native0 e2e PASS EXIT0 BA/BB/BC compressors 6000/32000 16000/20000 36000/40000FE 1 aluminum_plate each SELFTEST FAIL EXIT1 no shots headless stated. Silver at new pin parsed built package c:ingots/silver=[modern_industrialization:silver_ingot] item+dusts/raw/plates tags parent surface restored ironfurnaces follow-up orchestrator no IF work done. Wiremill audit-close census13 jar files 10 carryable 3 blocked(fine_wire item) deferred Next slice. Package774456B 2530dfa3 root x2 identical check/fits7ec3f5b0 gates slice0 e2e35+58strict0 verify1of1 skills PASS cleanup tmp774456deleted no caches Cargo.lock absent report var/migration/slice-modernindustrialization-recut.md publishable yes Update fresh manual gh (no open PR main head0.2.28 checked)."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-12"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "d8061a7e2fad7c9d718adaed0089d6d07ad51a25f6b58d791e6b86421ffe1740"
+changelog = """
+Modern Industrialization 0.2.28 compressor family (slice 29): bronzer/steel/electric compressors, 1 in 1 out no fluids. Census recounted from jar: 92 exact modern_industrialization:compressor files (materials 82, compat 5, vanilla_recipes 5; substring count 102 includes 10 implosion_compressor files, different machine, excluded). Registration tag 2.5.12: bronze steamBuckets 2 (2 EU/t), steel 4 (4 EU/t), electric LV 32000 FE (base 8, ceiling 32, stored 3200 EU). Per-row gate vs current package (369 registered MI items + vanilla): 83 carry / 9 blocked. Carried eu/duration: eu2 x{100x40,200x22,400x14,800x5} plus coal_block_to_diamond eu4x6000, tungsten_tiny_dust_to_ingot eu32x2400; all singletons expanded to 83 rows. Blocked: 5 compat/create (brass_sheet, cardboard, cardboard_block, pulp, belt_connector x2, one also rubber_sheet), 3 blastproof chain (blastproof_alloy_ingot/plate/curved_plate, mixed_ingot_blastproof), glass_bottle blocked(c:glass_blocks) (tag resolves nowhere, no member guessed). Steam admissibility pinned: bronze admits eu<=2 (81 rows), steel eu<=4 (82), eu-32 row starts on neither steam tier. Steam held as FE per slice 5 (real mod-fluid tank remains recorded deviation). Proved in game on exact bytes: BA electric 10000 FE -> readout 6000/32000 FE, aluminum_plate 1, ingot consumed; BB bronze full 20000/20000 FE (2000/2000 mB steam) -> 16000/20000 FE (1600/2000 mB steam), plate 1 consumed; BC steel 40000 -> 36000 FE (3600/4000 mB steam), plate 1 consumed. Slices 1-28 regressions green same run. Default PASS EXIT:0; SELFTEST=material FAIL EXIT:1 (AU inversion first per precedent). Ladder at pin 11cd443: 128 unit tests pass (was 122; red-first exit 101, 47 errors), clippy/fmt clean, all generators --check green (carry_recipes --compressor 83 rows token-normalised), package built twice byte-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 every step. Compat 16 stays out.
+"""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-11-21"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "f665aa0bf7cb298fea4a2a730aaee4ae97837815a68ee2764a0d5264fa2c8691"
+changelog = """
+Slice 4, the energy hatches: ten blocks, five tiers each way, an input and an output, so a multiblock can finally be fed electricity through its shell instead of only through its controller. The tiers are the jar's own, thirty-two EU up to a hundred and twenty-eight million, and their buffers follow; the superconductor tier's real buffer exceeds what this pin can hold, so it is declared at the largest value a thirty-two-bit buffer can express and the difference is stated rather than hidden. Proven in game in the way that matters for a hatch: five thousand FE put into the hatch appears in the controller's buffer and leaves the hatch, a run of exactly twelve thousand makes one coke with both ending at zero, and a run of eleven thousand nine hundred and eighty stalls at nine hundred and ninety-eight of a thousand with the same recipe and no product, which is the differential that shows the energy came from the hatch rather than from nowhere. Each tier clamps at its own capacity when filled twice over, and an output hatch drains the controller back out. The shell accepts the hatch in place of a brick and refuses it in the middle ring. The item and fluid hatches from the last slice still pass, and the coke oven's own recipe list is unchanged as a regression.
+"""
+
+[[versions]]
+version = "0.2.0"
+published = "2026-11-10"
+game = "26.3"
+file = "modern_industrialization.hmod"
+sha256 = "e495ddae3a5d63d81555b209a85dd5e9617267566fa3015f35397da6922f8a14"
+changelog = """
+First release
+"""

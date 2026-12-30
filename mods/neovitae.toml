@@ -1,6 +1,6 @@
 id = "neovitae"
 kind = "native-mod"
-name = "neovitae"
+name = "Neo Vitae"
 summary = "A Horizon port of neovitae."
 description = """
 A port of [Neo Vitae](https://github.com/breakinblocks/NeoVitae) for Horizon.
@@ -35,9 +35,264 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.41"
+published = "2026-12-25"
+game = "26.4.1"
+file = "neovitae.hmod"
+sha256 = "df6289861efd5f335d4612f26b06fba669616756f34c8bc25a6486efa67c5b5c"
+changelog = """0.2.41 — the Teleposer Focus (the `teleposer_focus` altar recipe) on Horizon ee172b7 (game 26.4.1). The Ara Vitae turns one `minecraft:ender_eye` into the carried `neovitae:teleposer_focus` for 2,000 LP at 10 LP a tick (200 ticks, drain 10) on the mage altar; the same insert on the apprentice ring leaves the ender eye working with no progress (minTier 2). The item is carried from the 1.1.51 jar (115 B model, 445 B texture) and registered with its 26.4.1 definition, lang line ("Teleposer Focus") and creative tab entry. Same feature set otherwise and the same gaps (Anima, the crafting tree, the rituals). Package sha256: df6289861efd5f335d4612f26b06fba669616756f34c8bc25a6486efa67c5b5c (274,180 bytes), built twice in the hosted workflow and cmp-identical; `check` and `fits --build ee172b7` exit 0. Hosted GitHub Actions run 51686305101: ladder 136 passed, fmt/clippy clean, default e2e PASS + EXIT:0 (phase AW, 40 exported frames, SHOT_GATE=PASS), inverted SELFTEST FAIL + EXIT:1."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-25"
+game = "26.4.1"
+file = "neovitae.hmod"
+sha256 = "7d2ad84f4c481bda57240eedea02d25673e07179aa135093ef5c4eb544b8b712"
+changelog = """0.2.40 — the Inscription Tool: Tenebrae (the `tenebrae_tool` altar recipe) on Horizon ee172b7 (game 26.4.1). The Ara Vitae turns one coal block (the pin's built-in `c:storage_blocks/coal` tag) into the carried `neovitae:tenebrae_scribe_tool` for 2,000 LP at 20 LP a tick (100 ticks, drain 10) on the master altar; the same insert on the mage ring leaves the coal block working with no progress (minTier 3). The item is carried from the 1.1.51 jar (114 B model, 369 B texture) and registered with its 26.4.1 definition, lang line ("Inscription Tool: Tenebrae") and creative tab entry. Same feature set otherwise and the same gaps (Anima, the crafting tree, the rituals). Package sha256: 7d2ad84f4c481bda57240eedea02d25673e07179aa135093ef5c4eb544b8b712 (272,516 bytes), built twice in the hosted workflow and cmp-identical; `check` and `fits --build ee172b7` exit 0. Hosted GitHub Actions run 51671285196: ladder 135 passed, fmt/clippy clean, default e2e PASS + EXIT:0 (phase AV, 38 exported frames, SHOT_GATE=PASS), inverted SELFTEST FAIL + EXIT:1."""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-24"
+game = "26.4.1"
+file = "neovitae.hmod"
+sha256 = "91f3820c6ada756d8aae780b27ec63d8af01f5ba9f114a8432973e251d5f5587"
+changelog = """neovitae 0.2.39: ee172b7 re-cut and the Inscription Tool: Air altar recipe — AIR_SCRIBE_TOOL constant plus the carried air_scribe_tool item (model, texture, item definition, registration, lang, tab) and the jar's air_tool recipe (one ghast tear, 1,000 LP, 5 a tick, minTier 2); spikes migrate to neighbor_changed_v2 and ModContainer drops facing; phase AU crafts the tool on the mage altar (lp 0, slot neovitae:air_scribe_tool x1), the zero-ghast-tear control keeps the slot empty and the apprentice differential keeps the ghast tear with lp 1000, with SELFTEST inverting the tool slot. Hosted green run 51631242279 (GitHub ubuntu-24.04, head f4db415): 134 tests, package 270,844 B sha256 91f3820c6ada756d8aae780b27ec63d8af01f5ba9f114a8432973e251d5f5587, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 36 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-23"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "c46193d788153893b8e3724f9bff588ddcc400624db159c60c82898c3c22e5c0"
+changelog = """neovitae 0.2.38: fire_tool altar recipe — runtime FIRE_SCRIBE_TOOL constant, fire_tool RECIPES row (magma cream -> fire scribe tool, 1,000 LP, craftSpeed 5, drainSpeed 5, minTier 2; RECIPES 17->18) + unit test; carried jar item model (110 B) and texture (365 B) byte-identical, 26.3 item definition, horizon/item registration, lang "Inscription Tool: Fire", creative-tab entry; e2e phase AT (mage craft + apprentice differential + zero-magma-cream control) + 2 frames. Hosted green run 51434057334 (GitHub ubuntu-24.04): 133 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 269,418 B sha256 c46193d788153893b8e3724f9bff588ddcc400624db159c60c82898c3c22e5c0, CHECK/FITS EXIT:0, default e2e PASS EXIT:0 (mage altar gives fire_scribe_tool x1 / lp 0 after 220 ticks; apprentice keeps magma cream / 1000 LP), inverted SELFTEST FAIL EXIT:1, 34 frames read-open/deleted, SHOT_GATE=PASS; red 51431706318.
+"""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-23"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "888611cf4ab6a2b147e71ae8f2be1c2f153a0a667723836449c142099f2705c9"
+changelog = """neovitae 0.2.37: carry the earth_tool altar recipe (minecraft:obsidian in c:obsidians -> neovitae:earth_scribe_tool x1 at 1,000 LP, craftSpeed 5 / drainSpeed 5, minTier 2, 200 ticks) with the jar's item model/texture, 26.3 definition, registration, lang, creative tab and c:obsidians tag; phase AS proves mage altar gives the tool and lp 0 while apprentice ring keeps obsidian/lp 1000, inverted SELFTEST EXIT:1. Hosted green run 51403997178 (GitHub ubuntu-24.04): 132 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 267,902 B sha256 888611cf4ab6a2b147e71ae8f2be1c2f153a0a667723836449c142099f2705c9, CHECK/FITS EXIT:0, e2e PASS EXIT:0, 32 frames read-open/deleted, SHOT_GATE=PASS.
+"""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-23"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "43a514c9ba1abb1c470bbf8a0501062ec9f0477644811db85279f0a69b924d79"
+changelog = """Inscription Tool Water recipe: Water Scribe Tool altar recipe (c:storage_blocks/lapis, 1000 LP, craftSpeed 5, drainSpeed 5, minTier 2; mage altar tier 2 [600,101,0] consumes one lapis block and after 220 ticks reads slot neovitae:water_scribe_tool x1 with lp 0, apprentice ring [608,101,0] keeps the lapis block and stays inert as the differential) plus c666da0 re-cut fixes (DataMapType::new, ModContainer facing None, neighbor_changed LevelWriteHost spikes retract immediately). Hosted green run 51360169953 (GitHub ubuntu-24.04, branch 1a433af): 131 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 266,168 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1(x1...), 30 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 43a514c9ba1abb1c470bbf8a0501062ec9f0477644811db85279f0a69b924d79.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-22"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "f2023002bf946c92720b4d7d0c7bfe2aedf5c46c0827568166cca9b3dedccf12"
+changelog = """Blood, Sweat and Tears disc recipe (0.2.35): BLOOD_SWEAT_AND_TEARS entry on the tier-5 altar, one minecraft:music_disc_cat -> neovitae:blood_sweat_and_tears at exactly 2,000 LP (400 ticks at 5/tick, tank 0), minTier 5; carried disc item assets/data/jukebox_song/lang/tab; 130 tests (+1, red 51005989825 E0425, intermediate 51007487461 harness-only, green 51016467437 GitHub; fmt/clippy/package x2 263,180 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 28 frames read-open/deleted). Package sha256 f2023002bf946c92720b4d7d0c7bfe2aedf5c46c0827568166cca9b3dedccf12. Gap: sound event/ogg not carried (plays silently)."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-22"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "1f9a410aac68c566c6a71ad359e44f48b16e7491a25a5e57f5e490d19c5e8556"
+changelog = """Sands of Vitae altar recipe (0.2.34): carry sands_of_vitae block/item with jar assets/loot/lang/tab, SANDS_OF_VITAE + recipe entry (RECIPES 14), player-only collision, 250 LP craft; phase AP recipe + 175 LP drain differential; 129 tests (+1), red 50980667906 compile error, intermediate 50981669052 progress flake fixed, green 50989208701 GitHub (fmt/clippy/package x2 260,450 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 2 frames read-open/deleted). Package sha256 1f9a410aac68c566c6a71ad359e44f48b16e7491a25a5e57f5e490d19c5e8556.
+"""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-22"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "494fb8648f833aa9e677db096550cdb40a2e3677053de1548b424f3056b660d7"
+changelog = """Demon Lantern (0.2.33): lantern_kind/lantern_blocks accept both lanterns, weak-power loaded area + !hasNeighborSignal; demon_lantern block/item carried (7 jar files, light 0, soul-lantern template, loot, lang, pickaxe tag); in-game: no lantern cow spawns -> demon lantern unpowered cow does not exist -> redstone block beside it cow spawns -> blood lantern beside same block still warded; 128 tests; red 50947142749 (16 errors unit EXIT:101); green 50963155441 GitHub (fmt/clippy EXIT:0, 128 passed, 0 warnings, package x2 identical 257,334 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 24 frames read-open/deleted). Package sha256 494fb8648f833aa9e677db096550cdb40a2e3677053de1548b424f3056b660d7.
+"""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-22"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "e978a445d681b2b3895b586341ef14a64cf5dc7b4e9c58f8cac081117afc0210"
+changelog = """The Blood Lantern's spawn warding (0.2.32): runtime LANTERN_WARD_RADIUS/manhattan/spawn_warded/LanternIndex (2 tests), support finalize_spawn/block_placed/forget_chunk/forget_level/blocking_lanterns/index_loaded_chunks/lantern_positions_in_section, five Hooks methods; e2e phase AN (cow 2 blocks away spawns without lantern, warded with lantern at 396,101,0, exactly 16 both: still warded, 32 away spawns, monster still spawns, lantern broken spawns) + SELFTEST; 126 tests (+2). Red 50816315324 (19 designed missing symbols, unit EXIT:101); green 50849540628 (fmt/clippy EXIT:0, 126 passed, 0 warnings, package x2 identical 252,142 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 23 frames read-open/deleted). Package sha256 e978a445d681b2b3895b586341ef14a64cf5dc7b4e9c58f8cac081117afc0210.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-21"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "88952821853498485ef6ae15c4772ed8dddeb3344ad01ff485472ad9e66425ca"
+changelog = """Blood Lantern carried output: the tier-0 altar crafts minecraft:soul_lantern into neovitae:blood_lantern after 320 ticks at 1,500 LP (lp 0/10000, progress 0, slot neovitae:blood_lantern x1); second altar differential with 500 LP shows progress 286->238 over 24 ticks (lost 48) and slot unchanged minecraft:soul_lantern x1. Red hosted 50766612613 (EXIT:101 missing BLOOD_LANTERN); first green 50770624029 red at harness unbound $4 (fixed reset_tanks arg); green 50784208205 (124 passed 0 failed, clippy 0 warnings, package x2 identical 245,614 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 22 frames read-open/deleted). Package sha256 88952821853498485ef6ae15c4772ed8dddeb3344ad01ff485472ad9e66425ca."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-21"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "2d7b4a102a27ef319dd4d0a5bc058d40d0557ec0f832125f2d953df2c7dac3b6"
+changelog = """Altar orb filling with soul binding: checkAction gives the slot to a bound orb; tickOrbFilling drains (int)(fillRate * 10 * (1 + consumption)) into the main tank while room >= 1000, routing to the player's Anima network otherwise (network branches recorded blocked(no-anima-network)); runtime tests for ORB_FILL_MIN_ROOM, fill_from_orb, orb_fill_rate; 123 tests, 0 clippy warnings; upstream defect fixed (cached canFill never cleared, proved by resume assertion); hosted red 50713147362 (EXIT:101 new symbols), green 50746486184 SHOT_GATE=PASS frames=20 (read-open/deleted), default e2e PASS EXIT:0 (bare orb: altar lp 0/10000, orb back at 4000; bound orb: altar lp 4000/10000, orb 0/4000; after take a diamond crafts again progress 660) and SELFTEST EXIT:1 (inverted bound orb fill 4000 expected 0). Package built twice byte-identical (242,024 B, sha256 2d7b4a102a27ef319dd4d0a5bc058d40d0557ec0f832125f2d953df2c7dac3b6), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-21"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "7a5ff1de84882bfd10d44e1da872fc152aa8fd44ee800299ddc9b80101a914bd"
+changelog = """Orb Rune family and orb tank: RUNE_ORB/RUNE_ORB_AUGMENTED, ORB_CAPACITY_PER_RUNE 0.2/0.4, orb_capacity_mod, RuneStats.orb_capacity, Altar.orb_capacity_mod, OrbStats + six ORB_STATS, orb_stats/orb_fill/anima_capacity; saved orbcapacity, readout orb N.NN, neovitae:orb_fluid component, Orb Part fills held orb from full altar via ItemPlace::edit, /neovitae orb; rune_orb + rune_2_orb twins (10 twins); 116 tests, 0 warnings; hosted red 50677171405 (25 missing symbols), green 50689161523 SHOT_GATE=PASS frames=18 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1 (inverted fill 4000 expected 0). Package built twice byte-identical (239,444 B, sha256 7a5ff1de84882bfd10d44e1da872fc152aa8fd44ee800299ddc9b80101a914bd), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "fb230491ccaee23dd36c00de91ffa503aaf63da2ad5c5748db7777d305a233bd"
+changelog = """Sacrifice Rune family: rune_sacrifice and rune_2_sacrifice carried (blockstates/models/textures, item/block/loot/lang/tag/creative tab, twin via gen_reinforced_runes.py 9 twins); runtime sacrifice_mod 0.1/0.2 sums into RuneStats/Altar, add_sacrifice credits (int)((1+mod)*ev) with saved sacrifice key; 111 tests, 0 warnings; hosted red 50653757333 (18 missing sacrifice symbols), green 50660994755 SHOT_GATE=PASS frames=17 (read-open/deleted), default e2e PASS EXIT:0 (4 sacrifice runes lp 24/10000, blank ring 18/10000, spike trap held+looted) and SELFTEST EXIT:1 naming 24 vs 18. Package built twice byte-identical (225,005 B, sha256 fb230491ccaee23dd36c00de91ffa503aaf63da2ad5c5748db7777d305a233bd), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "c1fab4b69337cea43124c447485ad41fa4724c871e7c3f36dd4143da938e7807"
+changelog = """Spike trap + kill credit: neovitae:spike_trap block+BE ACTIVE follows redstone, extends/retracts neovitae:spikes into faced block; spikes hit taking health credits sacrifice EV (entity_sacrifice_value x0.325) to Ara Vitae within 16 blocks via contact mark + living_damage_post + altar drain; 108 tests, 0 warnings; hosted red 50625575390 (103 passed 5 failed), green 50640114986 SHOT_GATE=PASS frames=15, default e2e PASS EXIT:0 (AI: trap inactive true with redstone, spikes extended; chicken killed on spikes altar lp 18 = 2 hits x 9 EV; inactive lp 0; no trap lp 0) and SELFTEST EXIT:1. Package built twice byte-identical (213,271 B, sha256 c1fab4b69337cea43124c447485ad41fa4724c871e7c3f36dd4143da938e7807), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "f4bbe2d3f9d0d38a42437465bb85ff2fa5cf756966a53a0f9aef1b99340bd432"
+changelog = """Spikes block behaviour: entityInside stick + 2.0 hurt (items skipped) and neighbour retract via SpikesBlock part (entity_inside queues StuckIn then Hurt, neighbor_changed+tick_block retract); spikes constants SPIKES_STUCK/SPIKES_DAMAGE/spike_contact/spike_anchor/spike_retracts; 103 tests, 0 warnings; hosted red 50595155547 (100 passed 3 failed), green 50614101757 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 (cow health 10->8 first contact, stone control 10, dropped item survives, anchor removed retracts spikes backed one stays) and SELFTEST EXIT:1. Package built twice byte-identical (200,401 B, sha256 f4bbe2d3f9d0d38a42437465bb85ff2fa5cf756966a53a0f9aef1b99340bd432), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "41494db54d6de1ffeb3fb9389ef63fd5a0f3a951a1e709077ac55c6e1f40e1be"
+changelog = """Spikes recipe + block: 13th RECIPES row (iron bars -> neovitae:spikes, 500 LP, minTier 1, 100 ticks), carried block declaration (end-rod template six-way facing, per-face shapes/collisions, hardness 2/blast 5), blockstate/models/texture/lang/creative tab; 100 tests, 0 warnings; hosted run 50586662991 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (AG apprentice ring slot spikes x1 lp 0; weak altar tier 0 progress 0 iron_bars remains; block placed/read back) and SELFTEST=AG EXIT:1. Package built twice byte-identical (195,994 B, sha256 41494db54d6de1ffeb3fb9389ef63fd5a0f3a951a1e709077ac55c6e1f40e1be), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "be9f0019432b66f8b0d5f273cb0c4f96e6928a1ac4dc27037416155c4bd62203"
+changelog = """Alchemy flask altar recipe (12th RECIPES row): glass bottle in, neovitae:alchemy_flask out, 4,000 LP, minTier 1, 800 ticks; carried flask item/model/textures/lang/creative tab; 99 tests, 0 warnings; hosted run 50578782465 SHOT_GATE=PASS frames=10, default e2e PASS EXIT:0 (apprentice ring tier 1 lp 0 slot flask x1; weak altar differential tier 0 lp 4000 progress 0 glass_bottle remains) and SELFTEST=AF EXIT:1. Package built twice byte-identical (193,911 B, sha256 be9f0019432b66f8b0d5f273cb0c4f96e6928a1ac4dc27037416155c4bd62203), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "912c828fc0b2b8b21e45af82dfc29a7905a6ee5e3049fe31e08e7fe978c88d87"
+changelog = """Blood pearl recipe: 11th RECIPES row (blood pearl needs apprentice tier, 4,000 LP), carried pearl item/model/texture/lang/creative tab; 98 tests, 0 warnings; hosted run 50572357405 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (apprentice ring 500 LP ender pearl -> blood_pearl x1 after 100 ticks; weak altar differential tier 0 progress 0 keeps ender_pearl) and SELFTEST=AE EXIT:1. Package built twice byte-identical (190,544 B, sha256 912c828fc0b2b8b21e45af82dfc29a7905a6ee5e3049fe31e08e7fe978c88d87), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "cd0de67d02bb568e2cedd55fb89d277a460fbbe8fedfe6c05450c37a63fd7b2b"
+changelog = """Master orb recipe: BLOOD_ORB_MASTER tenth altar recipe (weak_blood_shard -> blood_orb_master, 40,000 LP, speed 30, drain 50, minTier 3), two items/models/textures/lang/creative tab; 97 tests, 0 warnings; hosted run 50565347615 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (master altar tier 3 lp 0/113999 slot blood_orb_master x1 after 40,000 LP; mage ring tier 2 keeps weak_blood_shard progress 0) and SELFTEST EXIT:1. Package built twice byte-identical (189,098 B, sha256 cd0de67d02bb568e2cedd55fb89d277a460fbbe8fedfe6c05450c37a63fd7b2b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "c5f4fb526e0ff0dfc5f7bf34da3ce00b3ebbf71855f049fa5c7a4cddf3fb4889"
+changelog = """Magician orb recipe: ninth altar recipe row, blood_orb_magician item/model/texture, gold storage-block tag, magician_blood_orb rules and tier-2 LP craft; 96 tests, 0 warnings; hosted run 50548783269 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (mage altar 25000 LP -> blood_orb_magician x1 in 1250 ticks; apprentice differential keeps gold_block) and SELFTEST EXIT:1. Package built twice byte-identical (186,259 B, sha256 c5f4fb526e0ff0dfc5f7bf34da3ce00b3ebbf71855f049fa5c7a4cddf3fb4889), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-19"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "af0305d3cd8b9b77541e8f1a6bb0648f91d0df8dafe2b9918265b9322284dc1d"
+changelog = """Apprentice blood orb recipe: eighth RECIPES row apprentice_blood_orb (redstone block tag -> blood_orb_apprentice x1, 5000 LP, tier 1) with carried orb item/model/texture/lang/tab and c:storage_blocks/redstone tag; 95 tests, 0 warnings; hosted run 50541786943 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (tier 1 lp 0/18000 orb crafted, weak altar differential keeps redstone) and SELFTEST EXIT:1. Package built twice byte-identical (184,363 B, sha256 af0305d3cd8b9b77541e8f1a6bb0648f91d0df8dafe2b9918265b9322284dc1d), check/fits EXIT:0; 2 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "6498455c502ef67eb8d5454c41d5e71a32d29bb1aabd6a08f848981201e2926f"
+changelog = """Archmage orb recipe: hellforged_block in -> blood_orb_archmage out 80,000 LP craftSpeed 50 drainSpeed 100 minTier 4 (1,600 ticks); runtime BLOOD_ORB_ARCHMAGE seventh RECIPES row plus test; content blood_orb_archmage item definition model jar texture lang Dominus Orb of Vitae creative tab; e2e phase AA plus master-ring differential; 94 tests. In game tier-4 ring lp 80000/210000 -> after 1600 ticks tier 4 lp 0/210000 slot neovitae:blood_orb_archmage x1; tier-3 differential leaves hellforged_block progress 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming inverted tier-3 craft hellforged_block expected blood_orb_archmage. Red 50486938734 93 passed 1 failed archmage orb recipe is carried EXIT:101; green 50495522420: 94 passed, clippy 0 warnings, package x2 byte-identical 182,457 B sha256 6498455c502ef67eb8d5454c41d5e71a32d29bb1aabd6a08f848981201e2926f, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "dd4e31f54e5ae00c66b04fbd88cff2573e8cf52fcdbc9f2522c98fc5b7f96df2"
+changelog = """Transcendent orb recipe: blood_orb_archmage? no transcendent_blood_orb recipe crystal_cluster in -> blood_orb_transcendent out 200,000 LP craftSpeed 100 drainSpeed 200 minTier 5; runtime recipe row plus test; assets/items/models/textures/lang blood_orb_transcendent, item JSON, blood_orb_stats data map, creative tab; 93 tests. In game tier-5 altar with 172 capacity runes lp 200000/354000 -> insert crystal_cluster -> after 2000 ticks lp 0/354000 slot neovitae:blood_orb_transcendent x1; tier-4 differential lp 200000/210000 leaves slot crystal_cluster x1 progress 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming inverted tier-4 craft crystal_cluster vs expected blood_orb_transcendent. Red 50465470350 new transcendent recipe test failed 92 passed 1 failed EXIT:101; green delivered 50478664222: 93 passed, clippy 0 warnings, package x2 byte-identical 180,776 B sha256 dd4e31f54e5ae00c66b04fbd88cff2573e8cf52fcdbc9f2522c98fc5b7f96df2, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-18"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "8198ee6f6b74ba7f8ce2ffc9086d188f66019b2fa0966d621437aa4da0d58ff7"
+changelog = """- Slice: the altar's analog (comparator) output — upstream `AraVitaeTile.analogSignal` = `Mth.lerpDiscrete(main/capacity, 0, 15)` returned by `AraVitaeBlock.getAnalogOutputSignal` with `hasAnalogOutputSignal` true; the pin's `hud_layout::lerp_discrete` gives 0 at empty, 8 at half, 15 only at full. `runtime::analog_signal(main, capacity)` + `Altar::analog_signal()` + 8 unit tests; `AltarBlock` answers `has_analog_output`/`analog_output` via a dimension+position mirror and wakes comparators with `NeighbourUpdate::OutputSignal` (the hook's `LevelHost` has no `block_entity` accessor, recorded deviation).
+- Hosted TDD: red run 50154969922 ladder `EXIT:101` (`E0425: cannot find function analog_signal` x10); final green run 50164098912 (`backend=github kind=full runner_label=ubuntu-24.04`): 62 passed, fmt/clippy `EXIT:0`, e2e PASS `EXIT:0` (lp 0 -> dust `power=0`, lamp `lit=false`; lp 5000 -> `power=8`, `lit=true`; lp 10000 -> `power=15`, `lit=true`), inverted SELFTEST `FAIL: the inverted half-tank signal is 8, expected 0` `EXIT:1`.
+- Delivered package 0.2.10: 101,626 B, sha256 `8198ee6f...`, built twice `cmp`-identical, check/fits `EXIT:0`; gates check-slice strict0, check-e2e-logs 18/18, skills notes/vision/ci, verify-sdk-package 1/1; headless, no frames, no visual claim.
+- Next slice: the altar's digital redstone signal (`is_signal_source`/`block_signal` `PULSE_ON_CRAFTING` pulse)."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-17"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "69211f925d8f0cf06367f2839465d997290263a29f5e5e423389ef080aa13fd8"
+changelog = """- Slice: Charging Rune family and charging tank — rule re-derived from jar 1.1.51 + upstream 42bb66b: `charge_amount_mod` 10 a rune (20 reinforced), summed and raised by `(1 + consumption/2)`; charging capacity `max(0.5 × capacityMod, 1) × chargingRuneCount` at 1,000 mB per point; an idle altar stores `min(main, amount)` then `min(charge, cap − tank)`; a craft drains charging tank first; leech trigger counts `main + charging`.
+- Hosted TDD red run 50107415940: 60 compile errors (`E0425`/`E0560`/`E0061`/`E0609`) `EXIT:101`; earlier fmt red 50103094377 kept; harness attempts 50120937441, 50123877891, 50134738058 recorded.
+- Hosted green runs 50137935783 and delivered-package 50143974660 (after README commit): 54 tests passed, fmt/clippy `EXIT:0`, BUILD_CMP identical, CHECK/FITS 0, e2e PASS `EXIT:0`, inverted SELFTEST `FAIL: the inverted charge is 840, expected 0` `EXIT:1`.
+- In game phase R: charge 40→880 over 415 ticks (21 steps of 40), main 3960→3120; cap charge 3900→4000 (capacity 4000), main 4000→3900; 2,000 charge paid orb, 80 charge + 920 main left; control with same 1,000 LP and no charge kept diamond x1 at progress 420 lp 580 charge 0.
+- Delivered package 0.2.9: 98,841 B, sha256 `69211f925d8f0cf06367f2839465d997290263a29f5e5e423389ef080aa13fd8`, built twice cmp-identical, check/fits `EXIT:0`, verify-sdk 1/1; all gates exit 0.
+- Next slice: altar's analog (comparator) output (`AraVitaeTile.analogSignal` = `Mth.lerpDiscrete(main/capacity, 0, 15)` via native_analog_output/AnalogOutputEvent)."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-17"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "76250560c2ea12c9643263b579280397d4c41e48692cace3dc44cf102f913d7a"
+changelog = """NeoVitae 0.2.8 altar fluid I/O acceleration and dislocation @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.2 (0.2.7+0.2.6+0.2.5+0.2.4 on PR #2697): carried ESSENTIA_VITAE fluid and bucket altar fluid capability input tank -> main main -> output tank rune_acceleration/rune_dislocation modifiers pace it. Hosted TDD red run 50055714426 EXIT:101 expected E0425/E0599/E0560/E0609; green runs 50080913832 50086122342 GitHub and 50092128501 Sengi delivered package ladder 47 passed clippy0 e2e PASS EXIT:0 inverted SELFTEST FAIL selftest must fail EXIT:1; in-game phase P/Q bucket -> in 1000/1000 empty bucket in hand base transfer 21 steps of 20 mB output gaining exactly main unchanged acceleration 26 steps same span 16-tick period dislocation 21 steps of 41 mB full output raised main tank by 861 mB bucket on bare stone block stayed hand. CI: backend=sengi (ROUTE_DECISION backend=sengi runner_label=sengi-basic-4-ubuntu-2404 kind=full run=50092128501 delivered package); single backend for that run: no other backend tried. Visual: headless (harness launches --headless no --offscreen or ctl screenshot leg), no frames, no visual claim. Package built twice in-workflow cmp-identical 92,684 B sha 76250560c2ea12c9643263b579280397d4c41e48692cace3dc44cf102f913d7a check/fits0 verify-sdk1/1 package matches tree; gates slice strict0 e2e18/18 strict skills notes vision ci verify-sdk all0. Next Charging Rune family and charging tank."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "516a6c809d4b10f58231482bd087b2a3b02817f2b47420692d3a195a947948ca"
+changelog = """NeoVitae 0.2.3 recut + reserve auto-move @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49792025650 SUCCESS route github override (gate route GH circle token invalid/suspended, dispatch router flipped circle HTTP401 twice -> --backend github same branch; red49790008667 E0599 no method move_reserve EXIT101): gate no Next-slice tail next workable Gaps row verbatim reserve auto-move tier-0 bootstrap leech licence0 dispatch0 manifest0.2.2 at retired0a875da package57571B e0453f44 recut repin-port --bump patch 0.2.3 pin7ec3f5b SDK staged e2e shared-pair refs horizon-7ec3f5b CLONE layout-portable Cargo version synced no pin breakage 29-test baseline passed unchanged. Family AraVitaeTile.tickReserve landed. Evidence fmt0 31 tests clippy0 EXIT0 e2e PASS EXIT0 phase I reserve200 full tank then lp200 reserve0 after emptying differential inverted SELFTEST FAIL tank200 expected201 EXIT1. Package57960B 516a6c80 x2 cmp identical deployed root version0.2.3 inside check0 fits --build made-for0 verify1of1 31tests clippy0 skills gate. Gates slice strict0 e2e7/7 skills strict PASS. Cleanup upstream clone66M tmp build60K target60K deleted hosted-only. Report var/migration/slice-neo_vitae-topup.md."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-21"
+game = "26.3"
+file = "neovitae.hmod"
+sha256 = "e0453f447ebc0db5e3111b7f237b03038ebfde43d26784875c01f1b042a26d57"
+changelog = """Carry-dialect repair: four loot tables were in the 1.21.1 dialect — the array `"conditions"`, `bonus_rolls` and `1.0` rolls — so those blocks dropped nothing. Converted to 26.3's singular `"condition"` and integral rolls, and `rune_blank` now drops itself beside a vanilla control that drops one. The port carries no crafting recipe (its altar crafting is its own path), so the in-game proof here is the drop family."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "neovitae.hmod"
 sha256 = "3f0e610056b6fa12a56cb0f733d81108d0bb8507e97de37563423c15b9f1adb2"
-changelog = "First release"
+changelog = """First release"""

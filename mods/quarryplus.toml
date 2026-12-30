@@ -1,0 +1,258 @@
+id = "quarryplus"
+kind = "native-mod"
+name = "QuarryPlus"
+summary = "An FE-powered Quarry that mines a bounded 3×3 shaft and collects the drops, ported."
+description = """
+A port of [QuarryPlus](https://github.com/Kotori316/QuarryPlus) by Kotori316 for
+Horizon. This is the first slice, not a full replacement.
+
+Implemented so far
+
+- `quarryplus:quarry` with a 10,000 FE insert-only buffer, backed by the engine's energy capability.
+- A bounded top-down shaft, 3 × 3 × depth (default 8), centred on the quarry, mining one block every four ticks.
+- Upstream's no-enchantment break cost (`25 × hardness` FE: 37 FE for stone), skipping air, fluids, waterlogged and unbreakable blocks.
+- Drops rolled through the engine's machine-breaking helper with a netherite pickaxe and collected into a nine-slot inventory, shown as a vanilla 3 × 3 menu.
+- The carried block/item models, textures, blockstate, recipe, loot table, pickaxe tag and language; `/quarryplus info`, `/quarryplus energy` and `/quarryplus area`.
+
+Not yet ported
+
+- frames and markers (upstream's marker-defined 11 × 11 area and the 9 × 9 interior dug to `minBuildHeight + 1`);
+- the animated mining head and its travel budget;
+- enchantments and upgrade modules (efficiency, unbreaking, fortune, silk touch, pump, bedrock, filter, repeat-tick, experience);
+- fluid handling, XP and chest-minecart collection, the x/z % 3 item-entity sweep, and chunk loading;
+- the advanced quarry, the custom GUI, the creative variants and save-to-item;
+- the `working`/`facing` blockstates (carried but not set) and the craftable recipe (it needs later-slice marker/redstone-block/obsidian items).
+
+Licensed **LGPL-3.0-only**, the original's licence, with the complete corresponding source
+in the port repository, so the licence obligations are met: original copyright
+and licence notices travel with it, inside the bundle (`mixins/quarryplus/LICENSE`
+and `data/quarryplus/license/`) as well as in its LICENSE and LICENSE-NOTICE.md. Help with
+the gaps above is welcome.
+"""
+authors = ["Kotori316", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "LGPL-3.0-only"
+source = "https://github.com/AdLf0208/quarryplus"
+icon = "icons/quarryplus.png"
+categories = ["technology", "game-mechanics"]
+tags = ["port", "quarry", "mining", "machines"]
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-24"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "dd89a2c37ab4a26bc865c527ed439cc9bf9c659c614f5979c556ed4f4e3d8781"
+changelog = """quarryplus 0.2.41: Advanced pump Efficiency now scales its FE capacity as 1024 x 2^efficiency (upstream AdvPumpEntity.updateMaxEnergyWithEnchantment), saturating in i32; /quarryplus info and /quarryplus energy use the scaled denominator, and /quarryplus enchant accepts the advanced pump and clamps stored FE. Phase AP14 proves efficiency 0 clamps 32768 FE to 1024/1024 while efficiency 5 holds 32768/32768 and drains one source for 100 FE to 32668/32768 with 1000 mB in the tank; the carried advanced pump recipe (AQ) still crafts in a table. Hosted green run 51446599853 (GitHub): 141 tests, 59 phases, package 139,372 B sha256 dd89a2c37ab4a26bc865c527ed439cc9bf9c659c614f5979c556ed4f4e3d8781, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 27 frames read-open against the parsed assertions (sha256 hashes and verdict in shots-51446599853/VISUAL-VERDICT.txt), PNGs deleted."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-23"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "6b80d778c1ce94dd86a1fc506d3439f5b8d4c0923d86e1c03a9fa2db0c1e0bf0"
+changelog = """Advanced pump searchDownward in game (AP11) + c666da0 re-cut (ModContainer/ModEnergyBuffer facing, ScreenSlot, PlacementSource yaw adaptations): switch off keeps the below layer water and tank 1000 mB/924 FE, switch on drains the below layer 2000 mB/824 FE; red 51341901874 compile, green 51343677551 GitHub 140 tests, fmt/clippy clean, package built twice byte-identical 138,795 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=1 EXIT:1, 24 frames read-open/deleted; AP11 family inversion run 51349514906 FAIL EXIT:1. Package sha256 6b80d778c1ce94dd86a1fc506d3439f5b8d4c0923d86e1c03a9fa2db0c1e0bf0.
+"""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-22"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "2debbf73627c52a5f68d8d9aa1ae4114d64b56f5a9fd88404c7d916d61895536"
+changelog = """Placeholder chain break on player removal (0.2.39): runtime state_block_name, soft_neighbours shared with soft_chain_step, soft_chain_all(seed, is_soft, budget) runs the chain to its end; lib.rs player_destroyed_block removes a broken soft block's 26-connected chain via LevelRef::remove_block; phase AP10 27-cell sheet plus detached cell, all sheet cells air, detached kept; 140 tests (+2, red 51006284592 4 E0425, intermediate reds 51019285112 seed defect and 51023373379 E0308, green 51024443655 GitHub + AP10 inversion 51033989713 FAIL EXIT:1; fmt/clippy/package x2 137,912 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 23 frames read-open/deleted). Package sha256 2debbf73627c52a5f68d8d9aa1ae4114d64b56f5a9fd88404c7d916d61895536. Gaps: level-side removals not heard (pin surface absent); delayed rescheduling not reproduced."""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-22"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "a8cf738a0817559fc6beed93738f695d8784d378dadca1892a975e7835ab04bc"
+changelog = """Placeholder chain cap in game (0.2.38): resumable soft_chain_step / remove_leftover with NBT frontier read/write (no 4096 truncation), 4096-per-run pacing retained; 3 new tests; AP9 phase and SELFTEST=AP9; 138 tests, red 50979192616 compile errors, green 50988641112 GitHub + AP9 inversion 50994238151 EXIT:1, 22 frames read-open/deleted, package 136,088 B sha256 a8cf738a0817559fc6beed93738f695d8784d378dadca1892a975e7835ab04bc.
+"""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-21"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "5fef57305dbe9121757c92004c3879592bc5a2a3899293a39b2977c2d98a4b3f"
+changelog = """Advanced quarry fluid storage: bounded 16,000 mB fluid tank saved as engine fluids list; column/frame-edge/per-block edge drains route through pump's remove_fluid_at into tank; per-tick push ticker offers to neighbours; /quarryplus info appends tank N mB <fluid> or tank empty; tank_summary shared with plain quarry pump; 136 tests, 0 warnings; hosted red 50724569477 (E0425/E0061), green 50732700908 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (AF2 tank 1000 mB water; AF3 frame damming true, floor water, tank 1000 mB; AF4 waterlogged slab false, inventory cobblestone 1, water buckets 0, tank 1000 mB) and SELFTEST=1 + AF3TANK inversion EXIT:1 (50742864906). Package built twice byte-identical (133,939 B, sha256 5fef57305dbe9121757c92004c3879592bc5a2a3899293a39b2977c2d98a4b3f), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-21"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "f62d40bbc1d329cc66a391ea1998a6fa2bde3049c0580c91d252ba5b620cf130"
+changelog = """Advanced quarry CLEAN_UP pass: after last dig column re-walks area clearing soft block, stone, cobblestone and non-source fluid from Y-1 down to DigMinY floor, 32 successful columns per tick, free, keeps source fluids, done only when walk ends; /quarryplus info appends cleaned N; 135 tests, 0 warnings; hosted red 50684628492 (33 errors), green 50712382601 SHOT_GATE=PASS frames=14 (read-open/deleted), default e2e PASS EXIT:0 (AF9: 0/50000 FE, mined 9 of 9, done, inventory cobblestone x8, cleaned 2, both cells air, source kept) and SELFTEST=AF9 50714845588 EXIT:1. Package built twice byte-identical (133,981 B, sha256 f62d40bbc1d329cc66a391ea1998a6fa2bde3049c0580c91d252ba5b620cf130), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "177709646d35cd391be8d97c32a55927889c91b1faf97a8fb57e7f2037ebc8ad"
+changelog = """Advanced quarry per-broken-block edge check: adv_block_edge_cells rule and breakOneBlock area.getEdgeForPos check; sealed water source at an edge of a broken column block charges extra 125 FE and sets quarryplus:frame[damming=true], no-source scene unchanged; 133 tests, 0 warnings; hosted red 50666148658 (four E0425 adv_block_edge_cells), green 50668713893 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (AF8: no source 488/50000 FE mined 9 of 9 done; sealed source 363/50000 FE = 1512+125 and frame[damming=true]) and SELFTEST=1 EXIT:1; AF8 inversion 50674582864 EXIT:1. Package built twice byte-identical (131,329 B, sha256 177709646d35cd391be8d97c32a55927889c91b1faf97a8fb57e7f2037ebc8ad), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "1e98f68fbc3dfc3f96c52fb901d3a015686f60aa9cddbef31a1f896a7b4375de"
+changelog = """Advanced quarry falling-block sweep and experience-orb sweep: CarriedState/carried_block_id pure rules, sweep_falling_blocks reads BlockState through EntityRef::nbt, resolves block_key+block_item and stores whole before discarding; 132 tests, 0 warnings; hosted red 50647466128 (missing CarriedState symbols), green 50651585979 SHOT_GATE=PASS frames=12, default e2e PASS EXIT:0 (AF6 falling stone stored as 1 stone after 500 FE, 0 FE none; AF7 orb gives 7 exp), inversions 50655962191 and 50658800879 both EXIT:1. Package built twice byte-identical (130,338 B, sha256 1e98f68fbc3dfc3f96c52fb901d3a015686f60aa9cddbef31a1f896a7b4375de), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "cc1b6a62abb979af15efc8e87f606030ec82ad11397ec7bda448c1a9ae7661bd"
+changelog = """Advanced quarry column sweeps: adv_sweep_box pure rule + every column target sweeps item entities, XP orbs (exp module) and chest minecarts in column box [x-5,floorY-5,z-5]..[x+5,machineY-1,z+5]; shared sweep helpers with plain quarry; falling-block sweep recorded gap; 131 tests, 0 warnings; hosted red 50636301706 (2 E0425 adv_sweep_box), green 50637581919 SHOT_GATE=PASS frames=12 (12+12 deleted) and AF5 inversion 50640366632, default e2e PASS EXIT:0 (at x=500 not %3, 3-diamond entity stored/removed -> 287/50000 FE mined 1 of 1 done inventory diamond x3 cobblestone x2; 6-block entity stays; chest cart 2 diamonds stored cart removed) and SELFTEST EXIT:1. Package built twice byte-identical (128,757 B, sha256 cc1b6a62abb979af15efc8e87f606030ec82ad11397ec7bda448c1a9ae7661bd), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "f776c7f64d12632ac19340fbb444ccbb7dc65380a8f6ef0bc2cb7c8bebf146b7"
+changelog = """Advanced quarry bucket pickup of column fluids: fluid_removal classifies cell, BucketPickup (waterlogged slab) picked up via LevelRef::pickup_fluid in transaction and bucket stored as item (bucket_items whole water/lava) in nine slots instead of air; 130 tests, 0 warnings; hosted red 50627350517 (6 E0425 bucket_items), green 50628018612 SHOT_GATE=PASS frames=22 (11+11) and AF4 inversion 50630733658, default e2e PASS EXIT:0 (AF4 207/50000 FE mined 1 of 1 done inventory cobblestone x1 water_bucket x1; slab stays oak_slab waterlogged=false) and SELFTEST EXIT:1. Package built twice byte-identical (127,806 B, sha256 f776c7f64d12632ac19340fbb444ccbb7dc65380a8f6ef0bc2cb7c8bebf146b7), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "b882b267d025eb46b1ca07c82577a442c686d76d3a2d5dae928f8fb1afe9412b"
+changelog = """Advanced quarry frame-edge fluids: adv_edge_cells eight XZ cells around each target column and extended adv_column_charge (125 FE per edge fluid), adv_machine_tick sweeps strict y>floor and dams with quarryplus:frame[damming=true]; 129 tests, 0 warnings; hosted red 50616333398 (E0061/E0425), green 50618701697 SHOT_GATE=PASS frames=10, AF3 inversion 50620934932 EXIT:1, default e2e PASS EXIT:0 (no-edge 332/50000 FE; edge scene 207/50000 FE = 500-123-45-125 with frame damming=true and floor water untouched). Package built twice byte-identical (126,935 B, sha256 b882b267d025eb46b1ca07c82577a442c686d76d3a2d5dae928f8fb1afe9412b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "8876879e9bb649f69c235ccd4cb1c27d4ad5130bc2b605b18d4338c4093620f1"
+changelog = """Advanced Pump fluid-cell fidelity: PumpReplace/pump_replace rule (getStateForReplace) with flowing-water family via fluid_in_tag minecraft:water; AP2 picks up waterlogged slab for 1000 mB leaving waterlogged=false, AP3 flowing cell leaves placeholder for free; 128 tests, 0 warnings; hosted runs 50596295792/50598043243 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST=AP2 EXIT:1 (tank 1000 expected 0). Package built twice byte-identical (125,626 B, sha256 8876879e9bb649f69c235ccd4cb1c27d4ad5130bc2b605b18d4338c4093620f1), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "9b5cf8960bae52a740c159a1d43d4a13586aaed7844bd14e2dc999d4e0969724"
+changelog = """Advanced Pump: fluid-tank block entity with 512,000 mB tank (512 buckets corrected from brief), AdvPumpTarget per-layer source BFS, 1024 FE / 125 FE per source, delete-switch + frame/searchDownward command; 127 tests, 0 warnings; hosted runs 50589440144/50591480929 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (Phase AP sealed 3x3 pocket drained: 124/1024 FE tank 9000 mB/512000 mB, nine cells air; delete-switch 924/1024 FE tank 0) and SELFTEST=AP EXIT:1. Package built twice byte-identical (124,965 B, sha256 9b5cf8960bae52a740c159a1d43d4a13586aaed7844bd14e2dc999d4e0969724), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "a8bb88ed336fd6a23da6963b7832959c219701198f32f13b94ac8c1f283cd2f8"
+changelog = """Advanced Quarry: 50,000 FE buffer, 30 FE break base (stone 45), whole column per target y-1 to DigMinY, 1.25 FE/Y search, 125 FE/fluid, North/ChunkByChunk orders, WorkConfig saved/read, /quarryplus floor + info/energy/area; 116 tests, 0 warnings; hosted run 50578715166 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (0/50000 FE -> /energy 500 -> 287/50000 FE, mined 1 of 1, cobblestone x2, column air, below floor stone; recipe crafted) and SELFTEST EXIT:1. Upstream defect fixed: search energy double cast to long charged (1 FE/Y) replaced with floor(1.25*y). Package built twice byte-identical (113,582 B, sha256 a8bb88ed336fd6a23da6963b7832959c219701198f32f13b94ac8c1f283cd2f8), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "d5d925784037329667efd08ade0c71eed44d3eae9f006dae1bce6eda84d4300c"
+changelog = """Chunk marker + quarry chunk ticket: chunk marker block entity with bounds, quarry chunk-loader ticketing while working; 106 tests, 0 warnings; hosted run 50567324238 SHOT_GATE=PASS frames=15, default e2e PASS EXIT:0 and inversions AD 50569218434 / AE 50571004875 EXIT:1 (mined 0 of 400 vs 0 of 64; finished quarry chunk tickets none). Package built twice byte-identical (102,323 B, sha256 d5d925784037329667efd08ade0c71eed44d3eae9f006dae1bce6eda84d4300c), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-20"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "1acb8f63b0e6d7b83e45d7a231e5bce51f2238992c0179ae9bfaf76cafb5cc49"
+changelog = """Flexible marker variant: block entity range/direction data, /quarryplus flexible readout, movement and direction semantics, quarry adoption of mined totals; 100 tests, 0 warnings; hosted run 50545359939 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (direction west minX 410..420, move west->409, north turn->minZ -6, quarry mined 0 of 400) and inversions 50548644741/50551099389 EXIT:1. Package built twice byte-identical (92,969 B, sha256 1acb8f63b0e6d7b83e45d7a231e5bce51f2238992c0179ae9bfaf76cafb5cc49), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-19"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "2097ab1538fe177eebee0907ed1fcc0d372c9a1c7762aeba677e3d9812e3fb00"
+changelog = """Pump edge double charge fixed: PumpPlan::new(chain, edge_candidates) dedupes and drops chain-overlapping edges; cost=(chain+kept edges)x125 pure rule no world write; 93 tests. In game phase J reads 750/10000 FE pump 1 cells with corner edge dammed, phase Y reads 750/10000 FE pump 2 cells tank 2000 mB minecraft:water; default PASS + EXIT:0, inverted SELFTEST EXIT:1 and Y inversion run 50476340120 EXIT:1 naming pump charged 750 FE vs expected pre-fix double charge 625. Red 50472155528 2 E0599 PumpPlan::new EXIT:101; green 50473351828: 93 passed, clippy 0 warnings, package x2 byte-identical 85,038 B sha256 2097ab15b2c3930c0c1fb53ecb199dab5a3bdb64dd2c02fde43f60e91dc3b03a, check/fits EXIT:0; 6 frames read-open."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "990850198891253d895f834aacb815b5ce2f8cb4116000681070922bc7a453e0"
+changelog = """QuarryPlus 0.2.15 chest-minecart sweep @7ec3f5b LGPL-3.0 rank1 dispatch0 OURS-on-main Update main0.2.9 (0.2.14+0.2.13+0.2.12+0.2.11+0.2.10 on PR #2684): jar re-derived sha1 52ab6b6e upstream 21.1.165 QuarryEntity.java:564-573 config removeMinecartWithChest default true; pin surfaces entities_in + minecart/MinecartKind::Chest + ENTITY_ITEMS ResourceHandler read/extract + transaction + discard all present no blocked. TDD red hosted run 50057149567 unit EXIT:101 22 missing-API errors e2e job green unchanged; green hosted run 50084882914 ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 GitHub workflow on Sengi-managed runner fmt0 75 tests clippy0 e2e default PASS EXIT:0 Phase P sweep target stores cart 3 diamonds removes it non-sweep keeps /quarryplus minecart off keeps on sweeps filter voids diamonds keeps cobblestone still removes cart inverted SELFTEST FAIL EXIT:1. CI: backend=github (ROUTE_DECISION backend=sengi kind=full runner_label=sengi-basic-4-ubuntu-2404 run=50084882914 GitHub Actions workflow on Sengi-managed runner); single backend: no other backend ran. Visual: headless (e2e --headless no frames offscreen craft probe asserts slots not pixels), no frames, no visual claim. Package 67,577 B sha 990850198891253d895f834aacb815b5ce2f8cb4116000681070922bc7a453e0 x2 byte-identical deployed check/fits0 verify-sdk1/1; gates slice strict0 e2e24/24 strict skills notes vision ci brief all0. Next quarry own block state gap6 working carried never set facing stays north machines; in-game read working=true ctl block while fed quarry mines false when finished SELFTEST=1 flip EXIT:1; gate first whether block entity may write own block state from block_entity_tick at pin and upstream working transitions."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "6e4958cdb11359e18e7ef5781fcfbb9eeef518ebfe31fac5407a60e5fa85ebe3"
+changelog = """QuarryPlus 0.2.9 pump module @7ec3f5b rank0 dispatch0 OURS-on-main Update hosted run49804527786 SUCCESS route github (Circle dispatch401 suspended recorded; RED49792039500 E0425 pump_chain E0422 PumpPlan E0433 Tank E0609 pumped): gate notes-tail Modules gap3/4 pump fluid first verbatim licence0 dispatch0 manifest at pin no recut main only0.2.1 no open MR 0.2.9 unused repo resolves green0.2.8 run49555001412 baseline adopted. Landed upstream v21.1.165 QuarryEntity.removeFluid /quarryplus pump <enabled> <pos> module flag fluid targets drain connected chain N/S/W/E/UP XZ-bounded no DOWN 125 FE per cell fluid frame edges dammed quarryplus:frame[damming=true] 125 each source fluids fill registered 16-bucket tank info pump N cells tank only when on pure rules pump_chain pump_edges PumpPlan::cost pump Tank/fill_tank runtime 6 new tests deviations all-or-nothing FE upstream force-charges negative 1024-cell cap bounded one-fluid tank no ejection root cause stale adoption frame /area /link fixed chain XZ bound. Evidence fmt/test/clippy EXIT0 49 passed (41+8) package x2 identical CHECK0 FITS0 e2e PASS EXIT0 Phase J 625/10000 FE pump 2 cells tank 2000 mB minecraft:water edge81,99,0 quarryplus:frame SELFTEST=1 FAIL naming observed count EXIT1 control FAIL EXIT1 craft probe PASS EXIT0. Package55876B 6e4958cd x2 cmp clean deployed root 0.2.9. Gates slice strict checked1 problems0 e2e14/14 strict skills strict PASS. Cleanup target tmp clones temp package removed. Next bedrock module. Report var/migration/slice-quarryplus-topup.md."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-15"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "9a14391c5f95af31f022bd03f77eaa5cba8caac52c0a722f666e993183560a91"
+changelog = """QuarryPlus 0.2.8 enchantment coefficients (gap3) LGPL @7ec3f5b hosted run49555001412 SUCCESS released0.2.110 direct (agent summary misquoted DigMinY run49546084057; orchestrator verified evidence repin-7ec3f5b/e2e-default.log capacity60000 lines + run list head49a4794c success): gate PowerMap108-133 cost trunc(hardness x effCoeff^eff/(1+unb) x25 x fortCoeff^fort x silkCoeff^silk) eff1.379729661461215 fort1.5874010519681996 silk4.0 capacityx(1+efficiency) QuarryEntity224-227 levels BE component debit-time586-611 fake pickaxe enchanted586 stone plain37 eff5=187 unb3=9 fort3=150 silk150 pin set_components AA precedent capacity internal no blocked. Landed pure break_cost_enchanted/capacity_for saturating /quarryplus enchant storing BE NBT levels0..255 deviation upstream component-on-item transfer not ported capacity clamp/info/energy-command insert domain stays10000 recorded enchanted destroy tool custom marker omitted recorded silk drop proven. Package51182B 9a14391c before49451B3a76717e tests41 (38+3) fmt/clippy buildx2 check/fits verify1of1 hosted identical sha. Proof capacity/60000FE debits37/187/9/150/150 info lines silk container stone x1 SELFTEST FAIL expected9963/60000 got9813/60000 EXIT1 F/G/H exact CONTROL FAIL craft PASS one rerun reset-window drain named no screenshots headless gates slice0 e2e11strict0 skills PASS cleanup debug404K horizon-mod52K clone deleted AGENTS pointer untouched report in slice record publishable yes Update appended retained #2330 manual gh."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "3a76717e75ecb4f41227fe4a28c396e957705dfab4a9617b9131cb46e6e24dba"
+changelog = """QuarryPlus 0.2.7 DigMinY floor + serpentine LGPL @7ec3f5b hosted run49546084057 fully green (run49531257788 e2e green ladder fmt fail fixed): gate DigMinY minBuildHeight+1 stop exact minY QuarryEntity480-493 start minY-1 digFromMaxY false serpentine Area247-289 landed top-down bounded frame_cells(dig) wrong below frame pin dimension_type().min_y present host/levels631 verdict floor exact bounded deviation removed placement digs marker/command bounded recorded gh-slice absent gate manual template. Landed placement_bounds(pos,facing,floor) floor..frameMinY-1 frame bounds NBT frame_cells(frame) serpentine Area::target closed form all digs F/G/A-E intact E pre-link total now13203. Package49451B 3a76717e before48466B9475e2c5 tests38 (37+1) fmt/clippy buildx2 hosted identical check/fits verify1of1. Proof default PASS EXIT0 H total T=243 info (min_y+1=-63 layers-61..-63x81) census0->92 1380FE FE identity stall232/243@36FE serpentine cells57,-63,4 air 57,-63,2 stone finish243/243@9593 container243 below-floor(60,-64,6) stone intact TEST FAIL placement total243 expected324 flip EXIT1 CONTROL FAIL craft PASS no screenshots headless gates slice0 e2e11strict0 skills PASS cleanup debug404K horizon-mod52K clone deleted AGENTS pointer verified untouched report in slice record publishable yes Update appended retained #2309 branch manual gh."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "9475e2c5c086b066f64a8f91e6a7bbe781bf6a9ddb1f3626386aad3ceda26274"
+changelog = """QuarryPlus 0.2.6 default placement area @7ec3f5b released0.2.110 forwarded first EXPORT_BUILD_EXIT:0 all legs forwarded: gate QuarryBlock117-124 +-5/+10/up4 11x5x11 frame 9x9 interior Area57-63 dig minY-1 digFromMaxY false DigMinY=minBuildHeight+1 serpentine Area247-289 static MAKE_FRAME 92cells level-height present dimension_type min_y but bounded-floor deviation retained 4layers T324 dig order port top-down totals invariant recorded static via frame_pending no blocked. Landed pure placement_bounds adoption-offset corners vertical legacy centred fresh tick adoption first else placement bounds+frame owed /area+/link clear pending A-E intact F/G differential unchanged. Package48466B 9475e2c5 before47575B709974c2 TDD red101 GREEN37 fmt clippy buildx2 check/fits verify1of1 forwarded. Proof A-H PASS EXIT:0 E pre-link mined0of324 668 intact F8/10000 G44/660 H no markers census0 FE0 feed10000 census92 FE+37xmined==8620 frame1380 exact stall232/324@36FE refeed324/324@6596 container cobble324 inside air outside66,100,8 stone SELFTEST FAIL forwarded census92 expected0 EXIT:1 CONTROL FAIL forwarded craft PASS forwarded (contention cached export local wrapper exit2 remote-slot540 syntax after release named) no screenshots headless. Gates slice0 e2e11strict0 skills PASS cleanup remote export274M+native02a665d4 779M local274M deleted control/Nightly/slots kept report in slice record publishable yes LGPL Update 0.2.6 unused verified."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "709974c2d1c1af9e80e3b3bd298181013305711878f2664d0b34a2132b89746d"
+changelog = """QuarryPlus 0.2.5 frame construction @7ec3f5b released0.2.110: gate upstream v21.1.165 15FE/block PowerMap121-124 WAITING-MAKE_FRAME-dig one cell/tick existing-frame free non-air broken first cell set Area147-245 bottom/top full perimeters middle corners only frame strength0.5/no-loot/pipe+damming pin declaration/tick set_block/block_state_id/FE all present. Landed quarryplus:frame content upstream multipart/models/texture pipe/damming default false no loot/recipe construction owed tick-adopted areas frame_pending /area+/link framed A-E intact all-or-nothing FE gate insufficient builds none sufficient places all pending one tick skip quarry/existing overwrite others debits exactly 15xplaced digs next tick pacing deviation recorded total FE+frame-before-dig preserved pipe/damming/chain-break not ported. Package 47575B 709974c2 46 entries before0.2.4 3bfa5fb1 TDD red forwarded EXIT:101 GREEN35 fmt/clippy buildx2 check/fits verify forwarded. E2E final bytes released primary placement correction applied forwarded EXPORT_BUILD_EXIT:0 NIGHTLY_REMOTE_OK SDK_CHANNEL_OK craft+control forwarded far-side default/selftest local same bytes logged failures default A-G PASS EXIT:0 F final FE8/10000 (660 frame+1332 dig) G census0 at FE0 feed660 census44 0/10000 mined0of36 then feed2000 mined36of36 668/10000 cobble36 marker4 SELFTEST FAIL frame census44 expected0 EXIT:1 CONTROL FAIL forwarded EXIT:1 craft PASS forwarded EXIT:0. Gates check-slice0 e2e11strict0 skills PASS report var/migration/slice-quarryplus-frameconstruction.md publishable yes LGPL Update."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "3bfa5fb15a26c1e20eca7f748fdeecc03dccbcda7ad830bb25f840c29f7619ba"
+changelog = """QuarryPlus 0.2.4 authentic linkage @7ec3f5b released0.2.110 no override: gate upstream v21.1.165 42d30e43 clone deleted placement-only adoption QuarryBlock103-150 facing108 opposite/CCW/CW110-116 assumeY125 setArea+drops+remove143-145 linkage only after marker right-click NormalMarkerEntity51-115 Normal Link remove/drops229-239 transaction verdict surface present block_entity_set_item_slot+transaction_current actuallyadditions precedent deliberately unused first-tick adoption refunds tick mutable items existing store_drop on_block_placed_by exists /setblock bypasses first-tick route one-tick delay one-shot adopted flag placement-only semantics facing readable block_state_string no blocked. Landed pure Facing/adoption_offsets/adoptable_link north=S/W/E cells north cell never adopts tick fresh BE->facing-cell master->existing link scan->bounds->consume markers destroy_block no-drop->refund destroyed-count markers->write area+adopted=1 /quarryplus link stays fallback ignores flag no consume after adoption No Marker there PhaseE wrong-facing differential SELFTEST flip A->F. TDD red forwarded EXIT:101 green32 (28+4 adoption edges?) fmt/clippy clean buildx2 identical43112B 3bfa5fb1 check/fits full-pin verify1/1 all forwarded before40988B 821c56f0 bump0.2.4 unused verified retained MR #2265 untouched. Launcher forwarded EXIT:7 EXPORT_BUILD_EXIT:7 logged local released build no override. In-game final A-F PASS EXIT:0 E mined0of72 no adoption->link->36/36 F no link command former markers(38,100,-2)(42,100,-2)(38,100,2)(42,100,2)->air each info(37,100,-2) Quarry668/10000FE mined36of36 done inventory markerx4 cobblestonex36 outside stone intact one named rerun first F filled stone after placement tick skipped air targets done adoption/refund worked harness order fixed assertions unchanged SELFTEST FAIL F inventory holds4 markers expected0 flip observed container marker4 EXIT:1 CONTROL FAIL unknown-id EXIT:1 craft probe PASS same bytes. Gates check-slice0 e2e10/10 strict0 skills PASS notes deviations updated report var/migration/slice-quarryplus-authenticlinkage.md LGPL publishable yes Tier R compiles forwarded."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "821c56f023430f8211419e83c3217f85d7855431a83cdaf14165d84bbff36af5"
+changelog = """QuarryPlus 0.2.3 frames/markers minimal subset @7ec3f5b released0.2.110 no override: gate v21.1.165 42d30e43 clone deleted NormalMarkerBlock37-59 marker instabreak/light7/no-collision facing=clicked NormalMarkerEntity51-115 tryConnect X/Z/corner/Y range default256 QuarryConfigLoader117 :218-225 bounds min/max QuarryBlock110-145 placement adoption+assumeY+marker consume/refund Area45-63,140-145 assumeY/interior/span<2 empty marker recipe glg/lrl/gl (#c:dusts/glowstone,#c:gems/lapis,redstone_torch) pin surfaces present no blocked; landed normal marker only block/item/tags/recipe/loot/lang/creative flexible/chunk NOT ported tag marker-only pure marker_bounds >=3 corners interior shrink assumeY dig bottom frame minY vs upstream DigMinY recorded /quarryplus link<master> glue nearest +-X/+-Z within256+corner adopt neighbour deviations no marker BE/consumption/refund on-demand linkage placement facing unreadable gap6 neighbour-scan adoption glue single-layer frame-block construction not ported both recipes rewritten 26.3 string-ingredient (1.21 object malformed) + five c: tags declared vanilla members gap8 closed. TDD red forwarded EXIT:101 green28 (25+3 marker edges) fmt/clippy clean buildx2 identical40988B 821c56f0 39 entries check/fits full-pin verify1/1 all forwarded before34479B fd2933a7. Launcher released0.2.110 primary forwarded EXIT:7 Nightly gap + e2e EXPORT_BUILD_EXIT:7 logged local released build succeeded no override. In-game PASS EXIT:0 markers(30,100,-2)(34,100,-2)(30,100,2)(34,100,2)->quarryplus:marker link Quarry linked to 4 markers: 36 blocks info(29,100,-2) Quarry668/10000FE mined36of36 done inventory cobblestonex36 inside air outside35 stone marker present A-D exact craft probe PASS both recipes unlock markerx1 consuming3glowstone4lapis1torch quarryx1 consuming3iron1obsidian2pickaxes1dropper1redstoneblock1marker grid empty SELFTEST FAIL zero invalid-ingredient EXIT:1 CONTROL_GAME FAIL unknown-id EXIT:1. Gates check-slice0 e2e10/10 strict0 skills PASS notes gap1/gap8 updated report var/migration/slice-quarryplus-framesmarkers.md LGPL publishable yes 0.2.2 retained MR untouched Tier R compiles forwarded."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-15"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "fd2933a71289ee077459d32675493f6e0d9a779d475728ef34726d4a0369c859"
+changelog = """QuarryPlus 0.2.2 recut 0b14f8a->7ec3f5b @7ec3f5b LGPL native-mod: audit logged before edits census all319 frozen uses identical 0b14f8a/11cd443/7ec3f5b 0 missing/changed either hop; breaking subset untouched entity_inside/living_breathe/server_list_ping/scaffolding_collision/attachment_direction (Block via .id/.item/.properties only)/GeneralEntityCategory/SceneBlock.light/item_transform/PoseOp.Rotate/Datapack none used; registry owners AdLf0208 only0.2.1 0.2.2 unused Update; legs derived notes+e2e.sh stated gate log setupx4 A B/C/D controls SELFTEST CONTROL_GAME no screenshot headless; before34457B d94a7808 after34479B fd2933a7 23 entries built x2 forwarded identical flip manifest version+pin stale .horizon/sdk refetched PIN_BIN horizon-7ec3f5b uses320 (+handle BlockStates::block_entity_type) src untouched; ladder test forwarded-alone EXIT:101 SDK absent logged retry after materialising build25 passed fmt clean clippy-D clean check0 fits made-for verify1/1 all forwarded; launcher forwarded EXIT:127 relative + EXIT:7 Nightly-not-7ec scoped-local pinbuilt override native quarryplus0.2.2 killed no-lease waiter PIPE_DONE143 named identical rerun forwarded e2e EXPORT_BUILD_EXIT:7 licensing local; in-game PASS EXIT:0 A Quarry1/10000FE mined27of27 done inventory cobblestonex27 cube air container27 B0/10000 mined0of27 stone inv0 C1000/10000 mined0of27 done D963/10000 mined1of27 inside air outside stone inv1; SELFTEST FAIL expected inventory empty got mined27... EXIT:1 CONTROL_GAME FAIL Unknown block quarryplus:quarry x4 expected mined0of27 got empty EXIT:1; gates check-slice0 e2e10/10 strict0 skills PASS harness fail() repeats FAIL after log dump (was outside tail-12 window) both fail legs rerun identical bytes assertions unchanged disclosed notes; report var/migration/slice-quarryplus-recut7ec3f5b.md publishable yes Tier R compiles forwarded."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-09"
+game = "26.3"
+file = "quarryplus.hmod"
+sha256 = "d94a780871a921bceed2c8116456bbd5e7d414a17bf564523b68a6b8ad64e7ff"
+changelog = """First release: slice 1 of the port, with the full licence and corresponding source in the port repository"""

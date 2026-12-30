@@ -1,0 +1,283 @@
+id = "extended_industrialization"
+kind = "native-mod"
+name = "Extended Industrialization"
+summary = "A Horizon port of extended_industrialization."
+description = """
+A port of [extended_industrialization](https://github.com/Swedz/Extended-Industrialization) by Swedz. Its generator and monitor-free recipes use vanilla ingredients; the mod is MIT.
+
+The first port of Extended Industrialization, and it opens with the electric canning machine's water half: a block entity with a 32,000 FE buffer, two item inputs, two item outputs and two 16,000 mB tanks, running the jar's two water recipes. Proven in game both ways round: filling takes the bottle from its slot and 350 mB from tank zero in one start, spends 200 EU and produces a water bottle, while emptying takes that water bottle back and returns a glass bottle plus 350 mB into the second tank; an awkward potion starts no run and consumes nothing, a machine with no energy takes nothing, and the buffer, both tanks and both slots survive a save and relaunch. A break in survival drops the machine itself. The port also fixes a defect in the jar's own data: its loot table uses the 1.21.1 plural condition array, which evaluates false at 26.3 so the block would drop nothing at all and report no error — the port ships the singular typed condition and proves it with that break. The GUI is a recorded deferral, and honey is recorded as blocked because a mod fluid cannot live in a tank at this pin. The families that need the parent's plates and ingots are recorded as not ported with their reason.
+"""
+authors = ["AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/extended_industrialization"
+icon = "icons/extended_industrialization.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.1.63"
+published = "2026-12-25"
+game = "26.4.1"
+file = "extended_industrialization.hmod"
+sha256 = "1b468fb13d4436b896971d8448d0d073530c32a31132ab8e01e1fd48bddf3950"
+changelog = """Re-cut at Horizon ee172b7 (game 26.4.1, launcher 0.2.123) and carried the farmers' output auto-extract: a formed farmer now has a saved output face (farmerout <pos> <face>) and pushes its occupied output slots into the adjacent container on that face on its tick, leaving only what the neighbour did not take. The electric and steam farmers' readouts report the output face; the coverage row's last not-ported farmer family is now tested in game. Also adapted the lethal coil's block use to ee172b7's block-part routing and contributed the kill-wither advancement through data_pack_files, restoring the coil's kill criterion on the 26.4.1 pin. Delivered package: ports/extended_industrialization/extended_industrialization.hmod, 555127 B, sha256 1b468fb13d4436b896971d8448d0d073530c32a31132ab8e01e1fd48bddf3950 (built twice byte-identical, CHECK_EXIT=0, FITS_EXIT=0, 295 unit tests, clippy 0 warnings). Hosted proof: GitHub Actions run 51685531864 on test/github-actions-extended_industrialization, full default e2e PASS EXIT:0 with SHOT_GATE=PASS frames=17 read-open and verified, and inverted SELFTEST=farmerout EXIT:1 proving the auto-extract assertion can fail."""
+
+[[versions]]
+version = "0.1.60"
+published = "2026-12-22"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "d7d9d97f58158146227d9a75896191d60529f8db32a5ba08b6e26f7efee111f6"
+changelog = """The farmer's larger shapes (0.1.60): runtime farmer_matched_shape + unit test, support glue reads matched index; e2e shapes phase (size-1 electric farmer reads formed yes shape 1, far tile 605,104,197 oak_sapling with slot 0 spent, size-0 twin same offset air, twin inside tile oak_sapling) + SELFTEST=shapes; 289 tests (+1). Red 50853846597 (288 passed 1 failed EXIT:101); first green 50858260445 rejected (death-screen frames), harness creative/respawn fix; final green 50931774152 (fmt/clippy EXIT:0, 289 passed, 0 warnings, package x2 identical 545,188 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, SELFTEST=shapes FAIL EXIT:1, 14 frames read-open/deleted). Package sha256 d7d9d97f58158146227d9a75896191d60529f8db32a5ba08b6e26f7efee111f6.
+"""
+
+[[versions]]
+version = "0.1.59"
+published = "2026-12-21"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "eb1ae69cdad9ad835c9d937c8d0fdeb50d7cab37df7cb93532bbaf7bdb2c23ee"
+changelog = """Farmer's remaining tag plantables: FarmerGround facts struct; farmer_plantable admits sweet berries, azalea, flowering azalea, poplar sapling, kelp; farmer_can_plant gives each its 26.3 rule (supports_vegetation for vegetation plants, supports_azalea for azaleas, water cell over non-water non-magma support for kelp), read from world tags by glue. In game netherrack refused sweet berries/azalea with inputs kept, poplar/azalea planted on dirt, kelp planted in water and refused in air, sweet berries planted sweet_berry_bush; farmland is in #minecraft:supports_vegetation so sweet berries stand on it too (unit-pinned, netherrack refusing differential). Red hosted 50783746210 (287 passed 1 failed EXIT:101); green 50831139925 (288 passed 0 failed, clippy 0 warnings, package x2 identical 544,069 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 13 frames read-open/deleted). Package sha256 eb1ae69cdad9ad835c9d937c8d0fdeb50d7cab37df7cb93532bbaf7bdb2c23ee."""
+
+[[versions]]
+version = "0.1.58"
+published = "2026-12-21"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "a02660c9c78ed12b10c5b3428f241ed5f4c35f650a13709b0d22f8b50da0e572"
+changelog = """Farmer seed planting: farmer_plantable admits the five one-block crop items of the jar tag's #minecraft:villager_plantable_seeds (wheat_seeds, potato, carrot, beetroot_seeds, torchflower_seeds; pitcher_pod excluded as a double plant); farmer_can_plant requires farmland; try_plant resolves each plantable via item_key -> Host::item_block -> block_state_default instead of treating the item id as a block. 287 tests, 0 clippy warnings; hosted red 50713709340 (286 passed 1 failed a_seed_plants_its_crop_block_on_crop_sustaining_soil EXIT:101), green 50761984105 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0, inverted SELFTEST=1 FAIL EXIT:1 at the LV panel. Package built twice byte-identical (542,595 B, sha256 a02660c9c78ed12b10c5b3428f241ed5f4c35f650a13709b0d22f8b50da0e572), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.57"
+published = "2026-12-21"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "27c18549ee889db41b5904f4d85f120a181382f39d77ada174594bfbbb30a86d"
+changelog = """LV farmer tree harvesting: FarmerHarvestKind::Tree with farmer_harvestable/farmer_tree_blocks (sapling or log origin, 2+ log trunk up to 32, reachable leaves canopy up to 256, sorted top-down then x/z), mature_crop tree arm over merged tags; 286 tests, 0 warnings; hosted red 50690023134 (284 passed 2 failed), green 50698593567 SHOT_GATE=PASS frames=11 (read-open/deleted), default e2e PASS EXIT:0 (formed farmer took oak tree whole: slot 2 oak_log x7, slot 3 oak_sapling x1, one-log control stayed, unpowered harvested nothing, FE 32000-640 per process tick) and SELFTEST EXIT:1. Package built twice byte-identical (541,580 B, sha256 27c18549ee889db41b5904f4d85f120a181382f39d77ada174594bfbbb30a86d), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.1.56"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "2d5499e0bec48516c1b13bb85eebbb1c89ceebe5fb875cd657e471a41c5bb2da"
+changelog = """LV farmer growing-plant harvest: FarmerHarvestKind::GrowingPlant with farmer_growing_plant/farmer_growing_column (scan cap 26, top-down, 2+ blocks), mature_crop arm and remove_block leaves fluid block under kelp instead of air; 283 tests, 0 warnings; hosted red 50673407626 (281 passed 2 failed), green 50680276658 SHOT_GATE=PASS frames=10 (read-open/deleted), default e2e PASS EXIT:0 (two-block kelp_plant/kelp column harvested after one paid interval -> water/water, 1-high control remains kelp, output slot 2 kelp x2, FE 32000-640/process tick, unpowered 40 ticks unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (538,996 B, sha256 2d5499e0bec48516c1b13bb85eebbb1c89ceebe5fb875cd657e471a41c5bb2da), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.1.55"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "c67e222caa83d5326949794e95fed8cce281110786329faf0943ab6c0e48a9e5"
+changelog = """LV farmer tilling task: TillingFarmerTask runs first at interval (1,1), only when saved tilling toggle is on and has 50 mB water simulate check (spends no water), applies vanilla hoe transform to first dirt-tag tile (turns_into_farmland with air above -> farmland; coarse dirt -> dirt), then hydrating waters new farmland; 281 tests, 0 warnings; hosted red 50656130930 (280 passed 1 failed), green 50662551291 SHOT_GATE=PASS frames=9 (read-open/deleted), default e2e PASS EXIT:0 (tilling on water 450 -> farmland[moisture=7] at 10880/32000 FE; toggle-off tile dirt; water-less tile dirt) and SELFTEST EXIT:1. Package built twice byte-identical (537,323 B, sha256 c67e222caa83d5326949794e95fed8cce281110786329faf0943ab6c0e48a9e5), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.1.54"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "ba717b5409cf679f8be509a3531070342e1d82acaf1ba2a8c34e2c12a5f7e98d"
+changelog = """Farmer QUADRANTS planting mode: PlantingMode quadrant % plantables.size() with FarmerBlockMap quadrant assignment 0-3 around block behind controller, FarmerTile quadrant field, from_word("quadrants"); 279 tests, 0 warnings; hosted red 50635348932 (277 passed 1 failed), green 50637174623 and final 50644403130 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (same-line quadrants 2/3 under alternating both birch sapling; after farmerplanting quadrants readback planting quadrants: quadrant-2 oak sapling, quadrant-3 birch sapling) and SELFTEST=quadrants EXIT:1. Package built twice byte-identical (534,132 B, sha256 ba717b5409cf679f8be509a3531070342e1d82acaf1ba2a8c34e2c12a5f7e98d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.53"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "a434b782673cf2d00350d17d48217cb576a3273ecda2c2d7e9eec8fa5c30029d"
+changelog = """Farmer planting mode: PlantingMode pure (ALTERNATING_LINES line % plantables.size() electric default, AS_NEEDED first-suitable steam default), FarmerTier defaults/can_choose, FarmerTileCell/farmer_tile_line, saved planting_mode and farmerplanting <pos> <mode> command, planting readout field; 278 tests, 0 warnings; hosted red 50625372866 (275 passed 3 failed), green 50628523620 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (alternating_lines: oak sapling on line 340, sugar cane on 341; as_needed both saplings, cane kept; single type first tile only; steam refuses change) and SELFTEST=plantingmode EXIT:1. Package built twice byte-identical (532,696 B, sha256 a434b782673cf2d00350d17d48217cb576a3273ecda2c2d7e9eec8fa5c30029d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.52"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "fac874f48d1fbb752fadbc3c375a22c9c4a98ca7a3970e5d7ce1217721ef7d48"
+changelog = """Electric farmer fertilizing + enchantment module: wheat grows to age 3 on 10th paid tick with fertilizer 470 mB (500-30) while fertilizer-less stays age 0; looting_module fitted by farmerenchant reads enchant level 1 +32 EU and 960-FE tick banks 96 EU vs 64 plain twin, eight harvests parse 24 drops vs 16; 272 tests, 0 warnings; hosted red 50605076162 (268 passed 3 failed), green 50613899458 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST=fertilize EXIT:1. Package built twice byte-identical (528,941 B, sha256 fac874f48d1fbb752fadbc3c375a22c9c4a98ca7a3970e5d7ce1217721ef7d48), check/fits EXIT:0; PNGs deleted. Note: notes.md was accidentally truncated and repaired with loss note.
+"""
+
+[[versions]]
+version = "0.1.51"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "fc8a4bef489af339140edff56b18311ea9be96ed43bb80385524e6654817f0c6"
+changelog = """Extractor/collector fluid auto-extract: DEFAULT_OUTPUT_FACE, auto_extract_moved/tank_after_push rules, saved output faces exOut/wsOut, push_tank_into_neighbour transaction on neighbour fluid capability each tick, output face info/commands; 268 tests, 0 warnings; hosted run 50597622554 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (extractor pushes 400 mB honey to north canning machine with no drain command, no-neighbour twin keeps 400; waste collector pushes 2000 mB manure; steel waste output redirected south) and SELFTEST=extractorauto EXIT:1. Package built twice byte-identical (522,766 B, sha256 fc8a4bef489af339140edff56b18311ea9be96ed43bb80385524e6654817f0c6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.50"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "a3d182fcaa3f863017629eed5ed7f2fed92e5b26ee9c1f28c169219e9e1b9b4f"
+changelog = """Electric farmer hydrating task: HYDRATE_WATER_MB/FARMLAND_MAX_MOISTURE, hydrating_interval/max_hydrate_ops rules, FarmerTick.hydrated and Farmer::hydrate before harvest, tier water tank -> farmland moisture=7 50 mB per paid tick; 266 tests, 0 warnings; hosted run 50589074407 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (A water 450 mB process 21/1200 18560 FE farmland moisture=7; water-less twin water 0 moisture=0) and SELFTEST=hydrate EXIT:1. Package built twice byte-identical (520,609 B, sha256 a3d182fcaa3f863017629eed5ed7f2fed92e5b26ee9c1f28c169219e9e1b9b4f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.49"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "fb44a57dcdf029f07de6455313ea1bb4072f8c2bc44e363b7fd152b5dafbdff8"
+changelog = """Electric farmer redstone control: Farmer.redstone saved fmRs word + electric-only gate at has_signal, live signal readout redstone/signal/allowed, farmerrs command; 265 tests, 0 warnings; hosted run 50581324204 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (blocked farmer process 0/1200 and 3200 FE unchanged 40 ticks, after block leaves process 5/1200 sugar cane x2 costing 320 EU; no-module twin harvested) and SELFTEST=farmerrs EXIT:1. Package built twice byte-identical (518,700 B, sha256 fb44a57dcdf029f07de6455313ea1bb4072f8c2bc44e363b7fd152b5dafbdff8), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.48"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "2c69bd97eeeef5d18e46a3acdcf67245d3ee453ab3cc5458ae0152ae91a94b59"
+changelog = """Electric waste collector redstone control: shared gating type wired to the collector (redstone low signal high allowed, pump gated while blocked); 264 tests, 0 warnings; hosted run 50574719942 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (blocked collector pumping 0/300 manure 0 with 12,000 FE held, no-module twin harvested 2,000 mB for 12,000 FE, unpowered control inert) and SELFTEST=wastecollectorrs EXIT:1. Package built twice byte-identical (517,433 B, sha256 2c69bd97eeeef5d18e46a3acdcf67245d3ee453ab3cc5458ae0152ae91a94b59), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.47"
+published = "2026-12-20"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "8ba419c27c255ed855af99682378fe09e36cbf45f50b1d4fd7aab27cd01c21ae"
+changelog = """Electric honey extractor redstone control: Extractor.redstone shared RedstoneControl, with_redstone, tick gate before payment, exRs saved module, has_neighbor_signal read and readout fields, extractorrs command; 263 tests, 0 warnings; hosted run 50566258916 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (redstone low signal high allowed no, pumping 0/100 over 120 ticks holding 4000 FE, hive honey_level=3, tank 0; after block removed harvested 400 mB for 4000 FE, hive 3->2; no-module twin harvested) and SELFTEST=extractorrs EXIT:1. Package built twice byte-identical (516,423 B, sha256 8ba419c27c255ed855af99682378fe09e36cbf45f50b1d4fd7aab27cd01c21ae), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.1.46"
+published = "2026-12-19"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "08d16b5d386f4fc636f133af4c6485b1858d4d9c74736679082b00ace7312138"
+changelog = """Solar panel auto-output and redstone control: shared RedstoneControl, PanelSaved/PanelConfig, PanelTier cable tier, panel_auto_output logic, saved config words and e2e phase with redstone gate/sky controls; 262 tests, 0 warnings; hosted run 50543199295 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (LV panel 11840 FE over 37 ticks at 320 FE/t; low-signal freezes, resumes; covered sky freezes; MV panel sends nothing to LV) and SELFTEST=solaroutput EXIT:1. Package built twice byte-identical (515,328 B, sha256 08d16b5d386f4fc636f133af4c6485b1858d4d9c74736679082b00ace7312138), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.1.45"
+published = "2026-12-19"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "29f3312c5c6b70529991a8a098f81905b341b8eb0904b8a82ae98bd0360d3f55"
+changelog = """Processing array generated canning/composter families: ArrayRecipeRef gains CanningGenerated/ComposterGenerated; candidate search falls back to generated_canning/generated_compost after jar/manager rows; warm run re-derives generated:... id; RecipeView answers four generated reads for placed canning machine/composter. In game electric canning machine turns 2 tin cans + 1 apple into 2 canned food for exactly 2000 FE (batch 1, active generated:canned_food|minecraft:apple), empty control inert; 4 pumpkin pies into 2 bone meal for 2000 FE (active generated:compost|minecraft:pumpkin_pie), control inert; family SELFTEST=arraycanning EXIT:1. Red 50435055834 failed 258 passed 2 failed exactly new tests; green 50445930544: 260 tests, clippy 0 warnings, package x2 byte-identical 512,110 B sha256 29f3312c5c6b70529991a8a098f81905b341b8eb0904b8a82ae98bd0360d3f55, check/fits EXIT:0; default PASS + EXIT:0."""
+
+[[versions]]
+version = "0.1.43"
+published = "2026-12-17"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "677e932dae776071d72da46a36bb17afbdd4fda04bcf24fc92445dda5cb203f7"
+changelog = """Add the robot auto feeder's nested container extraction: feeder_first_source (loose inventory first, then nested rows in read order), glue extracts canned food from a bundle transaction and returns the tin can; Curios and shulker containers stay blocked as recorded.
+
+Proven hosted in run 50277909592 at 7ec3f5b: 257 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 (food 10 -> 12, exactly 2,560 FE, bundle [tin_can, canned_food x1]) and inverted SELFTEST EXIT:1. Package 509,045 B sha256 677e932dae776071d72da46a36bb17afbdd4fda04bcf24fc92445dda5cb203f7."""
+
+[[versions]]
+version = "0.1.42"
+published = "2026-12-16"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "4dfa9d0e19d38bf017351a1da82ce0502f2d3e7b91f93d9c723895d4394d7025"
+changelog = """ExtendedIndustrialization 0.1.42 slice 44 toggles: wheel speed toggle via mouse_scrolling Alt+wheel steps main-hand tool saved speed +1/-1 clamped 1..10 with actionbar messages (server speedstep command + pure tool_speed_step rule). Inventory secondary-click toggles audit-closed blocked(no headless inventory-click proof route); headless wheel event blocked(no gameplay-scroll ctl route); 2a product code reverted. Hosted run 49734147168 success (GHSLICE_BACKEND=github after Circle 403; RED 49691758429 E0425 EXIT:101): 256 unit tests, clippy/fmt 0, e2e PASS EXIT:0 speed 5->4->5 and bound 10 refusals, SELFTEST EXIT:1. Package 507,207 B sha 4dfa9d0e x2 byte-identical deployed; check/fits 0, verify-sdk 1/1; gates slice strict 0, e2e 190/190 strict, skills PASS."""
+
+[[versions]]
+version = "0.1.41"
+published = "2026-12-16"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "f2254d9d3b74cdb627ce818567b9d5ac179b0a94f6c7216906fc500758a7da11"
+changelog = """ExtendedIndustrialization 0.1.41 travelling saber sweep entity @7ec3f5b hosted run49685963913 SUCCESS route github/full (one Circle dispatch HTTP403 documented GH override; attempts49661615582 RED + 4 kept) released0.2.110: gate deferred verdict nano10 gate62-67 EXPRESSIBLE deferred first general-entity spawn needs own proof run quote + upstream re-derived EIEntities17-21 MISC1.5x6/16 tracking4 interval10 NanoSweep70 velocityx3 140-148 COLLIDER clip expanded bbox 164 discard200 199-219 nanoSweep source ElectricTool884-894 spawn point power MAX 911-920 8192EU+20tick cooldown EIDamage58-68 landed instant4.5 cone quantum MAX cost81920FE pin surfaces declaration160-172 spawn velocity General tick clip hurt direct/causing discard all present held-exchange/lock/per-face/fake-sword short re-quotes unchanged blocked. Pin gap in game: teleport_to does not place general rows (place_teleport_in_level Target::General empty) engine tick dispatches only -> blocked(EntityRef::teleport_to does not place general rows) travel computed Part state deviation42 row stays spawn until discard. Evidence unit255 (251+4) clippy/fmt0 travelling sweep hit exact10blocks golem100->85 instant4.5 control off-axis stayed100 wall discard fired81920FE target100 wall-removed100->85 quantum one-shot10blocks golem gone 8192EU spent once held163840->81920 second refused PASS EXIT0 inverted SELFTEST EXIT1 no screens headless. Package505562B f2254d9d x2 identical deployed root version0.1.41 check/fits0 gates slice0 e2e187strict0 verify1of1 skills PASS cleanup hosted-only target copy deleted .horizon/sdk retained report var/migration/slice-extended_industrialization-next12.md publishable yes Update fresh manual gh (#2409 MERGED checked main head0.1.40)."""
+
+[[versions]]
+version = "0.1.40"
+published = "2026-12-15"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "7c937121e68e2dae1f66bcbcaeb01e113e7f6620f460c08f5ae9cb588c021ee9"
+changelog = """ExtendedIndustrialization 0.1.40 nano quantum subset @7ec3f5b hosted run49654971884 SUCCESS route github/full released0.2.110 direct no fallback (RED49643357653 unit101 E0425 new pure rules): gate sweep EXPRESSIBLE declare_general_entity+LevelRef::spawn_entity General new vs11cd443 upstream NanoSaberSweepEntity70,164-219 spawn ElectricToolItem876-895 DEFERRED minimal subset first general-entity spawn campaign next slice; inventory-click toggles surface item_stacked_on_other Electric469-481 present blocked(no headless inventory-click proof route); speed toggle artefact Alt+wheel packet not key EIClient78-95 surface mouse_scrolling+payloads blocked(no gameplay-scroll ctl route); creative-flight blocked(no creative-flight attribute in 26.3 registry) attributes.json verified may_fly tick carried; quantum LANDED MI ids refused registrar foreign namespace EI declares extended_industrialization:quantum_armor +1/piece living_incoming_damage rolls pieces/4 count cached tick MIArmorEffects40-58; infinite damage LANDED EI infinite_damage attribute quantum saber only that modifier hit+sweep Integer.MAX_VALUE MI201-206 Electric889-890; held-exchange short blocked(held-stack energy insert does not persist in use_item_on) slice41 drain-yes/charge-no slot Ok1500FE held0 no reprobe; player-lock/per-face/fake-sword short recheck stands. Evidence unit251 (249+2 quantum incl off-state) fmt/clippy0 e2e PASS suitless fall20.0->11.0 full quantum stayed20.0 nano saber golem100->85 quantum saber one-shot hit health_before100 after0 sweep0 transformer legs6400 held/east-only green SELFTEST=1 EXIT1 harness SELFTEST=quantum guards fall-cancel no e2e-shots headless. Package497539B 7c937121 x2 identical deployed root version0.1.40 check/fits0 gates slice0 e2e185strict0 verify1of1 skills PASS cleanup target488K .horizon59M deleted report var/migration/slice-extended_industrialization-next10.md publishable yes Update fresh manual gh (#2381 merged checked; main head0.1.39)."""
+
+[[versions]]
+version = "0.1.39"
+published = "2026-12-15"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "c0a2b21df1422d29e61a27a6551b9a7ffdf718e23a29a9c44c1b2a31306e42d3"
+changelog = """ExtendedIndustrialization 0.1.39 transformer redstone gate @7ec3f5b hosted run49623945182 SUCCESS route github/full every dispatch released0.2.110 in-workflow no override (RED49572714326 fmt, fixes49578332565/49583218500/49589045460, charge probes49592950441/49601972230/49606392004/49610248434 kept): gate casing blocked(no MI tier-casing items registrable own namespace) tier hulls MI items port casings not CableTier; dynamic capacity/face split/FROM admission re-verified blocked static ModEnergyBuffer no admission hook 7ec3f5b; redstone gate LANDED tick-side saved none|low|high vs live neighbor capability-side refusal stays gated static faces; held-item exchange built probed REVERTED drain persists both routes charge neither slot write Ok applied1500FE held reads0 capability insert likewise blocked(held-stack energy insert does not persist in use_item_on) shipping would destroy FE. Evidence ladder249 fmt/clippy0 e2e PASS redstone gate held6400FE west/east0 no signal open6400FE east only readout redstone high chest-lock/enchantmodule/killadvancement/fakeplayer/smalllists/arraybatch/mojangtables/tesla green SELFTEST EXIT1 no screens headless parsed no visual claim. Package493878B c0a2b21d buildx2 identical check/fits/dialect/verify0 gates slice0 e2e182strict0 skills0 cleanup484K build output deleted report var/migration/slice-extended_industrialization-transformer.md publishable yes Update fresh manual gh (main head0.1.38 checked at publish)."""
+
+[[versions]]
+version = "0.1.38"
+published = "2026-12-15"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "4c3fab3446a678251aefccd420a0ac9c217eec1d4f9399fd0182355c1e2f11f2"
+changelog = """ExtendedIndustrialization 0.1.38 chest slot lock slice40 @7ec3f5b TierG hosted primary no slots invoked stubs: gate per-face blocked(no per-face container admission hook) re-verified event{pos,entity,slot,stack} no face upstream none either extract gate blocked(no can-take/extract admission hook) sole can_take BookView field outputs static lock-by-item EXPRESSIBLE incoming id host-free mod_api::__private::item_key_id registry_keys579 overturns slice17 player lock blocked(no verified locked-interaction surface) no menu/use readback. Landed lock-by-item only. Evidence runs49546363505 RED fmt -> 49550976619 fmt -> 49553345103 compile item_id path fixed __private::item_key_id -> 49556692618 mut -> 49562703757 e2e module-fit flake -> 49565993030 SUCCESS ladder248 fmt/clippy0 e2e PASS EXIT0 locks[0=cobblestone] cobble admitted x5 stone refused slot1 locked refusal exact cleared lock admits stone unlocked differential enchantmodule/killadvancement/fakeplayer/smalllists/arraybatch/mojangtables/tesla green SELFTEST inverted EXIT1 released0.2.110 direct no override watch rate-limit sparse ridden manual-prepare fallback gh-slice SSH clone failing head a01fe05 no screenshots headless. Package492769B 4c3fab34 local buildx2 identical after slot removal check/fits/dialect/verify0 gates slice0 e2e172strict0 skills0 cleanup clones6.0M+5.0M target484K deleted report var/migration/slice-extended_industrialization-chestmodes.md publishable yes Update (#2290 merged agent-checked, fresh manual gh branch)."""
+
+[[versions]]
+version = "0.1.37"
+published = "2026-12-15"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "d03eb6d1927dbf3dcd51df6e290070c0a7df78492e76c971f48f2db43112c8f5"
+changelog = """ExtendedIndustrialization 0.1.37 enchantment module slice38 @7ec3f5b: gate upstream pays getEnergyCost(tier)+getAdditionalEuCost(tier) tag only looting_module datamap LV fallback{level1,32EU} package had no item/slot/state grep-verified pin item carry-over EXPRESSIBLE 1-slot BE container EXPRESSIBLE block_container+tower-insert tag admission registry_entry_in_tag EXPRESSIBLE surcharge pure EXPRESSIBLE fake enchanted sword deferred proof scope no blocked landed; two in-game findings fixed tick reads BE-mirrored module string BE out of world during tick + refused criterion pends killcrit_pending bounded100 retries. Exact e2e-0.1.37-default.log PASS EXIT:0 fitted coil fresh module looting_module at360FE hit1 1800->1440=360 spent cow10.0->8.0 placer20.0 kept kill five360 hits fake Tesla credit killcrit mismatch module-less control plain40FEx5 mismatch killadvancement legs cow mismatch wither passed differential none fakeplayer/smalllists/arraybatch/mojangtables/tesla green SELFTEST FAIL fitted module surcharged first hit exactly360FE alive EXIT:1 headless no screenshot parsed readouts. Package491481B d03eb6d1 buildx2 identical check/fits/dialect/verify0 unit247 gates check-slice0 e2e159 strict0 skills PASS report var/migration/slice-extended_industrialization-enchantmodule.md publishable yes Tier L e2e scoped-local compiles forwarded launcher forwarded exit7/missing-ctl logged pinbuilt override set (briefed pre-repin)."""
+
+[[versions]]
+version = "0.1.36"
+published = "2026-12-15"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "4027bfc3d74e3a32eea5dd39a4714f8d6d6b5c46fa57ead5eda896595a133471"
+changelog = """ExtendedIndustrialization 0.1.36 kill advancement slice37 @7ec3f5b: adopted pre-pause gate EXPRESSIBLE + STOPPED resume re-verified upstream/pin; redone RED forwarded exit101 full impl ladder in-game notes/report; gate award LethalTeslaCoilComponent133-142 hurt->!isAlive->online placer->KILLED_BY_LETHAL_TESLA_COIL.trigger(owner,entity) trigger id extended_industrialization:killed_by_lethal_tesla_coil EICriterionTriggers19 entity-predicate53-38,61-64 only advancement kill-wither type minecraft:wither pin PlayerRef::trigger_criterion+conditions native_criteria59-85,183-197 criteria11-22; two in-game defects fixed same-tick death health None-or-zero (just-killed reads living) + parentless shown root needs background (kill-wither parentless stone; MI/EI parent trees not carried); exact default PASS EXIT:0 fresh placer recorded fake Tesla<uuid> killcrit none cow dies5x40FE cow killcrit mismatch parsed exact placer20.0 wither2HP Applied298.0 killed wither killcrit passed parsed exact completion chat identical red-floor2 leg setblock differential killcrit none player hurt11.0 fakeplayer/smalllists/arraybatch/mojangtables/tesla legs green; SELFTEST FAIL wither kill fired criterion on placer it passed (killcrit passed) assertion alive EXIT:1; package486646B 4027bfc3 buildx2 identical check/fits/dialect/verify0 unit244; gates check-slice0 e2e148 strict0 skills PASS report var/migration/slice-extended_industrialization-killadvancement.md publishable yes Tier ? compiles forwarded launcher scoped-local after logged forwarded exit7/missing-ctl queue-checked name tier in brief."""
+
+[[versions]]
+version = "0.1.35"
+published = "2026-12-14"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "60df0697bf4efe6015eaabbafd22a9ea9f8365d20dded1a868b71b3618824b87"
+changelog = """Extended Industrialization 0.1.35 lethal coil fake-player source slice36 finish-only adoption @7ec3f5b: adopted re-read every log no contradiction no compile/default redone gate.log EXPRESSIBLE TDD-red101 unit242 passed was241 sdk-test-fresh clippy0 fmt FMT1->sdk-fmt2 0 generators0 buildx2 identical CHECK0 FITS0 dialect54 verify1/1 its 76-passed line tool sdk-test artefact fresh unit242 launcher forwarded7 pin-built local0 default e2e PASS EXIT:0 e2e-0.1.35-default queue saturated5/5 11-12 waiting no orphan lease blocked in-turn last EXIT. Redone SELFTEST counterfactual notes finish coverage/gaps/slice-36/changelog0.1.35 backslash-free predecessor deviation-39+harness report fresh gates. SELFTEST exact fakeplayer-0.1.35/e2e-0.1.35-selftest-fakeplayer.log1137-1139 forwarded attempt first selftest-forwarded-attempt remote EXPORT_BUILD_EXIT7 infra only scoped-local BUILD_LOCAL1 HORIZON_LAUNCHER_OVERRIDE pinbuilt SELFTEST=1 harness exact form names observed entry not title title assertion after SELFTEST block FAIL SELFTEST lethal coil credited fake Tesla0a07724c-77f8-3c44-89ae-28c9cd0f4138 recorded placer same as cow died exactly40FE credit assertion alive +EXIT:1 x2 first local invocation127 pre-launch wrong relative path logged selftest-local-attempt1-127 wrapper post-release127 line leg EXIT:1s evidence no product defect no source touched. Differential adopted default placer none fake none -> non-placer differential parsed exact coil40->0FE player20.0->18.0 cow4.0->2.0 log1037 also parsed exact redone SELFTEST default credit fake Tesla9377b6f7==saved placer cow died40->0FE placer20.0 kept log1053-1056. Package re-measured483618B 60df0697 unchanged same sha build-check-fits verify both e2e package lines no rebuild gates check-slice0 plain0 e2e139 strict0 plain0 skills PASS version0.1.35 publishable yes."""
+
+[[versions]]
+version = "0.1.34"
+published = "2026-12-14"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "1fc85d4a340332a26a39ffd5adb21b6ef7235a50295714a3e121ec00e90c46c1"
+changelog = """Extended Industrialization 0.1.34 processing array brewery batch dev46 @7ec3f5b: recut first repin landed confirmed manifest11cd443->7ec3f5b via repin-port.sh --apply SDK staged incl horizon-simd no signature-break adaptations runtime240 passed new pin recut0.1.33 480922B 2ee3e7a5 buildx2 check/fits0 full pin mojangtables+lethal recut e2e PASS EXIT:0 pin-built override native-7ec3f5b-dc4651200bf6. Gate expressible arraybatch-0.1.34/gate.log upstream f028c60c ProcessingArrayBlockEntity92-108 MachineComponent33-41,62,82 batch cap placed count98-102 acceptance MachineSlot39-45,52-55 FE transformer104-108 EIConfig158-161 default1.0 generated BreweryMachineRecipeType68-80 4+1+1mB->4 4EUx100 pin slot4 invocation slice13 recipes_of_type host/recipes29 slice32 brewery arrays LV FE buffer/readout only gap ArrayRecipeRef lacked Brewery dev46. Implementation ArrayRecipeRef::Brewery runtime candidate by name multiplied stages placed count caps batch persists genRecipe re-derives id array view resolves placed family canning/composter generated halves remain deferred dev46 amended. TDD RED forwarded exit101 2 failed brewery batch started/two-brewery finished GREEN241 unit clippy0 fmt0 generators0 forwarded queue5/5 14-19 waiting bare PATH package0.1.34 482663B 1fc85d4a buildx2 identical check/fits0 7ec3f5b made for dialect54 verify1/1. In game e2e-0.1.34-default PASS EXIT:0 empty-slot control inert FE4000 intact essence1 inputs intact active none placed brewery active generated:brewing|minecraft:brewing/potion_water_nether_wart slot2 minecraft:potion(awkward)x4 FE4000->0 batch1 inputs consumed mojangtables lethal tesla smalllists green same run headless no screenshot SELFTEST=arraybatch FAIL brewed x4 exactly4000FE assertion alive EXIT:1 launcher forwarded exit7 logged first local127 wrong path logged override retries exit0 native-7ec3f5b-1a71286d83dc gates check-slice0 e2e137 strict0 skills PASS."""
+
+[[versions]]
+version = "0.1.33"
+published = "2026-12-14"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "43c89d3fd9137444837b2957b83944e8c015c7df601c10aecc9f76bdbc1f7843"
+changelog = """Extended Industrialization 0.1.33 smalllists runtime reads slice34 (PR #1930 item4 reviewer fix): gate first smalllists-0.1.33/gate.log slot status no orphan lease BUILD_LOCAL unset forwarded FIRST scoped-local only after logged forwarded failures exact step (launcher shared exit5 pin flip frozen exit5 remote SDK index e2e EXIT:1 missing horizon-ctl fresh this slice). Per-list verdicts all expressible none gated: is_farmer_dirt runtime read (upstream EI own data tag farmer_dirt.json jar re-read cd64b296 consumed ShapeWrapper.complete now ships as package data tag glue Host::block_in_tag pure rules take predicate in game disc dirt->grass formed yes ->stone no ->dirt yes) stripped_id runtime read (vanilla AxeItem strip map via ElectricToolItem cutter now logs/bamboo_blocks tag membership + stripped-twin registry existence feeding tool_strip_result chainsaw oak_log->stripped_oak_log exactly20480 FE lit steam-saw strips parsed) flattened_id runtime read (vanilla shovel flatten map now turns_into_dirt_path membership + dirt_path existence tool_flatten_result plain dirt excluded never flattened drill grass_block->dirt_path exactly20480 FE dirt inert no cost). Shipped src + packed copy grep clean 0 hits all three names remaining farmer_plantable/voidable are EI own tag data outside scope recorded. TDD red forwarded exit101 22 errors green240 tests clippy0 fmt clean generators0 buildx2 identical check/fits0 11cd443 made for dialect54 files verify-package1/1 launcher forwarded shared5 frozen5 scoped-local frozen native-11cd443-69c8b4f8 exit0 in game PASS EXIT:0 mojangtables+lethal placer recorded cow10->8->6->4 40FE/hit placer20 kept differential20->18+tesla green SELFTEST=smalllists FAIL EXIT:1 headless no screenshot disclosed red leg sand fixture falls fixed grass_block rerun. Gates check-slice0 e2e132+11 strict0 skills PASS package480827B 43c89d3f version0.1.33 pin11cd443 PR-consistent reviewer fix orchestrator drops unfixed0.1.31/0.1.32 records.
+"""
+
+[[versions]]
+version = "0.1.2"
+published = "2026-11-22"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "c0166da12f2c3f3e36029e166c49f7e6e180c141b55a2d9c3f5876c6c1a54cb5"
+changelog = """Slice 3, the solar boilers: a bronze and a steel boiler that turn water into steam only in daylight with a clear view of the sky, and that calcify as they work, losing efficiency until a wrench scrapes them clean. The steam question was the point of this slice and it is answered by measurement rather than assumption: the campaign's own parent port models steam as energy and registers no steam fluid, and a package may only declare a fluid in its own namespace, but the engine does offer a tank-only fluid declaration, so the boiler declares its own steam, fills a real tank with it, and a pipe drains it. That also corrects an earlier claim in this port that distilled water was blocked for want of a fluid registry. Proven in game with the ratio and the sky rule: sixteen millibuckets of steam per millibucket of water, four a tick at noon, three hundred and twenty drained back out by a pipe, the tank frozen for forty ticks when a block is placed above and running again when it is removed, and calcification at fifty percent halving the rate until an iron axe resets it. Two defects only the game found are recorded: one part type attached as both the block and the block-entity part makes the engine refuse the package, and this data set spells the axe tag differently from the loader's convention, so both spellings are accepted.
+"""
+
+[[versions]]
+version = "0.1.1"
+published = "2026-11-21"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "62ddf14ab9faae1f89a0d6f9eb5159863569d7d0e3ebbe1c6522b1db62e8a9e4"
+changelog = """Slice 2, the solar panels: three tiers that make the mod's first energy source, and the photovoltaic cell that sets the rate. The sky read exists at this pin, so the panel genuinely needs to see the sun: proven in game by blocking the sky above it and watching the buffer freeze where it had been climbing, and by setting midnight and watching the rate fall to nothing. The numbers are the cell's own: an LV panel makes three hundred and twenty FE a tick into a twelve-thousand cell and rises sixteen thousand over fifty ticks, an MV makes twelve hundred and eighty, an HV five thousand one hundred and twenty, each into its own bigger buffer, and a cell of the wrong tier simply does not match. Energy is lost only from the down face, which is the panel's own rule, and each panel breaks into its own item while its buffer and cell wear survive a relaunch. Distilled water's bonus rate and doubled cell life are unit-tested and recorded as blocked rather than faked, because the pin has no fluid registry to read that fluid from. The filling recipe from the previous slice is re-asserted, and its selftest still fails as it must.
+"""
+
+[[versions]]
+version = "0.1.0"
+published = "2026-11-21"
+game = "26.3"
+file = "extended_industrialization.hmod"
+sha256 = "f5f04d87466bc8d188ba2e1bca7877a0228bf3c3f36e4e480482d9f8406d949c"
+changelog = """The first port of Extended Industrialization, and it opens with the electric canning machine's water half: a block entity with a 32,000 FE buffer, two item inputs, two item outputs and two 16,000 mB tanks, running the jar's two water recipes. Proven in game both ways round: filling takes the bottle from its slot and 350 mB from tank zero in one start, spends 200 EU and produces a water bottle, while emptying takes that water bottle back and returns a glass bottle plus 350 mB into the second tank; an awkward potion starts no run and consumes nothing, a machine with no energy takes nothing, and the buffer, both tanks and both slots survive a save and relaunch. A break in survival drops the machine itself. The port also fixes a defect in the jar's own data: its loot table uses the 1.21.1 plural condition array, which evaluates false at 26.3 so the block would drop nothing at all and report no error — the port ships the singular typed condition and proves it with that break. The GUI is a recorded deferral, and honey is recorded as blocked because a mod fluid cannot live in a tank at this pin. The families that need the parent's plates and ingots are recorded as not ported with their reason.
+"""

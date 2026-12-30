@@ -1,0 +1,60 @@
+id = "trinkets"
+kind = "native-mod"
+name = "Trinkets"
+summary = "Extra equipment slots for trinkets, in a menu on G."
+description = """
+Extra equipment slots for trinkets, in a menu on G.
+
+**Differences from the original:** The trinket slots are in a separate menu opened with the G key, not beside the inventory. Worn trinkets aren't drawn on the player's body. Attribute bonuses stored on trinket items aren't applied, so a trinket only does what its own mod's port provides. A totem of undying worn in the Charm slot saves you as one in the off hand does.
+
+A port of [Trinkets](https://github.com/emilyploszaj/trinkets) 3.7.2 by Emi, C4, published under its licence, MIT. The original copyright and licence notices are kept in the file (LICENSE, NOTICE).
+
+Its textures, models and data come from the original mod. No Minecraft code is included."""
+authors = ["lavoide", "Emi", "C4"]
+owners = ["lavoide"]
+owner_ids = [38075742]
+license = "MIT"
+source = "https://github.com/lavoide/horizon-ports/tree/main/trinkets"
+icon = "icons/trinkets.png"
+categories = ["equipment", "library"]
+tags = ["homestead", "port"]
+
+[[versions]]
+version = "0.4.5"
+published = "2026-12-28"
+game = "26.4.1"
+file = "trinkets.hmod"
+sha256 = "b270850724102de141ac42f2c0d897fc69374ec7dc26ad2b0e6a3e1f235f5482"
+changelog = "For Nightly 2026-12-28 (a397cae), Minecraft 26.4.1. No gameplay changes. 0.4.4 stays the version for Nightly 2026-12-25 (0342a42)."
+
+[[versions]]
+version = "0.4.4"
+published = "2026-12-25"
+game = "26.4.1"
+file = "trinkets.hmod"
+sha256 = "4370de9b00d277011568a7e4fc1a28fee40a286a83655f2af0bc0dd4c9fcc0b2"
+changelog = "For Nightly 2026-12-25 (0342a42). No gameplay changes. 0.4.3 stays the version for Nightly 2026-12-24 (ee172b7)."
+
+[[versions]]
+version = "0.4.3"
+published = "2026-12-24"
+game = "26.4.1"
+file = "trinkets.hmod"
+sha256 = "18d44a5293053f2c1dd1e86f319ae382a5c4cd1f7de05b0da510bcc6836edaf3"
+changelog = "For Minecraft 26.4.1 (Nightly 2026-12-24). No gameplay changes. 0.4.2 stays the version for 26.3."
+
+[[versions]]
+version = "0.4.1"
+published = "2026-11-20"
+game = "26.3"
+file = "trinkets.hmod"
+sha256 = "7aa2881a7b1f38fc4222073c2e902dcbbf753c09e2b604f0d1459d556b8a1bf2"
+changelog = "0.4.1: a consumed worn totem, and the death drop, now clear only their own slots in the trinkets:worn attachment; entries for other slots, items not installed and unknown keys are kept."
+
+[[versions]]
+version = "0.4.2"
+published = "2026-11-21"
+game = "26.3"
+file = "trinkets.hmod"
+sha256 = "d936bfc5627f5030d659d221310fe1bb9b555356a10239ab2b055ba77a5df8f0"
+changelog = "0.4.2: the follow-ups from the 0.4.1 merge review. Repeated menu-open requests no longer rebuild an open menu, and the tooltip names the key the player actually bound."

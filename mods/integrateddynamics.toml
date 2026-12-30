@@ -1,13 +1,13 @@
 id = "integrateddynamics"
 kind = "native-mod"
-name = "integrateddynamics"
+name = "Integrated Dynamics"
 summary = "A Horizon port of integrateddynamics."
 description = """
 A port of [Integrated Dynamics](https://github.com/CyclopsMC/IntegratedDynamics) (MIT, by rubensworks / kroeser) for Horizon. This first slice is the **logic cable** with a redstone reader and a redstone writer part — upstream's `redstone_transmission` without the variable-card layer.
 
 **Implemented so far**
 
-- `integrateddynamics:cable`, a non-occluding 4 px core (`CableModel.MIN..MAX`, hardness 3.0) with six `part_<face>` enum properties (`none|reader|writer`), a `status` property (`inactive|active`), a block entity holding the network channel, and the carried model, texture, language and recipe inside the one `.hnmod`.
+- `integrateddynamics:cable`, a non-occluding 4 px core (`CableModel.MIN..MAX`, hardness 3.0) with six `part_<face>` enum properties (`none|reader|writer`), a `status` property (`inactive|active`), a block entity holding the network channel, and the carried model, texture, language and recipe inside the one `.hmod`.
 - The **redstone reader** part and the **redstone writer** part: right-click a cable face with the part item to place one (a face already holding a part refuses), and `/integrateddynamics part <pos> <face> none` removes it. Every writer on a connected cable network emits the network's channel value on its own face; the network's channel is the strongest reading any reader on it produced.
 - The network walk: a bounded flood fill over connected cables (the safety cap counts **cables**, as it should — a long sparse line keeps its whole 1024-cable budget), recomputed after the level tick for the cables whose block entity ticked.
 - Placement rotation for the parts, the carried `part_redstone_reader`/`part_redstone_writer` items, and `/integrateddynamics` readout commands for the harness.
@@ -36,9 +36,329 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.49"
+published = "2026-12-25"
+game = "26.4.1"
+file = "integrateddynamics.hmod"
+sha256 = "864a92ffe91052560edfa88779febc0975861522f6067a3d1d259d9de8d3f956"
+changelog = """Integrated Dynamics 0.2.49 — slice 60: the Extra-Dimensional Reader's `playercount` aspect on Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, game 26.4.1, launcher 0.2.123. New part item `integrateddynamics:part_extradimensional_reader` placed on a Logic Cable face by right-click or the operator part command (saved as `extradimensional_<face>` in the cable block entity), with its `playercount` aspect (default when placed; `/integrateddynamics aspect <pos> <face> playercount`) reading the server's online player count shared across dimensions. The count is exact in `info` as `extradimensional east=playercount:1` (one harness player) and joins the aspects line as `east=playercount`, while the cable channel clamps to 0..15 (`value 1; status active`); an uncarried aspect such as `ticktime` is refused by name. The jar's item model, block model, two part textures and five lang keys are carried; its recipe needs `variable_transformer_input` (gap 1) and is not carried. Also fixes a port defect found while wiring the part: replacing a saved-flag part on a cable face (or clearing it to none) now clears every saved part flag on that face, and `part ... none` clears the face even when its state property is already none. Hosted proof run 51713211432 (workflow_dispatch selftest_name=BH, test/github-actions-integrateddynamics): fmt EXIT:0; 138 tests passed, 0 failed; clippy EXIT:0 with 0 warnings; package built twice byte-identical 281,238 B sha256 864a92ffe91052560edfa88779febc0975861522f6067a3d1d259d9de8d3f956, cargo horizon-mod check EXIT:0 and fits EXIT:0; default e2e PASS + EXIT:0 (BH: held extra-dimensional readers 1, parts east=extradimensional_reader, aspects east=playercount, extradimensional east=playercount:1, value 1 active, ticktime refused with unknown aspect (playercount)); inverted SELFTEST=BH FAIL + EXIT:1 naming the observed 1; SHOT_GATE=PASS 14 frames read-open with verdicts recorded and PNGs deleted. Red run 51673308247 unit EXIT:101 with 20 compile errors for the new API."""
+
+[[versions]]
+version = "0.2.48"
+published = "2026-12-24"
+game = "26.4.1"
+file = "integrateddynamics.hmod"
+sha256 = "f8b50be309cd1131d2ab9fd950042601c59b7d6b19b5cea4565da8233a39b022"
+changelog = """integrateddynamics 0.2.48: ee172b7 re-cut and the Audio Writer sound aspect — runtime AudioWriterAspect (Instrument/Sound, default harp), audio_sound_from_input and audio_written_sound map note-block sound ids to an instrument note-12 play, support records WrittenAudio::Sound via LevelWriteHost::play_sound and prints audio_written east=sound:<id>, and /integrateddynamics aspect accepts sound for the Audio Writer while the Audio Reader refuses it; new phase BG asserts the store string triggers the bell sound and the Audio Reader reads bell:12, with SELFTEST=BG inverting to harp. Hosted green run 51612271059 (GitHub ubuntu-24.04, head 31181a40): 135 tests, package 276,198 B sha256 f8b50be309cd1131d2ab9fd950042601c59b7d6b19b5cea4565da8233a39b022, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 13 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.46"
+published = "2026-12-21"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "50a2d4127688be9f3137a39e84dfa1ebc94523c8f7d31a718951cc41fb2ac5b2"
+changelog = """Audio Writer (part_audio_writer): write half of Audio family plays instrument aspect's note at cable channel via pin play_sound and records the play into remembered plays the Audio Reader reads; Part::AudioWriter + audio_writable/audio_pitch/audio_note_sound/audio_written_play, saved audiowriter_<face> part, aspect select, apply_audio_writer with play dedup + play_sound, audio_written info line, unload cleanup; 131 tests, 0 warnings; hosted red 50687444267 (19 compile errors), green 50711039869 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST=BF EXIT:1 (audio note 7 expected 8). Package built twice byte-identical (273,030 B, sha256 50a2d4127688be9f3137a39e84dfa1ebc94523c8f7d31a718951cc41fb2ac5b2), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.45"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "a5a8b4686239986d9a66d6bb5b8417a698f4372c3cb0984411cacb2360e195db"
+changelog = """Entity Writer item-frame rotation: Part::EntityWriter (part_entity_writer item) saved as entity_writer_<face>; network recompute writes channel%8 as item-frame rotation of every frame in target cell via EntityRef::set_item_frame_rotation; Entity Reader on second cable reads entities east=itemframerotation:N; item model/front texture/lang carried; no aspects reply; 126 tests, 0 warnings; hosted red 50672470426 (E0425/E0599 missing symbols), green 50679075308 SHOT_GATE=PASS frames=11 (read-open/deleted), default e2e PASS EXIT:0 (west=written:0/3/0 wrap, reader east=itemframerotation:0/3/0, store 8 wraps to 0) and SELFTEST=BE EXIT:1 (3 vs expected 4). Package built twice byte-identical (266,514 B, sha256 a5a8b4686239986d9a66d6bb5b8417a698f4372c3cb0984411cacb2360e195db), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "c39405160bda05998b56710ba0717b29bbc3c347b3ad37ffbb1df4b2bc6b2300"
+changelog = """Machine Writer energy insert: Part::MachineWriter (part_machine_writer item), saved as machine_writer_<face>, network recompute tops ENERGY storage on face up to channel FE count via energy_insert_amount(channel,present) in transaction (channel 0 writes nothing); info reads energies east=inserted:N, aspect command notes no Machine Writer aspects at 1.38.2; 123 tests, 0 warnings; hosted red 50656409735 (E0599/E0425 missing symbols), green 50659996008 SHOT_GATE=PASS frames=10 (read-open/deleted), default e2e PASS EXIT:0 (energies east=inserted:5 after 5 FE) and SELFTEST=BD EXIT:1. Package built twice byte-identical (263,719 B, sha256 c39405160bda05998b56710ba0717b29bbc3c347b3ad37ffbb1df4b2bc6b2300), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "cbae55b855fbc30410362def1092be729ae90f6ed94bfdafc23fcaa34cab5ad8"
+changelog = """Inventory Writer slot-addressed insert: inventory_insert_slot_amount cap rule, insert_into_inventory_slot uses indexed ResourceHandler insert in transaction, Insert direction honours saved selector, fixed clear_saved_tag to use replace_data (was merge_data union unable to remove key) so slot any works; 120 tests, 0 warnings; hosted red 50643430900 (E0425 inventory_insert_slot_amount), green 50649529851 SHOT_GATE=PASS frames=9, default e2e PASS EXIT:0 (BC any/slot1 replies; inserted:3 then store 5 -> inserted:8 reader 8 then clear -> reader 3) and SELFTEST=BC EXIT:1. Package built twice byte-identical (260,960 B, sha256 cbae55b855fbc30410362def1092be729ae90f6ed94bfdafc23fcaa34cab5ad8), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "328c76f0a49dccd5610cbcc03ffbb5961e7e8498555e3de34bedd325368b6133"
+changelog = """Inventory Writer slot-addressed extract: /integrateddynamics slot <pos> <face> <any|0..127> saves/clears inventory_slot_<face> selector re-arming one-shot, extract uses indexed ResourceHandler<ItemResource>::extract on slot (extract_any when unset), rules inventory_extract_slot_amount/inventory_slot/inventory_extract_readout; 119 tests, 0 warnings; hosted red 50632002463 (15 E0425), green 50635725186 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (BB chest slot0 5 slot1 4, selector slot1 pulls 2 -> east=extracted:2 slot1 reads 2 slot0 stays 5 via reader) and SELFTEST=BB EXIT:1. Package built twice byte-identical (260,496 B, sha256 328c76f0a49dccd5610cbcc03ffbb5961e7e8498555e3de34bedd325368b6133), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "1eea70da18ce2093c40b7f44683003dd744dbd9558179360fd5c5c29a9ee99ac"
+changelog = """Inventory Writer extract direction: saved writer aspect insert|extract (set via /integrateddynamics aspect <pos> <face>), InventoryDirection/inventory_extract_amount rules, extract pulls min(channel, container count) menril chunk via extract_any in host.transaction once per applied channel value, info reads inventories east=extracted:N; 116 tests, 0 warnings; hosted red 50619481708 (15 compile errors), green 50623284196 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 (BA chest 5 chunks -> store 2 -> extracted 2 chest left 3; reader differential) and SELFTEST=BA EXIT:1. Package built twice byte-identical (258,411 B, sha256 1eea70da18ce2093c40b7f44683003dd744dbd9558179360fd5c5c29a9ee99ac), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6b92d30facebc2459a137d3020b37e6981be42ce12c9c1edf435b0841f11de15"
+changelog = """Inventory Writer insert: Part::InventoryWriter with inventory_writer_faces/inventory_insert_amount rules, saved face flag/overlay and ITEMS container helpers, network channel count of menril chunk inserts and clamps at 15, info reads inventories east=inserted:<count>; 114 tests, 0 warnings; hosted red 50608164788 (14 errors E0599/E0425), green 50614084783 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (channel 0 writes nothing, 3 inserts three, clamp at 15) and SELFTEST=AZ EXIT:1. Package built twice byte-identical (256,587 B, sha256 6b92d30facebc2459a137d3020b37e6981be42ce12c9c1edf435b0841f11de15), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6b3cd0ecea750d833d05e0475c7036735c11a55c6403336439e7e2f0ae38fb0b"
+changelog = """Effect Writer speed aspect: Part::EffectWriter with effect_<face> saved flags and EffectAspect::Speed (minecraft:speed), ECA 200 ticks per level (channel*200, amplifier 0) applied via living_add_effect in network recompute, info reads effects east=speed:<ticks> / speed:absent via living_potion_affected/living_effect; 112 tests, 0 warnings; hosted run 50601549673 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (channel 0 absent, channel 1 speed:200 readback true, slowness refused) and SELFTEST=AY EXIT:1. Package built twice byte-identical (252,824 B, sha256 6b3cd0ecea750d833d05e0475c7036735c11a55c6403336439e7e2f0ae38fb0b), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6f9fc84681363eb3c939f36ccdbee51059059c2af4f7906792ef5038ab42881d"
+changelog = """Network Reader cable-count aspect: NetworkReader part + NetworkAspect rule, network_reading/network_redstone_level, saved flags and info readout; 109 tests, 0 warnings; hosted runs 50584937467/50589023005 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (six-cable line networks east=cables:6 channel 6, broken -> cables:5, 17-cable clamped channel 15, energy aspect refused) and SELFTEST=AX EXIT:1. Package built twice byte-identical (247,666 B, sha256 6f9fc84681363eb3c939f36ccdbee51059059c2af4f7906792ef5038ab42881d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "5209a39adb0cdbd4e187b5a41d4313078112dea5fcab809d9a3ae0529308baf6"
+changelog = """Audio Reader integer note aspects: Part::AudioReader, 27 AUDIO_INSTRUMENTS, AudioAspect/NotePlay/audio_reading rules + note_block_play hook, audio_<face> saved flags and info aspect readout; 105 tests, 0 warnings; hosted run 50575187914 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 (AW phase: harp -1/0, harp:12 after play, snare:5 keeps harp 12, newest wins 7, bell -1 channel 0, theremin refused) and SELFTEST EXIT:1. Package built twice byte-identical (243,836 B, sha256 5209a39adb0cdbd4e187b5a41d4313078112dea5fcab809d9a3ae0529308baf6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-20"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "4f01433166b3bf30109f8f4eb231af5a0c76ff886c51ba74347c79443149f649"
+changelog = """Charge-preserving Energy Battery drop: block_drops carries saved charge as minecraft:block_entity_data, battery item on_block_placed_by clamps to 1,000,000 FE; battery_carried_energy/battery_restored_energy rules; 100 tests, 0 warnings; hosted run 50567039948 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 (charged 500000 break/pickup/place reads energy 500000; empty/fresh read 0; doctored 2000000 clamps to 1000000) and SELFTEST=AV EXIT:1 (holds 500000 expected 499999). Package built twice byte-identical (237,329 B, sha256 4f014331...), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-19"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "32517eae944db7ca953a32412f9c68cfd15b75533250f616b073fa8693f4bb07"
+changelog = """Energy Battery auto-export ticker: battery_export_amount rule and auto-export on redstone signal transferring 2000 FE/tick from source to adjacent receiver; 98 tests, 0 warnings; hosted run 50543353732 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (500000->498000, receiver 998000->1000000, unpowered control holds 500000) and SELFTEST=AU EXIT:1. Package built twice byte-identical (234,521 B, sha256 32517eae944db7ca953a32412f9c68cfd15b75533250f616b073fa8693f4bb07), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-19"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "36590eb1737e31bc5f3bc423c44e97f36a974f3e6017e106fe6e3570255a3dfc"
+changelog = """World Reader daytime integer aspect: LevelRef::day_time through the integer bridge arm; runtime DayTime, MINECRAFT_DAY, world_daytime, WorldView.day_time, world_reading clamp, world_integer_reading plus tests; support integer bridge arm; e2e phase AS; 97 tests. In game store reads integer:1000 at day time 1000 then integer:18000 at 18000, cable channel 15 both; default PASS + EXIT:0, inverted SELFTEST=AS EXIT:1 naming stored variable integer:1000 expected integer:1001. Red 50489571088 19 compile errors new test names EXIT:101; green 50494093313: 97 passed, clippy 0 warnings, package x2 byte-identical 233,192 B sha256 36590eb1737e31bc5f3bc423c44e97f36a974f3e6017e106fe6e3570255a3dfc, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-17"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "b598aebee9108e1ede949c91844b7078cb0cca23fdd36fb82133c2dfd461735a"
+changelog = """Add the double typed value (TypedValue::Double(u64) over Tag::Double bits, var_double payload, command type gate, channel contribution 0 and increment/decrement operators).
+
+Proven hosted in runs 50266792530 and 50270433565 at 7ec3f5b: 85 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=AG FAIL/EXIT:1 (double:1.6 expected failed by name). Package 219,927 B sha256 b598aebee9108e1ede949c91844b7078cb0cca23fdd36fb82133c2dfd461735a."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-17"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "fb811c29a383ccc77f95c0e65c1100149bee2c4777819c95d74c77787e43bdd6"
+changelog = """IntegratedDynamics 0.2.27 wall torches slice 27 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.24 (0.2.26+0.2.25+0.2.24 on PR #2680): census four remaining gaps: wall torches WORKABLE carried pin has standing/wall pair Block::wall_block minecraft:wall_torch template proven by pin own wall-pair test old blocked(no-wall-torch-template) conservative read; Machine Reader isreceiver/isprovider still blocked(no-canReceive-read/no-canExtract-read) energy backend exposes amount/capacity/transactional insert/extract only; mechanical chorus variants not carried save resin_mb no fluid identity; chorus fluid block/bucket not carried pin derive ids liquid_chorus/liquid_chorus_bucket vs upstream block_liquid_chorus/bucket_liquid_chorus needs id ruling. Landed both wall blocks declared minecraft:wall_torch item false wall_block floor torches jar 4 wall blockstate/model files 2 self-drop loot tables MENRIL_WOODSET_BLOCKS 12->14 torch light 14 for both wall ids. TDD red run 50012523365 2 named unit failures FAIL AK menril wall torch cell reads minecraft:air EXIT:1; final hosted run 50082396032 SUCCESS 77 tests e2e default PASS EXIT:0 SELFTEST=AE inverted leg FAIL AK wall pair placed wall torch facing=west expected facing=east selftest must fail EXIT:1; wall pair places from floor torch item survival break records drops menril_torch 1. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: headless (harness --headless no screenshots), no frames, no visual claim. Package hosted duty x2 byte-identical 215,840 B sha fb811c29a383ccc77f95c0e65c1100149bee2c4777819c95d74c77787e43bdd6 CHECK/FITS0 mirror deployed verify-sdk1/1; gates slice strict0 e2e81/81 strict skills notes vision ci verify-sdk1/1; docs branch aae6907; brief rewritten passes. Next: wall torches landed, three gated parts keep measured verdicts, larger open families logic programmer screen typed-value parts blocked(typed-value: <part>) pin missing variable surface."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-16"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "8fe2c145deb4d803a1bb2ff31cc823b36298d0330dee8540ecb6bc2941fefd53"
+changelog = """IntegratedDynamics 0.2.23 crystalized chorus variants @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.22: crystalized chorus variants slabs/stairs/block six exact readbacks. TDD red Circle a881f8e2 E0425 x6 EXIT:101 e2e FAIL block_slab cell air EXIT:1 -> green Circle dc8692f1: 68 tests (66+2) fmt/clippy0 native0 e2e PASS EXIT:0 six chorus readbacks exact, chunk held 1x invented id refused, inverted SELFTEST FAIL H expected14 EXIT:1; SELFTEST=Z family-specific not separately hosted (GH attempt 49855098497 hit pre-existing V2 click/aim flake; identical port bytes passed V2 on Circle) recorded scope limit. Package 203,167 B sha 8fe2c145 326 entries x2 REBUILD_IDENTICAL deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e75/75 strict skills PASS vision PASS. Visual: headless (harness launches --headless no screenshots), no frames, no visual claim. Next liquid chorus chain."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-16"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "628067754ce7ad7c4f6ea5f3f86e7f9967d763148b2b0ff572ca692033749b24"
+changelog = """IntegratedDynamics 0.2.22 slice 22 crystalized menril variants: slab/stairs/brick/brick_slab/brick_stairs carried using the proven oak_slab/oak_stairs/stone template routes; upstream defect fix for two malformed jar stairs item models with trailing s recorded. Hosted proof green; package 184,263 B sha 62806775 x2 byte-identical deployed; check/fits 0; gates slice strict 0, e2e 73/73 strict, skills PASS. Next crystalized chorus variants."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "3d1b1ecd3a5e4323ec3b853b17ce14b63c58719bdbfdfe90a0f7ba009a1ed943"
+changelog = """IntegratedDynamics 0.2.21 menril wood set @7ec3f5b MIT rank0 hosted run49648840288 SUCCESS route github/full released0.2.110 (red49642562551 tests-before-impl fmt-stopped derived compile-red; 49646560738 fmt+fence state-string order only kept): merge main0.2.19 PR#2383 OPEN-at-gate (merged by publish check main0.2.20) 0.2.21 unused. Landed 12 blocks menril_planks/planks_stairs/slab/door/fence/fence_gate/log_stripped/wood/wood_stripped oak templates log_filled stone template axis/facing torch+torch_stone light14 + item menril_berries sweet_berries template no bush block jar blocked(no-wall-torch-template) menril_torch_wall/torch_stone_wall refused by name e2e Y only crystalized slab/stairs/brick not attempted next natural blocked(no-configured-feature-declaration) string/list blocked(typed-value) short. Evidence unit64 (61+3) legs A-AD green AD deterministic random_tick_speed4096 bounded poll AE menril_log_filled[axis=y,facing=north] held berries1 unknown menril_planks_slab SELFTEST=1 FAIL H cable value15 expected14 EXIT1 SELFTEST=U inverting AE also carried no e2e-shots headless parsed. Package169648B 3d1b1ecd x2 identical deployed root version0.2.21 gates slice0 e2e71strict0 verify1of1 (legacy61 hosted64 noted) skills PASS cleanup tmp pkg target red dir deleted report var/migration/slice-integrateddynamics-woodset10.md publishable yes Update fresh manual gh (main head0.2.20 checked at publish)."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "db4802007fe016dfb649dafabd90415109d4d2240c0ab32bec0106eaea4fb6ce"
+changelog = """IntegratedDynamics 0.2.20 menril tree minimum @7ec3f5b hosted run49632903658 SUCCESS route github/full 61tests (RED49608485436 fmt/compile fixes apt403 infra ladder green Y-leg retarget menril_wood kept): landed menril_sapling grows pin random_tick stage0 advances stage1 minimum tree 24 logs stump cross/base trunk/wider crosses 76 leaves radius1/2/2/2/2/1 corners skipped air-only + menril_leaves declaration; natural worldgen blocked(no-configured-feature-declaration) no pin declaration surface configured/placed/custom placers; random height5..9 filled-log draw bonemeal decay rest wood set recorded not carried string/list blocked(typed-value) stands. Evidence AD planted menril_sapling[stage=0] grown after1polls menril_log[axis=y] deterministic random_tick_speed4096 bounded poll60x20 restored3 representative log/leaf/corner/centre exact stone control ungrown legs A-AC green SELFTEST=1 inverted EXIT1 no screenshots headless parsed. Package duty agent x2 identical deployed root 134232B db480200 version-inside0.2.20 verified unused main+openPR#2332 at bump gates slice0 e2e69strict0 verify0 skills0 cleanup none created report var/migration/slice-integrateddynamics-menril.md publishable yes Update fresh manual gh (main head0.2.19 checked at publish; #2332 merged)."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6fd9ffd5b97f9a3d1b1206ccf620327a15e62fc319fdcb53348fb29f650144ff"
+changelog = """IntegratedDynamics 0.2.19 mechanical squeezer+drying basin @7ec3f5b hosted run49598941384 SUCCESS route github/full 59tests: landed Mechanical Squeezer + Mechanical Drying Basin declared100000FE buffers receive-only 80FE/tick x15ticks squeezer drains5000->3800FE squeezing one log into1000mB resin +2 guaranteed chunks mech basin drains resin->crystalized block same3800FE remainder chance outputs/lit states/tankOut recorded not carried menril tree stays blocked(worldgen/tree-growth). Evidence AC lines exact energy3800 resin1000 input0 output2 basin output integrateddynamics:crystalized_menril_block1 legs A-AB green SELFTEST=1 inverted EXIT1 no screenshots headless parsed. Package duty done agent-side cargo horizon-mod build x2 identical deployed root 125373B 6fd9ffd5 version-inside0.2.19 verify-sdk0 gates slice0 e2e67strict0 cleanup none created report var/migration/slice-integrateddynamics-squeezers.md publishable yes Update appended retained #2332 state checked OPEN title0.2.18 manual gh."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "28a58b2ddace91f2d4c1b9ea764411d822fb6245d572aa7aa1a5e795e6712a36"
+changelog = """IntegratedDynamics 0.2.18 Machine Reader booleans @7ec3f5b hosted run49577608599 SUCCESS route github/full 57tests: applicable/caninsert/canextract via capability presence + aborted-transaction simulate probes (correcting slice10 verdict in gate log); isreceiver blocked(no-canReceive-read), isprovider blocked(no-canExtract-read) amount-independent flags pin handler does not expose, both stay refused by name. Evidence W leg: applicable:15, empty caninsert:15/canextract:0, full caninsert:0/canextract:15 parsed exact; isreceiver refused; legs A-AB green same run; SELFTEST=1 inverted EXIT:1 at caninsert channel. No screenshots exported (headless parsed legs stated). Package: agent left local archive 0.2.17 stale; orchestrator built 0.2.18 publisher-side cargo horizon-mod build x2 byte-identical 28a58b2d 113356B version inside verified, deployed port root, check-slice strict 0 after deploy. Gates fresh: check-e2e-logs strict 65ok0, check-slice0. Publishable yes Update appended retained #2332 (state checked OPEN head0.2.17 title at publish; main head0.2.15). Report var/migration/slice-integrateddynamics-readerbooleans.md."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "2bf97148158f2de50fc885ec6a891900c903a64233f77325df150cfb815841cc"
+changelog = """IntegratedDynamics 0.2.17 typed-value transformer minimum (gap8) @7ec3f5b hosted run49562987180 SUCCESS released0.2.110 direct (first49557792424 e2e PASS fmt-only red fixed; pos-extraction bug found from its log fixed): gate per-part programmer GUI blocked(no-screen-surface) entry already landed slice3 variable command transformer slot items blocked(no-part-variable-slot) operator application EXPRESSIBLE landed store precedents. Landed /integrateddynamics transform <src> <dst> <op> increment/decrement/not between Variable Stores. Evidence AB source integer:7 -> destination integer:8 reply+readback refusal operator not cannot applied integer:7 boolean:true->false unknown operator (increment|decrement|not) A-AA green SELFTEST=1 inverted EXIT1 headless no vision. Package manifest0.2.17 local archive rebuilt by publisher for release (hosted-only slice, none created locally by agent) gates e2e63strict0 slice0 report var/migration/slice-integrateddynamics-typedvalues.md publishable yes Update (0.2.16 #2332 state checked at publish manual gh append/fresh)."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "2d35d45378b2519a2a5021838bd450dd617983faadb36744a41df8b044220da8"
+changelog = """IntegratedDynamics 0.2.16 Drying Basin minimum (menril chain closes, gap6) @7ec3f5b hosted runs49542917746 (e2e PASS ladder fmt red fixed) -> 49546439670 SUCCESS released0.2.110 direct ladder55tests: gate recipe+ticker cites 1000mB resin -> 1 crystalized menril block 150ticks inverse of squeeze-fill declared-tank slice15 form. Landed declared1000mB tank drained by recipe over150ticks into crystalized block. Evidence AA exact: empty amount0 differential dry reply menril_resin1000 Fluid Reader amount1000 mid-dry progress88 drained output crystalized_menril_block1 tank amount0 refusal exact Z squeeze + A-Y green SELFTEST=1 EXIT1 TDD red dispatch rate-limit-blocked recorded tests preceded implementation. Package manifest0.2.16 gates e2e61strict0 slice0 artefact none local hosted-only report var/migration/slice-integrateddynamics-dryingbasin.md publishable yes Update (0.2.15 #2320 publisher appends; local root archive rebuilt 0.2.16 for release asset)."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "d786809a55fcbb48c4b745d4800c0a2526cbb7a40871e1325f162cd7dd0a8bb5"
+changelog = """IntegratedDynamics 0.2.15 Squeezer minimum + menril_log @7ec3f5b hosted run49532121290 success released0.2.110 direct ladder2m07 e2e17m28: landed menril_log axis block + Squeezer declared1000mB tank block_fluids/ModFluidTanks declare_fluid(menril_resin) without it pin tank reads0 measured fixed yield SingleUseTank1000 + menril_resin_logs 1log->1000mB squeeze only empty tank. Evidence default PASS EXIT0 Z leg fluids east amount0 differential squeeze reply menril_resin1000 amount1000 exact channel/probe15 refusals exact A-Y green SELFTEST1 FAIL EXIT1 local Z core repeatedly full local V2/O click desync pre-existing client aim/teleport freeze probe-tp.sh isolated O placement via operator command recorded deviation click placement proven G/U2/V2/W2/X2 no vision headless. Package104806B d786809a ladder54tests gates e2e59strict0 slice0 cleanup274M export+734M native+clone deleted report var/migration/slice-integrateddynamics-squeezer.md publishable yes."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "0c2bf017298ceea87b4bf057c0d62357852e1049d26e65c5af96d7c4113eef38"
+changelog = """IntegratedDynamics 0.2.14 Menril chain minimum gap5 @7ec3f5b: crystalized_menril_block declared content snow sound strength1.5 cube_all carried texture self-drop loot + chunk<->block crafting cycle recipes data package-inspected no crafting-table harness surface standing precedent; chunk already carried since0.2.0. Per-part gate sapling/tree blocked(worldgen/tree-growth) resin blocked(no-squeezer-machine) squeezer/drying basin blocked(no-machine) gap6. TDD red forwarded first green53 tests clippy/fmt0 buildx2 identical check0 fits-pin0 verify0 hazard protocol. Fresh default PASS EXIT:0 legs A-Y held crystalized menril chunks1 place reads integrateddynamics:crystalized_menril_block break air Unknown block menril_sapling refusal exact SELFTEST=M FAIL held chunks1 expected2 EXIT:1 control FAIL EXIT:1. Gates e2e57 strict0 check-slice0 skills PASS package94311B 0c2bf017 version0.2.14 MIT publishable yes launcher override scoped-local logged forwarded attempts per step queue-checked hazard pulls."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6fc0eb244e8da24472c5f2532ca96d2cc0ed38b6223d7f2ffe4413b14b0cedf4"
+changelog = """IntegratedDynamics 0.2.13 Inventory Reader remaining aspects (slots slotsfilled full empty nonempty applicable fillratio) @7ec3f5b: gate explicit pin ITEMS size read EXISTS slice5 route handler.size()+per-slot amounts EXPRESSIBLE no blocked 0-slot indistinguishability edge recorded. TDD red forwarded first aspects incl edges green52 tests clippy/fmt0 buildx2 identical check0 fits-pin0 verify0 forwarded hazard protocol pulls held. Fresh default PASS EXIT:0 legs A-P same run empty chest empty:15 slots:27 slotsfilled:0 applicable:15 full:0 nonempty:0; 7 items nonempty:15 count:7 slotsfilled:1 fillratio:0.037037037037037035; 25 items slotsfilled:2 count:25; all-filled slotsfilled:27 full:15 count:27 all parsed exact; SELFTEST=N FAIL cable value15 expected14 EXIT:1; SELFTEST=I FAIL value7 expected8 EXIT:1; control FAIL EXIT:1. Gates e2e52 strict0 check-slice0 skills PASS package89987B 6fc0eb24 version0.2.13 MIT rank0 publishable yes launcher override scoped-local logged forwarded attempts per step queue-checked."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "6cb138a752f584c46f30ae527f5a2cb0900a2073cc917fe6a5c88035ca10c600"
+changelog = """IntegratedDynamics 0.2.12 Fluid Reader remaining aspects (totalamount capacity totalcapacity tanks full empty nonempty applicable fillratio) @7ec3f5b: gate explicit pin fluid handler DOES expose capacity beside amount capacity(index,&resource) resource-relative empty tank reads capacity0 recorded scope/deviations gate log+notes no blocked. TDD red forwarded first fluid aspect pure rules fail incl edges green51 tests clippy/fmt0 buildx2 identical check0 fits-pin0 verify0 forwarded hazard protocol pulls held. Fresh default PASS EXIT:0 legs A-P same run empty differential empty:15/applicable:15/nonempty:0/full:0/tanks:1/fillratio:0 level1 amount:333 capacity:1000 totalcapacity:1000 fillratio:0.333 channel5 level3 amount:1000 full:15 fillratio:1 all parsed exact SELFTEST=G FAIL exact fluid fillratio0.333 expected0.334 EXIT:1 control FAIL EXIT:1 gates check-e2e46 strict0 check-slice0 skills PASS package88956B 6cb138a7 version0.2.12 MIT rank0 publishable yes launcher override scoped-local logged forwarded attempts per step queue-checked placement rule."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "f983bac43aa00a38d8d2220a6c10102cd3d470eac5c3476dfa9c347c5d0b8b5d"
+changelog = """IntegratedDynamics 0.2.11 Machine Reader fillratio aspect @7ec3f5b: gate EXPRESSIBLE Aspects648-657 null->0.0 capacity0->0.0 else stored/capacity pin energy_at answers same pair both0.0 edges exact readout exact f64 quotient info line fillratio:0.5/:1/:0 channel round(ratiox15) documented upstream doubles cannot drive redstone writer. TDD red forwarded first fillratio pure rules fail incl edges green50 tests clippy/fmt0 forwarded. Exact parsed fresh default PASS EXIT:0 legs A-P same run empty fillratio:0 channel0 500000FE fillratio:0.5 channel/probe8 amount/capacity exact either side full fillratio:1 generator32000 fillratio:1 SELFTEST=R FAIL exact fillratio0.5 expected0.6 EXIT:1 SELFTEST=B/D FAIL EXIT:1 new bytes control FAIL EXIT:1 hazard protocol forwarded pulls held ladder forwarded green unit50 clippy/fmt0 buildx2 identical check/fits-pin/verify0 launcher override scoped-local logged. Gates check-e2e42 strict0 check-slice0 skills PASS package87101B f983bac4 version0.2.11 91+ entries MIT rank0 publishable yes."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-15"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "ae7f4486a172aadceb2f5ad67c4e8888057eacf6e0fc968f012626d735fbbd5c"
+changelog = """IntegratedDynamics 0.2.10 Machine Reader energy booleans isfull/isempty/isnonempty (caninsert/canextract stay refused): adopted gate/implementation/TDD logs predecessor gate EXPRESSIBLE booleans pure amount/capacity arms no new state/surface aspect saved per face slice9 energy_at route. Redone fresh forwarded ladder49 tests clippy/fmt/buildx2/check/fits-pin/verify exit0 all in-game legs. Predecessor default log re-derived harness no-op reselect failure booleans passed empty harness-only fix tools/e2e.sh forwarded ladder green fresh default PASS supersedes both verdicts recorded. Fresh evidence default PASS EXIT:0 empty isempty15/isfull0/isnonempty0 full1000000 isfull15/isempty0/isnonempty15 exact generator trio32000 too legs A-P green same run SELFTEST=B FAIL observed15 vs demanded14 EXIT:1 SELFTEST=D FAIL EXIT:1 control FAIL EXIT:1 gates check-e2e36 strict0 check-slice0 skills PASS package86253B ae7f4486 version0.2.10 hazard protocol forwarded pulls held canonical sdk-test updated. Full = amount==capacity>0 empty=amount==0 same per-side storage, no new state/surface."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-14"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "9a0958bcfbc1774371678fe3c1ea9b5e3e261155bb0d11a046f15b049dd127c7"
+changelog = """IntegratedDynamics 0.2.9 Machine Reader capacity aspect + recut7ec3f5b (one slice stated): slot status no lease adopt queue rechecked scoped-local steps compiles forwarded deep queue placement ruling. Recut record dispatched repin in flight repin-execution absent dispatch landed mid-slice read launcher verdict matched local pin+SDK verified package0.2.8@11cd443 84776B d2d0d8af manifest pin only->7ec3f5b46c forwarded build exit1 calls unknown asset kind stale remote tool scoped-local stale PATH identical pin-built tool built+fetched SDK7ec unchanged sources forwarded cargo test new pin47 passed before behaviour no signature broke no glue mid-slice remote tool rebuilt thereafter build/check/fits forwarded bare PATH local copy deleted census unchanged cable46656+battery/generator/variablestore1 interim check-slice hard-coded11cd443 orchestrator flipped mid-slice now0 at7ec3f5b. Gate green gate.log upstream807508c Aspects597 per-side EnergyStorage.BLOCK :639-642 INTEGER_ENERGYSTORED amount :643-647 INTEGER_ENERGYCAPACITY capacity getMaxEnergyStored or0 refused by name since slice7 pin EnergyHandler::capacity(host)->u32 energy_capability16@7ec3f5b backend energy_capacity(at) same per-side energy_buffer gate as amount battery both ways all faces generator extract faces. Change MachineAspect::Capacity+machine_reading(aspect,stored,capacity) runtime energy_at per-side (amount,capacity) recompute+energies line support version0.2.9 e2e W/X capacity legs fillratio refused example SELFTEST=K/J TDD red forwarded exit101 E0599/E0061 green48 forwarded post-fmt. Evidence ladder clippy0 forwarded fmt forwarded-fail scoped-local forwarded clean buildx3 forwarded builds2v3 cmp identical check0 85225B fits f1bb66f+7ec3f5b made for forwarded verify1/1 rerun notes edit launcher forwarded127->7 no remote7ec Nightly/MC local0.2.109 exit10 calls pin-built launcher local exit0 in-game default PASS EXIT:0 energies east=capacity:1000000 charged battery channel/probe15 east=capacity:32000 generator amount exact reselect both faces legs A-G/Q/R/S/T/U/U2/V/V2/W/W2/X/X2/H-P green SELFTEST=K FAIL exact capacity1000000 expected1000001 EXIT:1 J FAIL32000 expected32001 EXIT:1 control shared pair FAIL no info reply EXIT:1 both forwarded e2e logged127/missing-client/stale-resources3 hazard protocol every forwarded pull restore+hash gates canonical sdk-test updated48 sha281f14b2. Gates check-slice0 e2e31/31+5/5 strict0 skills PASS package85225B 9a0958bc version0.2.9 MIT rank0 game leg pin-built launcher package bytes launcher-independent."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-14"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "d2d0d8af3724f11ab08d710c0fbbaeb6ba0d9c88c9f6c53a56c983c5e18abc9b"
+changelog = """IntegratedDynamics 0.2.8 Coal Generator slice8 finish-only adoption: package84776B d2d0d8af 91 entries at adoption on-disk .hmod still0.2.7 bytes26dc0d53 76413B manifests0.2.8 rebuilt not trusted publishable yes no publishing registry untouched. Gate verdict adopted re-verified EXPRESSIBLE evidence/integrateddynamics-coalgenerator/gate.log upstream BlockEntityCoalGenerator stores0 FE pushes20 FE/tick 1 load tick per fuel1600 ticks/coal pin block_energy buffer answers amount per side through ENERGY census cable46656+generator1 unchanged encoding deviation FE accumulates declared32000 FE buffer20x1600 instead upstream push. Adopted gate log0.2.8 manifest bump runtime+glue+content implementation TDD red forwarded exit101 predecessor scoped-local fmt redone final bytes unit forwarded47 passed sdk-test-forwarded3.log env-C form failed125 forwarded first slice-6 precedent clippy forwarded exit0/0 warnings fmt forwarded --check clean buildx2 forwarded byte-identical cmp check forwarded exit0 0.2.8 sha above fits forwarded f1bb66f fits sdk-fits-forwarded3.log with HORIZON_SDK_BASE override forwarded+local both exit2 no SDK release logged launcher forwarded exit10 remote ALSA/udev launcher127-10 precedent scoped-local built native-11cd443-4314efd59d46 verify-package1/1 new e2e X/X2 legs none existed adoption notes slice-8 section/coverage/changelog hazard baseline updated 47-test canonical sdk-test.log8b4556a7 backup+baseline updated forwarding BUILD_LOCAL unset forwarded first every step scoped-local only logged launcher build e2e predecessor fmt hazard backup/restore/hash-check+both gates rerun after every forwarded pull pull reverted canonical sdk-test.log restored before baseline update no orphan lease slot status checked first+last. Proved in game scoped-local launcher env after forwarded e2e missing horizon-client EXIT:1 e2e-default.log PASS+EXIT:0 unfuelled amount:0 differential probe0 lamp dark fuel parsed fuel1 mid-burn energy900 burning45/1600 =20x45 one coal exact amount:32000 channel/probe15 lamp lit stable after ticks fuel refusals leave32000 X2 right-click coal fuel1 -> energy660 burning33/1600 legs A-G/Q/R/S/T/U/U2/V/V2/W/W2/H-P all green same run e2e-selftest.log FAIL+EXIT:1 SELFTEST=C X generated exact exact stored energy32000 expected32020 e2e-control.log FAIL+EXIT:1 no /integrateddynamics info reply no screenshots headless no visual claim. Gates fresh final restore check-slice exit0 e2e26/26+5/5 exit0 skills PASS verify-package exit0 string/list remain blocked(typed-value: value-types) untouched port target cleaned deliverable kept."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-14"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "26dc0d5320a19312ea3336bb7b3b0709c0743e7522196f7c0d0facacb02b9505"
+changelog = """IntegratedDynamics 0.2.7 Energy Battery + Machine Reader energy aspect slice7: gate logged first energybattery/gate.log upstream battery BlockEntityEnergyBattery.java:33-35 persisted int energy/capacity default capacity1000000 BlockEnergyBatteryConfig.java:37 receive bounded only room :132-142 extract capped per call max(capacity/2000,2000) :123-129 ->2000 config:40/:43 can receive/extract all sides :93-100 neighbour-drain ticker :171-181 not carried upstream Machine Reader energy INTEGER_ENERGYSTORED Aspects.java:639-642 property amount stored FE or0 capacity:643-647 over Capabilities.EnergyStorage.BLOCK part side EnergyHelpers.java:37-38 Aspects.java:597 family PartTypeMachineReader.java:19-47 carried amount only pin Registrar::block_energy default_capabilities.rs:40 + ModEnergyBuffer containers.rs:241-251 amount stored BE int energy containers.rs:236-237 backend native_energy.rs:12-19,41-60 per-side read ENERGY capability energy_capability.rs:27-35 FLUIDS route census before e2e cap65536 block_definitions.rs:39-40 cable6^6=46656 today 7th part value=7^6=117649 load crash Machine Reader BE-encoded machine_<face> byte overlaid none faces jar models carried no cable model recorded deviation battery block1 state charge operator battery command capability insert parsed capacity-clamped. TDD red forwarded exit101 x30 green43 tests forwarded final sources fmt forwarded clean5 diffs applied scoped-local fmt exit0 clippy forwarded0 warnings buildx2 byte-identical check exit0 fits forwarded succeeded f1bb66f fits no scoped-local needed launcher forwarded127->10 scoped-local exit0 0.2.7 native build e2e forwarded failed missing-client EXIT:1 client-route precedent scoped-local legs default PASS+EXIT:0 W exact amount:0 empty differential amount:500000 charged+probe15 capacity clamp1000000 aspect accepted/capacity refused battery refusals W2 right-click west=machine_reader A-G/Q/R/S/T/U/U2/V/V2/H-P green same run selftest SELFTEST=E FAIL battery holds500000 expected500001 EXIT:1 control FAIL EXIT:1 hazard protocol every forwarded pull hashes OK each time canonical sdk-test.log now43-test log baseline+backup updated restore-hazard.sh slice evidence gates fresh check-slice exit0 e2e23/23+5/5 exit0 verify-package1/1 skills PASS package76413B 26dc0d53 84 entries version0.2.7 verified unused."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-14"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "d1bee106a739a2abf8f9fc2d47e33a6f8c477ad3f8ab8acfe16ad81d74ab5324"
+changelog = """IntegratedDynamics 0.2.6 fluid reader slice: gate logged first fluidreader/gate.log chosen FLUID upstream PartTypeFluidReader.java:19-34 14 aspects amount Aspects.java:320-323 activatable tank0 0 when empty/absent reads Capabilities.FluidHandler.BLOCK part side AspectReadBuilders.java:222-226 pin FLUIDS answers per-side tank amounts ITEMS route + vanilla water cauldron exact thirds333/666/1000mB provable same game energy deferred no PartTypeEnergyReader upstream energy is Machine Reader aspects Aspects.java:639-642 pin ENERGY capability exists answers only mod BE declared buffer package has no energy store to face needs Energy Battery gap6 first string/list + inventory slots/slotsfilled stand untouched. Load correction measured notes/gate first0.2.6 e2e crashed TooManyStates six part values x six faces x status=93312 > pin cap65536 dropped cosmetic cable status blockstate46656 states writer keeps inactive model status stays info full ladder+all e2e legs reran final bytes. Ladder forwarded FIRST BUILD_LOCAL unset test38 passed forwarded sdk-test-forwarded2.log redx28 exit101 first env-C form exit125 test precedent fmt forwarded-check clean after scoped-local fmt fmt-diffs clippy forwarded0 warnings buildx2 forwarded identical cmp clean check forwarded exit0 fits forwarded exit2x2 scoped-local f1bb66f fits fits2 launcher forwarded127->10 scoped-local exit0 launcher127-10 one retry past concurrent native-build lock verify-package1/1. Proved in game 0.2.6 bytes launcher game forwarded e2e=e2e-client precedent then scoped-local default PASS EXIT:0 V empty cauldron fluids east=amount:0 channel/probe0 lamp dark differential level1 exact amount:333 channel/probe15 lamp lit level3 exact amount:1000 probe15 emptied back0 aspects east=amount aspect amount accepted totalamount refused by name V2 right-click west=fluid_reader A-G Q/R/S T U/U2 H-P all green same run SELFTEST=F FAIL EXIT:1 V(level1 exact) exact fluid amount333 expected334 Control FAIL EXIT:1 no /integrateddynamics info reply. Hazard struck repeatedly handled every forwarded pull reverted two pre-reconcile one-line logs + sdk-test.log restored verbatim slice backups after each pull hash-check11/11 OK both e2e gates rerun exit0 before next forwarded step restore-hazard.sh slice evidence repeats final canonical integrateddynamics-e2e untouched5 ok hashes clean check-slice exit0 e2e20/20+5/5 exit0 skills PASS target cache cleaned registry untouched old0.2.5 2de8a608 61544B superseded."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-13"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "2de8a6082aea2776ac5b5572a5ec52b1a4b72fd6e52d0ba91584315818f66288"
+changelog = """IntegratedDynamics 0.2.5 inventory reader: gate first evidence/integrateddynamics-inventoryreader/gate.log slot status first 5/5 other ports no orphan canonical integrateddynamics-e2e hashes recorded before every forwarded step unchanged after upstream tag1.21.1-1.38.2 @807508c PartTypeInventoryReader.java:19-30 exact-integer aspects count Aspects.java:439-451 slots slotsfilled clamp raw integer redstone writer vanilla reads clamp0..15 exact count stays readout pin neighbour-container read ITEMS capability level.capability(host,&ITEMS,target,side) size/amount per slot hidden container_size/container_stack backend not reachable &dyn Host correction logged after E0599 cable attach port-owned slices1-2 precedent selected count only slots/slotsfilled/booleans not ported fillratio/list/object blocked(typed-value:value-types) string/list stand not retried. Behaviour Part::InventoryReader + InventoryAspect::Count TDD red forwarded exit101 to green34 tests recompute reads faced container ITEMS capability target side toward cable info adds exact inventories east=count:N aspect command accepts count refuses others by name right-click placement item/models/textures carried jar recipe not carried variable-transformer gap recorded. Ladder forwarded FIRST test forwarded34 passed fmt forwarded-fail scoped-local fmt fmt-diffs precedent forwarded clean clippy forwarded0 buildx2 forwarded cmp-identical check forwarded0 fits forwarded f1bb66f fits launcher forwarded127 then10 ALSA/udev launcher127-10 precedent scoped-local native-11cd443-a8fa0dd55466 0.2.5 e2e forwarded127 then missing horizon-client EXIT:1 e2e-client precedent scoped-local launcher env verify-package1/1. Proved in game one run e2e-default PASS EXIT:0 A-G Q/R/S T long U empty chest count:0 differential 7 items exact cable value7 probe7 25 items exact count:25 channel/probe clamped15 cleared count:0 aspect count accepted/slots refused U2 right-click placement H-P World Reader same run e2e-selftest FAIL EXIT:1 SELFTEST=I value7 expected8 e2e-control FAIL EXIT:1 no package. Hazard struck forwarded pull reverted two pre-reconcile one-line logs remote stale138B copies restored verbatim longvalue record missing-client line FAIL quoting selftest-named file EXIT:1 no forwarded step after restore orchestrator re-check appends + sdk-test.log before future forwarded step this port. Gates check-slice exit0 e2e logs17/17 and5/5 canonical hashes identical baseline exit0 skills PASS port target cleaned deliverable kept."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-13"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "a9347081c0e85791d1ff0ae337865e3b3cc720eece9445c27388cda883095cc1"
+changelog = """IntegratedDynamics 0.2.4 long typed value: gate logged first evidence/integrateddynamics-longvalue/gate.log jar ValueTypeLong present (4501170B 7dee3045 MIT) upstream tag1.21.1-1.38.2 @807508c1 type long ValueTypeLong.java:26 default0L :31 LongTag/TAG_LONG only :40-51 Long.parseLong refusal :59-66 private final long :169 sibling integer Java int distinct type world long readers LONG_TIME/LONG_TOTALTIME Aspects.java:802-809 upstream redstone writers boolean/integer only AspectWriteBuilders.java:262-265 channel clamp port slice-3 extension applied long. SDK11cd443 absent no typed-value/variable-store surface unrelated doc hits only not needed Tag::Long already proven integer payload port extension runtime::TypedValue support::typed_at/set_typed_value var_kind/var_long variable command gate cable redstone_level() read verdict expressible port-owned string/list stay blocked(typed-value:value-types) not attempted. Slot status first no orphan lease 5/5 other ports13+ waiting nothing duplicated. TDD red forwarded exit101 E0599 no variant Long x9 to green TypedValue::Long(i64) distinct exact signed-64 parse overflow/non-numeric None long:<digits> exact readout store var_long Tag::Long channel clamp0..15 overflow refused stored unchanged 30 tests pass (28+2) forwarded. Ladder BUILD_LOCAL unset forwarded FIRST test forwarded0 30passed fmt forwarded failed exit1 two diffs exact diffs applied forwarded clean clippy forwarded0 buildx2 forwarded byte-identical check forwarded0 integrateddynamics0.2.4 fits forwarded exit2 no SDK release scoped-local fits only Made for 11cd443 recut fits2 precedent different-build0a875da unavailable exit2 pin leg proof launcher forwarded exit10 remote lacks ALSA/udev scoped-local native build nightly-2026-12-06-11cd443 integrateddynamics0.2.4 recut precedent e2e forwarded failed missing horizon-client EXIT:1 scoped-local only launcher env verify-package1/1. Proved in game 0.2.4 bytes fresh EXIT logs e2e-default PASS EXIT:0 A-G redstone Q/R/S typed store T long:3000000000 exact parsed digits cable value15 probe15 lamp lit long:9223372036854775807 exact channel15 long:-3000000000 exact channel/probe0 lamp dark overflow9223372036854775808 refused stored unchanged H-P World Reader same run e2e-selftest FAIL EXIT:1 SELFTEST=L stored long:3000000000 expected long:2999999999 e2e-control FAIL EXIT:1 no package no info reply. Hazard noted forwarded pulls rsync remote evidence back over local reverted recut pre-reconcile EXIT:1 appends restored verbatim that record no assertion claimed re-check gates before further forwarded step this port. Gates check-slice exit0 e2e logs14/14 and5/5 exit0 canonical integrateddynamics-e2e untouched strict-green skills PASS port target cleaned deliverable kept port."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-13"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "3f618cb5a6b641c3a2477833ecedba738efa6e6b5010919db6f517e74b6a28ed"
+changelog = """IntegratedDynamics 0.2.3 recut at 11cd443 + Variable Store minimum: repin gate logged first repin-11cd443/gate-census.log 0a875da->11cd443 strictly additive hooks749->819 handles1795->1930 types1656->1834 traits219->231 functions63->68 0 removals package_format6 content_api0.2 mixins rev+patch toolchain unchanged. Typed-value SDK surface at 11cd443 absent (only unrelated doc hits) port-owned minimum variablestore block (BE holding one exact typed value) + variable card item (click creates integer:0) + runtime::TypedValue (integer/boolean exact redstone level clamped) fed existing cable channel. Rest recorded precisely blocked(typed-value: logic-programmer|materializer|proxy|delay|variable-transformer|variable-store-slots|value-types). Slot status checked first no orphan integrateddynamics leases slots other ports nothing duplicated. Package old0.2.2 46457B cad631ca new0.2.3 55382B 3f618cb5 59 entries. TDD red first recut0.2.3 bytes sdk-test-red.log E0433 TypedValue x14 exit101 to green28/28 tests sdk-test-forwarded.log clippy0 forwarded fmt clean forwarded buildsx2 byte-identical check exit0 forwarded fits Made for 11cd443 (different-build legs 0a875da/0b14f8a unavailable error no SDK release build starting exit2 recorded notes) verify-package1/1 launcher native-build integrateddynamics0.2.3. Routing BUILD_LOCAL unset forwarded per step scoped-local only after logged forwarded failure exact steps test (env -C exit125) fmt (forwarded --check diffs) build (remote SDK404) fits (remote SDK download exit2) launcher (remote path127) e2e (remote missing horizon-client EXIT:1) each named report+notes. Proved in game fresh EXIT-terminated e2e-default PASS EXIT:0 Q card->integer:0 integer:7 exact read-back cable value7 probe7 lamp lit R 42 exact/clamp15 boolean true/false exact -5 exact S both refusals A-G redstone+H-P World Reader six aspects green same run e2e-selftest FAIL EXIT:1 SELFTEST=T integer:7 vs expected8 e2e-control FAIL EXIT:1 no package. Gates check-slice exit0 e2e logs11/11 and5/5 exit0 (two pre-reconcile one-line logs gained true EXIT:1+FAIL restatement exited1 before EXIT trap canonical integrateddynamics-e2e untouched strict-green) skills PASS port target cache cleaned deliverable kept port."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-21"
+game = "26.3"
+file = "integrateddynamics.hmod"
+sha256 = "cad631ca4d603c163bd13d2bcbb8618f85170979942202206ed06ddcac4b9262"
+changelog = """Slice 2, the World Reader (`integrateddynamics:part_world_reader`). It is the same cable-block-entity-holds-parts shape slice 1 established, and it reads world state only the server can answer: light, weather and the day cycle. Six of the mod's 14 World aspects are carried — the ones whose value fits a redstone channel exactly (a boolean becomes 15/0, light 0..15); the other eight need the typed value layer and stay not ported. A placed part defaults to `light`, and the operator command `/integrateddynamics aspect <pos> <face> <aspect>` selects another. This version also repairs the fit gate: the local `Parts` type was renamed `PartSlots`, so `fits` no longer records an SDK literal at a local site and `0b14f8a fits` is true again. Proven in game: a cable carrying a world reader answers with its aspect's redstone level, and the control game without the package refuses the block."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "integrateddynamics.hmod"
 sha256 = "d1c04daf2f8e20bc4726f903d9ec60752173e00f24ba4ae9367561b3441e2153"
-changelog = "First release"
+changelog = """First release"""

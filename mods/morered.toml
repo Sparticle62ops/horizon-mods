@@ -1,6 +1,6 @@
 id = "morered"
 kind = "native-mod"
-name = "morered"
+name = "More Red"
 summary = "A Horizon port of morered."
 description = """
 A port of [More Red](https://github.com/Commoble/morered) for Horizon.
@@ -33,9 +33,111 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-24"
+game = "26.4.1"
+file = "morered.hmod"
+sha256 = "28353eb8cb7a389f68cfbb209e012027bd5ca1b3e6eae8919f22cfcd14315bf9"
+changelog = """morered 0.2.15: ee172b7 re-cut, the hexidecrubrometer and its carried soldering recipe — AttachFace/hex_placement/hex_reading_direction/hex_power runtime rules with four tests, hexidecrubrometer wired into the signal-block part (43 blocks) with floor/ceiling/wall placement and 192 states, the carried hexidecrubrometer_from_soldering recipe added (25 soldering recipes selected and taken with ingredients consumed) and 26.4.1 wall-placement/right-click harness hardening. Hosted green run 51620643888 (GitHub ubuntu-24.04, head f1dba5ab): 111 tests, package 312,329 B sha256 28353eb8cb7a389f68cfbb209e012027bd5ca1b3e6eae8919f22cfcd14315bf9, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 7 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-23"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "4a7801f2f5152b3da2abc80742d9b2ca6746cf9540bfe2e5518368df14436263"
+changelog = """Soldering recipe-selection screen (0.2.13): runtime button grid + selection_order + soldering list encode/decode (4 new tests, 101->105), support on_menu_extra_data, screen_draw/screen_click/menu_button shared selection path, lib.rs menu_extra_data hook; in game all 24 buttons select their own recipe, latch crafted consuming quarter slab + 3 redstone, bundled cable post assembles from its ingredients, dirt inventory yields no result; red 51035518423 (21 E0425), fmt red 51040940565, green 51042510299 GitHub (105 passed, 0 clippy warnings; package x2 287,538 B/CHECK/FITS EXIT:0; e2e PASS EXIT:0; SELFTEST FAIL EXIT:1; SHOT_GATE=PASS 6 frames read-open/deleted). Package sha256 4a7801f2f5152b3da2abc80742d9b2ca6746cf9540bfe2e5518368df14436263. Gaps: payment one tick late; multi-count result pays once; result ordering by item id; hexidecrubrometer not carried; client prediction sees main inventory only."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-22"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "ada4bfd28eb98d7ec56b3e4e7b2d30b08b6054786707350ba2710267d0fa9276"
+changelog = """Soldering table + carried soldering recipes (0.2.12): soldering_table menu block with result slot + player inventory, morered:soldering recipe type read by port, pure pay/consume rule fixing upstream check/remove disagreement; 101 tests, red 50948987976, green 51021981421 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 282,970 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 6 frames read-open/deleted. Package sha256 ada4bfd28eb98d7ec56b3e4e7b2d30b08b6054786707350ba2710267d0fa9276."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-22"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "ff9c60de225ce8bd2362cc5995e3e151ac222e9587f97fc8c433354e3d8c5c85"
+changelog = """The bundled-cable post family (0.2.11): bundled_cable_post + relay posts implemented in runtime/glue, bundled-post e2e phase (cable channel 3 at 29 -> post 28 -> linked post 27, channel-3 relay lamp lit, channel-5 dark, drain, cut, six attachment states) with SELFTEST inversion; 93 tests. Red 50813474944 (E0425) / 50820625739 (fmt) / 50827868941 (92 passed 1 failed) / 50832097738 (e2e spool); green 50859492417 (fmt/clippy EXIT:0, 93 passed, 0 warnings, package x2 identical 259,832 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 5 frames read-open/deleted). Package sha256 ff9c60de225ce8bd2362cc5995e3e151ac222e9587f97fc8c433354e3d8c5c85.
+"""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-21"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "cc1b486a2775adea0826aacd6e48115418a9943ac070cadc2e7d0ae8888ecaaf"
+changelog = """Left-click wire segment destroy: Hooks::left_click_block on the wire family (AbstractWireBlock.destroyClickedSegment) clears one subwire, drops one item in survival, always cancels dig; pure rule destroy_clicked_segment + test; e2e band with crosshair read, counterfactual, creative differential, coloured cable. Red hosted 50749540083 (E0425 at new test EXIT:101); intermediates 50755125886/50760111752/50765000721/50767609451/50780854893; green 50788546417 (92 passed 0 failed, clippy 0 warnings, package x2 identical 253,358 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 4 frames read-open/deleted). Adaptation: clears packet named face. Package sha256 cc1b486a2775adea0826aacd6e48115418a9943ac070cadc2e7d0ae8888ecaaf."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-21"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "3135a4c9b3e1a53bc744f5412267ba9b7d45b0327aced1fd3d541a5f10193eba"
+changelog = """Wire neighbour-became-air materialisation: AbstractWireBlock.neighborChanged's remaining half via update_shape hook; runtime rematerialises_on_shape_update + test; support RedstonePart::update_shape, State.materialise/mark_materialise with standard eviction, apply_materialise re-running materialise_empty_wires after the wire solve; 91 tests, 0 warnings; hosted red 50714998587 (90 passed 1 failed), green 50731900555 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 (wire beside a cell that just became air refills an empty corner wire, no-diagonal control stays air) and SELFTEST=1 EXIT:1. Package built twice byte-identical (251,341 B, sha256 3135a4c9b3e1a53bc744f5412267ba9b7d45b0327aced1fd3d541a5f10193eba), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-21"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "de46690a3ec3da8f053c1d2845e81128405b2dea02255156bf78e68c88f15614"
+changelog = """Wire placement materialisation: materialises_empty_wire and empty_wire_kept rules; WireItemPart::on_block_placed_by, wire item add path calls materialisation, neighbor_changed queues empty wire for edge check, apply_empty_wires removes queued empty wire rendering no edge; 90 tests, 0 warnings; hosted red 50672449818 (E0425 missing functions), green 50690032512 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (corner rigs materialise empty wires; lone-wire differential; removal lifecycle) and SELFTEST EXIT:1. Package built twice byte-identical (250,175 B, sha256 de46690a3ec3da8f053c1d2845e81128405b2dea02255156bf78e68c88f15614), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-19"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "31bc671400e08f26c9e3f87372e76515cc7912e630aed1b3203ab2070a3f441d"
+changelog = """Wire spool wear and sagging-wire interruption: link makes wear spool 1 durability (64 max, breaks at last point, link still made), stone-obstructed sagging wire refused without wear and clears stored post, with state clipping and durability data; 88 tests, 0 warnings; hosted run 50535805593 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (posts linked, stone refusal, final break SelectedItem empty) and SELFTEST=1 EXIT:1. Package built twice byte-identical (247,114 B, sha256 31bc671400e08f26c9e3f87372e76515cc7912e630aed1b3203ab2070a3f441d), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-19"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "3255a99715cb6a5dd28e2b45739cd4de57c94a131c4a18ccfb336e09c042e54c"
+changelog = """Wire item adds a subwire to an existing wire: runtime with_added_subwire(existing, clicked_face) adds clicked_face.opposite() keeps other subwires None when attached plus test; support WireItemPart ItemPart::use_on attached to 18 wire-family items, add_subwire_to_wire player level block_face_sturdy SupportType::Full same-block check property write via write_state keeping block entity wire queued for solve, consume_one shrink(1) unless creative, dir_from_step; e2e phase survival wire [down=true] stone north ctl interact south -> north=true down=true stack 2->1 second click spends nothing stick counterfactual north=false; 85 tests. In game state 0,64,70 down=true north=true wire item consumed 2->1; state 2,64,70 down=true north=false; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming unpowered AND gate lit. Red 50498090102 E0425 with_added_subwire EXIT:101; green 50499399502: 85 passed, clippy 0 warnings, package x2 byte-identical 242,986 B sha256 3255a99715cb6a5dd28e2b45739cd4de57c94a131c4a18ccfb336e09c042e54c, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-17"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "a51234a7ee9e70305981674e31c5edd7bd7e4bc1c23c34f0300eb32645f870a3"
+changelog = """Pulse gate 2-tick clear as a saved scheduled block tick: runtime PULSE_CLEAR_DELAY = PULSE_DURATION + 1 and pulse_clear_delay(stored_b, world_b) only rising edge schedules plus test; removed PulseTick/pulse_tick; support neighbor_changed schedules clear on pulse gate rising edge (world_input_b), new PulseClearPart::tick_block drops powered keeps input_b marks tick handled, removed clearing map clear_due_pulses eviction; e2e pulse sampling reads gate and lamp; persistence phase at 2000,64,0 arm B + teleport 512 away assert loaded:false then input_b=true,powered=false after return with no-unload and stone controls; 84 tests. In game away read block air loaded false then morered:pulse_gate[facing=down,input_b=true,powered=false,rotation=0] lamp lit=false; default PASS + EXIT:0, inverted SELFTEST=1 FAIL EXIT:1 naming expected lit=true got minecraft:redstone_lamp lit=false. Red in game 50428910562 against 0.2.4 FAIL expected state contain input_b=true,powered=false got powered=true EXIT:1; red unit 50431695620 E0425 cannot find pulse_clear_delay; green 50483103335 re-proved 50486821082: 84 passed, clippy 0 warnings, package x2 byte-identical 240,392 B sha256 a51234a7ee9e70305981674e31c5edd7bd7e4bc1c23c34f0300eb32645f870a3, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-17"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "a7a5ad2c1dd12c94dca58fd57bd1d12471b128e4287f5667bb2d2d34c31f3b07"
+changelog = """Re-cut morered to the campaign pin 7ec3f5b (was 0a875da) and publish it as 0.2.4.
+
+The 7ec3f5b surface is name-additive for this port (no removed or changed members in Hooks, BlockPart, BlockEntityPart, LevelHost; none of the ruled breaking items is used), so no Rust or content behaviour changed. Hosted run 50197705982 (Groundbox) rebuilt the package at the new pin: 84 unit tests pass, clippy 0 warnings, two builds byte-identical, cargo horizon-mod check and fits exit 0, full e2e PASS with the package-free control and inverted SELFTEST exit 1. Package: 239,480 B, sha256 a7a5ad2c1dd12c94dca58fd57bd1d12471b128e4287f5667bb2d2d34c31f3b07.
+"""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-11-21"
+game = "26.3"
+file = "morered.hmod"
+sha256 = "1dfa52998bcd77825a093dd1f8292425f132aaf691363d9ecd860c205ea1f4fb"
+changelog = """Carry-dialect repair: 46 data files were still in the 1.21.1 dialect. Four recipes used the `{"item": …}` / `{"tag": …}` ingredient form 26.3 rejects, so they never crafted, and 42 loot tables carried the array `"conditions"`, `bonus_rolls` and `1.0` rolls, so their blocks dropped nothing. All converted to the 26.3 shapes. Proven in game: `redwire_post` crafts with its red alloy consumed and the grid emptied, and `redwire_post` drops itself beside a vanilla control that drops one too."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-11-10"
 game = "26.3"
 file = "morered.hmod"
 sha256 = "9f3370b86a092635e2d9b33071e231e7e0090ddc9add7794860d5ea961fdda5c"
-changelog = "First release"
+changelog = """First release"""

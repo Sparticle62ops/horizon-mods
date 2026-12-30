@@ -1,0 +1,93 @@
+id = "ench_desc"
+kind = "mod"
+name = "Enchantment Descriptions"
+summary = "Lists what each enchantment does on an enchanted book's tooltip, in 27 languages."
+description = """
+https://github.com/Xileon-exe/enchantment-descriptions_horizon
+Original mod: https://github.com/Darkhax-Minecraft/Enchantment-Descriptions
+
+A client-side port of [Enchantment Descriptions](https://github.com/Darkhax-Minecraft/Enchantment-Descriptions) by Darkhax to Horizon, as a WebAssembly mod.
+
+- An enchanted book's tooltip lists each of its enchantments with a short description, in the language of the game: 27 locales ship in the package.
+- Enchantments from content mods get a description when the original has a line for them (Go Fish, Shields+, Grapple Mod, Hunter's Return, Better Archeology, Deeper Darker, Endless Biomes, Stalwart Dungeons, Dungeons Enchantments, Create Stuff Additions, Improved EXP).
+- One switch for the descriptions on the mod's page in Options > Mods. The file `config/ench_desc.json` holds `only_on_books`, `only_in_enchanting_table`, `prefix`, `suffix` and `style`, and an edited file is read while the game runs.
+
+It reads item tooltips and draws text in them. It changes nothing in the world and sends nothing anywhere. Some servers may disallow client mods: check their rules first.
+
+An unofficial port, not affiliated with Darkhax. Original mod: https://github.com/Darkhax-Minecraft/Enchantment-Descriptions (Darkhax, GNU Lesser General Public License 2.1 only). The port ships the original's language files and logo under that licence, keeps its copyright and licence notices in `LICENSE` and `NOTICE.md` inside the package, and is itself released under the LGPL 2.1 only.
+
+Known limits: an enchantment the enchanting table offers shows no description (no hook gives that tooltip to a mod), and an enchantment whose name is not the conventional `enchantment.<namespace>.<path>` key gets none.
+"""
+
+authors = ["Xileon-exe", "Darkhax"]
+owners = ["Xileon-exe"]
+owner_ids = [193354266]
+license = "LGPL-2.1-only"
+source = "https://github.com/Xileon-exe/enchantment-descriptions_horizon"
+icon = "icons/ench_desc.png"
+categories = ["utility"]
+tags = ["tooltip", "enchanting", "books", "translations", "port"]
+
+[[versions]]
+version = "1.0.8"
+published = "2026-12-28"
+game = "26.4.1"
+file = "enchantment_descriptions.hmod"
+sha256 = "cc9914224c985c5072248c37aa990cc21bbdafe0ec5c8e84facfeb12863db29b"
+changelog = "Rebuilt for Horizon Nightly 2026-12-28 (`0ee5716`). No behaviour, setting or translation change since 1.0.7."
+
+[[versions]]
+version = "1.0.7"
+published = "2026-12-28"
+game = "26.4.1"
+file = "enchantment_descriptions.hmod"
+sha256 = "646ecbe4a103f24cdd9677ca6e50e7e12c17f69b0867732f78158382776cefe9"
+changelog = "Rebuilt for Horizon Nightly 2026-12-27 (`32847fd`). No behaviour, config or translation change since 1.0.6."
+
+[[versions]]
+version = "1.0.6"
+published = "2026-12-27"
+game = "26.4.1"
+file = "enchantment_descriptions.hmod"
+sha256 = "0f30bb438ff2beb5e07a1cf75442d7c7bd7ef04f13a1b9a558a19658afbf1986"
+changelog = "Rebuilt for Horizon Nightly 2026-12-27 (`050b304`). No behaviour, config or translation change since 1.0.5."
+
+[[versions]]
+version = "1.0.5"
+published = "2026-12-24"
+game = "26.4.1"
+file = "enchantment_descriptions.hmod"
+sha256 = "8d294d8e1c406b671f70a00ca69f44357fa4b93eb1a95180e3befc077f08dc05"
+changelog = "Rebuilt for Horizon Nightly 2026-12-23 (`4d72ee1`). No behaviour, config or translation change since 1.0.4."
+
+[[versions]]
+version = "1.0.4"
+published = "2026-12-20"
+game = "26.3"
+file = "enchantment_descriptions.hmod"
+sha256 = "b387fc8186d3c7da1b836ffbf5b5fa47a3a7d60262c0ef9a18af931793e8c8e2"
+changelog = "Rebuilt for Horizon Nightly 2026-12-20 (`c666da0`). No behaviour, config or translation change since 1.0.3."
+
+[[versions]]
+version = "1.0.3"
+published = "2026-12-14"
+game = "26.3"
+file = "enchantment_descriptions.hmod"
+sha256 = "a3af83db08b92b29afae26012e553eac55a38a2357f716701db0a0259064db28"
+changelog = "Rebuilt for Horizon Nightly 2026-12-13 (`7ec3f5b`), the build installed and loaded in the game; the descriptions, the switch, the config file and the 27 language files are unchanged since 1.0.2."
+
+[[versions]]
+version = "1.0.2"
+published = "2026-12-13"
+game = "26.3"
+file = "enchantment_descriptions.hmod"
+sha256 = "eb9b891263a3c374324e924bac1d0e0e34bf44790a1618725d7fc43b33d3ca14"
+changelog = "Ships the `enchdesc.activate.message` key in every language file and builds against the game's own SDK 11cd443, so the package needs no prepared checkout. Descriptions, switch and config file unchanged."
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-10"
+game = "26.3"
+file = "enchantment_descriptions.hmod"
+sha256 = "ab43f4b1f76c8740888337e801eafa2b926521cf658069f7f342a78a7c6dcf1c"
+changelog = "First published Horizon version: descriptions for each enchantment on an enchanted book's tooltip in 27 languages, one switch in Options > Mods and a config file for the rest."

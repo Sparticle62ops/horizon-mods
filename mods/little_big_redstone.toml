@@ -1,6 +1,6 @@
 id = "little_big_redstone"
 kind = "native-mod"
-name = "little_big_redstone"
+name = "Little Big Redstone"
 summary = "A microchip block that runs redstone logic on its circuit board."
 description = """A Horizon port of [Little Big Redstone](https://github.com/Swedz/Little-Big-Redstone) (MIT, by **Swedz**) for Horizon. This first slice is **one microchip** with the mod's own AND scene — two input ports, a 2-input AND gate, one output port and three wires.
 
@@ -29,9 +29,141 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-24"
+game = "26.4.1"
+file = "little_big_redstone.hmod"
+sha256 = "4262d5798f94a16a6a8a0b6d2d0e86f8e50aafdffc7a9c8eb5c3d093a8169a96"
+changelog = """little_big_redstone 0.2.26: ee172b7 re-cut and the note-board menu click — runtime note_click(cursor_hold, slot_occupied) and a_board_click_places_or_takes_a_note plus Hooks::menu_clicked route board slot 0..53 to place a cursor note via ItemPlace::MenuSlot or take a saved note back to the cursor, with player slots loading/unloading the cursor; the e2e board-edit phase pins a red note (status note 0: red at 0,0), takes it back (sticky_notes []) and SELFTEST=board-edit inverts the placed-note assertion. Hosted green run 51610468886 (GitHub ubuntu-24.04): 165 tests, package 441,883 B sha256 4262d5798f94a16a6a8a0b6d2d0e86f8e50aafdffc7a9c8eb5c3d093a8169a96, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 23 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-23"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "f57882e422f53b14d851451d939697023c73bccf0dd525dc1f8883077f609b5b"
+changelog = """Note-board menu opened on empty-hand use at c666da0: BlockPart::use_without_item opens a 9x6 chest menu via ServerHost::open_menu titled the chip block name, one sticky note item per saved note (text as display name), declining the logic-array/floppy-disk items so their use_on still runs; runtime microchip_title, NOTE_BOARD_ROWS, Circuit::note_board_slots and place_note slot bound with 3 tests. In game empty-hand use opens the Red Microchip menu with 54 board slots; notes added by /lbr note add appear in slots 300/301 as colour items and note remove 0 empties 300 while keeping 301. Hosted green runs 51378976320 and 51386914401 (GitHub ubuntu-24.04): 164 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 438,082 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=board EXIT:1, 22 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 f57882e422f53b14d851451d939697023c73bccf0dd525dc1f8883077f609b5b.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-22"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "439e36eddfe04a16de6ac8ab18424c514bb78b7f462b4055340edd8bc71cd391"
+changelog = """Sticky notes and note-board data family (0.2.24): 16 sticky note items + recipes, note save/name/keep-through-edit/remove, note-only board naming, logic-array travel, floppy phase consumes note item, second removal and unknown colour refused; 157 tests (+9, red 51001437890 148 passed/9 failed at todo!, green 51025657167 GitHub; fmt/clippy/package x2 433,768 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 21 frames read-open/deleted). Package sha256 439e36eddfe04a16de6ac8ab18424c514bb78b7f462b4055340edd8bc71cd391."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-22"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "f772c8fb79b5efc45e57bf73d2e49c3822296a1230e72403f3f99fc4304ca52f"
+changelog = """Floppy disk circuit program install (0.2.23): 16 floppy disks carry chip program in custom data; install plan charges one logic component per component + one redstone bit per wire from target chip then player inventory, leftovers returned, missing items refused with message, creative waives cost; in-game all 16 colours bind, empty disk installs nothing, short inventory refused, paid install consumed 3 io + 1 and_gate + 3 bits and lit east wire at 15, chip board pays re-install; 148 tests +4 red 50966052327 (144 passed / 4 failed at todo!), green 50989727761 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 21 frames read-open/deleted). Package sha256 f772c8fb79b5efc45e57bf73d2e49c3822296a1230e72403f3f99fc4304ca52f.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-22"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "c925091a67c0c0387b95729595d29d76469eda5680fcc899abe1ef8cfcee0cf3"
+changelog = """The crouch highlight (0.2.22): runtime rule + test, block_entity_submit draws the six overlay direction textures via carry_colours.py; e2e pixel calibration (east crouch 11,668 red px vs 1,990 baseline; north crouch 11,428 green px; dominance rule), 140 tests, 21 frames read-open/deleted. Red 50932637344 (overlay threshold); green 50941839293 (fmt/clippy EXIT:0, 140 passed, 0 warnings, package x2 identical 364,449 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, SHOT_GATE PASS 21). Package sha256 c925091a67c0c0387b95729595d29d76469eda5680fcc899abe1ef8cfcee0cf3.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-21"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "05cdc4d940a928b00f700546ef8442018465018b0149cd863e50d5a2ee225aca"
+changelog = """Microchip redstone-face overlay: every face carrying a usable port shows the jar's mark, red while the face is live and dark otherwise; drawn from block_entity_submit (one cube face per marked side) because bake_model_loader is bake-time only and SpecialModelRenderer is the item path; circuit synced to client as block entity update tag and resent with send_block_updated when board changes; runtime Circuit::port_faces + face_marks; two carried overlay textures. In game frame diffs on east-face centre crop: bare/bare 2742 (animation baseline), bare/ports 8022 (floor 4413), bare/powered 10398, cleared 2894 (< marked); read-open verdicts bare no mark, configured dark-red centre, powered bright-red centre, clear bare again. Red hosted 50771556957 (136 passed 2 failed EXIT:101); green 50826830360 (138 passed 0 failed, clippy 0 warnings, package x2 identical 359,984 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 17 frames read-open/deleted). Package sha256 05cdc4d940a928b00f700546ef8442018465018b0149cd863e50d5a2ee225aca."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-21"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "9eb8bd8b491aa170d2a37acd6a0c7b81e47008fcd5e524ca46233afd649c7361"
+changelog = """Microchip comparator analog output: has_analog_output + analog_output over the saved per-face power cache; runtime/support test a_comparator_reads_the_chip_emitted_power_on_the_touching_face; 136 tests, 0 clippy warnings; hosted red 50750293517 (135 passed 1 failed at todo!() EXIT:101), green 50756419633 SHOT_GATE=PASS frames=12 (read-open/deleted), default e2e PASS EXIT:0 (comparator at 1,64,0 reading chip battery east 9 pass-through -> wire 2 power=9, 0 after clear; through stone block comparator at 2 -> wire 3 power=9; discriminating through-stone leg), inverted SELFTEST=1 FAIL EXIT:1. Upstream 1.9.13 has no analog output on the chip (measured at tag f08bd39c), recorded port extension. Package built twice byte-identical (355,445 B, sha256 9eb8bd8b491aa170d2a37acd6a0c7b81e47008fcd5e524ca46233afd649c7361), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-21"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "6f34e2fe5737ab6839fa00735d33e8ead2f8fa4bd5a1a273bd52422b4fcd452b"
+changelog = """Drop carries the saved circuit: broken microchip's drop gets the saved circuit compound via block_drops; 135 tests, 0 warnings; hosted red 50718103379 (134 passed 1 failed at todo!()), green 50737730212 SHOT_GATE=PASS frames=11 (read-open/deleted), default e2e PASS EXIT:0 (placed drop returns as slot 2 AND gate with 2 inputs, east wire power=15 on both inputs; emptied chip still drops itself) and SELFTEST=1 EXIT:1. Package built twice byte-identical (354,325 B, sha256 6f34e2fe5737ab6839fa00735d33e8ead2f8fa4bd5a1a273bd52422b4fcd452b), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "3734e165e56906c1cd9272daf27512338e7fb010ede07412195fab4e5be109cb"
+changelog = """Logic component items plus redstone bit: 19 logic_components items plus redstone_bit (20 new ids) carried and given in game; support constants and 3 tests; 103 new content files via carry_components.py --check clean; craft_check bit + 18 component recipes + control; e2e component phase SELFTEST reassigned and debugger moved to SELFTEST=debugger; 134 tests. In game all 20 ids arrive and unknown id red_gate refused, and_gate crafts from jar shaped recipe with ingredients consumed, component on microchip changes nothing; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming little_big_redstone:and_gate item is in inventory. Red 50488138148 131 passed 3 failed new family tests EXIT:101; green 50488763864: 134 passed, clippy 0 warnings, package x2 byte-identical 352,329 B sha256 3734e165e56906c1cd9272daf27512338e7fb010ede07412195fab4e5be109cb, check/fits EXIT:0; 11 frames read-open."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-17"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "403dbb5fe2f2630e254bbdb8e1f9ba4295a7e5ec0495b424060e9990a57e7740"
+changelog = """Add the logic array (and floppy disk): a saved board travelling between microchips, with the harness fixed to protect the player from the dragon and retry a swallowed use; the red 4 tests at todo!() then green 123 passed.
+
+Proven hosted in run 50273453792 at 7ec3f5b: 123 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1 with 10 read-open frames. Package 107,215 B sha256 403dbb5fe2f2630e254bbdb8e1f9ba4295a7e5ec0495b424060e9990a57e7740."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-17"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "78e069a0ded8577250c417bce72a5be1c4516bbbf4744fb32b11b333733a15fc"
+changelog = """- Randomizer component (`logic/randomizer.md`): `LogicRandomizerConfig` allows 1..=10 outputs and a `chance` float with 1 input port; 1-in/2-out scene fits the six-face command surface.
+- Implemented rule/state/readout in runtime.rs and glue: one component rule, saved output count/chance and selected port, command tokens.
+- Hosted TDD red run 50115685245 (`ROUTE_DECISION backend=github kind=ladder`): fmt 0, unit `FAILED. 110 passed; 9 failed` + `EXIT:101`, all failures `todo!()` panics, no compile errors.
+- Hosted green run 50138343096 (`kind=full runner_label=ubuntu-24.04`): fmt 0, **119 tests passed**, clippy 0 warnings, native build 0; e2e default `PASS`/`EXIT:0` — chance 0 with input held never draws (both wires 0), chance 100 draws exactly one of east/west every sample with both ports seen and exactly one wire at 15; inverted `SELFTEST=1` `FAIL: expected output wire at 1,64,0 to carry power=15, got power=0 (selftest, must fail)` `EXIT:1`.
+- Package 0.2.13: 101,410 B, sha256 `78e069a0ded8577250c417bce72a5be1c4516bbbf4744fb32b11b333733a15fc`, built twice byte-identical, check/fits `EXIT:0`, verify-sdk-package 1/1.
+- Gates all exit 0: check-slice, check-e2e-logs 7/7, check-skills notes/vision/ci, verify-sdk-package.
+- Next slice: logic array (saved board travelling between microchips; debugger remains `blocked(needs board GUI)`)."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "1a4a994edb292ae67d9af86a66a40052c3a05fa974b005fdd629a73209cc98c3"
+changelog = """LittleBigRedstone 0.2.12 selector component @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.4 (0.2.11+0.2.10+0.2.9+0.2.8+0.2.7+0.2.6+0.2.5 on PR #2657): LogicSelector re-derived MIT clone + jar guide 2..=10 outputs exactly one ON setter mode keeps last ON input port and signal counter mode steps down/up wrap stores greatest input pass_signal false emits 1-based index; implemented runtime.rs rule per-port output board builder command tokens glue typed command readout saved mode/outputs/pass_signal/selected. TDD hosted red 50044213792 fmt0 FAILED 106 passed 5 failed EXIT:101 five at todo! baseline intact; green run 50096595003 ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404 111 passed 74 runtime+37 support clippy0 e2e PASS EXIT:0 inverted SELFTEST=1 FAIL selftest must fail EXIT:1. Harness findings fixed held counter inputs step every tick assert frozen saved selection End dragon destroyed rig wires freeze it mob_griefing false wire reads retry longer break re-aims prepare push after docs commit discards it final package run follows docs commit. CI: backend=groundbox (ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404); first tried buildpulse (GitHub-workflow runner) -> failed e2e assertion bug on held counter input run 50071216853 (earlier buildpulse run 50067931750 cancelled unconfigured 4x runner label); fallback groundbox. Visual: screenshots read-open 8 frame(s) sha256 ef015f53 bcbfc54e b3c3c300 af4e57ba afb84921 3e7d8e18 6ed55f76 c965e2e4 verdict recorded PNGs deleted. Package 96,584 B sha 1a4a994edb292ae67d9af86a66a40052c3a05fa974b005fdd629a73209cc98c3 x2 byte-identical hosted builds check/fits0 verify-sdk1/1; gates slice strict0 e2e7/7 and 22/22 strict skills notes vision ci brief all0. Next randomizer logic/randomizer.md LogicRandomizerConfig 1..10 outputs chance float 1 input port 1-in/2-out scene fits six-face command surface debugger 0-port board-view needs GUI gap other 2 logic components randomizer debugger not ported; in-game /lbr circuit 0 64 0 randomizer north east west 0 pass-through outputs north 15 held reads dark on both wires chance 100 input held lights exactly one of east/west 15 each tick ten samples see both ports SELFTEST=1 asserts one output ON while input off must fail EXIT:1."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-16"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "0e72ddd5599a0f136d7fcf242e7a5e50aed7acc854a25bf77c2914973edbf9ae"
+changelog = """LittleBigRedstone 0.2.4 T flip-flop @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.3 no recut: T flip-flop logic gate landed from upstream guide+source with pure runtime rule +3 tests (58 baseline intact -> 61 passed). TDD red GH run 49843162316 58 passed 3 failed EXIT:101; earlier Circle pipeline 8 fmt failure fixed + Circle e2e harness flake craft_check no menu open not reproduced on GH; green GH run 49847185162: fmt/61 passed/clippy/native-build 0, e2e PASS EXIT:0 trace 0->15 edge->15 held->0 toggle->0 held->7 analog->7 held->0, inverted SELFTEST=1 FAIL output wire at 1,64,0 expected power=15 got power=0 EXIT:1. Package 61,106 B sha 0e72ddd5 x2 byte-identical deployed uses.json 315 entries check/fits0 verify-sdk 1/1; gates slice strict0 e2e7/7 strict skills PASS. No screenshots headless. Next pulse throttler."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "57c31d129b0bad22dd0d8aeb8794c7ed874c93a0de8056012a803d28cde80806"
+changelog = """LittleBigRedstone 0.2.3 RS-NOR latch @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49775137435 SUCCESS route github: gate no Next-slice section next workable coverage row other14 components not ported chose RS NOR latch licence0 dispatch0 main0.2.1+0.2.2 481bec30 no open PR repo exists manifest0a875da retired recut repin-port --bump patch 0.2.3 at pin 0.2.3 unused pin nine hooks present no new hook needed. TDD red49770551716 50p/2f not-yet-implemented latch output rule EXIT101 baseline, 0.2.2 e2e still PASS on new pin. Evidence green fmt0 56 passed (37 runtime+19 support) clippy0 e2e PASS EXIT0 inverted SELFTEST FAIL expected power0 got power15 EXIT1. No screenshots harness takes none. Package59203B 57c31d12 x2 byte-identical version0.2.3 check0 fits made-for0 verify1of1 uses.json 313 entries deployed root. Gates slice0 e2e7strict0 skills PASS. Test branch ef346d9 slice subset+workflow only main untouched b31d6a1 no jar content committed 4 PNGs mod own textures already main. Cleanup target60K tmp deleted. Report var/migration/slice-little_big_redstone-topup.md next T flip-flop in notes."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-21"
+game = "26.3"
+file = "little_big_redstone.hmod"
+sha256 = "481bec309448c22afc34196d1d32c87828545437d6577c7d78787f0cdb4c8cb8"
+changelog = """Slice 2, the six-gate logic family: OR, XOR, NAND, NOR and NOT beside the existing AND. Each gate carries its own rule from the jar's own guide — OR and XOR are analog with XOR's odd parity, NOT/NAND/NOR are boolean, every gate takes 2 to 10 inputs clamped and NOT exactly 1 — and each has its saved compound type with `input_count`. A `/lbr circuit` action drives an output port so the guide's analog rule is observable in game. Proven in game: the truth tables per gate, analog 3+5 reading 5, XOR four-input parity (2 then 4 then 3 then 2 then 1 inputs), NAND `15,0` reading 1, NOR `0,0` reading 1, the `status` readout naming a gate and its input count, and refusals that leave the circuit unchanged."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "little_big_redstone.hmod"
 sha256 = "70214068c2bb7df78a0a59a0e95be642611552bef4d06f3bde3e20284857ea22"
-changelog = "First release"
+changelog = """First release"""

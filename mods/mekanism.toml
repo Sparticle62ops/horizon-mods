@@ -1,0 +1,437 @@
+id = "mekanism"
+kind = "native-mod"
+name = "Mekanism"
+summary = "The Energized Smelter, Enrichment Chamber, Basic Energy Cube and Universal Cable, ported."
+description = """
+A port of [Mekanism](https://github.com/mekanism/Mekanism) by Aidan C. Brady and the Mekanism contributors for Horizon. These first slices bring four pieces of the ore-processing chain:
+
+- **Energized Smelter** — 50 FE/t, 200 ticks per smelt, a 20,000 FE buffer.
+- **Enrichment Chamber** — the jar's recipes: one ore becomes two dusts, raw ore 3 becomes 4, a raw block 1 becomes 12.
+- **Basic Energy Cube** — a 4,000,000 FE buffer.
+- **Basic Universal Cable** — moves 8,000 FE/t between them.
+
+Feed items and FE through their sides and right-click a machine to open its menu.
+
+**Not yet ported**
+
+- **The Energy Cube has no menu and no side configuration.** The container hook returns for the cube and all six of its faces are both inputs and outputs; the side configuration the mod is known for is not implemented.
+- **The four block recipes are this slice's own**, using vanilla stand-ins (iron, redstone, glass, copper) for the steel casing, the basic alloy, the circuits and the energy tablet that this slice does not register; upstream's recipes depend on the steel chain, which is a later slice.
+- The rest of Mekanism — the other machines, the multiblocks, the tools and the deep-tier content — is a planned gap list.
+
+MIT: the original copyright (`Copyright (c) 2017-2025 Aidan C. Brady`) and licence travel inside the bundle, not only in the source repository. Pinned to Horizon 1d63e0a and horizon-mixins 5a64af93.
+"""
+authors = ["Aidancbrady", "Thommy101", "Thiakil", "pupnewfster", "dizzyd", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/mekanism"
+icon = "icons/mekanism.png"
+categories = ["technology"]
+tags = ["port", "machines", "energy", "ore-processing"]
+
+[[versions]]
+version = "0.2.69"
+published = "2026-12-24"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "f2c89ab9dc92b4a68a49d734cbc68e4ccadc6e74f70c41cdeb2ae7e2cb33be86"
+changelog = """mekanism 0.2.69: the Chemical Oxidizer's output tank is now on the shared eject route, so sulfur dioxide can be pushed straight into a neighbouring chemical handler on a configured eject face; the generic neighbour push skips eject-claimed faces to avoid double delivery, with two new unit tests and a hosted in-game leg covering main, eject-off and no-target controls plus an inverted selftest. Hosted green run 51447482245 (GitHub ubuntu-24.04): 268 tests, 174 e2e phases, package 463,720 B sha256 f2c89ab9dc92b4a68a49d734cbc68e4ccadc6e74f70c41cdeb2ae7e2cb33be86, default e2e PASS EXIT:0, inverted SELFTEST=eject EXIT:1, SHOT_GATE=PASS with 23 frames read-open against parsed assertions (sha256 hashes and verdict in shots-51447482245/VISUAL-VERDICT.txt), PNGs deleted."""
+
+[[versions]]
+version = "0.2.68"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "66c18703c051ecb4ef4a1bb8f7fbe9be86f675d56a7610fe6be95f324837414b"
+changelog = """mekanism 0.2.68: Thermal Evaporation Tower formation covers the jar's variable 4x3x4..4x18x4 cuboid with free wall port placement via the pin's Pattern surface; runtime gains evap_tower_layers/height and corner-aware evap_tower_casings_valid; support derives the cuboid from the connected casing shell (matched=1 origin/height or matched=0); tools/e2e-tower.sh builds 4x5x4 tower with controller west, valve east, broken top, 4x2x4 stub and no-controller cases. Hosted green run 51424255510 (GitHub ubuntu-24.04): 266 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 462,922 B sha256 66c18703c051ecb4ef4a1bb8f7fbe9be86f675d56a7610fe6be95f324837414b, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=tower EXIT:1, 22 frames read-open/deleted, SHOT_GATE=PASS; red 51412614244 (263 passed/3 failed).
+"""
+
+[[versions]]
+version = "0.2.67"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "653a383670b94a5b8de407f71bc5f23aa0ccbf8bb88c545d0f88a3483dfc388e"
+changelog = """Thermal Evaporation Tower at c666da0: the three tower blocks (controller, casing, valve) are registered, runtime declares the jar's minimum 4x3x4 tower shell plus casing rules (frame edges, casing walls, ignored top corners, air inner), /mekanism pattern evap <origin> matches it through Pattern::matches_level, /mekanism survive <block> <pos> reads LevelRef::can_survive, and the Digital Miner refuses a replacement whose default state cannot survive at the mined position. c666da0 re-cut fixes (16 capability registrars migrated to offer.offer, ModContainer/ModEnergyBuffer facing None, carried never-carried digital-miner leds texture after a full model-reference sweep). Red 51359476392; hosted green run 51390044624 (GitHub ubuntu-24.04): 264 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 460,930 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 (matched=1 origin=0,64,0 formed then matched=0 broken; survive true on floor / false over air), inverted SELFTEST=tower EXIT:1, 21 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 653a383670b94a5b8de407f71bc5f23aa0ccbf8bb88c545d0f88a3483dfc388e.
+"""
+
+[[versions]]
+version = "0.2.66"
+published = "2026-12-22"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "9111e2624a0150b8c6cd93b2d99b2841a810fe75aff54cf0f96843ba87a80646"
+changelog = """Chemical Infuser centre-tank eject on the shared route (0.2.66): INFUSER joins EJECTOR_BLOCKS; InfuserPart::block_entity_tick runs eject_route_tick for the centre output tank outside the redstone gate; info line appends eject suffix; 261 tests (+1); red 50827033534 (260 passed, 1 failed EXIT:101), in-game red 50922589902; green 50948455118 (fmt/clippy EXIT:0, 261 passed, 0 warnings, package x2 identical 447,973 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 2 frames read-open/deleted). Package sha256 9111e2624a0150b8c6cd93b2d99b2841a810fe75aff54cf0f96843ba87a80646.
+"""
+
+[[versions]]
+version = "0.2.65"
+published = "2026-12-21"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "a1a08dc3dddc61e0cb93dc9981fe03f7b842b40457e881c18b19b1ba70fa20e7"
+changelog = """Configurator WRENCH mode: runtime Wrench variant + test; support configurator_wrench on both Parts; e2e-configurator-wrench.sh + wrench legs 51-52; plain wrench click dismantles the clicked machine into its drops, sneak click goes through the item route (doesSneakBypassUse). 1 new test (260 total), fmt/clippy EXIT:0 (0 warnings); hosted reds 50502588585 (259 passed 1 failed EXIT:101), fmt red 50720509266, e2e reds 50734490168/50744850351, greens 50757189027 (trimmed) and 50782545759 (acceptance: 260 passed, BUILD_CMP=identical 447,595 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=17 read-open/deleted; leg 51 plain wrench click -> air + hopper energized_smelter, sneak click -> air + hopper smelter, items-mode control smelter standing hopper []; inverted leg 52 FAIL EXIT:1). Package sha256 a1a08dc3dddc61e0cb93dc9981fe03f7b842b40457e881c18b19b1ba70fa20e7.
+"""
+
+[[versions]]
+version = "0.2.64"
+published = "2026-12-19"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "5cbcd6568e2ed64e7356c646ef4c7056f106030f6db6cba7e3896f84d007a481"
+changelog = """Configurator fluids/chemicals/energy configurating modes: runtime ConfiguratorMode::{Fluids,Chemicals,Energy}, transmission() and configurator_toggle_face pure rule plus test; support side_energy_blocked, MachineEnergy insert gate, configurator_configurate toggled list deep merge other maps untouched on both Configurator Parts, unknown-mode list; e2e-gh leg and e2e-configurator-modes; 259 tests. In game fluid list east -> [] -> east across two clicks; chemicals click wrote side_chemical_blocked while side_fluid_blocked stayed; blocked east moved 0 mB while west 500 and reopened east 250; tank without Configurator untouched; blocked energy face kept 0 FE beside charged cube while reopened charged to 8,000; heat refused by name; default PASS + EXIT:0, inverted selftest FAIL naming FLUIDS mode works. Red 50483889774 258 passed 1 failed a_configurating_click_toggles_one_transmission_face EXIT:101; green 50491387654: 259 passed, clippy 0 warnings, package x2 byte-identical 446,530 B sha256 5cbcd6568e2ed64e7356c646ef4c7056f106030f6db6cba7e3896f84d007a481, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
+version = "0.2.63"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "2cbfd3188e3d11eef93587536f06894332038179a563c83bf7cab317ac77c6cf"
+changelog = """Configurator EMPTY mode: runtime ConfiguratorMode::Empty and configurator_empty_slots non-empty slots in order plus unit test; support configurator_empty reads internal slots until holder runs out then one transaction per slot pops stack via LevelRef::pop_resource at pos+face offset and clears it (recorded route vs drop_at BackendMut unavailable); 258 tests. In game configurator-empty frame shows smelter, chat mode empty, ore insert, hopper parsed iron ore; default e2e wrapper PASS + EXIT:0, inverted SELFTEST=empty leg FAIL non-zero. Red 50437002455 exactly new unit test failed 257 passed 1 failed EXIT:101; green 50472916917: 258 passed, clippy 0 warnings, package x2 byte-identical 444,861 B sha256 2cbfd3188e3d11eef93587536f06894332038179a563c83bf7cab317ac77c6cf, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.61"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "8174c7009e1089d28a47f72d2fc52e2d1cdf117b3bf67ca680fd1d1a98cba587"
+changelog = """- Slice 62: the Configurator item's side-config cycling — carried `mekanism:configurator` item (declaration, item/handheld model, jar texture, lang, `mekanism:configurators` tag, shaped stand-in recipe, tab) + `runtime::ConfiguratorAction`/`configurator_click` + support `EJECTOR_BLOCKS`, `configurator_patch`/`configurator_apply`, `ConfiguratorClick` block Part on every ejector block and `ConfiguratorItem` item Part. Plain click cycles saved side map (`output`↔`none`) on `use_item_on`; sneak click flips `machine_eject` on item `use_on` (vanilla sneak gate skips block phase).
+- Hosted TDD red run 50117806538 @`dec2362`: ladder FAILED as intended E0425 x11 / E0433 x4 `EXIT:101`; attempts 50126335790 (E0308 glue test), 50136175124 (ladder green; leg K1 line of sight).
+- Hosted green run 50145219647 @`8338943` SUCCESS: fmt `EXIT:0`, 254 tests `EXIT:0`, clippy `-D warnings` `EXIT:0`, package x2 `EXIT:0`, check `EXIT:0`, fits `EXIT:0`, legs 1-44 green; package deployed by mirror 440,555 B 0.2.61.
+- In-game K1-K5: map `{south: "output"}` then `{south: "none"}`, `machine_eject: 1b`, info `, eject`, chest parsed smelted ingot with output slot empty, non-ejector block unchanged; PASS `EXIT:0`; inverted `SELFTEST=configurator` `FAIL: expected south none after first click, read '{south: "output"}'` `EXIT:1`; 1 frame read-open, verdict recorded, PNGs deleted.
+- Delivered package 0.2.61: 440,555 B, sha256 `8174c7009e1089d28a47f72d2fc52e2d1cdf117b3bf67ca680fd1d1a98cba587`, HOSTED_CHECK/FITS `EXIT:0`, verify-sdk-package 1/1; gates all exit 0.
+- Next slice: Configurator ROTATE mode on shipped machines (`ConfiguratorMode.ROTATE`: setFacing clicked side, opposite when sneaking) — writes existing facing block property via LevelRef::set_block."""
+
+[[versions]]
+version = "0.2.60"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "b7b580048cb09e6615d8079cd98398f1c48321ca632d317c04b7020aa5a990cc"
+changelog = """Mekanism 0.2.60 ejector per-side output configuration slice 61 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.52 PR #2649 branch head 0.2.59 (0.2.59+0.2.58+... on PR #2649): upstream TileComponentEjector.getSidesForData:332-345 sides from DataType map RelativeSide.getDirection(facing) outputItems:269-330 :329 delay reload capability at pos.relative(side) asked side.getOpposite() tickServer:141-160 DataType.canOutput:61-63 ConfigInfo.isEjecting:57 TileEntityConfigurableMachine.onUpdateServer:53-56; pin 7ec3f5b ITEMS capability LevelRef::capability ResourceHandler::insert_any LevelRef::block_property present no EjectorComponent registry/per-side config type so saved per-side map is stand-in. TDD hosted red run 50088774518 9cef2e2 ladder failed E0425/E0433 x39 EXIT:101; first green attempt 50093523854 own compile errors fixed; green run 50095769409 ede2edd SUCCESS ROUTE_DECISION backend=github kind=full override=--backend route said github fmt0 250 tests 0 (was 246) clippy -D warnings0 native build0 package x2 cmp0 check0 fits0 e2e legs1-42 green; in-game S1 eject side south output eject side north none map {south:output,north:none} info eject south output slot empty south chest iron_ingot count1 north chest empty; S2 eject-off S3 none-side controls keep ingot; inverted leg41 FAIL selftest expected eject to leave smelted stack in machine but output slot empty south chest took it, leg42 FAIL selftest north none chest stayed empty per-side config works inverted assertion fails EXIT:1. CI: backend=github (ROUTE_DECISION backend=github kind=full override=--backend); single backend: no other backend tried (Circle token /me 401 invalid; slice 54 Circle full attempt failed E2E_HOME unbound variable pipeline 6f8b144e-8069-4fd4-90d3-b224dd44c7fe). Visual: screenshots read-open 1 frame sha256 5d76cc56 verdict recorded placed smelter chest beside second chest opposite face layout matches parsed no contradiction PNGs deleted. Package 435,080 B sha b7b580048cb09e6615d8079cd98398f1c48321ca632d317c04b7020aa5a990cc 0.2.60 deployed mirror HOSTED_CHECK_EXIT=0 HOSTED_FITS_EXIT=0; gates slice strict0 mekanism+e2e 354/354 strict skills notes vision ci verify-sdk1/1. Next Configurator item side-config cycling on shipped machines use_item_on route binding saved map; smelter facing north mekanism:configurator right-click south face machine_eject_sides parses south:output second click south:none sneak-click flips machine_eject on /mekanism info agrees SELFTEST=configurator inversion fails first mode read; gate upstream ConfiguratorItem mode table and pin clicked-face/held-stack delivery to use_item_on."""
+
+[[versions]]
+version = "0.2.52"
+published = "2026-12-16"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "0caee0eba199650b7d13d1f158bfbd1946c9df81ee1288a28e46655a55697cfc"
+changelog = """Mekanism 0.2.52 slice 53 redstone control modes on Metallurgic Infuser @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.51 no recut: infuser tick lands gate after saved reads before energy-slot drain infuse draw and process tick; red Circle pipeline 8 FAIL mekanism:metallurgic_infuser should be configurable 230 passed 1 failed EXIT:101; Circle green attempt killed by 10-min no-output limit mid-e2e recorded -> GH override run 49846418971 SUCCESS: 231 passed 0 failed fmt/clippy/native build/package build 0, all 24 bounded legs PASS; new leg frozen window byte-identical in high mode neighbour tank untouched disabled differential exact 200-tick row 10,000 FE alloy out neighbour emptied inverted SELFTEST=metalred fails with observed window. Package 419,061 B sha 0caee0eb 615 entries x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e352/352 strict skills PASS. Next redstone modes extended to Digital Miner."""
+
+[[versions]]
+version = "0.2.51"
+published = "2026-12-16"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "c871ddf38bb5698daf5abfd0acb6d679ef9a0e62b81f0e1014bb9e87286537f8"
+changelog = """Mekanism 0.2.51 rotary condensentrator redstone control @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49771301236 SUCCESS route github (Circle suspended): gate notes-tail verbatim licence0 dispatch0 manifest already7ec3f5b delivered0.2.50 755bd7da re-measured no recut no open PR main0.2.50 #2400 0.2.51 unused repo AdLf0208/mekanism order analysis gate after saved reads support5789 before can_work/drain/process/push both modes lands. TDD red 230p/1f rotary should be configurable -> green231 unchanged count. Evidence bounded e2e-gh 22 legs PASS EXIT0 frozen windows byte-identical 50/20000FE progress0/1 water1000/10000 gas empty mode decondensentrating redstone high neighbour water_vapor3/64000 untouched disabled exact row 0/20000 999/10000 neighbour4 saved4 SELFTEST=condred FAIL expected no signal high observed redstone high EXIT1 wrapper. Gaps metallurgic infuser/digital miner redstone blocked(redstone-gate-not-wired-<Part>) custom screens/Configurator blocked. Package418962B c871ddf3 615entries x2 identical deployed root 0.2.51 check0 fits made-for0 (plain fits exit2 releases list recorded). Gates slice0 e2e180strict0 skills PASS cleanup tmp clone target/horizon-mod stray lock deleted pre-existing target/debug left precedent."""
+
+[[versions]]
+version = "0.2.50"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "755bd7da7407a023945948760abd8d929b00d4ed735cff57d8866a18c0e0576b"
+changelog = """Mekanism 0.2.50 separator redstone @7ec3f5b MIT rank0 hosted run49648818245 SUCCESS route github/full GHcore90 Circle29631/30000 released0.2.110 direct manual-prepare fallback adapted e2e-gh.sh @ceef91f slices44-50 precedent: gate slice50 verdicts quoted separator/condensentrator/metallurgic/digital blocked(redstone-gate-not-wired-<Part>) custom-screen/configurator slice43 short upstream onUpdateServer223-233 super energy fill fluid fillTank water both drain updateAndProcess both handleTank231-232 canFunction266-272 isRedstoneActivated slice45 updateEnergyPerTick onCachedRecipeChanged216-218 recipe-change NOT per-tick port const runtime8999 only spend process_separate_tick landed patterns Infuser3947-3960 Oxidizer3861-3872 redstone_allows4837-4847 ORDER gate after saved reads5575 before separating_can_work/drain5582 returns before drain/process(both gas inserts)/pushes precedes recompute/spend/push order-safe LANDS pin tick/persist/water+both gas PRESENT merge main0.2.47-at-gate PR#2379 OPEN0.2.49 untouched then (merged by publish check main0.2.49) 0.2.50 unused. Landed gate SeparatorPart is_redstone_configurable+=SEPARATOR with_redstone_mode info wrap TDD red configurability230passed1failed101 frozen-usage proven game. Evidence fmt/clippy/package0 231tests legs1-20 frozen windows identical400/160000FE progress0/1 water1000/24000 left/right empty0/2400 redstone high neighbours hydrogen3/64000 oxygen6/64000 untouched disabled exact0/160000 water998 left/right empty neighbours hydrogen5 oxygen7 saved5/7 SELFTEST=separatorred FAIL expected splitting no-signal high observed400...redstone high EXIT1 no e2e-shots text only. Package418797B 755bd7da 615entries x2 identical check/fits0 local fits worked gates slice0 e2e179strict0 skills PASS cleanup clone7.1M tmp412K deleted report var/migration/slice-mekanism-next11.md publishable yes Update fresh manual gh (main head0.2.49 checked at publish)."""
+
+[[versions]]
+version = "0.2.49"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "30d3e8c8ad90a64f2be78da823685235f389399ba072e71a8fac1162879ed1f3"
+changelog = """Mekanism 0.2.49 infuser redstone @7ec3f5b MIT rank0 hosted run49643024653 SUCCESS route github/full GHcore95/94 Circle29631/30000 released0.2.110 direct manual-prepare fallback (gh-slice entry-detection misses bounded e2e-gh.sh wrapper test branch prepared slice49 commit form): gate slice49 verdicts quoted infuser/separator/condensentrator/metallurgic/digital blocked(redstone-gate-not-wired-<Part>) custom-screen/configurator slice43 stand upstream TileEntityChemicalInfuser onUpdateServer164-170 super energy fill both fillTank centre drain recipe monitor jar slice37-gate489-512 saved-mode isRedstoneActivated/canFunction slice45 process consults port order support3929 reads3934-3938 peek3944-45 drain3946 infuser_draw3957 process8599 spends both tanks+centre only tick push3969 gate after reads before drain frozen no spend/draw/product tanks neighbours tablet untouched order-safe unlike separator fixed-usage risk next patterns Oxidizer3854 Dissolution3686 GasPart lands pin tick/saved/tanks PRESENT merge PR#2379 checked OPEN main0.2.47 untouched 0.2.49 unused. Landed gate top InfuserPart tick is_redstone_configurable+=INFUSER info appends redstone mode non-default only TDD red configurability chemical_infuser230passed1failed101 ->231 clippy clean new leg e2e-infuserred.sh legs17/18 (18 total) bump0.2.49. Evidence fmt/test/clippy/package0 231passed window1/window2 identical200/80000FE progress0/1 left/right empty output empty redstone high neighbours oxygen1/64000 sulfur_dioxide2/64000 untouched disabled0/80000 output sulfur_trioxide2/10000 centre2 neighbours0 PASS EXIT0 SELFTEST FAIL expected infusing no-signal high observed200...redstone high EXIT1 slice49/48/47/46 legs1-18 green no e2e-shots text only. Package418424B 30d3e8c8 615entries x2 identical deployed check0 fits0 this slice (vs46-49 refusals noted) gates slice0 e2e178strict0 skills PASS cleanup cache6.7M tmp418424 deleted report var/migration/slice-mekanism-next10.md publishable yes Update appended retained #2379 state checked OPEN title0.2.48 manual gh."""
+
+[[versions]]
+version = "0.2.48"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "9f368b1ed3ac5367811a2012282efec1862fcf9311d43204f2e97a1acdc7f998"
+changelog = """Mekanism 0.2.48 oxidizer redstone @7ec3f5b MIT rank0 hosted run49621597360 SUCCESS route github/full GHcore95 manual-prepare fallback released0.2.110 (one sparse403 mid-run awaited local status): gate slice48 tail quoted oxidizer next order infuser/separator/condensentrator/metallurgic/digital assertion high frozen progress/energy/gas identical neighbour untouched disabled exact SELFTEST flip; licence0 manifest0.2.47@7ec3f5b d9ac9e1e no recut PR#2340 OPEN at gate (merged before publish check, main0.2.47) 0.2.48 unused; order oxidizer tick support3838 drain3859 process3871 SO2 only finish runtime8479 no per-tick spend push3878 gate before drain returns before drain/process/push frozen spends/pushes nothing LANDS side faces not ported infuser/separator/condensentrator/metallurgic/digital blocked(redstone-gate-not-wired-<Part>) stand custom-screen/configurator short. Landed gate top OxidizerPart tick configurability+info append TDD red updated test pre-impl230passed1failed ->231 clippy/fmt clean. Evidence fmt/test/clippy/package0 legs1-16 frozen window1/window2 identical20000/80000FE progress0/100 dust_sulfurx1 output empty0/10000 redstone high neighbour oxygen500/64000 untouched exact0/80000 input empty output empty neighbour sulfur_dioxide100/64000 SELFTEST FAIL expected run no-signal high observed20000...redstone high EXIT1 slice48/47/46 green no e2e-shots text only. Package418265B 9f368b1e 615entries x2 identical deployed version0.2.48 check0 local fits env refusal hosted package authoritative gates slice0 e2e177strict0 skills PASS cleanup cache7.6M tmp412K report var/migration/slice-mekanism-next9.md publishable yes Update fresh manual gh (main head0.2.47 checked at publish; #2340 merged)."""
+
+[[versions]]
+version = "0.2.47"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "d9ac9e1ef9bce2532b7c7ab4dfe98890794ba007e8294d5c14d54d3ca5c5ec65"
+changelog = """Mekanism 0.2.47 dissolution redstone acid-safe @7ec3f5b MIT rank0 hosted run49612516683 SUCCESS route github/full GHcore93 manual-prepare fallback dispatch 403 secondary branch proven7161c4e ls-remote sparse backoff push-triggered acceptance: gate slice47 tail quoted dissolution first ore+acid then oxidizer/infuser/separator/condensentrator metallurgic/digital behind assertion high frozen progress/energy/acid identical disabled exact SELFTEST flip; licence0 manifest0.2.46@7ec3f5b 83ea3ad2 no recut PR#2340 OPEN0.2.46 untouched main0.2.41 0.2.47 unused; acid-order per-tick spend runtime4165 process_dissolve_tick after drain support3684 pull3695 gate before drain after reads3670 frozen spends/pulls nothing LANDS side faces not ported recorded oxidizer/infuser/separator/condensentrator/metallurgic/digital blocked(redstone-gate-not-wired-<Part>) stand custom-screen/configurator short. Landed gate top DissolutionPart tick configurability+info append TDD red updated test pre-impl230passed1failed ->231 clippy/fmt clean. Evidence fmt/test/clippy/package0 legs1-14 frozen window1/window2 identical40000/160000FE progress0/100 iron_orex1 acid1000/10000 output empty0/10000 redstone high acid unspent1000 exact0/160000 input empty acid900/10000 output dirty_iron1000/10000 SELFTEST FAIL expected run no-signal high observed40000...acid1000 EXIT1 slice47/46 green no e2e-shots text only. Package418092B d9ac9e1e 615entries x2 identical deployed version0.2.47 check0 local fits env refusal hosted package authoritative gates slice0 e2e176strict0 skills PASS cleanup cache7.5M tmp412K report var/migration/slice-mekanism-dissolution.md publishable yes Update appended retained #2340 state checked at publish manual gh."""
+
+[[versions]]
+version = "0.2.46"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "83ea3ad23c57e1290c89617b577c8e972d6c471fc2b25ad136c742159573d803"
+changelog = """Mekanism 0.2.46 gas machines + factories redstone/faces @7ec3f5b MIT rank0 hosted run49608704097 SUCCESS route github/full GHcore96 manual-prepare fallback slices44-46 released0.2.110: gate scoped slice46 tail quoted redstone+side extended remaining GasPart first factories tick item faces factories process slots per-BE handlers assertion injection high frozen disabled exact factory blocked insert0 SELFTEST flips; licence0 ours Update manifest0.2.45@7ec3f5b a6a05025 no recut PR#2340 OPEN untouched main0.2.41 0.2.46 unused; per-Part GasPart tick support2585 drain2606 lands FactoryPart2926 lands GasFactoryPart3031 lands factory faces factory_container1293 lands FactoryItems GasPart item faces not ported outside assertion dissolution/oxidizer/infuser/separator/condensentrator/metallurgic/digital-miner blocked(redstone-gate-not-wired-<Part>) stands custom-screen/configurator stand. Landed redstone_allows before drain/pull all three ticks FactoryItems before-game handler every tier process count TDD red cannot find factory_can_insert_slot101 230->231 clippy clean. Evidence fmt/test/clippy/package0 231passed legs1-12 injection frozen window1/window2 identical80000/160000FE progress0/200 raw_ironx3 output empty redstone high disabled exact shard_ironx8 tank holds nothing0/210 factory blocked inserted0 iron_ore basic_smelting_factory5/64 west10/64 reopened15/64 SELFTEST FAIL expected injection no-signal high observed80000...redstone high EXIT1 slice46 legs green no e2e-shots text only. Package417837B 83ea3ad2 615entries x2 identical deployed version0.2.46 check0 local fits nightly refusal env hosted package authoritative gates slice0 e2e175strict0 skills PASS cleanup cache7.5M tmp412K deleted report var/migration/slice-mekanism-gasfactories.md publishable yes Update appended retained #2340 state checked OPEN title0.2.45 manual gh."""
+
+[[versions]]
+version = "0.2.45"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "a6a05025dab7dc4734953112ecaccbd51a4bf66f5bb86a39609813a373708851"
+changelog = """Mekanism 0.2.45 redstone modes extended + enrichment/crusher faces @7ec3f5b MIT rank0 hosted run49599729543 SUCCESS route github/full GHcore91 manual-prepare fallback slices44/45 form released0.2.110: gate scoped slice45 tail quoted redstone modes + side config extended remaining machines washer/smelter shared core first gas+factories item faces SmelterItems pattern assertion washer high frozen disabled exact wash blocked input face enrichment refuses insert SELFTEST flips; licence0 dispatch0 manifest0.2.44@7ec3f5b package415754B 4634bbd2 already pin no recut merge PR#2340 OPEN main head0.2.41 owners AdLf0208 0.2.45 unused repo AdLf0208/mekanism exists per-Part verdicts washer tick lands MachinePart shared core smelter/enrichment/crusher lands enrichment+crusher faces land gas/factories/other fluid blocked(redstone-gate-not-wired-<Part>) not this slice blocked(custom-screen)/blocked(configurator-item) stand. Landed redstone_allows gate top WasherPart/MachinePart ticks before drain/pull MachineItems handler all three core is_redstone_configurable gates /mekanism redstone TDD red cannot find is_redstone_configurable101 baseline229->230. Evidence fmt0 tests230 clippy0 package0 washer frozen40000/80000FE progress0/200 water1000/10000 input empty redstone high byte-identical neighbour dirty1000/64000 disabled exact wash0/80000 water995/10000 output clean_iron x1 neighbour999/64000 enrichment blocked inserted0 iron_ore enrichment_chamber(5/64) west(10/64) reopened east(15/64) SELFTEST FAIL expected wash no-signal high observed washer40000...redstone high EXIT1 headline side-config/side-ext/crystallizer-redstone/DigitalMiner/fluid-upgrades PASS no e2e-shots mirror none text only. Package416782B a6a05025 615entries x2 identical deployed root version0.2.45 check0 local fits nightly-list refused env hosted package0 gates slice0 e2e174strict0 skills PASS cleanup cache7.5M tmp408K deleted report var/migration/slice-mekanism-repop.md publishable yes Update appended retained #2340 state checked OPEN title0.2.44 manual gh."""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "4634bbd23635bce26102cd2c28892ae475eb9c8ae6019691daf5f21524ff13ef"
+changelog = """Mekanism 0.2.44 redstone modes + smelter item faces slice45 @7ec3f5b MIT rank0 hosted run49568655732 SUCCESS released0.2.110 direct route backend=github (manual-prepare fallback slices43-44 pattern, dispatch/watch-bg/await/mirror gh-slice): gate IRedstoneControl DISABLED/HIGH/LOW/PULSE updatePower per-tick hasNeighborSignal isRedstoneActivated switch control_type persistence jar javap pin LevelRef::has_neighbor_signal stamped crystallizer lands item faces block_entity_capability_before_game(ITEMS)+set_item_slot container/menu retained smelter lands blocked(custom-screen)/blocked(configurator-item) stand. Landed crystallizer redstone modes + smelter item faces (furnace-menu shape preserved). Evidence fmt0 229passed clippy0 package0 frozen windows byte-identical 80000/160000FE progress0/200 input clean_copper x1000 redstone high x2 60ticks apart signal 0/160000 x800 output crystal_copperx1 disabled runs sans signal low frozen x1800->runs x1600 smelter inserted0 iron_ore(5/64) blocked east west(10/64) reopened(15/64) SELFTEST=redstone FAIL naming frozen line EXIT1 sideext/Digital Miner/fluid-upgrades green failed49565941290 clippy unused-mut kept screenshots none exist no frames text only stated. Package415754B 4634bbd2 615entries hosted==local verify1of1 slice0 e2e171+173strict0 skills PASS cleanup mek45 6.4M+mek45jar164K+s45-first415756B deleted report var/migration/slice-mekanism-redstone.md publishable yes Update appended retained #2340 if open else fresh manual gh (state checked at publish)."""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "d0dc1bea913e4f09f8d345f2695c6b13a179e713b6a2a09e36779ae7a12acdee"
+changelog = """Mekanism 0.2.43 side-config extension per Part slice44 @7ec3f5b MIT rank0 hosted run49561788578 SUCCESS released0.2.110 direct manual-prepare fallback (gh-slice prepare entry-detection picks full e2e.sh misses bounded e2e-gh.sh documented until helper covers; dispatch/watch-bg/await/mirror via gh-slice): gate washer pattern cited crystallizer chemical lands CrystallizerTank{side} insert-only separator gas lands extract-only condensentrator lands mode gates compose item-machine slot faces blocked(modcontainer-static-faces) static declarations no per-BE item handler custom-screen/configurator-item stand slice43 redstone gated after not landed. Evidence ladder fmt/test227/clippy CHECK/FITS0 crystallizer east inserted1000(1000/10000) blocked east inserted0 west500(1500/10000) reopened250(1750/10000) separator blocked drained0 tank2/2400 open drained2 tank0 condensentrator blocked insert/drain0 open west500/250 SELFTEST=side-config FAIL naming inserted0(1000/10000) EXIT1 washer+Digital Miner+fluid-upgrades green failed49560148358 gauge-dropper drain losing250 vapour hydrogen-holding dropper refused mode-gated put-back failed too drain pre-checks dropper room mixed case asserted drained0 tank unchanged kept. Package412001B d0dc1bea 615entries hosted==localx2 verify1of1 slice0 e2e170+173strict0 skills PASS cleanup clone6.5M+s44-first412K deleted no vision text logs report var/migration/slice-mekanism-sideext.md publishable yes Update (#2340 state checked at publish manual gh append/fresh)."""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "4877ecf924ea0e25a5c6d7c12170636d6e0aea9b8b22f5a816e646b8164ad5ed"
+changelog = """Mekanism 0.2.42 side-config washer fluid faces slice43 @7ec3f5b MIT rank0 hosted run49548974109 SUCCESS released0.2.110 direct manual template (gh-slice absent at gate): gate per Part washer first real per-face fluid + harness precedents upstream TileComponentConfig per-face slot-info GUI Configurator cycles pin custom screen/menu absent open_menu vanilla only blocked(custom-screen) Configurator blocked(configurator-item) per-face handler gating present BlockSide.side side-aware precedents landed subset washer fluid faces custom per-BE handler + saved side_fluid_blocked config via /mekanism side commands stated fallback transfers real capability real external side other machines/transmissions/redstone not landed per-Part re-gate. Evidence ladder fmt/test/clippy0 226passed pkg buildx2 check/fits0 e2e inserted1000(1000/10000) side fluid east blocked1[east] east inserted0 west inserted500(1500/10000) reopened east inserted250(1750/10000) inverted SELFTEST FAIL naming inserted0 Digital Miner PASS5000->3000 fluid-upgrades149t/712,74t/356 same run failed attempts49533275073 fmt+namespaced,49544121327 fmt+namespaced kept logs mirrored probes/mekanism/49548974109 no vision hosted text only cleanup clone7.3M deleted test branch retained main untouched. Package410155B 4877ecf9 hosted-built local rebuild x2 CMP identical gates verify1of1 slice0 e2e169+173strict0 skills PASS report var/migration/slice-mekanism-sideconfig.md publishable yes Update (#2312 state checked at publish manual gh fresh/append per state)."""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "8b8df36294e08d3efab276ddf626224e5d5129b20b9c7a1ccafe4101ea93239e"
+changelog = """Mekanism 0.2.41 Digital Miner whitelist core slice42 @7ec3f5b MIT rank0: gate TileEntityDigitalMiner UsageConfig.digitalMiner1000 Storage50000 minerEnergyPerTick slice22 formula x minerSilkMultiplier12 silk-on minerTicksPerMine80 DEFAULT_RADIUS10 minerMaxRadius32 scan getOffsetForIndex x-y-z diameter2r+1 start(x-r,minY,z-r) drops Atomic Disassembler +silk iff toggle no fortune jar pin destroy_block/block_drops proven digger precedent core expressible silk blocked(enchantment-application) no proven stack-enchant thread searcher/chunk-load/eject/replacement/upgrades recorded deviations. Evidence released0.2.110 local native-df1cf0f90519 main forwarded ensure-export EXPORT0 selftest+bounded config radius2 whitelist iron/gold readback B radius10 whitelist0 empty mined iron2,64,0=air gold0,64,2=air buffer5000to3000 2x1000 saved Items raw_iron/raw_gold diamond+stone untouched empty-whitelist B inert SELFTEST FAIL EXIT:1 iron_ore buffer5000 attempt1 (min_y,height) misread +(min,max)+Z-axis long defect caught fixed final PASS bounded 13 legs PASS forwarded final bytes. Package406434B 8b8df362 CMPx2 check/fits0 unit223 clippy fmt tables verify1of1 slice0 e2e168+173strict0 skills PASS cleanup local278M remote278M+native1018M deleted report var/migration/slice-mekanism-digitalminer.md publishable yes Update (0.2.40 #2257 publisher appends)."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "b235785396f2db8c5493a7c722cf1e08fea12ec3235f8cb543b5b1db7504636e"
+changelog = """Mekanism 0.2.40 speed/energy upgrades fluid/chemical slice40 @7ec3f5b released0.2.110: per-Part gate jar javap slice40-gate-verdict.log formulas slice22-verified Crystallizer200tx400 160000 ProgressMachine LANDS opsPerTick provably1 1speed149t@712FE/t 1energy buffer213363 Oxidizer100tx200 80000 ProgressMachine LANDS 1speed74t@356FE/t buffer106681 Washer RecipeMachine-direct requiredTicks1 blocked(process_wash_tick upgrade semantics) Dissolution ProgressMachine+injectUsage blocked(process_dissolve_tick) acid/tick+randomized Infuser RecipeMachine ticks1 blocked(process_infuse_tick) Separator FixedUsageEnergyContainer blocked(process_separate_tick) updateEnergyPerTick resets base Condensentrator RecipeMachine ticks1 blocked(process_condensentrate_tick); Washer-first presumption corrected artefact recorded deviation proof ran two composing Parts. Exact frozen tick-stepping crystallizer A148t progress148 FE712 tick149 crystal_iron FE0(149x712of106088) plain B149 progress149 FE20400 finishes200 Oxidizer D73 progress73 FE356 tick74 SO2 100 FE0 plain E100 FE0 energy denominators0/213363 0/106681 segments installs consumed hand parsed SELFTEST=upgrades-fluid FAIL progress0 FE0of106088@tick149 EXIT:1 launcher released0.2.110 native-7ec3f5b-7f2d71c37d2e forwarded EXIT:7 logged no override bounded11 legs PASS EXIT:0 on0.2.40. Package390457B b2357853 unit217 clippy/fmt/tables forwarded check0 fits made-for verify1/1 gates check-slice0 e2e154+173 strict0 skills PASS report var/migration/slice-mekanism-fluidupgrades.md publishable yes Tier R compiles forwarded."""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-15"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "aaa955456099dfc8b4459433694e91b5c99d935d3a6502375c83bedf49587d92"
+changelog = """Mekanism 0.2.39 condensentrator energy slot both directions slice39 finish-only @7ec3f5b FINDINGS item9 closed: adopted re-read logs no step redone gate GREEN both directions FE re-derived50x1 UsageConfig/StorageConfig javap container idx4 last in jar -> container.0 deviation TDD red EXIT:101 green216 passed clippy/fmt/tables green buildsx2 CMP_IDENTICAL check/fits EXIT:0 launcher native-7ec3f5b-baa1704355c1 green pinbuilt override main PASS tablet50->0 both directions water1000->999+vapour1 south saved1 vapour inserted1->water1/10000 saved fluids[0].Amount1 SELFTEST FAIL expected water999 got1000 EXIT:1; redone resume ten bounded legs notes/FINDINGS verify rerun gates report no orphan resume local3/5 0 waiting; bounded legs 0.2.39 forwarded attempt LEG_EXIT:1 logged first override scoped chain all PASS EXIT:0 energyseparator400->0 2H2+1O2 energyinfuser200->0 SO3 2/10000 energioxidizer20000->0 SO2 100/10000 energydissolution40000->0 dirty_iron1000/10000 energycrystal80000->0 crystal_iron energyfluid washer40000->0 clean_iron energyfactory30000->0 three ingots energyslotgas injection80000->0 purification40000->0 infuser10000->0 energyslot smelter10000->0 energytablet5000/call; package389475B aaa95545 606 entries identical builds+check; gates check-slice0 e2e141+173 strict0 skills PASS verify1/1 report var/migration/slice-mekanism-energycondensentrator.md MIT publishable yes Tier R compiles forwarded launcher override scoped-local logged."""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-14"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "2e235638d020cec5cbe782765de7e0df9284ff6f4e53a5beff653c7605bc52d7"
+changelog = """Mekanism 0.2.38 Electrolytic Separator energy slot + recut7ec3f5b slice38: recut record before11cd443 0.2.37 387356B e4db9488 214 tests after7ec3f5b46c mixins unchanged SDK staged hand replicating repin-port.sh tool hardcodes11cd443 print-diff evidence repin-execution absent dispatch proceeded override local pin/SDK/launcher verified runtime tests new pin before separator214 passed EXIT0 forwarded zero signature adaptations tool saga logged pre-rebuild remote+local cargo-horizon-mod released launcher0.2.109 refused SDK calls remote rebuilt mid-slice orchestrator fix local rebuilt13:56 launcher legs pin-built override. Gate GREEN slice38-gate-verdict.log jar TileEntityElectrolyticSeparator extends RecipeMachine directly no setRequiredTicks CachedRecipe default1 tick finish-only both gases+fluid sole tick no lockstep neighbour half container203-207 fluid-fill0 chemical-drain left1 right2 EnergyInventorySlot3 last143,35 tanks24000mB/2x2400 output onUpdateServer223-233 energy fill before processing FE re-derived no UsageConfig MekanismBlockTypes lambda static34 2xhydrogenEnergyDensity200 jar fuel map =400FE/t storage160000 400FE/operation water2mB->2H2+1O2 pin surfaces all PRESENT payload route port slot appends container.0 upstream3 recorded deviation. Shipped runtime separating_can_work TDD red forwarded EXIT101 first gated drain_energy_slot_at SeparatorPart separator_container tablet-command resolution manifests0.2.38 unused verified FINDINGS item9 narrowed condensentrator only new tools/e2e-energyseparator.sh. Evidence forwarded first queue-checked local5/5 saturated scoped-local fresh logged failures/launcher exception/absolute offscreen unit215 clippy0 fmt clean2nd forwarded check recipe tables0 packagex2 forwarded identical388389B606entries after remote rebuild check0 0.2.38 native-1/7ec3f5b fits made-for0 verify1/1 launcher forwarded7 released10 queued75 pin-built override success native-7ec3f5b-d3287e239f3a Compiling1of1 LAUNCHER0 energyseparator PASS EXIT:0 tablet400->0 exact cube air readback water1000/(1000/24000)->998 info0/160000FE progress0/1 west oxygen1/64000 saved1 south hydrogen2/64000 saved2 empty tablet inert waters1000 tanks holds nothing SELFTEST FAIL expected water998 got1000 EXIT:1 nine prior legs infuser/oxidizer/dissolution/crystallizer/washer/factory/gas/smelter/tablet each PASS EXIT:0 mirrored evidence/mekanism-e2e/e2e-slice38-*.log gates check-slice0 e2e129+173 strict0 after stale-noexit rename sha f60a195c preserved skills PASS verify1/1 package388389B 2e235638 version0.2.38 MIT rank0 released launcher still refuses calls proof legs pin-built package check/fits green7ec3f5b."""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-14"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "e4db9488a7f19abdd255cbc63cd4b8ff826e22179c1dd377f64bbe09dd128f87"
+changelog = """Mekanism 0.2.37 Chemical Infuser energy slot slice37: slot status first no lease slice-36 loop alive other ports only nothing adopted duplicated blocked in-turn last EXIT. Gate logged before code slice37-gate-verdict.log+javap logs jar SHA-1 b78945c4 verified container java148-152 index0 ChemicalInventorySlot.fill(leftTank) INPUT index1 fill(rightTank) INPUT index2 drain(centerTank) OUTPUT centre slot drain not input corrects slice-33 phrasing index3 EnergyInventorySlot.fillOrConvert last no item slot onUpdateServer java164-170 energy fill->two fillTank()->drainTank()->process FE re-derived extends TileEntityRecipeMachine no setRequiredTicks CachedRecipe default1 tick lambda$new$1 iconst_1 UsageConfig chemicalInfuser200L StorageConfig80000L ->200 FE/operation coincides port {1,200} gas semantics measured both gases consumed only at finishProcessing java111-116 sole tick neither dissolution per-tick lockstep nor oxidizer multi-tick finish pin surfaces ITEM_ENERGY tick-payload slot saved buffer three tanks neighbour peek all PRESENT container declaration absent one port change no new symbol own-slot capability ABSENT payload route slices30-36 no blocked symbol. Implementation TDD red forwarded EXIT:101 first infusing_gas_can_work infuser_container energy slot container.0 upstream index3 recorded gated drain_energy_slot_at reusing slices30-36 helper internal-or-neighbour-peek gate tablet-command branch bump0.2.37 verified unused. Ladder forwarded-first unit214 tests was212 clippy -D warnings clean fmt clean recipe tables green buildx2 identical check/fits forwarded exit0 fits at-pin HORIZON_SDK_BASE launcher+e2e forwarded EXIT:127 remote cwd/path logged scoped-local precedents slices30-36 verify-package1/1. Proved in game exact parsed tablet200/1000000 FE cube removed read back minecraft:air neighbour tanks inserted1 mekanism:oxygen1/64000 + inserted2 mekanism:sulfur_dioxide2/64000 then0/80000 FE progress0/1 output mekanism:sulfur_trioxide2/10000 tablet200->0 saved center_amount2 energy0 both neighbour tanks emptied PASS EXIT:0 empty tablet beside refilled infuser centre empty neighbour tanks untouched parsed buffer0 SELFTEST=energy-slot-infuser FAIL EXIT:1 oxidizer+dissolution+crystallizer+washer+factory+gas+smelter+tablet bounded legs all PASS EXIT:0 same bytes no screenshot offscreen parsed ctl no visual claim. Gates check-slice exit0 e2e173/173+118/118 exit0 stale-noexit rename-preserved .stale-noexit15 verify-package1/1 skills PASS package387356B e4db9488 606 entries."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-14"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "bc54826f88df60c933d5b84d141c1f929e084c1f1c7b3ca6bfe7faf63bcda263"
+changelog = """Mekanism 0.2.36 Chemical Oxidizer energy slot slice36 finish-only adoption: adopted re-verified gate GREEN slice36-gate-verdict.log 100ticksx200 FE/t=20000 FE re-derived gas at finish only no per-tick lockstep payload route no blocked symbol TDD red forwarded EXIT:101 code oxidizing_can_work gated drain_energy_slot_at container.1 container+energy_slot_at branch 212 tests forwarded green clippy/fmt after hand-applied wraps/recipes forwarded green package buildsx3 identical check/fits forwarded exit0 launcher forwarded EXIT:127 cwd scoped-local exit0 native-11cd443-10dfd0f409ac oxidizer+dissolution+crystallizer+washer+factory+gas+smelter bounded legs PASS mirrored mekanism-e2e redone tablet leg only predecessor EXIT:126 0644 script invoked directly preserved e2e-slice36-energytablet-attempt1.log.stale forwarded-first EXIT:127 remote path slice36-e2e-energytablet-forwarded.log scoped-local via bash wrapper PASS EXIT:0 plus notes slice36 FINDINGS item9 narrowed to three fresh gates no code/package bytes changed. Proved in game oxidizer PASS EXIT:0 tablet parsed20000->0 SO2 100/10000 parsed empty tablet makes nothing SELFTEST=energy-slot-oxidizer FAIL EXIT:1 dissolution/crystal/washer/factory/gas/smelter/tablet all PASS EXIT:0 same bytes. Gates fresh check-slice exit0 e2e163/163+108/108 exit0 after rename-preserving reappeared no-EXIT e2e-attempt-idle-timeout.log sha f60a195c as .stale-noexit14 verify-package1/1 skills PASS package385859B bc54826f 0.2.36 re-measured not0.2.35 2512c3b2 slot status first no orphan lease/shell respawn."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-14"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "2512c3b23403f88447d60a79d8d1417bac44748861822788b1831420c711f84c"
+changelog = """Mekanism 0.2.35 Chemical Dissolution Chamber energy-slot drain slice35: gate first logged slice35-gate logs jar TileEntityChemicalDissolutionChamber extends TileEntityProgressMachine BASE_TICKS_REQUIRED100 MAX_CHEMICAL10000 container [fillOrConvert gasInputSlot(8,65) input(28,36) drain output(152,55) energy(152,14)] index3 onUpdateServer super->energySlot.fillContainerOrConvert()->gas fill->drain->cache FE re-derived UsageConfig.chemicalDissolutionChamber=400L StorageConfig160000L,1 100ticksx400=40000 FE/operation acid per-tick per_tick_usage can-work acid check acid_per_tick x ticks remaining one whole operation spend progress0 lockstep thereafter pin surfaces all PRESENT payload route ITEM_ENERGY tick-payload slot component saved energy int own acid/output tanks neighbour peek no blocked symbol. Landed runtime::dissolving_can_work TDD red forwarded EXIT:101 first drain_energy_slot_at DissolutionPart appended container.1 behind own/neighbour can-work dissolution_container declares energy slot /mekanism tablet resolves dissolution chambers FINDINGS item9 narrowed5->4 bump0.2.35. Ladder forwarded green unit210 passed was209 clippy fmt recipe tables buildx2 identical check fits-at-pin11cd443 made for verify-package1/1 scoped-local only after logged forwarded EXIT:127 launcher cwd e2e remote path slices30-34 precedents. Proved in game 0.2.35 bytes tablet parsed40000/1000000 cube removed readback minecraft:air no cable acid inserted1000 sulfuric_acid1000/10000 ore in final0/160000 FE progress0/100 acid900/10000 output dirty_iron1000/10000 tablet0/1000000 exactly-40000 empty tablet beside refilled chamber acid/ore untouched parsed1000/10000 iron_orex1 buffer0 SELFTEST=energy-slot-dissolution FAIL EXIT:1 crystallizer washer factory gas smelter tablet bounded legs PASS EXIT:0 same bytes no screenshot offscreen parsed no visual claim. Gates check-slice exit0 e2e154/154 and99/99 exit0 stale Nov-21 log rename-preserved .stale-noexit12 skills PASS."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-14"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "fe32e5f37952541292feb17cd69bdaa81579ba3d8bd211c4fb57c79be8b63a5a"
+changelog = """Mekanism 0.2.34 Chemical Crystallizer energy-slot drain slice34: gate first logged slice34-gate logs jar Mekanism-1.21.1-10.7.19.85 b78945c4 javap TileEntityChemicalCrystallizer extends TileEntityProgressMachine own BASE_TICKS_REQUIRED200 MAX_CHEMICAL10000 container [ChemicalInventorySlot.fill inputSlot(8,65)=0 OutputInventorySlot outputSlot(129,57)=1 EnergyInventorySlot.fillOrConvert energySlot(152,5)=2] onUpdateServer super->energySlot.fillContainerOrConvert()->inputSlot.fillTank()->recipe cache fill slice30 rule min(buffer needed,tablet5000/call,held) before that tick spend. 80000FE rederived UsageConfig.chemicalCrystallizer=400L StorageConfig160000L,1 upstream200x400=80000 port CRYSTALLIZER_OPERATION same200x400 honest difference washer CachedRecipe no required ticks40k port shape here crystallizer sets200 itself figures coincide. Pin11cd443 surfaces crystallizer all PRESENT no blocked: tablet ITEM_ENERGY register/read slice29 tick-payload own-slot component read/write slices30-33 route saved energy buffer own tank read_tank crystallizing::accepts neighbour chemical peek neighbour_chemical_present container append at1 one port change own-slot capability during own tick remains ABSENT route payload used. TDD red slice34-unit-red-forwarded.log10 errors EXIT:101 forwarded runtime::crystallizing_can_work green209 passed was207 clips0 fmt clean recipe tables green buildx2 identical registry check0.2.34 format native-11cd4438 exit0 routed forwarded FIRST unit/clippy/fmt/recipe/build/check scoped-local only after logged forwarded failure exact step fits forwarded FITS_EXIT:2 no SDK release remotely build starting11cd443 -> local11cd443 made for launcher forwarded EXIT:127 remote cwd lacks launcher-game.sh -> local native-11cd443-d6c765e83cd9 mekanism0.2.34 e2e forwarded EXIT:127 remote path/no exported game slice34-e2e-energycrystal-forwarded.log -> local legs slices30-33 precedent verify-package1/1. Proved in game e2e-slice34-energycrystal PASS EXIT:0 tablet parsed80000/1000000 FE before charging cube removed block readback minecraft:air no cube/cable anywhere own tank inserted200 clean_iron into chemical_crystallizer(200/10000) after one operation info0/160000 FE progress0/200 input emptyx0 output crystal_ironx1 tablet0/1000000 exactly-80000 saved amount0 saved energy0 tank holds nothing0/10000 empty tablet info0/160000 progress0/200 input clean_ironx200 output emptyx0 saved amount200 energy0 tank holds200/10000 untouched tablet0 SELFTEST=energy-slot-crystal FAIL EXIT:1 same-bytes bounded legs energyfluid washer energyfactory energyslotgas energyslot smelter energytablet cabletiers tiercrafting circuits infuser factories all PASS EXIT:0 12 slice34 logs byte-identical evidence forms no screenshot offscreen parsed only no visual claim. Gates check-slice exit0 e2e146/146 and91/91 exit0 (recurring Nov21 no-EXIT log rename-preserved .stale-noexit11 bytes f60a195c untouched slices30-33 treatment) skills PASS FINDINGS item9 narrowed6->5 notes slice34."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-13"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "9329bf54eba8fec8e8f9bd28e1d51968ea1c6106738c92800c2ab0b181e9e98d"
+changelog = """Mekanism 0.2.33 Chemical Washer energy-slot drain slice33: slot check first no orphan mekanism leases (5/5 other ports 15 waiting) adopted nothing wrote only mekanism tree evidence report. Gate logged first slice33-gate-verdict.log + javap jar every fluid machine energySlot added last onUpdateServer super->fillContainerOrConvert()->slot fills->process washer upstream order fluid fill(180,71) fluid output(180,102) slurry drain(152,56) energy(152,14)=index3 indices others crystallizer2 dissolution3 oxidizer2 chemical infuser3 separator3 condensentrator4. 40000 FE re-derived not inherited UsageConfig.chemicalWasher=200L StorageConfig.chemicalWasher=80000L jar javap port operation200 ticksx200 FE/t=40000 FE jar washer CachedRecipe no required ticks recorded honestly gate/notes slice proves port own figure. Pin per part payload/component/slot/tank PRESENT all seven parts slice30 payload route no blocked symbol washer landed brief minimum other six gated PRESENT deferred FINDINGS item9 narrowed six. Landed runtime::washing_can_work TDD red forwarded EXIT:101 11 errors washer_container energy slot container.0 declared input gated drain WasherPart before neighbour pull /mekanism tablet resolves washer slot bump0.2.33. Routing BUILD_LOCAL unset forwarded first unit207 passed was205 clippy/fmt/recipe tables green forwarded buildsx2 byte-identical scoped-local only after logged forwarded failures exact steps check/fits slice33-check-forwarded.log no synced target local exit0 0.2.33 Made for 11cd443 launcher native-11cd443-44be9e5dcf81 e2e legs EXIT:127 forwarded local. Proved in game e2e-slice33-energyfluid PASS EXIT:0 tablet parsed40000/1000000->0/1000000 exactly40000 FE cube removed/read back air no cable water10000->9995 mB saved neighbour dirty1000->999 parsed one clean_iron out saved output_amount1 saved energy0 own input tank holds nothing empty tablet dirty untouched1000/64000 water untouched buffer0 SELFTEST=energy-slot-fluid FAIL EXIT:1 same-run bounded legs all PASS EXIT:0 energyfactory energyslotgas energyslot smelter energytablet tablet-command cabletiers tiercrafting circuits infuser factories. Gates check-slice exit0 e2e logs134/134 and79/79 exit0 skills PASS verify-package1/1 no screenshot offscreen parsed replies no visual claim."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-13"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "d785b9787571060a08dbde0570625d0565cddbfd64628ab17b63380fe15fd317"
+changelog = """Mekanism 0.2.32 factories energy-slot drain slice32: slot check first no mekanism lease running/waiting/orphaned (5/5 other ports) adopted nothing. Gate first logged slice32-gate-verdict.log jar TileEntityFactory.getInitialInventory adds EnergyInventorySlot last after addSlots item factories interleave input/output per process (energy index2xprocesses=6 basic) gas factories chemical slot before it (2xprocesses+1 upstream) onUpdateServer fills once per tick fillContainerOrConvert min(buffer needed,5000,held) before every process spends. Basic Smelting parallel re-derived 3x200tx50FE/t=30000 FE against30000 buffer brief 3x10000 confirmed. Pin surfaces per part FactoryPart/GasFactoryPart tablet ITEM_ENERGY payload slot read/write saved energy buffer own tank+neighbour peek PRESENT no blocked symbol port keeps inputs-first slots appends energy2xprocesses both Parts. Landed runtime any-process gates factory_items_can_work gas_factory_items_can_work gas_factory_can_work TDD red first EXIT:101 forwarded drain_energy_slot_at both factory Parts before process/gas-pull container energy slot all tiers tablet commands resolving factory slot bump0.2.32. Routing forwarded first unit205 passed was203 clippy/fmt/recipe-tables green forwarded buildsx2 byte-identical scoped-local only after logged forwarded failures exact steps check/fits (no-synced-target) launcher (remote cwd) e2e (no exported game) precedents. Proved in game 0.2.32 bytes e2e-slice32-energyfactory PASS EXIT:0 tablet parsed30000->0 cubes removed/read back air no cable 3 ingots out saved buffer0 empty tablet second set makes nothing parsed SELFTEST=energy-slot-factory FAIL EXIT:1 energyslotgas+smelter+tablet-command+cable-tier+tiercrafting+circuits+infuser+factories legs all PASS EXIT:0. Gates check-slice exit0 e2e logs123/123 and68/68 exit0 skills PASS verify-package1/1."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-13"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "d98baa6096c66550d09f2f6e14e3c8637d0673e0ba1f929827ab91fb6173eccb"
+changelog = """Mekanism 0.2.31 gas machines + Metallurgic Infuser energy-slot drain (slice31): slot check first no mekanism lease running/orphaned (5 slots other ports 9 waiting) adopted nothing sole owner tree. Gate first logged slice31-gate logs jar TileEntityAdvancedElectricMachine.onUpdateServer = super -> energySlot.fillContainerOrConvert() -> gas slot fill -> process (neither Injection nor Purification overrides); TileEntityMetallurgicInfuser same order infusion slot. Per-tick draw = min(buffer needed tablet rate5000 held) before that tick spend; gas machines spend per-tick gas infuser spends chemical at finish. Pin per part tablet ITEM_ENERGY PRESENT slot1 container input PRESENT payload component read/write PRESENT saved energy buffer PRESENT own tank + neighbour chemical peek PRESENT landed GasPart+MetallurgicPart via slice-30 payload route no blocked symbol. Factories/fluid machines draw no energy slot yet recorded remainder. TDD red forwarded first 15 errors EXIT:101 then runtime gas_items_can_work/gas_can_work infusing_items_can_work/infusing_can_work (+2 tests) drain before neighbour pull both Parts gated recipe+input+output+gas/chemical present (tank or peeked neighbour). Routing BUILD_LOCAL unset forwarded first unit red/green clippy (1 own if_same_then_else fixed) fmt (2 own diffs fixed) recipe tables buildsx2; scoped-local only after logged forwarded failures exact steps check/fits (forwarded check no synced target) launcher (forwarded remote cwd lacks launcher-game.sh local clean native-11cd443 built) e2e legs (forwarded no exported game remotely). Proved in game 0.2.31 bytes logs identical both evidence dirs PASS EXIT:0 energyslotgas: injection tablet parsed 80000/1000000 ->0 (cubes removed read back air no cable) output shard_iron x8 HCl holds nothing0/210 saved buffer0 exactly80000 FE buffer lack; Purification40000->0 clump_ironx3 oxygen0/210; Infuser10000->0 alloy_infusedx1 tank0/1000. Empty tablets ore/ingot untouched parsed gas still200/210 redstone10/1000 parsed buffers0. Charged tablet no gas still10000 after60 ticks. No screenshots offscreen parsed replies no visual claim. SELFTEST=energy-slot-gas FAIL EXIT:1. Same bytes smelter/tablet-command/cabletiers/tiercrafting/circuits/infuser/factories legs all PASS EXIT:0. Ladder unit203 passed (was201) clippy/fmt clean recipe tables green tablet1/1 cabletiers6/6 buildx2 byte-identical check/fits exit0 Made for 11cd443 verify-package1/1. Harness attempt1 infuser info-segment assertion string preserved stale product present parsed; stale Nov21 no-EXIT log rename-preserved untouched sha. Gates check-slice exit0 e2e logs113/113 and58/58 exit0 skills PASS."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-13"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "ccf368a0644aeecef8bba82eb9bc6ce931841efc45cf0b2d670575244bf93bbf"
+changelog = """Mekanism 0.2.30 machine energy slot drains tablet (slice 30): gate first logged slice30-gate-verdict.log + javap — jar TileEntityElectricMachine.onUpdateServer calls energySlot.fillContainerOrConvert() every tick before processing; draw = min(buffer needed, 5000/call, held); full buffer preserves tablet; empty tablet moves 0 operation holds; cable insertion only shrinks needed. Pin per part: tablet ITEM_ENERGY PRESENT (slice 29), slot 1 container input PRESENT (slice 29), own-BE place during own tick ABSENT (placeholder), tick-payload slot component read/write PRESENT, buffer via saved energy PRESENT — landed via payload route on MachinePart. Recorded deviation: drain gated on machine_can_work (upstream tops up even idle), single tablets only, gas/infuser/factory/fluid Parts unchanged. Slot status checked first no mekanism lease running/orphaned adopted nothing owned tree alone. TDD red forwarded slice30-unit-red.log 15 errors EXIT:101 to green 201 unit passed (was 199) clippy/fmt clean recipe tables green forwarded package built twice byte-identical. Routing forwarded first BUILD_LOCAL unset unit/clippy/fmt/tables/builds forwarded; scoped-local only after logged forwarded failures exact steps: check/fits (slice30-check-forwarded.log to local exit0 Made for 11cd443), launcher build (slice30-launcher-build-forwarded.log to local native-11cd443 mekanism 0.2.30), e2e legs (slice30-e2e-energyslot-forwarded.log to local legs). Proved in game e2e-slice30-energyslot PASS EXIT:0: tablet parsed 10000/1000000 before (charging cube removed block air no cube/cable), ore smelted iron_ingot x1, tablet parsed 0/1000000 after exactly operation 10000 FE saved buffer 0; idle charged tablet still 10000 after 60 ticks; empty tablet ore untouched parsed buffer 0 over 230 ticks. SELFTEST=energy-slot FAIL EXIT:1. Same bytes tablet-command/cabletiers/tiercrafting/circuits/infuser/factories legs all PASS EXIT:0 logs byte-identical both evidence dirs. No screenshot (offscreen parsed replies only no visual claim). Gates check-slice exit0 e2e logs104/104 and49/49 exit0 skills PASS verify-package 1/1."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-13"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "a84821ab5e84fd7b5730cab50b4d589d2bac19ffc91fc92639e7a7243fa944d8"
+changelog = """Mekanism 0.2.29 energy tablet (gate first logged slice29-gate: jar tablet ItemEnergized capacity 1000000 FE 5000 FE/call both ways GearConfig via javap; pin horizon:item_energy present per part register/read-write/charge/discharge via stock ItemComponentEnergy; no orphan mekanism leases at slot check). Shipped mekanism:energy_tablet answering ITEM_ENERGY over mekanism:energy int component; machine energy slot now declared container input (root-caused spill defect: exchange spilled charged tablet to input slot — probe preserved); /mekanism tablet read|charge|discharge; tablet recipe 1/1 and all three energy-cube tier recipes unblocked (cabletiers census now 6/6 0 blocked). Routing forwarded first per step BUILD_LOCAL unset unit/clippy/fmt/tables/builds forwarded; check/fits launcher build e2e scoped-local only after logged forwarded failures (slice29-check-forwarded.log slice29-launcher-build-forwarded.log forwarded e2e no-GAME failure). TDD red first to green unit 199 passed (was 196) clippy/fmt clean recipe tables green forwarded package built twice byte-identical check+fits exit 0 at 11cd443 verify-package 1/1. Proved in game: charge ask 10000 moved exactly 5000 (cube saved energy 20000 to 15000 tablet parsed 0 to 5000/1000000); discharge 5000 into smelter (buffer 0 to 5000 from saved data) second discharge 0; stone control moves nothing; advanced cube crafted real table ingredients consumed result counted wrong-grid empty. SELFTEST=energy-tablet FAIL EXIT:1. Cable-tier + tiercrafting/circuits/infuser/factories legs all PASS EXIT:0 same bytes. Gates check-slice exit 0 e2e logs 96/96 and 41/41 exit 0 skills PASS."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-13"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "56c87a7c619800e1a8ed5be9537928b02932758818a0cce8169f370352b06524"
+changelog = """Mekanism 0.2.28 cable tiers (orphan adoption, no duplicated work: build-slot status showed no mekanism lease; adopted prior census/RED/generator, 3 recipe files, 0.2.28 bump, craft_check/bounded-leg wiring and forwarded unit 196 passed/clippy/fmt; census re-verified fresh --check exit 0 --rows byte-identical). Census per-row: advanced/elite/ultimate universal cables carried (PPP/PAP/PPP count 8, previous-tier cable + tier alloy); advanced/elite/ultimate energy cubes blocked(energy_tablet) confirmed unregistered, all other cube ingredients resolve. Build mode forwarded BUILD_LOCAL unset unit/clippy/fmt/package build x2; scoped-local BUILD_LOCAL=1 recipe tables (attempt 1 wrong-path rename-preserved), check/fits, launcher build, all e2e legs. Package built twice byte-identical, check exit 0 fits made-for 11cd443 fits 0b14f8a, verify-package 1/1. Proved in game: e2e-slice28-cabletiers PASS EXIT:0 — eight basic cables + infused alloy to advanced_universal_cable count 8 consumed; elite/ultimate likewise; wrong-grid control empty. SELFTEST=cable-tiers FAIL EXIT:1. Full leg PASS EXIT:0 smelting-runtime legs 163 of 163 jar 7 of 7; SELFTEST=1 EXIT:1; tiercrafting/circuits/infuser/factories bounded legs all PASS same bytes. Harness defect fixed: full-leg attempts 1-2 failed deterministically at V2 progress 67/200 — info_once read persistence washer stale log line by block id; fixed freshness count + ctl messages fallback, attempts rename-preserved, no src changed. Gates fresh check-slice exit 0 e2e logs 89/89 and 34/34 exit 0 skills PASS."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-12"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "a77b8938174ee5a288f9c3bfc9223ce5e2963f37f60f1f5a41cc63af5f1279b6"
+changelog = """Mekanism 0.2.27 smelting runtime conversion (PR #1829 item 4 review fix): bundled 163-row vanilla smelting TABLE removed from package; Energized Smelter + smelting factories now read vanilla smelting at runtime via Host::recipes_of_type (MI 0.2.15 precedent widened to tag expansion) — pure LoadedSmelting/SmeltingRow/merged_rows/lookup_in, kind/result/enumerability gates, authored-row precedence, first-loaded-wins, one row per candidate item preserving old 163 coverage; only jar 7 MEKANISM_ROWS ship in-package. Glue loads once per session (empty load not cached, /reload deviation recorded). Generator --check proves no vanilla row ships (package grep 0 acacia_leaves/leaf_litter/table markers). Proved in game on exact bytes: phase S coal ore -> coal x1 (10000 FE, input empty), tin dust -> ingot_tin x1; phase T sweep rows smelted 163 of 163 live-registry vs prepared oracle + jar rows 7 of 7; phase K basic smelting factory iron_ingot x3 over 30000 FE buffer. Default PASS EXIT:0; SELFTEST=smeltingruntime FAIL EXIT:1; full SELFTEST FAIL EXIT:1 (adopted byte-for-byte from e2e-guard logs after agent deaths, provenance recorded). Ladder at pin 11cd443: 196 unit tests pass (red-first exit 101 22 errors), clippy/fmt clean, generators green, package built twice byte-identical, check and fits green, verify-package 1/1, launcher built. Finish respawn fresh gates 0/0 both forms (81/81 + 26/26).
+"""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-11-23"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "4b5163cd96a7dcc53602f4de1ead2240e99534cd8fa182b37dd10317e2b77382"
+changelog = """This version completes the four metals: each gets a storage block, a nugget and the four recipes that connect them to its ingot, so nine ingots make a block and a block gives nine back, and an ingot makes nine nuggets. The shapes are the jar's own and they are not symmetric in the way the obvious version would be: the block is a ring of eight tag members around one of the metal, which looks redundant until you notice it lets the recipe accept any ingot the tag names, and there is no nugget-from-block recipe at all because the jar has none — so none is carried. Proven in game: all sixteen recipes craft with their grids emptied and their ingredients consumed, eight ingots and a dirt in the centre make nothing, all nineteen blocks place and read back and drop themselves, and no ingredient fails to resolve, which is the check that the tag-keyed cells actually read their tags. One thing deliberately not carried is the tool-tier tag: this build implements no tool tiers, so shipping it would be data claiming a behaviour the port does not have.
+"""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-11-23"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "0b20e8dbdfd9f5c82bd721305b8b883664b12a35864c1fbcc5588d7d18bfdb71"
+changelog = """This version pays a debt rather than adding a family: the smelting table has been carried since the first slice and never exercised, and it now runs all hundred and sixty-three rows in game, with the four new ingot-to-dust crushing rows beside it, a hundred and fifty-six in all. The sweep is batched so a hundred and sixty-three operations take nine waits rather than a hundred and sixty-three, and a failure names the row's index and its input rather than only the count, because a count tells you that something broke and not what. Proven in game on both sides: three representative rows each spend exactly one operation's energy and empty their input, while a dirt in the same smelter holds its twenty thousand and produces nothing. The negative run flips the coal-ore row's output assertion, so the sweep can fail. One leg died inside another port's phase under contention and passed on re-run with no panic in its log, which is recorded rather than retried quietly.
+"""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-11-23"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "e487f3aebb981725c422219904b3c89a0f4c845944efe437327a5e801c623f66"
+changelog = """This version completes the ore chain for four metals, which is mostly data and one sweep the campaign owed: it registers clumps, dirty dusts, dusts and ingots, grows the crushing table to a hundred and fifty-two rows and the enriching table to a hundred and thirty-six, and adds the port's first enriching sweep, so a hundred and thirty-two rows that had never been exercised in game now run. Proven in game along the whole path rather than at one step: a clump crushes to its dirty dust, that dirty dust enriches to its dust for exactly half of a twenty-thousand buffer, and that dust smelts to an ingot, with a dirt control that stays dirt and makes nothing. The sweeps print their own totals, which is what catches a table that quietly lost a row. Sixteen items and twelve rows is not much, but the sweep is: it converts a hundred and thirty-two unexercised rows into ones that fail loudly if they break.
+"""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-11-23"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "216345bbec2e6136e03284bf2f9927ba8506c57f6269ee1f488626603533368b"
+changelog = """This version carries the step from crystal to shard for all seven crystals, so the gas machine now runs seventy-nine rows instead of seventy-two and no crystal the crystallizer makes is left without its next form. The numbers are proved per operation rather than per outcome: one crystal and one unit a tick of hydrogen chloride spend exactly eighty thousand energy over two hundred ticks and leave the output slot holding one shard with the neighbour tank four units lighter, and the sweep runs all seventy-nine rows. One correction: the brief expected a buffer reading zero after an operation charged with a full tank, but one operation costs eighty thousand of a hundred and sixty thousand buffer, so the leg asserts the eighty thousand — which pins the operation's cost rather than a tank running dry. The optional dirty dust and dust items were refused with the reason measured: they would need clumps and ingots this package does not carry, and an enriching sweep the port does not have, so eight items would have been dead data at both ends.
+"""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-11-23"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "3f72a2acaeed253f580e975d3fb6a7cc376bca57732c535b6e5e470e1b08a025"
+changelog = """This version registers the four crystals the crystallizer could not make, so every slurry the washer can produce now has its own crystal. The washer and crystallizer already shipped; what was missing was the data, and the proof is the sweep rather than one machine: seven rows crystallize, two operations each, with the tank emptied and the buffer spent, and the game reads one of them end to end — one thousand clean lead in the neighbour tank, two iron crystals out, six hundred left. The table is regenerated from the jar rather than hand-written, and three recipes are still skipped because their outputs are not registered. One claim in the brief did not survive the artefact and is recorded as not ported rather than implied: the next step, crystals into shards, needs four shard items this port does not carry, so the chain closes at the crystal and the shard remains a named gap.
+"""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-11-23"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "ff719b859f3cc0ca810a86b4d01fa60f23cc00c66a9d37a0eeec24da3ade8945"
+changelog = """Slice 9, the chemical crystallizer: the machine that turns a clean slurry back into an item, and so the customer the washer was built for. The brief's arithmetic did not survive the jar: four hundred energy a tick, two hundred ticks and a one hundred sixty thousand buffer means one charge buys exactly two operations, not five, so the game leg proves the brief's claims with the reference's numbers — one charge gives two crystals, a second and a third charge carry it to five, eighty thousand alone gives one, and a dirty slurry gives nothing while spending nothing. One defect was found only in game: the machine ran once and then stalled, because the check for which slurry a slot wants treated a slot holding one material's crystal as a refusal for every other material, so a slot of iron crystal hid the iron slurry. The rule moved into the pure core where a test pins it, and four further operations in the same run are the proof. A harness collision is also recorded and fixed rather than re-run until it vanished: a hopper placed on a coordinate the persistence phase reads was overwriting that phase's machine.
+"""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-11-22"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "38a7bca520354e06932a914fbcd70adb0f2c2f12624b74598a855bcc4a7458a4"
+changelog = """Slice 8, the chemical washer: the port's first fluid machine, where a dirty slurry and five millibuckets of water become a clean one. The question the brief asked is answered before the build and it is the opposite of the chemical one: the pin's fluid capability is a shared resource type, so unlike a mod's own chemical it crosses packages and a real tank answers through the declared handler — inserted ten thousand, saved, and read back attributed to the game rather than to the mod. The numbers are the jar's own, re-read for this machine rather than carried from its siblings: two hundred FE a tick, eighty thousand of buffer, two hundred ticks, ten thousand of each tank, and the water and slurry spent at the finish rather than per tick, which a mid-operation read confirms by still holding all thousand. Proven in game with one operation charged exactly and the rest of the brief's figures kept: the buffer empties, the output holds one clean iron, the water tank sits at nine thousand nine hundred and ninety-five, the machine's input is empty, and the neighbour tank falls by the unit it is about to spend. All seven washing rows sweep, and the fluid and chemical worlds are kept apart both ways: water is unknown to the chemical handler and there is no fluid handler where the chemical one lives.
+"""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-11-22"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "6633dde7616f86fb8d8a6baad3cbaa1f842d977ae500a207000345a8a8b60e67"
+changelog = """Slice 7, the basic factory family: five machines that run the same recipe three times side by side, one input and output pair per process, sharing a buffer and, for the two gas machines, one tank. Every number was re-read for this family rather than carried from its single-machine sibling, including the buffer formula that multiplies by the process count, which gives thirty thousand for the three-item factories, a hundred and twenty thousand for purification and two hundred and forty thousand for injection, and a gas tank of two hundred and ten per process. Proven in game: three iron ore in three processes make nine clumps and empty both the buffer and three ticks of gas per process, while one ore in one process makes three; forty thousand FE charges exactly two hundred ticks without finishing an operation, which is the shared buffer being paid per working process; and the item factories take three ore to three ingots with the buffer emptied. A real defect surfaced that the unit tests had not caught: the factory drew its neighbour's gas while unpowered, so the gas ask now counts only the processes the tick can pay for and is pinned by two tests.
+"""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-11-21"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "ac8289c802ffdba25a1b3f7a96fea5c0904b8c7a65d20ca49417dea6f9363828"
+changelog = """Slice 6, the purification chamber: the middle of the ore chain, where a raw ore and oxygen become three clumps. It is the same machine shape as the injection chamber but its numbers are its own, read rather than carried over: two hundred FE a tick rather than four hundred, eighty thousand of buffer, and a whole operation is forty thousand. Proven in game with three counterfactuals in one run: four thousand oxygen in a tank turns one iron ore into three clumps for exactly forty thousand FE and leaves the tank at three thousand eight hundred, which is the per-tick draw times two hundred; with no tank beside it the chamber sits full and the ore untouched; with a hydrogen chloride tank, which is the injection chamber's gas, nothing moves and the tank is untouched. The chain is proved end to end as the data declares it rather than as our brief guessed: the clump crushes to a dirty dust and the dirty dust enriches to a dust in the enrichment chamber, while this chamber given a dirty dust sits at eighty thousand FE with an untouched input, which is the counterfactual that proves the two machines are not interchangeable. Fifteen purification rows ran, and the crusher and injecting sweeps still pass at a hundred and forty-eight and seventy-two.
+"""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-11-21"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "dc37efbcea33fc5e7c0feb26fa2a126f947b107aa566dd90dc9cd91df49dac6c"
+changelog = """Slice 5, the chemical injection chamber: the consumer half of the capability slice 4 published, so a machine now pulls gas out of a neighbour's tank through the key on its tick and turns ore into shards with it. Two numbers were read from the artefact rather than assumed: the raw iron row wants hydrogen chloride and not hydrogen, which makes hydrogen a useful wrong-gas control, and this machine costs four hundred FE a tick rather than the fifty of its siblings, so an operation is eighty thousand, and the cell draws one tick's gas two hundred times, so a whole operation empties two hundred times the per-tick amount. Proven in game with three counterfactuals in the same run: a tank of four thousand hydrogen chloride turns three raw iron into eight shards and ends at three thousand eight hundred, which is exactly two hundred times the row's per-tick; with no tank beside it the chamber sits at zero progress with its energy untouched; a tank of oxygen behaves the same; and a hydrogen tank is left alone. All seventy-two carried rows ran, and each drew exactly its own per-tick amount from the tank, which is the assertion that would fail if the pull were inert. The limit found in slice 4 holds and is recorded rather than worked around: the provider and the consumer here are the same crate's tank and chemical type, which is why this draw resolves.
+"""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-11-21"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "5e304608de3b1094a2b9ce62b5fe9245299cc0587e4bacc44201b303cf8fd989"
+changelog = """Slice 4, the chemical capability: one resource, one published capability key, one block entity holding a tank and one item that carries a chemical. A basic chemical tank holds sixty-four thousand units and names them in its own saved data, and a gauge dropper takes two hundred and fifty units a call into its component, so a chemical can now be moved between a machine and a hand the same way items and energy are. Proven in game in five parts: the capability is published by name and lists Mekanism's thirty-two chemicals with hydrogen among them; an insert of four thousand units lands in the tank and reads back from the block data as the id and the number exactly; a partial drain takes two hundred and fifty of a thousand asked, leaving three thousand seven hundred and fifty in the tank and putting exactly two hundred and fifty on the item; an unknown chemical is refused by name and moves nothing; and the counterfactual against a block entity that answers items and energy but not this key finds no handler and no saved chemical. This is the surface two stopped add-ons were waiting for: the article of Mekanism's identity that this port had none of, noted in its own manifest as a gap for four slices.
+"""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-21"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "d52219f7f369bded568a031d8a8e31d8e0a8a2cb8b0fc19bafe43112187d38f6"
+changelog = """Slice 3, the Crusher — the ore-processing machine that needs no new capability: 50 FE/t, a 20,000 FE buffer and 200 ticks (10,000 FE) per operation, from the jar's own config, carrying 145 of its 313 crushing rows (the rest need dusts this port does not register, and each skipped row is printed by the generator). Two defects found while carrying it, both fixed. First: every shaped recipe in 0.2.x used the 1.21.1 `{"item": …}` ingredient form, which 26.3 rejects — all four existing recipes and the new one could not craft at all; they now use bare item ids and are proven in game. Second: the local `Stack` and `Recipe` types shadowed SDK names, so the `uses` table claimed SDK types the port never used and `fits` against a different build failed; renamed `ItemAmount` and `MachineRecipe`, and the table is now true. Proven in game: cobblestone becomes gravel with the buffer at 0 after exactly one 10,000 FE operation, all 145 rows crush in a sweep, an uncharged crusher does nothing, and dirt with no recipe burns nothing.
+"""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-09"
+game = "26.3"
+file = "mekanism.hmod"
+sha256 = "2cf935e4b568d876535fafec9f0eb7c7aaf8c851ff30f424e1931b993ec76c5a"
+changelog = """First release
+"""

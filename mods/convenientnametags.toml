@@ -1,0 +1,44 @@
+id = "convenientnametags"
+kind = "native-mod"
+name = "Convenient Name Tags"
+summary = "Name tags drop on death, can be sheared off and renamed."
+description = """
+Name tags drop on death, can be sheared off and renamed.
+
+**Differences from the original:** There is no rename screen, so name tags are renamed in an anvil at the normal cost. Shearing a name off and the name tag drop on death don't work on armor stands.
+
+A port of [Convenient Name Tags](https://www.curseforge.com/projects/662763) 1.1.0 by Mim1q, published under its licence, Apache-2.0. The original copyright and licence notices are kept in the file (LICENSE, NOTICE).
+
+No Minecraft code is included."""
+authors = ["lavoide", "Mim1q"]
+owners = ["lavoide"]
+owner_ids = [38075742]
+license = "Apache-2.0"
+source = "https://github.com/lavoide/horizon-ports/tree/main/convenientnametags"
+icon = "icons/convenientnametags.png"
+categories = ["utility"]
+tags = ["homestead", "port"]
+
+[[versions]]
+version = "0.4.3"
+published = "2026-12-28"
+game = "26.4.1"
+file = "convenientnametags.hmod"
+sha256 = "0dda9156c3831540a42012d844361f737dfa1686373bcade73f1c2606f41c71d"
+changelog = "For Nightly 2026-12-28 (a397cae), Minecraft 26.4.1. No gameplay changes. 0.4.2 stays the version for Nightly 2026-12-25 (0342a42)."
+
+[[versions]]
+version = "0.4.2"
+published = "2026-12-25"
+game = "26.4.1"
+file = "convenientnametags.hmod"
+sha256 = "08fbfa5fe1855c94323532a227cbf28b9fc72107a1133d68b716fb7a6250af27"
+changelog = "For Minecraft 26.4.1 (Nightly 2026-12-25, 0342a42). No gameplay changes. 0.4.1 stays the version for 26.3."
+
+[[versions]]
+version = "0.4.1"
+published = "2026-11-20"
+game = "26.3"
+file = "convenientnametags.hmod"
+sha256 = "03a00a4ea42396ed6218f794f850c3b0f8a6bdd0c8ebbba6382eea7fb59d08df"
+changelog = "0.4.1: a returned tag keeps the mob's full custom-name component (colour and style), and renames compare the structured names, so a formatting-only rename counts as a change."

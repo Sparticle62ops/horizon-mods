@@ -1,0 +1,231 @@
+id = "buildinggadgets2"
+kind = "native-mod"
+name = "Building Gadgets 2"
+summary = "A Horizon port of buildinggadgets2."
+description = """
+**The build and area modes are held in this version, on purpose.** Horizon's API at the pinned build has no placement call that takes an actor **and** lets a protection mod cancel an individual position: `player_place_block` documents that no survival, obstruction, build-permission or spawn-protection check runs, and the call that does run them (`player_perform_action`) only works for a fake player, which a mod cannot create. Rather than write through protection, a click now plans the cells, reports how many would be allowed and how many were placed, and spends nothing. Selection, all eight mode plans, ranges, the wheel and the world-border rule all work; the hold lifts when the pin gains a cancellable placement call.
+
+A port of [Building Gadgets 2](https://github.com/Direwolf20-MC/BuildingGadgets2) (MIT, by Direwolf20 and the Building Gadgets contributors) for Horizon. This port includes the **building gadget** and its eight planning modes.
+
+**Implemented so far**
+
+- Sneak-right-click a block to select its state. The gadget rejects air, unbreakable blocks, non-source fluids and blocks covered by the deny tag. A normal right-click plans the selected mode and reports its eligible cells.
+- On a dedicated server, the gadget reads only the `spawn-protection` setting from the server’s `server.properties` to calculate the eligible count.
+- The selection/range state is stored **as an item component** (`buildinggadgets2:gadget_state`), so it travels with the gadget and survives a relog, and the mouse wheel changes the range through the `mouse_scrolling` client hook (`scroll.rs`).
+- `/buildinggadgets2` readout commands for the harness, with the carried model, texture, language and recipe inside the one `.hmod`.
+
+**Not yet ported**
+
+- The selection stores the raw state id, so transient properties (age, lit, waterlogged, open, …) are not cleaned the way upstream's `cleanBlockState` does.
+- The undo stack, the anchor, the paste/rotate gadget, the cut/paste gadget, the destruction gadget, the exchange gadget and their screens are later slices.
+
+MIT; the original copyright and permission notices travel inside the archive at `LICENSE` and `LICENSE-NOTICE.md`.
+"""
+authors = ["Direwolf20-MC", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/building_gadgets"
+icon = "icons/buildinggadgets2.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-25"
+game = "26.4.1"
+file = "buildinggadgets2.hmod"
+sha256 = "14cc74d7f58d06efacde6955984299d5f852cd9a8b60e6e6f9da35ac0beb1241"
+changelog = """buildinggadgets2 0.2.29: the held-cell preview — while the building gadget is held, the client reads its own main-hand stack with components through the stamped local_equipment (MainHand), builds the same plan_anchored plan and energy cap the server's held click uses in client_tick_post, resolves a texture-less preview_cell model (white concrete, tintindex: 0 on all six faces) via standalone_models + model_baking_completed through RenderAssets::model, and draws ModelInstance green ghosts at AfterTranslucentBlocks in render_level_stage. Proved in game on the delivered bytes across the same --offscreen default e2e leg: the grid range-2 plan around the clicked stone shows 8 green ghost cubes with the building gadget holding stone (held frame: 45735 green pixels, 9 ghost regions — the 9th is a camera/chat split face, assertion is a floor of 8), 0 when an ordinary stone is held (stone frame: 0 green pixels, 0 ghost regions), and the inverted SELFTEST rejects all 43 phases (128 assertions, EXIT:1). Hosted green run 51697387783 (GitHub ubuntu-24.04, head cce37724): 149 tests, fmt/clippy EXIT:0 with 0 warnings, package built twice byte-identical 156,277 B sha256 14cc74d7f58d06efacde6955984299d5f852cd9a8b60e6e6f9da35ac0beb1241, CHECK/FITS EXIT:0 (ee172b7 made for), native build EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 7 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted. Red runs 51678975141/51681285433 (fmt), 51682853995/51683813327 (compile), 51684660311 (TDD red: 146 passed, 3 failed, EXIT:101). The block writes stay held (blocked: no-cancellable-placement), the other four gadgets have no preview yet, and the destination RenderBlock clause stays blocked(no-render-block-surface)."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-24"
+game = "26.4.1"
+file = "buildinggadgets2.hmod"
+sha256 = "898d973a3a56b87d25b7762565fcb592f5ad7dada3d820b48ce752699389e3a3"
+changelog = """buildinggadgets2 0.2.28: ee172b7 re-cut, Screen/ModContainer API adaptation and the flowing-fluid Exchange/Copy/Cut clause — state_liquid_fluid decodes vanilla water/lava source and flowing levels (workaround for the ee172b7 host fluid read returning None for flowing vanilla states), Exchange plans 1 cell with the existing source and 2 cells with a flowing neighbour, Copy/Cut water rigs 2->3, ScreenSlot removed (template slots), select_block waits three ticks for the sneak race, and redprint store/modes/manager phases stay green. Hosted green run 51632644580 (GitHub ubuntu-24.04, head 7b1a879): 145 tests, package 151,361 B sha256 898d973a3a56b87d25b7762565fcb592f5ad7dada3d820b48ce752699389e3a3, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 5 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-24"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "93a3666f664ca7e6e0dd52be79af11c0778642f1917529cc48184857634332a3"
+changelog = """buildinggadgets2 0.2.27: the redprint world store now uses upstream's stack-UUID key — a redprint stack carries its UUID in template_data, a second save of the same stack under a new name (or another stack under an existing name) is refused with upstream's "This name is already in use..." message, /buildinggadgets2 redprint list names only registered redprints, and redprint give <name> <targets> hands the stored 3-cell redprint to the dispatcher-resolved target player. Loading a given redprint onto a Cut/Paste gadget reads "cut 3 cells", while a removed name loads nothing even from a stack still carrying the cells; the paste/cut write stays held blocked(no-cancellable-placement). Hosted green run 51474650777 (GitHub ubuntu-24.04): 144 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 150,265 B sha256 93a3666f664ca7e6e0dd52be79af11c0778642f1917529cc48184857634332a3, CHECK/FITS EXIT:0, native build EXIT:0, default e2e PASS EXIT:0 (42 phases), inverted SELFTEST 42/42 phases rejected EXIT:1, 5 frames read-open/deleted, SHOT_GATE=PASS; red 51454948367."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-23"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "e36db6bf1bbff0979915e48da78000e5bdc62fae226d75a0212ac8a3831eb5f1"
+changelog = """buildinggadgets2 0.2.26: anchored-list replay for Copy/Cut — runtime copy_plan/cut_plan return the saved anchor list when non-empty (BaseMode.collect), else 0.2.25 centring, with 2 tests; support `anchor save` collects the Copy/Cut plan at the looked-at block into ANCHOR_LIST (upstream PacketAnchor collects only for building/exchange; port command stand-in covers all five gadgets, recorded deviation); e2e copy_anchor_list phase (PHASES=42). Hosted green run 51438755305 (GitHub ubuntu-24.04): 142 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 148,076 B sha256 e36db6bf1bbff0979915e48da78000e5bdc62fae226d75a0212ac8a3831eb5f1, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1 (120 assertions rejected), 5 frames read-open/deleted, SHOT_GATE=PASS; red 51435476468 (140 passed/2 failed).
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-23"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "2c2556080bf923f31f6e1e44f955c6dfaf1657a34559d0ce100ef5edea978a15"
+changelog = """buildinggadgets2 0.2.25: copy_plan/cut_plan now take the anchor and collect around plan_base(anchor, click); use_on_copy/use_on_cut read the anchor component; anchor save accepts the Copy/Paste and Cut/Paste gadgets (position + side, empty list); e2e gained copy_anchor/cut_anchor phases (PHASES=41). Red run 51410337190 (2 new anchor tests failed, 138 passed/2 failed); hosted green run 51427553800 (GitHub ubuntu-24.04): fmt/clippy EXIT:0 (0 warnings), 140 passed/0 failed, package built twice byte-identical 147,614 B sha256 2c2556080bf923f31f6e1e44f955c6dfaf1657a34559d0ce100ef5edea978a15, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1 (117 assertions), 5 frames read-open/deleted, SHOT_GATE=PASS.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-23"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "8f2a99876ae0f91c4dd50da9e4b4ebe216fa2462b99b7c6fc8554227de3defbc"
+changelog = """Anchor logic on the destruction and building gadgets at c666da0: the anchor component and plan_base rule now center plans; in game destruction plans 3 stones in the anchor's layer, moved click plans 2, anchor save + one extra stone makes the anchored click plan 4 (the anchor's layer, not the click's 2) and clear returns 2; building plans 4, moved rig 2, saved list 4 over the filled row, and 0 after clear; SELFTEST inverts every count across all 39 phases (114 assertions). c666da0 re-cut fixes (PlacementSource, ScreenSlot Option, ModContainer facing expectation removal). Red 51041956509; hosted green run 51397310175 (GitHub ubuntu-24.04): 138 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 147,312 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 5 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 8f2a99876ae0f91c4dd50da9e4b4ebe216fa2462b99b7c6fc8554227de3defbc.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-22"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "b719d9f3d8eb59eb190c90fddc3441da74cbe9e93feeb1233c37249d5eea6af1"
+changelog = """Exchange anchor (0.2.23): Anchor pos+cells, anchor_from_plan/anchored_cells/plan_base/exchange_plan_at, AnchorSave/AnchorClear parser + anchor save|clear, ANCHOR_REACH 32, buildinggadgets2:anchor component, aimed_block crosshair clip, exchange plan honours the anchor; 133 tests (+6, red 51022069392 127 passed/6 failed, fmt-only 51020614481, green 51027442516 GitHub, harness aim fail 51024177500; fmt/clippy/package x2 144,510 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1 37 phases/101 assertions, 5 frames read-open/deleted). Package sha256 b719d9f3d8eb59eb190c90fddc3441da74cbe9e93feeb1233c37249d5eea6af1. Deviation: anchor persists until anchor clear (upstream clears after a successful swap)."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-22"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "8d7480b034764e14d0f054e7d7598a36c06dfa835765c84a8223189d92db6261"
+changelog = """Exchange CONNECTED_AREA toggle (0.2.22): connected_cells BFS over the planned set from the clicked cell through face-adjacent planned cells (empty when the click is not planned, plan order kept), exchange_plan applies it after validity and before the energy cap, connected_area travels in buildinggadgets2:gadget_state with /buildinggadgets2 connectedarea on|off; 127 tests (+3, red 51007456439 124 passed/3 failed), green 51011799342 GitHub (fmt/clippy/package x2 141,113 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1 36 phases/99 assertions, 5 frames read-open/deleted). Package sha256 8d7480b034764e14d0f054e7d7598a36c06dfa835765c84a8223189d92db6261."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-22"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "f6382a09d305112608c81ced36f1421b3ff351d48283c997122b4e6b76198018"
+changelog = """Exchange fuzzy/compare + AFFECT_TILES + selection (0.2.21): runtime rules fuzzy off/on, affect_tiles block-entity destination, command toggles, non-exchangeable BE destination, replies name mode range/selection; 124 tests (+6, red 50984907936 118 passed/6 failed), green 51001172029 GitHub (fmt/clippy/package x2 139,661 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1 35 phases/97 assertions, 5 frames read-open/deleted; earlier template-manager flakes disclosed). Package sha256 f6382a09d305112608c81ced36f1421b3ff351d48283c997122b4e6b76198018.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-22"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "32f7fb6994e67e36c645575bd5c6fb0e91760512bc028d32e89c7b0f9a68cd9e"
+changelog = """Destination fluid rule + exchange block-entity refusal (0.2.20): valid_destination fluid clause and exchange refuses block entities (DestroyFacts.block_entity, exchange_valid, has_block_entity support read); 120 tests (+4); red 50956705922 (116 passed, 2 failed EXIT:101); green 50966079314 on Sengi (fmt/clippy EXIT:0, 120 passed, 0 warnings, package x2 identical 136,618 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST all 31 phases rejected EXIT:1, 5 frames read-open/deleted); fixed e2e water rig 50958026801. Package sha256 32f7fb6994e67e36c645575bd5c6fb0e91760512bc028d32e89c7b0f9a68cd9e.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-21"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "3e5fc63edfe3dd0f83acc61709c9142d9a98acdafa1ac2c43bb5ffef2454faed"
+changelog = """Gadget energy tooltip: runtime/support tooltip handling using ClientHost::modifiers + ClientModifiers::shift + TooltipEvent + Text::translate + ItemPart::tooltip; e2e tooltip phase with pixel classifier (hidden frame 1953 green pixels, shift-held frame 2502, stone control frame 0) and tools/tooltip_pixels.py; upstream %d-receives-String defect fixed. 4 new runtime tests (116 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50732216905 (112 passed 4 failed EXIT:101), iterations 50767687309 (fmt), 50771767694 (clippy), 50780017332 (e2e stone control), green 50785408685 (116 passed, BUILD_CMP=identical 135,298 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=5 read-open/deleted; inverted SELFTEST FAIL EXIT:1 all 29 phases rejected 86 assertions). Package sha256 3e5fc63edfe3dd0f83acc61709c9142d9a98acdafa1ac2c43bb5ffef2454faed.
+"""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "0caa078315d2ba5450705906c42bb3f4c739df63cf00f3edf1682734252a52a9"
+changelog = """Per-gadget upstream FE buffers registered as horizon:item_energy capability and read by plans/status: exchange 500,000 FE at 100/cell, Cut/Paste 5,000,000 at 50, Copy/Paste 1,000,000 (Copy free), destruction 2,000,000 at 50; destination plan stores affordable prefix and names not enough energy when short; /buildinggadgets2 energy [n] works on all five clamped to each capacity. Red 50435431043 failed 109 passed 3 failed exactly new tests; green 50437564288 (groundbox): 112 tests, clippy 0 warnings, package x2 byte-identical 132,109 B sha256 0caa078315d2ba5450705906c42bb3f4c739df63cf00f3edf1682734252a52a9, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST 28/28 phases rejected (82 assertions) EXIT:1; 2 frames read-open."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "5b44c221c5fcad22cb1dcf835d0408ed615e3315dfef036712eb882a756680b9"
+changelog = """BuildingGadgets2 0.2.15 slice 13 redprint world store @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.13: RedprintStore name->payload upstream uniqueness rule redprint list|remove|give commands op level2 attachment buildinggadgets2:redprints on Holder::Level NBT codec manager save registering name redprint loads store; TDD red 91 passed 6 failed EXIT:101 green 99 passed; hosted GH run 49962963169 ROUTE_DECISION backend=github kind=full SUCCESS default e2e PASS EXIT:0 27 phases duplicate refused remove fails give 3 cells read inventory NBT load cut 3 cells inverted SELFTEST FAIL EXIT:1 64 assertions. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s), sha256 228c798d4b87fbed27e7d2864d74dc4200101eb42ad0b3ab04db8e75e2dc5ba9,69113bef2f67aaf827cc8072586b542a883acf61a6bf7582ea4debbafc77df41, verdict recorded, PNGs deleted. Package 122,989 B sha 5b44c221c5fcad22cb1dcf835d0408ed615e3315dfef036712eb882a756680b9 version 0.2.15 x2 cmp-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e35/35 strict skills PASS vision PASS ci PASS check-recipe-types ok. Next none implementable at pin (manager GUI blocked(mod-menu-open-refused), paste write blocked(no-cancellable-placement), preview blocked(no-client-held-stack-components)); next pin audit."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-16"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "b9c2aea875708855f7362e09e28638f34f2f3590c92b30053be53200254abecd"
+changelog = """BuildingGadgets2 0.2.13 template manager set @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49805467351 SUCCESS route github (Circle attempt 4605763a canceled/unqueryable suspended token GH same branch head dfd27a8d): gate Next-slice machines-tier template_manager/template/redprint first slice verbatim licence0 dispatch0 main0.2.12 re-cut adopted previous session hosted49667965958 green not redone at pin no recut 0.2.13 unused repo resolves upstream Direwolf20-MC/BuildingGadgets2 11cd2efb clean-room rewrite. Evidence cargo test77/0f red first74/3 EXIT101 log kept clippy0 fmt0 check uses504 items made for pin fits0 final run default e2e PASS EXIT0 inverted SELFTEST FAIL all25 phases rejected deliberately wrong expectation 48 assertions EXIT1. Per-part facing/block/items/recipe/loot/two-slot container admission one-item cap spill on break carried and proven in game menu screen blocked(mod-menu-open-refused) PlayerRef::open_menu answered false for block own BE action bar Template Manager the menu was refused template save/load redprint world data later machines slices other holds placement preview RenderBlock unchanged. Package111234B b9c2aea8 x2 cmp identical deployed root version0.2.13 inside pin. Gates slice strict checked1 problems0 e2e31/31 strict verify1of1 skills strict PASS. Cleanup target1.2G temp package copies removed. Report var/migration/slice-buildinggadgets2-topup.md."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-15"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "f48b65e86f454cdf66065af20dc70d0fff5a6d2e1151aef761354f68634e8875"
+changelog = """BuildingGadgets2 0.2.12 recut @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49667965958 SUCCESS route github/full GHcore97 released0.2.110 (run1 49665609217 inverted leg REGFILTER_SELFTEST=1 harness read only SELFTEST aliased tools/e2e.sh kept): gate scoped notes-tail verbatim nothing dispatchable at11cd443 next action is not a slice template_manager/template/redprint re-gated7ec3f5b surface exists multi-slice machines dispatch explicitly not logic slice NOT carried licence0 dispatch0 precheck3 manifest0.2.11@11cd4438 retired recut repin-port.sh --bump patch --apply 0.2.12@7ec3f5b46c merge GitLab main head0.2.10-at-gate 0.2.12 unused no open MR repo AdLf0208/building_gadgets exists Tier G resume none per-part block writes blocked(no-cancellable-placement) level_use_item_on_block connectionless cannot write planned state player_place_block/NotFake unchanged preview blocked(no-client-held-stack-components) player_inventory_slots server-only RenderBlock blocked(no-render-block-surface) baseline71 intact. Evidence fmt/clippy/unit71/native0 PASS all five carried recipes crafted one gadget each EXIT0 SELFTEST FAIL all24 phases rejected wrong expectation40assertions observed3cells vs expected4 EXIT1 no e2e-shots text only. Package76793B f48b65e8 x2 identical deployed root version0.2.12 check/fits0 gates slice0 e2e29strict0 verify1of1 skills PASS cleanup target1.6G clone960K tmp76K deleted report var/migration/slice-buildinggadgets2-topup.md publishable yes Update (route per current registry state verified at publish)."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-10"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "563fd8d6f1786887fe80a5216cc2d10c313d080e7efa8f0bb5d07564ae1e1f1d"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be with no behaviour change. Re-measured the strictly additive pin delta (0 removals) and re-proved the eight modes, cleanBlockState, deny tag, five recipes and four gadget plan readouts in game on the exact bytes; the existing placement, preview and RenderBlock holds remain blocked and unchanged."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-11-24"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "3d32d37baf5e50e39475485474c29fe3a3e79b62fc9a267a3f1adaa8ac186a5a"
+changelog = """This version gives the Cut Paste gadget its collection plan, keeping the same shape as the destruction, exchange and copy plans that came before it. The artefact names the item gadget_cut_paste, with a recipe whose centre is shears, and the kept cells are the ones that are not air, not unbreakable by destroy speed and not in the deny tag; the render-block line stays blocked because the pin cannot query block classes. Proven on the count pair: a piston head and bedrock in the layer leave one cell, two ordinary stones leave three, and nothing is placed or removed in either case. A harness bug needed fixing first — shears do not stack, so the crafting helper had to re-find a fresh stack rather than reusing the old one."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-11-24"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "3aea36e6258ad79569b1b0846ab05e03c201286de8ac03ee03555cf9a02d29f8"
+changelog = """This version gives the Copy Paste gadget its Copy-mode plan: it now reports which cells would be copied without copying them, placing nothing and removing nothing, in the same held shape as the destruction and exchange plans. The shipped item is gadget_copy_paste, which is what the jar calls it; the Java class name and the shortened name in the brief appear in no jar file, and the difference is recorded. The plan keeps the three reference rules the pin can query — air, unbreakable by destroy speed and the deny tag — with the render-block line still blocked, and reuses the shared layer planner rather than a fourth implementation. Proven on the count pair: a piston head and bedrock in the layer leave one eligible cell, two ordinary stones leave three, and every earlier plan stays green in the same leg while the inverted assertion swaps both counts and fails."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-11-24"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "bcbc948a8a4c74628757dc96f67e8fce4118ba7ae7e448f7c13dca21ccdbd69e"
+changelog = """This version gives the exchange gadget a destination plan, the other consumer of the deny tag the earlier slice carried. Two of the brief's names were wrong and the artefact settled both: the shipped item is gadget_exchanging, while GadgetExchanger is the Java class, and the plan's rules come from the reference's isExchangingValid and isValidBlockState rather than a generic layer copy. Proven on the counts that can fail: with a piston head and bedrock in the planned layer only one cell is eligible; with two ordinary stones three are; nothing is placed or removed in either case because the write stays held. The older destruction plan and both deny-tag legs remain green, and the inverted assertion fails at the count it should have produced. The render-block line stays blocked because this build has no block-class query."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-11-24"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "a506d017e78f5e05781ad68870836e7c9d39dc044b00f4a5522ef3948146e81f"
+changelog = """This version gives the destruction gadget a destination plan: sneak-clicking a block now reports which cells would be destroyed without removing any of them, which is the shape the building gadget's held placement already uses. Three of the reference's four refusal rules are carried at this pin — air, an unbreakable block by its destroy speed, and a member of the deny tag the previous version added — and the fourth is recorded as blocked because this build exposes no block-class query for a render block, and no render block is placed here. Proven on the counts that matter: a piston head and a bedrock inside the planned layer leave one cell, while two ordinary stones leave three, with nothing removed in either case; a wrong-held-item control refuses the gadget entirely and the inverted assertion fails as it must. The deny tag's other consumer, the exchange gadget, is now the natural next slice."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-11-23"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "6885766f687e20941f3538a5576bfdf3a31ee5e97bcc41f18c15c23b08d0c857"
+changelog = """This version cleans a selected block's state the way the reference does, so a gadget no longer stores a furnace as lit or wheat as ripe when what it should remember is the block. The deny list is carried exactly and it is not a list of names: the reference compares property instances, which matters for a property called age that has eight different instances across the game, so a mod's seven-valued age survives while the eight it names are dropped. Proven on both sides of that line: a lit furnace keeps its facing and loses lit, ripe wheat drops to its default age, and a door's half and open are dropped while facing, hinge and powered survive, which the unit test pins because the carried deny tag refuses doors outright. A probe recorded why the in-game proof uses a furnace and wheat instead of the door the brief named, and also recorded that a world pack can only add to a tag, so a reader does not have to rediscover it. The build modes stay held and the preview stays blocked, neither re-attempted."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-11-23"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "9d19a3410c5dea90b062fb5818fea876710085ef412f9a23de151658c9bbfcf7"
+changelog = """This version consults the deny tag the reference ships, so a block the mod says must not be built is refused when it is selected and when it is a destination. The tag is carried byte for byte as the jar ships it: four blocks and three tags that resolve to forty-five in this build. The interesting part is that with the shipped tag the destination rule is invisible, because every one of those forty-five is already non-replaceable here, so a count built on the tag alone could not fail. The leg therefore extends the tag in a test world with a block that is replaceable and shows the count fall from eight to six, and it records the deviation plainly: the reference reads the tag at the selection only, and applying it to destinations is the exchange gadget's rule borrowed into this path. Selection is proved separately, with a block that only the tag can refuse. The build modes stay held and the preview stays blocked, neither re-attempted."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-11-23"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "927409d7750cc246e1e98630b6355bc9e90ba6c7cdf17c80f9e87bb05066f14a"
+changelog = """This version answers a review with a behaviour reduction, deliberately and with the evidence for it. The gadget's area modes wrote blocks through a raw path, so a protection mod could not cancel a single placement, and the only calls this pin offers that take an actor either bypass protection by their own contract or require a fake player a mod cannot create. So the modes are held rather than written: a click plans the cells, reports how many would be allowed and how many were placed, spends nothing, and says which symbol is missing. Selection, all eight mode plans, ranges and the wheel keep working, and the hold lifts with one constant when the pin gains a cancellable placement call. The second review item is fixed and measured: the upper world-border bound is now exclusive, which the game proves by counting nineteen allowed cells when the clicked column lies exactly on the bound and twenty-four when it is one cell inside. The old assertion that encoded the defect was corrected with it, and the pre-fix mode logs are retired so no stale pass claims a build that no longer happens.
+"""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-10"
+game = "26.3"
+file = "buildinggadgets2.hmod"
+sha256 = "de10c06860205d2d70c7bd93e5901aa1809a298043721be181d2d9079282b3cb"
+changelog = """First release
+"""

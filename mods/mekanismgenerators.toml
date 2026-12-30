@@ -11,7 +11,7 @@ A port of [Mekanism: Generators](https://github.com/mekanism/Mekanism) (MIT, by 
 - A 24,000 mB lava tank (this port's saved int `lava`; upstream's fluid capability is not declared in this slice, so only the fuel slot fills it).
 - A heat capacitor of 10 units, fed by 200 heat/t while lava burns, 30 per lava side and 100 in the Nether, cooled by the 0.5 thermal-efficiency factor, so the capacitor settles at its stable temperature and the generator reports 100 % efficiency.
 - The generator's FE buffer (160,000 FE, output only at up to 1,020 FE/t) declared as the block's energy capability, so another mod's cable can read and drain it.
-- `/mekanismgenerators info|energy` readout, plus the carried block model, texture and language entries, shipped inside the one `.hnmod`.
+- `/mekanismgenerators info|energy` readout, plus the carried block model, texture and language entries, shipped inside the one `.hmod`.
 
 **Not yet ported**
 
@@ -33,9 +33,164 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.29"
+published = "2026-12-25"
+game = "26.4.1"
+file = "mekanismgenerators.hmod"
+sha256 = "8db67a8126568233da5a649c226f92cba3da29145e88f2c6c00caea7031cdf23"
+changelog = """The Wind, Bio and Gas-Burning Generators' outline and collision are now their own upstream BlockShapes (21, 6 and 23 boxes, rotated with facing, volumes 5468.765, 3936.199 and 2785.51415552 px^3 instead of the barrel template's 4096 px^3 cube), published by each block entity through shapes_from_block_entity + BlockEntityRef::set_shapes. Proven hosted on Horizon ee172b7 / game 26.4.1 (launcher 0.2.123): 204 unit tests, clippy 0 warnings, package check/fits EXIT:0, two byte-identical builds (282063 B, sha256 8db67a8126568233da5a649c226f92cba3da29145e88f2c6c00caea7031cdf23), full e2e PASS + EXIT:0 with 6 read-open frames and the inverted SELFTEST=wind-shape EXIT:1."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-24"
+game = "26.4.1"
+file = "mekanismgenerators.hmod"
+sha256 = "ed2ac99ef77e57a1bff73354655f4e1ce0424dcc91a9d0094ba202995e262e67"
+changelog = """mekanismgenerators 0.2.28: ee172b7 re-cut and the Solar Generator block-entity 10-box panel shape — runtime SOLAR_GENERATOR_SHAPE/solar_generator_shape with four tests, solar_generator publishes the shape via set_shapes and the declaration sets shapes_from_block_entity; the level reads upstream's 10-box outline/collision (union [0,0,0,16,8,16], volume 828 vs cube 4096) and a dropped player stops at 100.5 vs 101.0 on stone; ee172b7 adaptation removes ModContainer/ModEnergyBuffer facing fields and ScreenSlot; four obsolete neoforge:item_exists recipe conditions removed for 26.4.1. Hosted green run 51631911947 (GitHub ubuntu-24.04, head d7685663): 192 tests, package 278,520 B sha256 ed2ac99ef77e57a1bff73354655f4e1ce0424dcc91a9d0094ba202995e262e67, default e2e PASS EXIT:0, inverted SELFTEST=solar-shape EXIT:1, SHOT_GATE=PASS with 6 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "7c5d1b69dbe7e0205a6331d73fb53bb3ad9c1c374c9ae92fe533e0bccf6a170d"
+changelog = """mekanismgenerators 0.2.26: Heat Generator's own outline/collision from upstream BlockShapes.HEAT_GENERATOR (16 boxes, rotated with facing) via shapes_from_block_entity + BlockEntityRef::set_shapes following advanced-solar pattern; SolarFacing renamed HorizontalFacing (shared), publish_shape/in_place_level moved to lib.rs shared by both generators. Hosted green run 51433787995 (GitHub ubuntu-24.04): 188 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 277,370 B sha256 7c5d1b69dbe7e0205a6331d73fb53bb3ad9c1c374c9ae92fe533e0bccf6a170d, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST=shape EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS (shape reads 33 engine boxes, union volume 3642.0000 vs cube 4096); red 51428823568 (12 errors).
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "be1d6f545017831e18f7d3d4adfea8bd8f4651422ae18eaa4941cc0280439b29"
+changelog = """Advanced solar generator block-entity shape at c666da0: ADVANCED_SOLAR_SHAPE carries upstream BlockShapes.ADVANCED_SOLAR_GENERATOR's 17 boxes after move(0,1,0), rotated by SolarFacing; the tick publishes BlockEntityShapes (outline = collision) via BlockEntityRef::set_shapes through block_entity_identity; data declares shapes_from_block_entity; /mekanismgenerators shape <pos> prints outline and collision box counts/boxes from the level shape tables. In game the readout is outline 26 boxes, collision 26 boxes, union [-16,-15,-16,32,33,32], volume 5628.0000; the player-drop differential stops at 102.0625 where a full cube stops at 101.0; inverted SELFTEST=shape fails EXIT:1. Red 51397308119; hosted green run 51408494183 (GitHub ubuntu-24.04): 184 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 275,533 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, 6 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 be1d6f545017831e18f7d3d4adfea8bd8f4651422ae18eaa4941cc0280439b29.
+"""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "b8b0b6113e7def47bbded3dd5531da2ab1eb873a1db33add597dc41340e1ae72"
+changelog = """c666da0 re-cut of mekanismgenerators (ModEnergyBuffer/ModContainer facing None, ScreenSlot Option<ScreenSlot>; advanced_solar.json fixed, legacy recipe ingredient objects converted to string form, two unknown items gated with neoforge:item_exists, parent branch staged from its c666da0-green branch); re-gated blocked families remain unchanged (disperser plane blocked on parent surface, steam-as-chemical/heat blocked on capability types). Hosted green run 51372552925 (GitHub): 180 tests, fmt/clippy clean, package built twice byte-identical 271,156 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 6 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 b8b0b6113e7def47bbded3dd5531da2ab1eb873a1db33add597dc41340e1ae72.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-19"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "71170c617a711c5560a172fa891ccd4c6d453a5ee9bc0f121f0df692b58a3845"
+changelog = """Turbine blade take-back and rotor drops: sneak-use takes one turbine_blade back with empty hand/blade, use installs up to cap, corrupt counts clamp; rotor drops one ItemDrop of housed blades on break and pickaxe tag added to seven turbine blocks (defect fix); 180 tests, 0 warnings; hosted run 50538872968 default e2e PASS EXIT:0 and SELFTEST=turbine-blade-removal EXIT:1. Package built twice byte-identical (270,226 B, sha256 71170c617a711c5560a172fa891ccd4c6d453a5ee9bc0f121f0df692b58a3845), check/fits EXIT:0; 6 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-19"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "1849278f56363534680ff3da0d6a17c37946b8076c1c7406a7a9ef53717c697f"
+changelog = """Turbine Blades item and rotor installation: src lib/runtime/turbine rotor cell with housed blades, blade_install, validator summing saved counts, TurbineRotorPart use_item_on, rotor block entity and registration; content blade item model texture lang horizon item declaration; e2e blade phase; 177 tests. In game empty rotor refuses with jars no blades, saved data {blades:1} -> {blades:2}, turbine formed at blades 1 recurrence matched 112 ticks and blades 2 113 ticks, third use left blades 2; default PASS + EXIT:0, inverted SELFTEST=turbine-blades EXIT:1 naming blade installed on rotor saved blades 2 and turbine formed. Red 50485716769 E0425 blade_install x4 and E0559 Rotor no field blades EXIT:101; green final package 50499049027: 177 passed, clippy 0 warnings, package x2 byte-identical 268,141 B sha256 1849278f56363534680ff3da0d6a17c37946b8076c1c7406a7a9ef53717c697f, check/fits EXIT:0; 6 frames read-open."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "4d16908de2dd1fc6c38e0d4f26cbac5c6caec34d3e1eea7d7e446f7a6cb44418"
+changelog = """Add the fission reactor port's output modes: heated coolant and waste out of fission_reactor_port, with the mode property and its tank read/write paths.
+
+Proven hosted in run 50216429973 at 7ec3f5b: 162 unit tests pass, clippy 0 warnings, fmt clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST=port FAIL/EXIT:1. Package 251,597 B sha256 4d16908de2dd1fc6c38e0d4f26cbac5c6caec34d3e1eea7d7e446f7a6cb44418."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "921ce42962f3c4eb7180cfe65c4ce5e0812e48047f31c30c3bfcb3c4a71b478f"
+changelog = """- Slice 17: the Fusion Reactor multiblock — upstream `v1.21.1-10.7.19.85` re-derived (`FusionReactorValidator` 5×5×5 per-face wall grid, controller at top-face centre; `FusionReactorMultiblockData` burns D-T above 100,000,000 K and runs plasma→case→water/FE heat loop).
+- Implemented 5×5×5 formation scan with jar wall grid/controller rules, plasma/case burn + heat-transfer recurrence with queued-heat capacitor, port real `horizon:fluids` tank water boiling into steam, thermocouple FE buffer emitted to adjacent acceptors, and `/mekanismgenerators fusion info|laser|rate|fuel|ignite|water`; four blocks carried (controller, frame, port, laser focus matrix) with models, textures, lang, 26.3 loot, recipes, tag, creative tab.
+- Hosted proof run 50139590295: three formation refusals with jar reasons, formed 5×5×5 reactor, unignited control, exact 2 GJ laser reply (200,000,300 K), ignition above 100M K, tick-exact plasma/case/fuel/energy recurrence (69 ticks, MATCH), 2,000,000 mB water = steam + tanks with case 431,216 K below dry expectation, energy cube 32,000 → 468,000 FE; inverted `SELFTEST=fusion` `EXIT:1` with `(selftest: must fail)`.
+- Package 0.2.16: 241,263 B, sha256 `921ce42962f3c4eb7180cfe65c4ce5e0812e48047f31c30c3bfcb3c4a71b478f`, built twice byte-identical, check/fits 0, verify-sdk 1/1.
+- Gates all exit 0: check-slice, check-e2e-logs 24/24, check-skills notes/vision/ci, verify-sdk-package.
+- Next slice: fission reactor's port output modes, then turbine disperser plane if parent carries `mekanism:pressure_disperser`."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-17"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "a027e76a97e1ff2a8c6dd43709b69d98809610599e65b421527eecb1ab28a874"
+changelog = """MekanismGenerators 0.2.15 industrial turbine multiblock slice 16 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.10 (0.2.14+0.2.13+0.2.12+0.2.11 on PR #2695): runtime TurbineCell full TurbineValidator scan/postcheck odd width/length centred complex contiguous rotor stack connected coils vents Turbine jar exact tick (10/28)x min(blades, coils x4) FE/mB over vent-capped flow scaled by tank fill 18 new unit tests 134 total; in game run 50066731330 formed 5x5x5 2 blades 1 coil 1 vent 8 dispersers lower volume 25 volume 98 1,600,000 mB steam tank 1,568,000,000 FE capacity parsed steam/FE replayed tick by tick matched at 117 ticks steam/energy 62824 669390 adjacent energy cube 60,000->520,000 FE PASS EXIT:0 inverted SELFTEST=turbine FAIL selftest must fail EXIT:1. Red first run 50040725452 tests-only unit EXIT:101 missing turbine symbols; two intermediate hosted attempts harness defects held item blocked click failed formation reports clicked casing fixed e2e. CI: backend=github (ROUTE_DECISION backend=github kind=full ...); single backend: no other backend tried. Visual: screenshots read-open 3 frame(s) sha256 07276882 bdf08bce 700f34d8 verdict recorded PNGs deleted. Package 210,362 B sha a027e76a97e1ff2a8c6dd43709b69d98809610599e65b421527eecb1ab28a874 verify-sdk 1/1; gates slice strict0 e2e24/24 strict skills PASS vision PASS ci PASS brief PASS. Deviations no disperser plane parent block unregistrable namespace rotor counts full blades no condensers/vent water FE buffer controller. Next fusion reactor last reactor gap 11 re-derive FusionReactorValidator/FusionReactorMultiblockData carry controller/frame/port/laser focus matrix formed reactor igniting D-T fuel into plasma making FE SELFTEST=fusion inversion."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-16"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "5002450779a78026218519b6448ddce0cf3b084d1431b2d36e5d7849de323a22"
+changelog = """MekanismGenerators 0.2.10 bio generator @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.9 no recut: jar rules upstream v1.21.1-10.7.19.85 bioGeneration 350 FE/t tank 24,000 mB buffer 160,000 FE 200 mB per c:fuels/bio item (1800 block) 1 mB burned a tick front emit 700 FE/t active light 13 comparator floor(15*tank/24000); runtime pure rule + 8 tests red first 44 errors, bio_generator glue + 4 tests shared signal.rs 81 tests pass clippy/fmt0; carried composite block model two textures blockstate facing x open x active item model/definition lang loot jar recipe pickaxe tag creative tab light 13. Circle route workflow 6f1efac3 ladder green e2e failed on tag fixture recorded -> GH run 49841852602 success branch 2ff8b54: native-7ec3f5b-117c3e677797 e2e PASS EXIT:0 inverted SELFTEST=bio EXIT:1 the bio generator made 38500 FE at 350 FE/t as it should; in-game producing 350 FE/t tick-stamped 38500 FE = 350 x 110 ticks comparator 3 at 4,993 mB non-tagged never converts full buffer 0 no tank burn active idle/burning correct. Notes: fuel tag from harness world datapack no mod ships fuel item/no tag declared; tank saved int no fluid capability yet; no energy slot/GUI/particles/hum. Package 130,465 B sha 50024507 x2 check/fits0; gates slice strict0 e2e12/12 strict skills PASS. Next gas-burning generator fed by bioethanol int SELFTEST=gas."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "3167ef53ab41300d0f9aa462f360f51aa2fda7e513ffd19c779a38dcb804a856"
+changelog = """MekanismGenerators 0.2.9 recut + heat-generator remainder @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49804926787 SUCCESS route github (Circle route recorded when picked failed for lack of sibling staging then GH override): gate notes-tail Next slice heat-generator remainder verbatim not pin-gated licence0 dispatch0 merge #1927 0.2.7 MERGED main0.2.7 repo PUBLIC manifest0.2.8 at retired11cd443 recut 0.2.9 at pin mixins unchanged SDK staged no pin breakage first hosted ladder new pin same69 tests; dead 0.2.8 session ladder green but e2e EXIT:127 wrong path only sources/tests adopted no e2e claim. Evidence fmt0 69 passed clippy0 three-mod game native-7de2e4134038 built selected0 package x2 byte-identical 3167ef53 check0 0.2.9 115498B fits made-for0 e2e default PASS EXIT0 inverted SELFTEST=heat-remainder FAIL temp carried320.5->308.5K EXIT1 harness fixes recorded scenario fixes not product weakening pump energy hex ctl light survival tp SNBT spacing carried-heat comparison SHOT_DIR. Screenshots mirrored both frames read-opened opened container screen power bar visibly differs near-empty vs half-full matching parsed assertion hashes recorded PNGs deleted. Package115498B 3167ef53ab41300d0f9aa462f360f51aa2fda7e513ffd19c779a38dcb804a856 version0.2.9 inside local rebuild equals hosted sha verify1of1. Gates slice strict0 problems0 e2e33/33 strict ok skills strict PASS. Cleanup 2 PNGs hashes kept target693M clone1.4M tmp deleted. Next bio generator jar-constant in-game assertion SELFTEST=bio. Report var/migration/slice-mekanismgenerators-topup.md."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-11"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "9e99ddfc9997c0c83d8cc1078268dc07f1d7eef95016b5a40e5f5735e1e77b61"
+changelog = """Adds the Advanced Solar Generator with its own jar numbers (tag v1.21.1-10.7.19.85 by javap, none reused from basic solar): peak 300 FE/t, 200,000 FE buffer, production trunc(300 x brightness x average generation multiplier), sun iff >4 of 9 check cells at y+2 see sky (per-cell fluid/sky rule), emit FRONT+BOTTOM at 2x trunc(300 x average peak). One absent part recorded blocked(LevelRef::getLightBlock) — the fluid-above clause's light-opacity test is approximated by fluid-empty above (notes gaps 1-2). Proved in game on the exact bytes (three-mod launcher build): clear noon produces exactly 264 FE/t in the plains (harness recomputes from parsed peak/day) with active=true and cells 9/9; roofed twin over all nine cells and night produce 0 inactive; preloaded buffer emits down and front into a basic energy cube at exactly 528 FE/t by tick-stamped accounting (72,336 = 528x137 down; 72,864 = 528x138 front) while the cube above stays 0; SELFTEST=advanced-solar inverts to FAIL/EXIT:1; heat/solar/wind legs green in the same run. Ladder at Horizon 11cd443: 66 unit tests pass (red-first 37 errors; one f32 nine-cell-average expectation corrected on independent emulation), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-10"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "28e9e851aa2a380c1c16d8f52bcbf2e421943f8cb972433cab3d88a601682612"
+changelog = """Adds the Wind Generator in the existing generator shape (gap-4 active state reused): jar rates read from tag v1.21.1-10.7.19.85 first — min/max generation 60/480 FE/t, minY 24 / maxY dimension max, 200,000 FE buffer, f64 altitude interpolation truncated, output 0 unless fluid-empty and canSeeSky at pos+4, emit front+bottom at 960 FE/t. Two approximations recorded: NO_WIND blacklist by dimension id (blocked(LevelRef::dimension_in_tag) for the tag itself) and the 20-tick refresh cadence not reproduced (same settled values). Proved in game on the exact bytes (three-mod launcher build, harness recomputes from parsed above/miny/maxy): y=100 produces 173 FE/t with 9,169 FE stored and active=true; roofed twin at y=100 produces 0 inactive; y=315 clamps at 480 FE/t with 32,160 FE stored; heat and solar legs stay green in the same run; SELFTEST=wind inverts an expectation to FAIL/EXIT:1. Ladder at Horizon 11cd443: 56 unit tests pass (red-first 25 errors), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-10"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "906dc9e312ed46d42fb10727b942d0622eee0fee565003894faa72598b7994ff"
+changelog = """Adds the Solar Generator in the existing generator shape reusing gap 4's active state: jar rates read from tag v1.21.1-10.7.19.85 first (peak 50 FE/t, buffer 96,000 FE, production trunc(50 x brightness x biome multiplier), sun = skylight and skyDarken < 4 and canSeeSky, biome peak 1 + 0.3(0.8-temp) - 0.3*downfall, x0.2 raining). Two pin behaviours probe-diagnosed and worked around: can_see_sky at the block's own cell reads false (reads the cell above, powah/EI pattern), and an Unchanged BE-tick reply discards that tick's write. Proved in game on the exact bytes: clear noon exposed with no fuel produces exactly 44 FE/t (harness recomputes from parsed day/peak via the jar formula) with active=true and 1,848 FE stored; shaded twin under a roof and the same generator at night produce 0 inactive; SELFTEST=solar inverts to FAIL/EXIT:1; heat legs green in the same run. Ladder at Horizon 11cd443: 47 unit tests pass (red-first 20 errors), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-10"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "c4d521a9ceac3b2fa7d4a05d089a04c6b256f5c3273024806382abe8edc9d405"
+changelog = """Gap 4 delivers the generator's outward signals at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be. Measured surfaces all present: an `active` boolean blockstate written every tick (idle generators read active=false; hopper- and pump-burning generators with an empty fuel slot read active=true from parsed ctl block), a comparator analog output from the lava tank on the vanilla scale (0 empty, else 1 + floor(14 x lava/24000); stone reads 0), and a working menu (engine constraint recorded: menus whose slot count differs from the container are dropped, so the parent-mekanism 3-slot + furnace shape is used with menu slot 0 reachable). Coal clicked into a fresh generator through its opened menu is consumed into lava with burning true and active=true on the fresh generator. Proved in game on the exact bytes with SELFTEST=gap4 inverting to FAIL/EXIT:1 and the gap-2 pump differential green in the same run. Ladder: 35 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-10"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "a0b5c860f7b75802c0781fb8159c25d4c998d727cf0a8047f031d5b0f523dc9a"
+changelog = """Re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be and deliver gap 2: the lava tank as a real fluid capability. The generator declares one 24,000 mB `mekanismgenerators:lava` tank via Registrar::block_fluids (every face, fill+drain) synced with the saved fluids list (lava-only enforced at sync, pre-existing saves keep their int), so another mod's handler can fill it like upstream's IFluidHandler — previously pipes could neither fill nor read it. Proved in game on the exact bytes with a staged rangedpumps pump: pump absent keeps lava 0/24000 mB at 300.0 K with fuel empty; pump present rises 4650 -> 7360 mB, temp 675.5 K, producing 112 FE/t, burning true, fuel empty throughout; SELFTEST=tank inverts to FAIL/EXIT:1. Ladder: 32 unit tests pass (red-first 12 errors), clippy/fmt clean, check + fits green, package built twice byte-identical. Recipe family remains blocked(no c:ingots/osmium provider)."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-21"
+game = "26.3"
+file = "mekanismgenerators.hmod"
+sha256 = "c68cf4f1cd3318083da0169be1d8ee192bce74cbdeca918124f0e28647192ad9"
+changelog = """Slice 2, energy output: the heat generator now pushes its buffer into the block on the face its state names, which is the half of the tick that was missing — it filled its own buffer and nothing ever left. Upstream's rule is the one carried: emit to the front face only, up to twice the production rate, taking only what that neighbour accepts, inside one transaction. Proven in game on a two-mod game with our own mekanism parent: the generator held 56,432 FE and the cube on its facing face went 15,300 to 71,888 while the generator fell to zero, the cube on the opposite face stayed at zero, the steady rate measured 12,096 FE over about a hundred ticks, and with the front cube removed the generator stored 11,984 itself. The red leg is the same scenario with the emit call removed: the buffered FE did not reach the front cube, plus nothing. One thing is recorded rather than claimed: the carried recipe stays `blocked(no c:ingots/osmium provider)` because the game rejects its tag, so it is not counted as crafted. The slice also fixed its own repin properly — the manifest bump alone leaves the old SDK in `.horizon/sdk`, which is now a documented trap."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "mekanismgenerators.hmod"
 sha256 = "93074380504c2feb932c6a1ee9ace3898bdb225bb47aa18c7147f23a13181add"
-changelog = "First release"
+changelog = """First release"""

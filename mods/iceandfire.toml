@@ -1,6 +1,6 @@
 id = "iceandfire"
 kind = "native-mod"
-name = "iceandfire"
+name = "Ice and Fire Community Edition"
 summary = "A fire dragon end to end: its egg hatches in flame and the dragon takes flight."
 description = """A Horizon port of [Ice and Fire Community Edition](https://github.com/IAFEnvoy/IceAndFire-CE) (LGPL-3.0, by **IAFEnvoy**, **xiaowu** and **uoay**) for Horizon. This first slice is **one fire dragon, end to end**: its egg, its hatching and its flight.
 
@@ -30,9 +30,138 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.17"
+published = "2026-12-22"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "1d6db00c078357e722ab60e6a3179d0a7b547c9c437e2250a05ee5940e587f31"
+changelog = """Ice rider's charge (0.2.17): ICE_CHARGE_FUSE_TICKS 15, ICE_CHARGE_DAMAGE_PER_STAGE 2.5, charge_damage/charge_fuse_ticks/ChargeFuse::after; rider_attack and charge_tick accept both dragon kinds and projectile_impact resolves the owner's kind; destroy_area_charge attacks cells with the dragon's element; in-game ice charge deals 7.5, freezes basin water 15->13 with ice 2, fire charge keeps water 15 and sets fire; 112 tests (+2, red 51024029515 110 passed/2 failed, green 51028941652 Sengi; fmt/clippy/package x2 298,856 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 22 frames read-open/deleted). Package sha256 1d6db00c078357e722ab60e6a3179d0a7b547c9c437e2250a05ee5940e587f31. Gaps: vanilla fireball charge, area entity status/damage-type registrars, 1-in-5 roll not modelled; Pi inversions not reached (riderless strike harness flake)."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-22"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "fe6088ec4c34cda6707498549890b8121f330eebef4b0e5c658c45e27073538e"
+changelog = """Ice dragon loot tables + corpse harvest (0.2.16): DragonKind/dead_loot_table/harvest_items/ice dragon_loot rows, ice skull entity+item+renderer, both-kind harvest in glue; 110 tests (+5 across red 50987796190 105 passed/3 new fail), green 51013290303 Sengi + both new SELFTEST inversions EXIT:1; fmt/clippy/package x2 298,231 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0. Package sha256 fe6088ec4c34cda6707498549890b8121f330eebef4b0e5c658c45e27073538e."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-22"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "4c34c3b227dcb440a30935999ecae5aa4e47b307821467a2ce1e855f9302d3c3"
+changelog = """Frozen blocks + dragon ice spikes (0.2.15): nine frozen_*/dragon_ice blocks carried (65 files), remaining transformBlockIce rows and 1/9 spike cap; in-game 9 frozen-family blocks each give/place id, 50-day ice dragon row turns stone/dirt/grass/gravel/sand/log into frozen_stone/frozen_dirt/frozen_grass/frozen_gravel/frozen_splinters and spikes 9, fire dragon row unchanged stone/dirt/grass/gravel/sand/oak_log spikes 0; 105 tests (+4); red 50797279581 (101 passed 4 failed) + package reds 50826566255/50829383214; green 50937242037 GitHub (fmt/clippy EXIT:0, 105 passed, 0 warnings, package x2 identical 272,889 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 19 frames read-open/deleted). Package sha256 4c34c3b227dcb440a30935999ecae5aa4e47b307821467a2ce1e855f9302d3c3."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-21"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "8f19c5011a5cf9396120f1db772ad9bbd7b577e07520524fe8bafbb4b7421103"
+changelog = """Ice dragon breath, ice half: shared breath runs for iceandfire:ice_dragon with the jar's ice branch (water -> minecraft:ice, same plants -> air, damage stage x 2.5 attackDamageIce = 7.5 at 50 days, target's fire cleared; FROZEN effect not registered - blocked(no-mob-effect-registrar)). 3 new runtime tests (102 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50713170132 (99 passed 3 failed EXIT:101), green 50770459909 (102 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=18 read-open/deleted, inverted SELFTEST=1 FAIL EXIT:1). In-game: grown 50-day ice dragon drops 8.0 7.5 8.0 7.5, health 1024.0 -> 417.0; pre-burned drops 1.0 8.0 7.5, health 1022.0 -> 590.5; ice dragon ring water 3->0 ice ->3 fire 3->3; fire dragon ring water 3->3 ice ->0 fire 3->32. Package 225,948 B sha256 8f19c5011a5cf9396120f1db772ad9bbd7b577e07520524fe8bafbb4b7421103."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-20"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "0c0a66c84ef5d09f9fd4ea65af595e70a8b80931bb0f5e4764dcfd35ac449582"
+changelog = """Ice dragon entity kind and renderer: FIRE_DRAGON/ICE_DRAGON constants + is_dragon_kind, kind gates opened in glue (breath/charge/harvest remain fire-gated), ICE_PARTS 110-box model_data, IceDragonRenderer, entity type data, icedragon/blue_1.png texture and lang; 99 tests, 0 warnings; hosted red 50635090939 (97 passed 2 failed), green 50679849304 SHOT_GATE=PASS frames=10 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (224,617 B, sha256 0c0a66c84ef5d09f9fd4ea65af595e70a8b80931bb0f5e4764dcfd35ac449582), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-20"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "97788252d04ae32213cd0119a73d3dd2cb69695713e86def5a15b522480af04c"
+changelog = """Dragon skull trophy + stage component: iceandfire:dragon_skull content entity (box 0.9x0.65), DragonSkullComponent item with harvest stage/age and jar defaults 4/75, placement one block along clicked face, break returns dragon_skull_fire item, sneak turn yaw, head-only renderer; 97 tests, 0 warnings; hosted red 50619112556 (88 passed 7 failed), green 50628480587 SHOT_GATE=PASS frames=6, default e2e PASS EXIT:0 (50-day corpse skull placed on wall reads DragonStage 3/DragonAge 50, sneak turn, break returns dragon_skull_fire, plain wall none) and SELFTEST EXIT:1. Package built twice byte-identical (187,339 B, sha256 97788252d04ae32213cd0119a73d3dd2cb69695713e86def5a15b522480af04c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-20"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "3b72f02c770ac4f47de8ddf7b7cc51f3b9a5df1ade425561fbbfdae72b64030e"
+changelog = """Other eleven egg colours: dragonegg_<colour> items/models/textures/data carried (12 colours total), placement part attaches to every colour so each places the dragon_egg block with age state, unknown colour refused; 88 tests, 0 warnings; hosted run 50595660621 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (12 egg colours each gave/placed/read age) and SELFTEST EXIT:1. Package built twice byte-identical (173,347 B, sha256 3b72f02c770ac4f47de8ddf7b7cc51f3b9a5df1ade425561fbbfdae72b64030e), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-20"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "c9e5c7bc53d0d60cea532b9054d8c53f3b04510b325b2789360d3aa4bb82081d"
+changelog = """Fire dragon charge block-area destruction: charge_area/charge_destroys/charge_attacks rules, destroy_area_charge on projectile_impact with attack_block_state; 87 tests, 0 warnings; hosted run 50581206182 SHOT_GATE=PASS frames=5, default e2e PASS EXIT:0 (box around platform stone 139->133, fire 6, bedrock stays 1; dragon egg survives; riderless strike unchanged) and SELFTEST EXIT:1. Package built twice byte-identical (156,319 B, sha256 c9e5c7bc53d0d60cea532b9054d8c53f3b04510b325b2789360d3aa4bb82081d), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-19"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "848722b19ba0171116d4263ae125f78282242afb3463df1b7902e3eab45d8a94"
+changelog = """Rider fire charge: iceandfire fire charge charge entity motion and damage path now spawns, flies and strikes for 6.0 damage, is spent on impact, and a riderless strike spawns no charge; 82 tests, 0 warnings; hosted run 50500313680 default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (153,752 B, sha256 848722b19ba0171116d4263ae125f78282242afb3463df1b7902e3eab45d8a94), check/fits EXIT:0; 4 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-19"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "7c862e9198482307febd2940d2ace1f2376d843529d6e9a8bcec5ba9fc89da0b"
+changelog = """Riding the dragon: runtime, glue and lib mount/dismount and movement rules; 76 tests. In game empty-hand click mounts dragon, forward movement 6.54 blocks over 0.25s, sneak dismounts and same forward key moves 0.00 blocks; saddle-in-hand differential does not mount; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming sneak-dismount expectation failed as required. Red 50462328306 69 passed 7 failed new tests EXIT:101; green 50468633950: 76 passed, clippy 0 warnings, package x2 byte-identical 148,849 B sha256 7c862e9198482307febd2940d2ace1f2376d843529d6e9a8bcec5ba9fc89da0b, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-19"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "aec5b4741ada873af0bb0bcc38b1c65d1b77c9d817a12ad9c1d962dd101c8c0c"
+changelog = """Finishing 0.2.7 harvest/sound slice and 7ec3f5b gap audit: six harvest/sound tests, e2e harvest fix emptying main hand before empty-hand click and inventory count BEFORE snapshot vs item entity, killer cause was picked-up drop in main hand causing Held::Other; jar 75-day corpse emptied to skull stage 15/15. Red 50162596351 failed 63 passed 6 failed, in-game red 50192358815 FAIL closing harvest 8 dropped no item; green 50448049992: 69 tests, clippy 0 warnings, package x2 byte-identical 144,001 B sha256 aec5b4741ada873af0bb0bcc38b1c65d1b77c9d817a12ad9c1d962dd101c8c0c, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST nine inversions EXIT:1; 2 frames read-open."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-17"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "f2fe415ecb406c71bad80ad91283f394ab2989fa47d1efc71ed017469d6dcf09"
+changelog = """- Dragon hunger: `Hunger` kept and clamped 0..100, one point lost per 3000-tick `hungerTickRate`, saved as it falls, 50 at hatch.
+- Dragon corpse loot: body survives death as upstream; empty-hand harvests roll carried female/male table then skeleton table from half death stages, jar's age-scaled `dragon_loot` counts, one drop per click until stages run out; dragon drops nothing on death.
+- Hosted TDD: unit red 50033837050 (`57 passed; 6 failed`); delivered run 50144231382 (`ROUTE_DECISION backend=github kind=full`): 63 passed, default e2e PASS `EXIT:0` (legs L and M), inverted SELFTEST FAIL `EXIT:1`.
+- Package 0.2.6: 113,902 B, sha256 `f2fe415ecb406c71bad80ad91283f394ab2989fa47d1efc71ed017469d6dcf09`, built twice byte-identical by workflow, check/fits `EXIT:0`, verify-sdk-package 1/1.
+- Gates all exit 0: check-slice, check-e2e-logs 11/11, check-skills notes/vision/ci, verify-sdk-package, brief.
+- Next slice: dragon's remaining death-harvest stages (blood bottle, heart, skull, egg) and sounds, needing dragonblood/dragon_heart/dragon_skull carried first; EGG_HATCH/FIRE_EXTINGUISH gap row."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-17"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "c8747268858f2f062bca9555b36ee8f24ca760335acf74c4eb4754a3e655e2ed"
+changelog = """IceAndFire 0.2.5 breath damage ignition @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.2 (0.2.4+0.2.3 on PR #2669): runtime.rs breath_damage stage x2 breath_status_duration 5+stage*5 breath_fire_ticks breath_damages_target breath_damage_box +4 tests; glue.rs entity half destroy_area runs regardless mob griefing entities_in over damage box owner-based team check has_line_of_sight hurt set_remaining_fire_ticks; tools/e2e.sh leg K newborn / walled pocket / seen with SELFTEST inversion plus four harness defects fixed J fire contaminating K hit knockback sliding player off arena H first-bite race J leaf ring at area edge. TDD unit red GH run 49978520154 FAILED 53 passed 4 failed EXIT:101 earlier attempt died fmt not counted; unit green GH run 50014967463 57 passed0 clippy/fmt0; in game newborn drops 1.0 fire0 walled drops 8.0 fire0 seen drops 8.0 6.0 fire359 PASS EXIT:0 inverted SELFTEST EXIT:1. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: see report Visual line. Package 102,580 B sha c8747268858f2f062bca9555b36ee8f24ca760335acf74c4eb4754a3e655e2ed x2 cmp-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e9/9 strict skills PASS vision PASS ci PASS. Next dragon loot table and hunger."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-16"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "a442cf16790291c77c5c05b2a501213776cba199bf7aafe32d878f86d75fbcba"
+changelog = """IceAndFire 0.2.2 recut + dragon own model @7ec3f5b LGPL-3.0-or-later rank1 dispatch0 OURS-on-main Update hosted run49796238956 SUCCESS route github (red49776961676 27p/3f dragon0 red px): gate Next-slice dragon own model verbatim new pin register_entity_renderers/layers unblocked licence0 dispatch0 recut 0.2.1->0.2.2 no pin breakage first hosted ladder green old code26 tests. Landed Tabula base geometry104 boxes jar firedragon_base_male.tbl tools/tabula_model.py src/model_data.rs red_1.png skin code EntityRenderer posed vanilla frame age-0 scale 30 unit (26+4). Evidence fmt/clippy0 30 passed native0 e2e PASS changed2612>=1000 red47>=20 box640x360 wider than tall carried/bite/hatch/loot PASS EXIT0 SELFTEST FAIL changed2505 red47 box419x247 CAN fail EXIT1. Harness defects fixed hosted PORT data_shape ctl tp ctl break verdicts log tail. Package87273B a442cf16 x2 byte-identical deployed root 0.2.2 check0 pin. Gates slice strict0 e2e5/5 skills PASS. Next breath weapon gap7."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
 file = "iceandfire.hmod"
 sha256 = "b4023b521155e131ae7f17005c79fab8c5735a0ccaf86e2702692fdb59712109"
 changelog = "First release"
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-21"
+game = "26.3"
+file = "iceandfire.hmod"
+sha256 = "91b36a165ade990bb7b4b7b52554b6c768eceeef435e8248039ae53e32d1d769"
+changelog = """Slice 2, the dragon's bite: a wild dragon that reaches the target it hunts starts the jar's 35-tick bite animation and lands one hit for its attack damage (1.0 at age 0); a tamed dragon never does. The whole slice is rules the existing entity tick already runs, with the numbers read from upstream at this version. The port's first in-game leg rides with it and proves each family: four bites take the player from 20.0 to 16.0 one point at a time while a tamed dragon at three blocks leaves health unchanged; a killed dragon is removed; the egg item, block and an unknown id refused; the flame differential; the 7,200-tick hatch with its tamed flag and owner; and the egg's loot table beside a vanilla barrel. Two engine facts are recorded with their evidence: `EntityRef::tick_count` reads 0 inside the entity tick hook, so the animation counts its own ticks, and the SNBT parser refuses an unquoted namespaced key (`{iceandfire:Tamed:1b}`), so a harness must quote it. A port defect is fixed too: a killed dragon stayed in the world at 0 health because the port cancels the template's tick and the death tick is what removes a mob."""

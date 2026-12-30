@@ -1,0 +1,53 @@
+id = "tree_feller"
+kind = "native-mod"
+name = "Tree Feller"
+summary = "Lumberjack, an axe enchantment that fells a whole tree, leaves included, when you break its base."
+description = """
+Lumberjack, an axe enchantment that fells a whole tree, leaves included, when you break its base.
+
+- Get Lumberjack from the enchanting table, books or trades.
+- Break the lowest log and the connected logs of the tree fall too, with their normal drops and axe wear.
+- The leaves that no other log holds up break at once, with the drops of natural decay: Fortune, Silk Touch and axe wear don't apply to them. Leaves of a neighbouring tree and leaves placed by players stay.
+- It needs natural leaves next to the logs, so buildings are left alone. Up to 128 logs per tree.
+
+## Multiplayer
+
+The server needs the mod as well as the players: the server decides and applies every change.
+
+No Minecraft code or assets are included.
+"""
+authors = ["gutirodrii"]
+owners = ["gutirodrii"]
+owner_ids = [86187731]
+license = "MIT"
+source = "https://github.com/gutirodrii/horizon-mods-src/tree/main/tree_feller"
+icon = "icons/tree_feller.png"
+categories = ["game-mechanics"]
+tags = ["enchantment", "trees", "axe"]
+
+[[versions]]
+version = "0.2.1"
+published = "2026-12-27"
+game = "26.4.1"
+file = "tree_feller-0.2.1.hmod"
+sha256 = "3a16f0812337bae04fe9819bc95be12cbf7f2e4e56a1084b5fc2e2d095f8c091"
+changelog = "Update to Minecraft 26.4.1 (Horizon 0342a42). No other changes."
+
+[[versions]]
+version = "0.2.0"
+published = "2026-12-23"
+game = "26.3"
+file = "tree_feller-0.2.0.hmod"
+sha256 = "f77379380975b315cc2ac397a7f37baac1f5a448058b38bd6433418b18d5be77"
+changelog = """
+- Felling a tree now breaks its leaves at once too, with the drops of natural decay. Fortune, Silk Touch and axe wear don't apply to them.
+- Leaves held up by another tree and leaves placed by players stay.
+"""
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-22"
+game = "26.3"
+file = "tree_feller-0.1.0.hmod"
+sha256 = "7f3826d547565bf771562ee22fffda57aa60c310b800b2c57290bd3c1a23b10f"
+changelog = "First release."

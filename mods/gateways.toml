@@ -1,0 +1,281 @@
+id = "gateways"
+kind = "native-mod"
+name = "Gateways to Eternity"
+summary = """A port of Gateways to Eternity for Horizon: a gate pearl opens a gateway, the gateway runs its wave list, and each wave pays out when its mobs die. The…"""
+description = """
+A Horizon port of Gateways to Eternity 1.21.1-5.1.0: a gate pearl opens a gateway, the gateway runs its wave list, and each wave pays out when its mobs die. This slice carries one gateway, `gateways:emerald_grove`, with the jar's complete four-wave list, its rewards and its timing rules. Upstream: https://github.com/Shadows-of-Fire/GatewaysToEternity — licence **MIT**.
+
+**Implemented so far**
+
+- The item `gateways:gate_pearl` is made by the emerald-grove recipe (eight flowers around an ender eye) and carries its gateway in `minecraft:custom_data`; it ships as a vanilla shaped recipe with a result component, because a content mod cannot declare the jar's own recipe type.
+- Using a pearl on a block opens the gateway there with upstream's placement lift from the clicked block's top, and a second gateway in the same box is refused.
+- The gateway runs the jar's four waves in order — zombies, spiders, a mixed wave, and a named zombie villager — each after its setup time and within its maximum wave time, with the 200-tick no-player grace period, dead-mob accounting and out-of-leash re-placement.
+- Wave rewards are split into stacks of four and spawned as item drops at the gateway, the completion reward summons six of each animal, and each is paid once.
+- Gate state is bound to the world it was opened in and cleared when that world closes, so a gate can never resume or teleport an entity from a save loaded in the same process.
+- `/gateways list` and `/gateways open <x> <y> <z> <id>` work at permission level 2, standing in for upstream's `/open_gateway` and accepting a namespaced id.
+- The port was proven in game at 0.2.1: the launcher-built package passes, a game without it fails at the first step, and a selftest inverts the reward assertion.
+
+**Not yet ported**
+
+- The gateway entity itself is absent, so there is no visible portal, boss bar, particles or sound; the gateway is a server-side record and the wave mobs are what a player sees.
+- An open gateway does not survive a world reload, because upstream saves it as an entity and this port keeps it in memory only.
+- Wave attribute, effect and gear modifiers and `entity_loot` rewards are not applied, because the pin has no attribute API and no per-mob loot roll, and the failure explosion and lives system are not carried either.
+- The other seven gateway definitions (basic blaze, slime and enderman, overworldian nights, hellish fortress, the endless pair) and their recipes are not carried.
+- The pearl's tooltip lines and its size-driven model are missing, since the size models need a custom item property the content API does not offer.
+- JEI and Jade integration, the `gates_defeated` statistic and the advancement trigger are not implemented.
+
+Ported from the upstream mod (MIT); `LICENSE-NOTICE.md` records the credit and `LICENSE` the licence text.
+
+Pinned to Horizon 0b14f8a and horizon-mixins e59da90.
+"""
+authors = ["Shadows_of_Fire", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/gateways_to_eternity"
+icon = "icons/gateways.png"
+categories = ["technology"]
+tags = ["port", "combat"]
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-24"
+game = "26.4.1"
+file = "gateways.hmod"
+sha256 = "81a54fb47aaf050547cdfb37675e485146da72aff84e787f0b05ecca57b9f1aa"
+changelog = """gateways 0.2.37: ee172b7 re-cut and the pearl tooltip scroll — runtime scroll_index (rem_euclid) threads a scroll offset through pearl_tooltip/normal_lines/endless_lines with endless modifier entity/reward sections guarded as upstream, support registers client_tick_post and screen_mouse_scrolled_pre so a notch over the shift-held pearl tooltip steps modifiers and cancels the event; e2e proves base 157 px, one notch 117 px, back 157 px with byte-identical frame_diff 0, and SELFTEST inverts the unchanged-height expectation. Hosted green run 51630567226 (GitHub ubuntu-24.04, head f5aea465): 133 tests, package 114,734 B sha256 81a54fb47aaf050547cdfb37675e485146da72aff84e787f0b05ecca57b9f1aa, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 37 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-23"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "ecef76ce99a651f75eab8199845e988485ea94900c650d448c818d4e875e0fb1"
+changelog = """The boss-bar status lines as the jar's translation keys (0.2.36): carried translation keys and marker pack for the boss-bar status lines; /bossbar list with the boss marker pack prints GATEWAYS-E2E-BOSS-MARKER, cleared pack prints Wave: 1/4 | Time: 27.4s | Enemies: 5; starting line arguments 1 4.5s; plate status saved data carries boss.gateways.endless.top/bot with live with arguments; 130 tests, 0 clippy warnings; hosted run 51028610596 GitHub (attempt 1 ladder success/e2e hit a completion-spawner placement flake, rerun --failed passed on same head; earlier 51024226802 failed only the harness argument read), package x2 111,894 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 18 frames read-open/deleted. Package sha256 ecef76ce99a651f75eab8199845e988485ea94900c650d448c818d4e875e0fb1."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-22"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "5cbb887989e9238dde8348949ebe18227ace16c513ea097266b7552080a5505a"
+changelog = """Tick-freeze holds gateway record (0.2.35): server running-state atomic cached from server_tick phase; on_server_tick/world_running; level_tick early return while frozen; /tick step N advances exactly N ticks; unfreeze resumes; in-game frozen 100 ticks timer 994->994 aggregate 1000->1000, step1 994->993, step5 993->988, unfreeze 988->968; 130 tests (+1); red 50971128652 (E0425/E0433 unit EXIT:101); green 50972934605 GitHub (fmt/clippy EXIT:0, 130 passed, 0 warnings, package x2 identical 110,266 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 18 frames read-open/deleted). Package sha256 5cbb887989e9238dde8348949ebe18227ace16c513ea097266b7552080a5505a.
+"""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-21"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "5207a614e7fb8b899a1500fd354a0e9fc144de02ee8141d69fdf137e89f2ed32"
+changelog = """The boss bar's separate timer bar: runtime TimerBarView/timer_bar/timer_parts + family unit test; support TIMER_BAR/ensure_boss_bar; e2e timer legs; manifests 0.2.34. In game: 2 bars on open (1 main, 1 timer); wave 1 timer 855/1000 vs Time line 856 ticks, ten ticks later 842 vs 842; wave-2 setup 135 (expected 130) -> 355 forty ticks later; wave-2 spawn 848 vs 850/1000; exact 0 boundary unit-pinned (frozen clock leg skipped honestly). Red hosted 50809204364 (6x E0599 timer_bar EXIT:101); green 50859304942 (129 passed 0 failed, clippy 0 warnings, package x2 identical 108,788 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 18 frames read-open/deleted). Package sha256 5207a614e7fb8b899a1500fd354a0e9fc144de02ee8141d69fdf137e89f2ed32."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "9311d2904cdda0944bf08d62e86cfb374129f2b03467bca20a5a3e7d919269f6"
+changelog = """Bar wave-aggregate progress: shared bar carries upstream normal-HUD aggregate waveProgress*(maxWave-wave+1) minus killed fraction while a wave is fought (NormalGateClient.renderBossBar:135-150), in milli-units (max 1000, value round(1000*progress)); endless bar keeps its own HUD fraction. 1 new runtime test (128 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50771730267 (128 passed 1 failed EXIT:101), iterations 50775217405 (fmt) and 50778616110 (crafting-table flake), green 50787578634 (128 passed, BUILD_CMP=identical 107,600 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=1 read-open/deleted; wave 1 1000/1000, after two of five died 900, Enemies 3, wave 2 setup 750/1000 never rising; inverted SELFTEST=1 FAIL EXIT:1 the bar fell to 900 of 1000 after two of five died). Package sha256 9311d2904cdda0944bf08d62e86cfb374129f2b03467bca20a5a3e7d919269f6."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "9c8406053656f86e98032dac7ab154160a8131dd9fe35a4516bbe5c0c7731891"
+changelog = """Shared boss bar shows wave remaining count instead of killed count: runtime remaining value + docs + test the_boss_bar_shows_the_wave_remaining_not_the_killed_count; support doc; e2e 5/5 and 3/5 assertions with world-count differentials and boss-bar screenshot in same leg; live SELFTEST inversion. 128 tests, 0 clippy warnings; hosted red 50756416854 (127 passed 1 failed left (0,5) right (5,5) EXIT:101), green 50758141198 SHOT_GATE=PASS frames=15 (read-open/deleted), default e2e PASS EXIT:0 (wave 1 value/max 5/5 Enemies: 5; kill two of five -> zombies after killing two: 3, bar 3/5 Enemies: 3), inverted SELFTEST FAIL EXIT:1 (bar fell to 3 of 5 after two of five died, selftest must fail). Package built twice byte-identical (106,964 B, sha256 9c8406053656f86e98032dac7ab154160a8131dd9fe35a4516bbe5c0c7731891), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-21"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "22d87cef17de58b7cd8a1e78c122c074c2998451086f4c4d69b0d4517af23305"
+changelog = """Pearl tooltip lines as translation components: every tooltip line is the jar's own component (tooltip.gateways.*, reward.gateways.*, failure.gateways.*, rule.gateways.*, appmode.gateways.*); named wave mob nests name.gateways.* inside tooltip.gateways.with_count, plain mob uses entity.<ns>.<path>; client lang resolves each line; 127 tests, 0 warnings; hosted red 50724349731 (120 passed 7 failed), green 50731370037 attempt 2 SHOT_GATE=PASS frames=22 (read-open/deleted), default e2e PASS EXIT:0 (marker emerald 176x97 -> 335x97 num_waves, 176x137 -> 335x137 with_count, height delta 0) and inverted SELFTEST EXIT:1 (tooltip width widened 159 px). Package built twice byte-identical (106,453 B, sha256 22d87cef17de58b7cd8a1e78c122c074c2998451086f4c4d69b0d4517af23305), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-21"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "1a598eb4f98abd984b234b3ed877f2b102baecdf8e37e5983dadaa986217b57a"
+changelog = """Named wave mobs CustomName component: every named wave mob carries jar {translate: name.gateways.*, color: ...} NBT compound with CustomNameVisible instead of plain English string; 11 named entries across five definitions; 125 tests, 0 warnings; hosted red 50711459417 (5 errors), green 50714468517 SHOT_GATE=PASS frames=15 (13 read-open/deleted), default e2e PASS EXIT:0 (emerald wave 4 CustomName component, plain-named control literal, marker pack draws GATEWAYS-E2E-NAME, all seven gateways green) and SELFTEST EXIT:1. Package built twice byte-identical (104,610 B, sha256 1a598eb4f98abd984b234b3ed877f2b102baecdf8e37e5983dadaa986217b57a), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-20"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "440cd1b27356ed13d8fe89a80cd09f89fcc4347f6a3512f5495a1aaeb0e38c06"
+changelog = """Upstream translated components: FailureReason::key() with 4 error.gateways.* keys replacing literal text; say_text/note_text, failure_message/open_error_text send translatable components for gate failures, both pearl refusals and command refusals; 123 tests, 0 warnings; hosted red 50679410587 (E0599 key x4, E0425 open_error_text x2/failure_message, 7 errors), green 50680308122 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (English Wave Timer Expired before resource pack; GATEWAYS-E2E-MARKER after pack override) and SELFTEST EXIT:1. Package built twice byte-identical (102,945 B, sha256 440cd1b27356ed13d8fe89a80cd09f89fcc4347f6a3512f5495a1aaeb0e38c06), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-20"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "538006d8ec8456dc516099f8fae24d0046345941d02e1289ef65192e4aa4abbe"
+changelog = """Discard/dim pruning distinction: wave mobs pruned by rule via two listeners and rules fields (death always; dimension change per allow_dim_change; other removals per allow_discarding, else held until wave timer) with three new unit tests; exact DISCARDED vs UNLOADED reason remains blocked (EntityLeaveLevelEvent has no reason; RemovalReason write-only). 121 tests, 0 warnings; hosted red 50648415019 (missing mark_killed/mark_left_dimension/allow_dim_change), green 50668398447 SHOT_GATE=PASS frames=13 (read-open/deleted), default e2e PASS EXIT:0 (dimension-changed zombie stayed enemy and wave paid nothing; peaceful discard held on emerald_grove but completed overworldian_nights) and SELFTEST EXIT:1 (gates_defeated moved by 1 not 0). Package built twice byte-identical (102,208 B, sha256 538006d8ec8456dc516099f8fae24d0046345941d02e1289ef65192e4aa4abbe), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-20"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "e7e13b51a248a2b2027115b7ac0665421b283ab234977b12ae8657f01bdf6fa1"
+changelog = """gates_defeated statistic and finish_gateway advancement trigger: registered custom stat minecraft.custom:gateways.gates_defeated, trigger criterion hooks and completion box 2x3 inflated 10 + leash_range; 118 tests, 0 warnings; hosted run 50549888272 SHOT_GATE=PASS frames=13, default e2e PASS EXIT:0 (objective created on custom stat, gates_defeated 0->1, e2e_finish_gateway 0->1) and SELFTEST EXIT:1. Package built twice byte-identical (99,361 B, sha256 e7e13b51a248a2b2027115b7ac0665421b283ab234977b12ae8657f01bdf6fa1), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-19"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "5adb9d7c3e122e0be7cd4c04d16f0218de70d63ee65deacb9b88329b97ad0e19"
+changelog = """Gateway pearl colour tint: gate_pearl item now carries jar tint colors and the runtime computes the pearl tint from the gateway's bound color source; 115 tests, 0 warnings; hosted run 50474265628 default e2e PASS EXIT:0 (tint bound cosine vs alternate; item-mask comparison) and SELFTEST EXIT:1. Package built twice byte-identical (95,962 B, sha256 5adb9d7c3e122e0be7cd4c04d16f0218de70d63ee65deacb9b88329b97ad0e19), check/fits EXIT:0; 5 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-19"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "d23e58d6c8f113e7527af546018cffe1672325560d8434c4e5cca179d26c33cc"
+changelog = """Pearl size-driven model: gateways:size select property registered via register_select_item_model_property/item_model_select_property selecting small/medium/large textures, unbound draws large; pearl_model + 4 tests. In game parsed model diffs unbound-large 0, medium-medium2 0, small-medium 1008, small-large 1062, medium-large 1071; default PASS + EXIT:0, inverted SELFTEST EXIT:1. Red 50441898602 failed 4 E0425 EXIT:101; green 50442850430 + 50446621143: 113 tests, clippy 0 warnings, package x2 byte-identical 94,764 B sha256 d23e58d6c8f113e7527af546018cffe1672325560d8434c4e5cca179d26c33cc, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-19"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "aec2d8c5d39a1d97ef043d243db717065b5841307a691e1d67dff5eacffb20bd"
+changelog = """Pearl tooltip: tooltip model/builders with 7 tests and one baseline expectation corrected to jar display names; frozen-world e2e tooltip heights. In game unbound 28 px shift 28, endless/blaze 87 px shift 157 (+70 = 7 lines), emerald grove 97 px shift 137 (+40 = 4 lines), frozen-world 0x0; default PASS + EXIT:0, inverted SELFTEST names 70px/7 lines vs expected 6 EXIT:1. Red 50425482711 failed compiling pearl_tooltip; green 50435757315 (groundbox): 111 tests, clippy 0 warnings, package x2 byte-identical 88,355 B sha256 aec2d8c5d39a1d97ef043d243db717065b5841307a691e1d67dff5eacffb20bd, check/fits EXIT:0; 14 frames read-open."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-17"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "50c9bbbc412ea20a0cc78374c901161d7a562b256b6c5b4000fa57d7d8015628"
+changelog = """Carry the gear sets' drop chances: the ranger chainmail/bow set and the brute golden/axe set expose their `drop_chances` on the items, matching the jar's gear definitions.
+
+Proven hosted in run 50204950697 (GitHub ubuntu-24.04) at 7ec3f5b: 104 tests pass, fmt/clippy clean, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 with the vanilla control's equipment carrying no drop_chances, and inverted SELFTEST EXIT:1 on the ranger mainhand chance. Package: 82,684 B, sha256 50c9bbbc412ea20a0cc78374c901161d7a562b256b6c5b4000fa57d7d8015628.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-17"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "0a3acf4f4c67229d30451ed41077e7c8dbc80d2cbe1d09867e9ef83afb10cf87"
+changelog = """- Slice 0.2.22: endless gateway's plate bar rows now carry gateway's own colour as background row (upstream barColor = 0xFF000000 | color), title/status lines stay backgroundless; portal-plane colour tint stays blocked (no block-display colour setter); 0.2.21 centring not redone.
+- Hosted TDD red run 50141020870: E0609 no field color on Gateway x2, E0599 no method bar_background x3, EXIT:101. Green run 50157227308 (backend=groundbox kind=full runner_label=groundbox-2vcpu-ubuntu-2404): fmt/clippy EXIT:0, 101 passed (99 baseline + 2), package x2 identical 81,118 B 0a3acf4f…cf87, check/fits EXIT:0, e2e PASS EXIT:0 (in-game background read back -124 = 0xFFFFFF84 for both bars, title 0, text default rejected; all seven gateways green), inverted SELFTEST FAIL EXIT:1 naming [-124].
+- First green 50142751074 failed clippy too_many_arguments fixed with PlateLine semantic type. README drift fixed via branch commit + hosted rerun.
+- Package 0.2.22: 81,118 B, sha256 0a3acf4f4c67229d30451ed41077e7c8dbc80d2cbe1d09867e9ef83afb10cf87, verify-sdk-package 1/1; gates check-slice strict0, e2e 7/7, skills notes/vision/ci all0; 2 frames read-open, verdict recorded, PNGs deleted.
+- Next slice: gear sets' drop chances."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-17"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "59779e18d69ff8720db64929b8208060f5cc8ded7ac2c3cdcd749656c844f193"
+changelog = """Gateways 0.2.21 centring gateway display model on its box @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.12 PR #2647 branch head 0.2.20 (0.2.20+0.2.19+... on PR #2647): upstream GatewayRenderer.java:167-171,199-206 draws portal about box centre pin surface Transformation.translation public DisplayRef::set_transformation renderer composition. TDD red first hosted new runtime test missing Size::display_translation run 50090791835 backend=github kind=ladder unit error E0599 no method named display_translation x3 EXIT:101; green hosted run 50101396939 SUCCESS ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 (GH queued 35 active >=20 Cloudflare ineligible Sengi 8/8 Groundbox 5/4 BuildPulse 401 Circle token invalid) fmt/clippy0 99 passed package x2 BUILD_CMP=identical 79,534 B sha 59779e18d69ff8720db64929b8208060f5cc8ded7ac2c3cdcd749656c844f193 check/fits0 e2e default PASS EXIT:0 inverted SELFTEST EXIT:1 gateway display translation read [-2.0f,-2.0f,-0.5f] after all seven gateways ran green; parsed leg translation [-2.0f,-2.0f,-0.5f] scale [4.0f,4.0f,1.0f] Pos [0.5d,102.0d,-12.5d] block_state minecraft:nether_portal. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 d8609353 8b2580ec verdict recorded PNGs deleted. Package 79,534 B 59779e18 0.2.21 deployed mirror verify-sdk1/1 provenance run-50101396939 99 tests clippy0; gates slice strict0 e2e7/7 strict skills notes vision ci verify-sdk all0. Next plate/bar background row gap plate/bar background row and gateway-colour tint set text-display background via DisplayRef::set_background mod_api_generated_host.rs:458 read back data get entity text_display gateways_name_plate_bar_top assert carried ARGB SELFTEST=1 inverting parsed value EXIT:1 all seven gateways green same run; gateway-colour tint blocked no block-display colour setter pin."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-16"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "cfe8ecf9dd29b8826fbd161bd23a976f9c76cb574f1eee8d8972d095659bb9d2"
+changelog = """Gateways 0.2.12 visible gateway display entity @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.12->head0.2.11 no recut: Size::display_scale runtime; Live.display/display_nbt marker tag/portal_center/portal_transform/ensure_display/remove_stale_display/remove_display support; every open gateway shows a nether-portal block display at centre at gateway size brightness 15/15 saved portals replaced on re-open display removed on completion/failure; display route all PRESENT at pin (summon item_display, DisplayRef, DisplayKind, Transformation, set_block_state/set_transformation/set_brightness, block_state_id, level_entities_in). TDD red hosted run 49826701125 ladder compile error ERRORS 8; green 66 passed (63 baseline+3) clippy -D warnings 0 fmt clean; Circle pipeline 6 harness data-get selector defect recorded fixed, pipeline 7 Circle 10-min no-output timeout recorded -> GH run 49838011981 sha 7761553a ladder green e2e PASS EXIT:0 SELFTEST EXIT:1 display legs count1 Pos[0.5,102.0,-12.5] block_state minecraft:nether_portal scale[4,4,1] brightness sky15 block15 Tags gateways_gateway, count0 No entity was found after failure; screenshot read-open portal plane visible verdict+sha bda8ff73 in evidence PNG deleted. Package 67,267 B sha cfe8ecf9 x2 byte-identical deployed check/fits0 verify1/1; gates slice strict0 e2e7/7 strict skills PASS. Next lightning bolt on failure."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-16"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "4ed3757d1a4c2cd2d5ad12d3967d87010e9a96cc421a103058516754cf9629df"
+changelog = """Gateways 0.2.11 failure effects explosion + summons @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49810095690 SUCCESS route github override (Circle pipeline5 died 1s checkout zero-length key recorded GH same branch; prior red resumed not redone e2e green ladder one clippy lint runtime926 explicit auto-deref fixed): gate notes-tail Next slice failure effects verbatim not pin-gated all three routes LevelRef::explode LivingRef::add_effect ServerHost::summon licence0 dispatch0 manifest at pin no recut main newest0.2.10 0.2.11 unused repo resolves. Landed Failure enum + Gateway.failures per definition emerald explosion2 hellish explosion4+2 blazes overworldian blindness400t+2 witches rest empty FailureReason ordered failure-list run timer/no-player/out-of-leash/spawn-failed glue explode leash-range add_effect summon message tracked-mob removal 63 tests (58+5). Evidence ladder fmt0 clippy0 63 passed e2e PASS EXIT0 timed-out hellish Wave Timer Expired explosion4 destroyed witness spared 12-block control 2 blazes timed-out overworldian 2 witches blindness read back duration304 of400 EXIT0 SELFTEST EXIT1 leg hit pre-existing hellish-loot flake before inversion; inversion itself proven same behaviour bytes run49803526344 FAIL overworldian failure summoned2 witches jar declares2 EXIT1 installed e2e-selftest-inversion.log. Package64610B 4ed3757d x2 byte-identical version0.2.11 deployed root check exit0. Gates slice strict0 e2e7/7 strict0 skills PASS. Cleanup target64K scratch clones816K logs deleted hosted-only no screenshots parsed legs no visual claim. Next visible gateway display entity driven from record gap3 gate-first on display-entity route assertion parsed at gate position open gone close SELFTEST inversion EXIT1. Report var/migration/slice-gateways-topup.md."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-16"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "1b851b53eceaeb1a27c92ab2260f8e3a7eda51a4bcfd2857f2c384204e04d77b"
+changelog = """GatewaysToEternity 0.2.10 endless blaze @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49704025061 SUCCESS route github/full (Circle probe failed GH; attempts Circle timeout/spawner-pickup race/jq typo kept none product defect) released0.2.110: gate Next-slice verbatim endless licence0 dispatch0 main0.2.9 0.2.10 unused manifest at pin no recut repo AdLf0208/gateways_to_eternity. Landed endless wave generation runtime Gateway::wave_at never-completes persistence any wave index stacked-health modifier-id fix support.rs endless recipe + c:gems/emerald tag bump0.2.10 TDD red EXIT101 -> 58 tests (55+3). Evidence PASS endless waves exactly3/3/6/6/6/9 blazes wave5 healths[230x6] wave3 loot20 rolls craft consumed exact all six earlier gateways+persistence+fresh green EXIT0 SELFTEST FAIL endless wave1 inversion observed3 EXIT1 no shots parsed only blocked(inward_spiral+boss_event) blocked(no removal-reason read) precise. Package62000B 1b851b53 x2 identical deployed root 0.2.10 check/fits0 gates slice0 e2e strict0 verify1of1 skills PASS cleanup target2.0G clone deleted report var/migration/slice-gateways-topup.md publishable yes Update fresh manual gh (main0.2.9 checked)."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "f9496060efa5e8f628c810b16e872243bc5794bc360d40e3ed3e88619ef9ac36"
+changelog = """GatewaysToEternity 0.2.9 hellish_fortress @7ec3f5b MIT rank0 hosted run49676952698 SUCCESS route github/full GHcore98 released0.2.110 direct (14 attempts each one measured defect/flake completion races pickup censuses dimension-blind distance BE type id spawner darkness place reach combat-variance hay stable-read logs kept): gate jar NO rules object all GateRules codec defaults = port Rules::default allow_discarding=false kill-vs-discard blocked(no removal-reason read at pin) dimension-blind distance measured this slice generic mods PRESENT apothic fire/arrow/life_steal/armor_shred/prot_shred blocked(apothic_attributes:* unregistered) gear sets PRESENT Equipment pairs summon compound drop_chance0 deviation IsImmuneToZombification rides compound named rangers/butcher plain completion loot_table PRESENT tagged spawner PRESENT Reward::TaggedStack/Effect::DropTagged pin corrections patch id=minecraft:mob_spawner BE type + wither-skeleton darkness rule spawner path. Evidence craft consumed rotten2 skull1 gold_block2 eye1 blaze3->0 waves5/3/0/0 8/5/3/0 8/8/3/0 0/5/3/1 healths wave1[200x5]/[200x3] wave2[220x8] wave3-ws[230x8] wave4 brute[1000]=(50+30)x1.25 blaze[250x3] ws[182,250x4] majority-exact loot deltas quoted completion0->112 nether_bridge signatures spawner custom_name component sealed dark pocket spawned exactly wither skeleton pigs0 zombies0 emerald/blaze/slime/enderman/overworldian/persistence/fresh green SELFTEST1 FAIL hellish wave1 spawned8 jar declares8 EXIT1 ladder55 (51+4) clippy/fmt check/fits/verify0 no screenshots parsed only. Package59011B f9496060 x2 identical deployed root version0.2.9 gates slice0 e2e6strict0 skills PASS cleanup target900M deleted .horizon kept remote No-route recorded report var/migration/slice-gateways-hellish.md publishable yes Update fresh manual gh (#2355 merged verified at publish)."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-15"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "9012ba94ad15fc786df51404a656dc37a9fbfd6f1e58eab787b4f78ec46454f5"
+changelog = """GatewaysToEternity 0.2.8 overworldian_nights @7ec3f5b MIT rank0 hosted run49601846085 SUCCESS first attempt route github/full GHcore89 Circle29631/30000 released0.2.110 direct: gate jar rules exactly {allow_discarding:true} NO time/spawn fields upstream GateRules gated defaults spawn_range8 leash32 follow_boost32 lives-1 allow_discarding landed field port prune-on-disappearance matches true kill-vs-discard default-false blocked(no removal-reason read at pin) pre-existing allow_dim_change family generic wave mods PRESENT attribute route apothic arrow_damage/life_steal/armor_pierce blocked(apothic_attributes:* unregistered) completion loot_table PRESENT new Reward::LootTable/Effect::LootTable roll_loot iterator 4 waves NO experience jar quirk wave4 spider loot paid though spawns none carried. Evidence craft slot200 gateway overworldian_nights ingredients->0 pearl0->1 waves zombie5 skeleton3 spider1 creeper1 witch0 total10 then8/5/3/2/1 x2 5/3/0/2/1 loot70->81,56->89,72->109,96->118 completion118->248 10rolls bucket/iron_horse_armor/beetroot_seeds/coal 0mobs emerald/blaze/slime/enderman/persistence/fresh green SELFTEST1 FAIL wave1 spawned10 jar declares10 EXIT1. Ladder51 (47+4 enderman648 intact) clippy/fmt check/fits/verify0 slice0 e2e6strict0 skills PASS cleanup target904M deleted idle-checked bigreactors cargo untouched .horizon39M kept remote No-route report var/migration/slice-gateways-overworldian.md publishable yes Update appended retained #2355 state checked OPEN title0.2.7 manual gh."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-15"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "6522e2da620a912e22cf8194b212c296ac754fd3af425927eae93462772e3371"
+changelog = """GatewaysToEternity 0.2.7 basic/enderman @7ec3f5b MIT rank0 hosted run49594495950 SUCCESS route github/full GHcore98 released0.2.110 direct (3 preceding attempts modifier-id collision540vs648, fmt-only ladder e2e green, stale SELFTEST slime point logs kept): gate jar exact waves100/800 150/1200 200/1400 280/1600 340/2000 counts3/3/4/4/(1+3) loot15/25/35/45 w5 exp500 completion100 flaming Fire32767 CustomNameVisible1 translate mob_effect fire_resistance WaveModifier Integer.MAX_VALUE amp jar0 apothic fire_damage+4 generic.max_health+8 finalize_spawn:false pin Fire/CustomName ride /summon like slime Size measured effect host.effect_key+LivingRef::add_effect(ActiveEffect i32MAX,0,false,true,true) PRESENT ctl entities no name/fire field health readout stated blocked(apothic_attributes:*) stands unregistered refused generic+8 applies. Evidence craft consumed amethyst4 pearls4 eye1->0 gateway basic/enderman waves healths[400x3][460x3][480x4][500x4][540,540,540,648] plain40x1.35 flaming(40+8)x1.35 own namespace collision measured540 run49582199324 fixed flaming648->648 100burning ticks fire_resistance pearls per wave0->2,12->15,25->26,38->41 XP tiers307/149/37 pickup1000=500+100x5 census0 completion69->116 0endermen emerald/blaze/slime/persistence/fresh green SELFTEST1 FAIL basic/enderman wave1 spawned3 EXIT1 inversion moved enderman. Ladder47 (44+3) clippy/fmt package check/fits explicit pin verify0 slice0 e2e6strict0 skills PASS cleanup clone+target remote No-route recorded sources+workflow tree sole PNG carried texture report var/migration/slice-gateways-basicenderman.md publishable yes Update fresh manual gh (#2355 state checked at publish; 0.2.7 unused)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "474f6b464bd0064b8111d6c5da6470cb14001131d3e24b9ef379cda78724f5a3"
+changelog = """GatewaysToEternity 0.2.6 basic/slime @7ec3f5b MIT rank0 hosted run49577027816 SUCCESS route github/full GHcore90 released0.2.110 direct native-build offscreen: gate jar exact Size1 w1 Size3 w2-4 Size7+3+3 w5 finalize_spawn:false all waves wave3 acidic wave4 magicbane named apothic per-entity mods entity_loot Size0 rolls5/7/15/12 completion75 experience500 pin host.summon /summon-semantics NBT as-is never finalizes Size rides matches finalize_spawn:false ctl entities no size field measured sizes null health readout blocked apothic_attributes:* unregistered refused no-ops recipe W jar neoforge:components qualified patch names bare water != minecraft:water predicate decode two hosted failures diagnostics kept. Evidence craft slot200 custom_data gateway gateways:basic/slime count1 ingredients consumed exact redstone/red/brown/pearl/water->0 pearls0->1 waves 3 healths[4,4,4]Size1 3[18.4x3]Size3x1.15 3acidic 3magicbane 5[16,16,16,16,64]Size3x4+Size7 loot Size0 every wave balls0->15,15->41,40->90,85->125 completion125->247 XP award tiers307/149/37=500 pickup575=500+75x1temp census0 0slimes standing emerald+blaze23/27hp XP1250 rods persistence hay+16 fresh green SELFTEST1 FAIL basic/slime wave1 spawned3 slimes EXIT1 inversion moved from blaze/persistence four preceding attempts tick-guard XP decomposition patch qualification close/reopen logs kept. Ladder44 tests hosted+local clippy/fmt check/fits explicit pin verify0 slice0 e2e6strict0 cleanup clone export274M native733M scratch deleted remote No route recorded test-branch sole PNG carried texture main report var/migration/slice-gateways-basicslime.md publishable yes Update fresh manual gh (main head0.2.5 checked, no open GW PR)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-15"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "43ebfa8fb45e308f4e618747e285bf56b20d83d78e01b4fcd94849066136efa5"
+changelog = """Gateways 0.2.5 blaze completion waves3-5 + temp-leak defect fix @7ec3f5b released0.2.110 native-7ec3f5b-56a5dbd31096 offscreen forwarded build EXIT:7 logged no override: gate jar waves3-5 setups200/280/340 counts5/6/7 healthx1.20/1.25/1.35 loot20/25 wave5 xp500 completion75 pin xp query points current-level remainder500=L19+7pts totals reconstructed levels+points kill/damage blaze deaths drop0 orbs probe kept hurt-killed temps credited summoner drop xp landed engine completion branches needed only leak fix. Defect completion loot temps leaked alive gate closes tick loot spawns discarding cleanup list fixed process-wide temps re-hurt each tick until drops fall bounded discard after upstream discards temp Reward.java 40tests (39baseline+temps_step). Evidence wave3 0at170ticks exactly5 rods12to20 wave4 0at260 exactly6 rods20to35 wave5 0at320 exactly7 first blaze health27.0 x1.35 mid-wave5 save-relaunch 7 restored no click xp strays0 award split307/149/37=500 with7 iterative collection0 total102to1352 delta exactly1250 (500+75x10 temp death; wave kills none) completion rods35to72 (75 rolls) 0 blazes 100ticks after emerald persistence green fresh gate reopened hay4to20 exact fresh world zombies0 hay0 SELFTEST FAIL EXIT:1 wave3count5 control FAIL Unknown item waves1-2 green health23.0 rods0to7to12. Package47369B 43ebfa8f buildx2 forwarded identical 40passed clippy fmt check/fits verify gates slice0 e2e6strict0 skills PASS report var/migration/slice-gateways-blazecompletion.md bump0.2.5 verified unused registry main only0.2.1 publishable yes TierR forwarded-first."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "96af7b562bb1e97454da05b2e9c83ed230f8055eaf6549ef7575a7927793be51"
+changelog = """Gateways 0.2.4 second definition basic/blaze @7ec3f5b released0.2.110 no override: gate jar basic/blaze only basic def all plain gateways:standard (slime Size NBT+finalize_spawn:false, enderman w5 named NBT mob excluded) basic/blaze.json small no rules/failures defaults waves1-5 blazes3/4/5/6/7 setup100/150/200/280/340 max800/800/800/1000/1200 modifiers w2 max_healthx1.15 armor+2 attackx1.15 apothic-projx1.15 kb+0.05 speedx1.05 w3 x1.20/+3/x1.20/x1.20/+0.15/x1.10 w4 x1.25/+5/x1.30/x1.30/+0.15/x1.15 w5 x1.35/+5/x1.50/x1.50/+0.20/x1.15 rewards entity_loot10/15/20/25 w5 experience500 completion rolls75 recipe ###/#A#/### #=c:rods/blaze A=c:ender_pearls B=minecraft:nether_bricks upstream Reward168-205 temp-entity hurt-kill rolls 313-326 experience pin LivingRef::add_attribute_modifier ModifierLifetime::Permanent PRESENT roll_loot PRESENT rolls killed_by_player empty measured upstream temp-hurt via EntityRef::hurt award_experience PRESENT blocked apothic_attributes:projectile_damage unregistered refused no-op all minecraft: modifiers apply. TDD red EXIT:101 green39 (35+4 definition rules) clippy/fmt clean buildx2 identical46596B 96af7b56 19 entries incl blaze recipe+2 c: tags check0 fits explicit-pin made-for verify1/1 all forwarded registry only0.2.1 main 0.2.4 unused. Launcher released0.2.110 primary every leg native-7ec3f5b-a9df859fb739 forwarded build EXIT:7 logged offscreen screens (headless screens dont open measured six probes) no override. In-game craft slot200 {custom_data gateway gateways:basic/blaze count1 gate_pearl} ingredients rods5->0 pearl1->0 bricks3->0 pearls0->1 command-open ok wave1 blazes3 exact rods0->7 (10 rolls) wave2 blazes4 exact first blaze health23.0 (x1.15) rods7->12 (15 rolls) emerald+persistence 180t0zombies220t5 hay0->16 still16 spiders5 list both gateways relaunch hay12->28 +16 no click fresh0/0 SELFTEST FAIL naming observed count3 EXIT:1 control FAIL Unknown item EXIT:1 defects fixed headless screens roll_loot empty fresh-temp hurt refusal per-tick re-hurt 26.3 attribute rename generic. dropped all logged evidence. Gates check-slice0 e2e6/6 strict0 skills PASS waves3-5/completion unit-pinned not yet driven stated coverage report var/migration/slice-gateways-seconddefinition.md publishable yes Tier R compiles forwarded."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "89bb14c1102fd8b50bcdaccf27b680d2e95ab807c29ece7faef8f516fd67732f"
+changelog = """Gateways 0.2.3 persistence across reload @7ec3f5b released0.2.110: gate upstream73aa0726 GatewayEntity392-407 addAdditionalSaveData wave/gate/wave_entities UUIDs/active/ticks_active/summoner/queued_stacks/lives/nearby_player_timer 409-437 readback removes unbound 81,160,419-422,606-608 unresolved re-resolve load; pin hook world_saved+WorldCloseFinal lazy first level_tick_post new epoch (WorldPhase no open-complete world/types1379) ConfigServerHost::world_data_files per-save atomic content/config_files18 entity_by_uuid host/entities84 expressible no blocked; format upstream field set minus uncarried lives plus position/dimension/age header gateways-save1 corrupt/partial/unknown-version refuses whole unknown gate/wave/queued skips finished never snapshot. TDD red forwarded EXIT:101 green35 (28 intact +7 persistence incl corrupt/partial/unknown-version) clippy/fmt clean buildx2 identical41161B 89bb14c1 (early pair rustfmt wrapping discarded rebuilt formatted) check0 fits explicit-pin made-for verify1/1; launcher forwarded EXIT:7 logged scoped-local released0.2.110 native-7ec3f5b-270411a3aaad no override needed forwarded e2e EXIT:1 logged scoped-local legs; in-game PASS EXIT:0 control Unknown item gate_pearl/Unknown recipe recipe Unlocked1 pearls2 183t0zombies222t5 hay0->0 pay0->16 still16@60t wave2 spiders5 list command-open5/5 hay before save16 ctl save ok quit relaunch same world the_end zombies5 spiders5 no new click hay16->32 exact fresh world250t zombies0 hay0; SELFTEST FAIL restored gateway paid16 after relaunch EXIT:1 control FAIL cannot give pearl EXIT:1 one failed attempt kept snapshot UUIDs empty outside tick restored paid before baseline fixed record UUIDs spawn/resolve + baseline before save assertions unchanged; gates check-slice0 e2e6/6 strict0 skills PASS report var/migration/slice-gateways-persistence.md registry only0.2.1 main 0.2.2 via #2230 not duplicated 0.2.3 unused publishable yes MIT Tier R compiles forwarded."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-12-15"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "5cf821a687319500328e0aca2bf240e1e472abe9e7bcd4554c75b1fbbc262cc0"
+changelog = """Gateways 0.2.2 recut 0b14f8a->7ec3f5b @7ec3f5b MIT native-mod: repin audit gate log before flips all239 frozen uses PRESENT identical hashes 239/0 both hops signature diffs0; enumerated breaking subset all not touched entity_inside/living_breathe/server_list_ping/scaffolding_collision/attachment_direction/GeneralEntityCategory/SceneBlock.light/item_transform/PoseOp/Datapack; touched Command gains denied constructors unchanged defaults None source-compatible zero glue + additive Host/Registrar methods compile proved; adaptations none src runtime byte-identical95ba3e97 packer-verified lib/support unchanged manifest flips pin+0.2.2 Cargo mirror e2e CTL pin default; registry GitLab owners AdLf0208 only0.2.1 0.2.2 unused; before35877B d6bf75a9 after35930B 5cf821a6 16 entries uses241 made_for7ec3f5b no Cargo.lock built x2 forwarded identical cmp clean; ladder test28 forwarded clippy/fmt clean check native-1/7ec3f5b EXIT:0 fits PASS explicit pin (--build nightly failed fresh forwarded3x resolving newest nightly past pin; killed local check waiter no lease re-issued forwarded) verify1/1; launcher forwarded EXIT:127 then EXIT:7 Nightly unsynced scoped-local pinbuilt override native-7ec3f5b-0dcc6c17b4c7 EXIT:0 forwarded e2e EXIT:127 logged; in-game default PASS EXIT:0 control Unknown item gate_pearl Unknown recipe emerald_grove pearls0 dimension the_end pearls2 Unlocked1 recipe creative keeps2 second use nothing ctl save ok gateway survives setup-corrected timer tick-before-click 182t->0 zombies 222t->5 unkilled hay0->0 killed hay0->16 exact still16 after60t wave2 spiders5 /gateways list Carried gateways: emerald_grove open ok zombies5 spiders5; SELFTEST FAIL wave paid16 hay EXIT:1 control-only FAIL cannot give gate pearl Unknown item EXIT:1 no flakes; gates check-slice0 evidence/gateways/repin-7ec3f5b e2e6/6 strict0 skills PASS Tier G skipped no probe Tier R compiles forwarded report var/migration/slice-gateways-recut7ec3f5b.md launcher line moved mid-slice proof used pinbuilt as briefed."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-18"
+game = "26.3"
+file = "gateways.hmod"
+sha256 = "d6bf75a9685be9eb9ebd48be5dba9559a136a505eb4e92fc8310d5cc5e040bd0"
+changelog = """First publication in the SDK format."""

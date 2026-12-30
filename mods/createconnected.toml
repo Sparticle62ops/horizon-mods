@@ -1,0 +1,161 @@
+id = "createconnected"
+kind = "native-mod"
+name = "Create Connected"
+summary = "Shear pin kinetic connector wired to create_reborn."
+description = """
+Create: Connected for Horizon — a clean-room rewrite. First slice: the shear
+pin, a single-use coaxial connector bound to the Create Reborn kinetic core
+(parent id create_reborn): it carries the speed class of a coaxial
+create_reborn neighbour. Its upstream recipe (cut from a shaft on a mechanical
+saw) is blocked on the absent parent saw, and its overstress snap is blocked
+on the absent parent stress model; both are recorded in notes.md. All
+textures, models and lang are regenerated procedurally (tools/gen_assets.py);
+zero bytes come from the upstream jar. Upstream is AGPL-3.0-or-later; this
+port ships under the same licence with its source.
+"""
+authors = ["hlysine", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "AGPL-3.0-or-later"
+source = "https://github.com/AdLf0208/createconnected"
+icon = "icons/createconnected.png"
+categories = ["utility"]
+
+[[versions]]
+version = "0.1.17"
+published = "2026-12-25"
+game = "26.4.1"
+file = "createconnected.hmod"
+sha256 = "3014befebea9c6c244d394f36535d2ea22389e98848d395d89565a1f949e3f75"
+changelog = """createconnected 0.1.17: the inverted clutch is carried with its redstone-driven powered state and both shapeless conversion recipes against create_reborn:clutch. Its powered state follows hasNeighborSignal(pos) through InvertedClutchPart::neighbor_changed_v2, and Met::InlineClutch / clutch_couples make it relay rotation along its axis only while powered — the inverse of the parent clutch's powered=false pass condition. Both 2x2 conversion recipes craft in game, a lever on/off differential drives the pin fwd then stop with exact /ccp readout, the parent clutch differential passes fwd unpowered and stops powered, and survival pickaxe loot drops exactly 1. Upstream's 1.21.1 recipe-ingredient object and loot-table condition shape were corrected to 26.4.1 forms. 66 unit tests (5 new). Hosted green run 51693081424 (GitHub ubuntu-24.04): fmt EXIT:0, 66 tests EXIT:0, clippy 0 warnings EXIT:0, package x2 identical 77,566 B sha256 3014befebea9c6c244d394f36535d2ea22389e98848d395d89565a1f949e3f75, check EXIT:0, fits EXIT:0 (ee172b7), default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 9 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.1.16"
+published = "2026-12-24"
+game = "26.4.1"
+file = "createconnected.hmod"
+sha256 = "595853de9856f1b38792c7a5e3a0556b7b65fc6255e7743cdf9cae0d4dc8b9ab"
+changelog = """createconnected 0.1.16: ee172b7 re-cut and wrong-facing kinetic bridge destination destroys its source — runtime BridgeFront/bridge_front/bridge_front_action now compare the front with the wanted destination by whole state (id and facing): a wrong-facing destination half removes itself and destroys the source with exactly one kinetic_bridge drop, while a correct [facing=east] destination keeps both halves; new unit test and slice-19 survival e2e phase with bridge-wrong-facing.png, plus harness robustness (floor fill retry/readback, ender dragon kill). Hosted green run 51608954220 (GitHub ubuntu-24.04): 61 tests, package 71,443 B sha256 595853de9856f1b38792c7a5e3a0556b7b65fc6255e7743cdf9cae0d4dc8b9ab, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 8 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.1.15"
+published = "2026-12-23"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "d72ce3800df7601a2b441c54a15a808eafb5e2e2084bba2f53f03d675ababeff"
+changelog = """createconnected 0.1.15: kinetic bridge blocked-front destroy with drops — upstream KineticBridgeBlock.tick: a bridge source whose destination position is blocked is destroyed with destroyBlock(pos, true) (loot drops as item entities), replacing silent drop-free removal; pure rule runtime::bridge_front_action (Keep|MakeDestination|DestroySourceWithDrops) + test; glue calls LevelRef::destroy_block(host, pos, true, None, false); e2e phase with blocked front, valid-destination control, ctl collect of drop, bridge-blocked frame + harness robustness fixes. Hosted green run 51440690311 (GitHub ubuntu-24.04): 60 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 70,603 B sha256 d72ce3800df7601a2b441c54a15a808eafb5e2e2084bba2f53f03d675ababeff, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 7 frames read-open/deleted, SHOT_GATE=PASS; red 51426608655 (59 passed/1 failed).
+"""
+
+[[versions]]
+version = "0.1.14"
+published = "2026-12-23"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "ce4ad40bd50cb2b54aaba183be733f7a842d0b70d3d6a545765bed2628349910"
+changelog = """Vertical gearbox item variants and drop mapping at c666da0: runtime::vertical_gearbox_variant(id, axis) maps horizontal (x|z) parallel/six-way gearboxes to their vertical item and None for axis=y; block_drops hook rewrites the matching drop stack keeping its count; two items carried (iron-ingot template, block gearbox); c666da0 pin adaptations (engine derives SimpleWaterloggedBlock from the declared waterlogged property, harness survival floor/bucket/removal/craft fixes). Red 51348599920; hosted green 51383611872 (GitHub ubuntu-24.04): 59 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 69,829 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=1 EXIT:1, 6 frames read-open/deleted; family inversion 51386815907 (SELFTEST=gearboxdrop) FAIL EXIT:1; SHOT_GATE=PASS. Package sha256 ce4ad40bd50cb2b54aaba183be733f7a842d0b70d3d6a545765bed2628349910.
+"""
+
+[[versions]]
+version = "0.1.13"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "a90ed47edf8777a364a831dd02e1065ddbb7abd18db270c52bfad073f289b13a"
+changelog = """Wrench turns the gearboxes too (0.1.13): runtime is_wrench_turnable and wrench_action use it, new unit test a_wrench_turns_the_gearboxes_too; e2e slice-15 phase with mob_griefing=false guard so the ender dragon cannot destroy the rig (harness fix, no product behaviour changed); 57 tests (+1, red 51022653704 56 passed/1 failed, intermediate e2e red 51025568902, green 51034005298 GitHub; fmt/clippy/package x2 66,211 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 5 frames read-open/deleted). Package sha256 a90ed47edf8777a364a831dd02e1065ddbb7abd18db270c52bfad073f289b13a."""
+
+[[versions]]
+version = "0.1.12"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "c8c02e606458e8613a83f58dec579e769eaa2bc0354a955227634de92fea5736"
+changelog = """Non-cross junction sneak-wrench dismantle (0.1.12): IWrenchable.onSneakWrenched inherited by parallel/six-way gearbox, kinetic bridge, bridge destination retarget; runtime is_dismantleable + DismantleAction destination_source, bridge_source_at, shared BridgeLink predicate; 56 tests (+2, red 51013100270 fmt-only then 51015712655 54 passed/2 failed, green 51016995725 GitHub + SELFTEST EXIT:1; fmt/clippy/package x2 65,690 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 4 frames read-open/deleted). Package sha256 c8c02e606458e8613a83f58dec579e769eaa2bc0354a955227634de92fea5736."""
+
+[[versions]]
+version = "0.1.11"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "bc9f92fa2dc06c1d2ec68611bdf327108650023e97fdffb252c2adb38a47cfc2"
+changelog = """Plain cross sneak-wrench dismantle (0.1.11): DismantleAction/dismantle_action (sneak wrench plain cross only; survival drops, creative none; non-sneak/encased/other none), right_click_block block_drops -> destroy_block -> give_stack (destroy before hand-over); 52 tests (+2, red 51002409775 50 passed/2 failed, fmt red 51004655599, e2e glue red 51005398024 fixed), green 51006974372 GitHub (fmt/clippy/package x2 64,438 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 bc9f92fa2dc06c1d2ec68611bdf327108650023e97fdffb252c2adb38a47cfc2."""
+
+[[versions]]
+version = "0.1.10"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "2c81aee72168147966cac8e9a7e309ed411d1e5d4d639019c43c76acb1756481"
+changelog = """Wrench turns on the cross family (0.1.10): runtime cross axis turn rules and sneaking guard; wrench east turns cross_connector axis y->z and back with shear pin fwd, stick unchanged, encased variant turns keeping id, sneak wrench strips; 50 tests (+2 red 50989196597 48 passed/2 failed, earlier fmt red 50987886109), green 50994321288 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 4 frames read-open/deleted; e2e attempt 50991241613 readout flake kept). Package sha256 2c81aee72168147966cac8e9a7e309ed411d1e5d4d639019c43c76acb1756481.
+"""
+
+[[versions]]
+version = "0.1.9"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "bfeaf14bc2549543c5e9f4f66dbba80b93b03bc5a8e541ea515b913a6f5f47fc"
+changelog = """Encased cross connectors (0.1.9): andesite/brass encased cross connector blocks, right-click casing consumption outside creative replaces cross in place keeping axis, sneak wrench strips casing; JUNCTIONS 5->7, met_from_state forwards encased crosses as Cross; in-game andesite casing change with casing -1, perpendicular pin fwd, axis pin stop, break drops 1 cross_connector, brass encased, wrench strip forwards; 48 tests (+4); reds 50974567912/50975712072 (44 passed 4 failed)/50978371530 (compile); green 50979667401 GitHub (fmt/clippy EXIT:0, 48 passed, 0 warnings, package x2 identical 60,908 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 4 frames read-open/deleted). Package sha256 bfeaf14bc2549543c5e9f4f66dbba80b93b03bc5a8e541ea515b913a6f5f47fc.
+"""
+
+[[versions]]
+version = "0.1.8"
+published = "2026-12-22"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "d55039bfb455e4abcf9c82021205419c717f18d662533aa25d8873f1f3e95087"
+changelog = """Lateral relay of the gearbox family (0.1.8): bounded BFS over (position, heading, inversion), parallel and six-way gearboxes relay from every shaft face except entry with upstream sign per exit, kinetic block ends path only with shaft toward approach, solve_pin takes two-end speed class; 44 tests (+2); red 50946231003 (42 passed, 2 failed EXIT:101); green 50961730175 on GitHub (fmt/clippy EXIT:0, 44 passed, 0 warnings, package x2 identical 53,843 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 3 frames read-open/deleted); in-game six-way lateral relay south rev from west, east straight rev, /ccp speed reply rpm=-32 class=rev, flipping sources flips pins to fwd. Package sha256 d55039bfb455e4abcf9c82021205419c717f18d662533aa25d8873f1f3e95087.
+"""
+
+[[versions]]
+version = "0.1.7"
+published = "2026-12-21"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "105cc2979e1b4cbb55583e1abe1667b39519fad77f0446aac849fdc1def75b0c"
+changelog = """Gearbox derivatives kinetic-junction family: 5 blocks / 4 recipes / 5 loot tables wired to parent ids: cross_connector forwards a pin's connection perpendicular to its axis and isolates the axis (upstream placement rule incl vertical quirk), parallel_gearbox relays inverted across shaft faces, six_way_gearbox relays inverted on every face (0.5x/2x magnitude documented not modelled), kinetic_bridge + _destination pair forwards along facing axis and both halves go together; runtime walk, gearbox_sign, shaft_towards, junction_axis, cross_placement_axis + helpers with 9 new tests; assets regenerated zero jar bytes. In game cross connector forwards perpendicular and isolates axis (/ccp speed 2 100 70 -> rpm=32 class=fwd); parallel/six-way relay inverted; bridge creates destination forwards along facing side pin stops both halves remove together; four recipes crafted in crafting table with ingredients consumed; crafted cross places as item [axis=x]. Red hosted 50813368486 (32 passed 9 failed EXIT:101); green 50846346270 (41 passed 0 failed, clippy 0 warnings, package x2 identical 52,416 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 2 frames read-open/deleted). Package sha256 105cc2979e1b4cbb55583e1abe1667b39519fad77f0446aac849fdc1def75b0c.
+"""
+
+[[versions]]
+version = "0.1.6"
+published = "2026-12-21"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "babf58da83e0d60c1a21d05b0da577e0e712316a29a34997921c0e9bc9a24c4f"
+changelog = """Cumulative 0.1.5+0.1.6: (0.1.5) crank wheels' waterlogged state: runtime state_property/holds_water/waterlogged_value/bucket_action; CrankPlacement writes waterlogged at placement and remove_block answers minecraft:water; right_click_block handles bucket pair before crank turn; boolean waterlogged default false on both wheels, blockstates regenerated (216 per wheel), gen_assets --check clean. (0.1.6) parent machine kinetics bound: FACING_PARENT 5->10, AXIAL_PARENT 15->16, new FIXED_AXIS_PARENT with constant-y branch in parent_axis and is_parent_kinetic; binds create_reborn mechanical_saw, mechanical_press, basin, deployer, encased_fan (facing axes), crushing_wheel (axis), millstone (constant y); 1 new unit test (32 total). fmt/clippy EXIT:0 (0 warnings); hosted reds 50785434715 (31 passed 1 failed EXIT:101) and 50745878309 (28 passed 3 failed), greens 50773530092 (0.1.5) and 50787612859 (32 passed, BUILD_CMP=identical 33,636 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=2 read-open/deleted; mechanical_saw facing east -> pin axis=x speed=fwd, /ccp speed 1 100 12 rpm=32 class=fwd; crushing_wheel axis=x speed=rev -> pin rev; millstone speed=fwd -> pin above axis=y speed=fwd; water-wheel filler control stop; inverted SELFTEST=1 FAIL EXIT:1). Package sha256 babf58da83e0d60c1a21d05b0da577e0e712316a29a34997921c0e9bc9a24c4f.
+"""
+
+[[versions]]
+version = "0.1.4"
+published = "2026-12-19"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "f524fd5892d674de39e115e15ca23f6fc1b3f7a026ed428286497fa98b57bbd9"
+changelog = """Preferred facing axis for crank wheel: runtime is_cogwheel, nearest_looking, facing_opposite, preferred_axis, placement_shape_preferred; CrankPlacement BlockPart scans six neighbours for cogwheel axis skips sneaking writes facing+axis; 28 tests. In game beside create_reborn:cogwheel[axis=y], crank clicked east face from west look reads [axis=y,facing=up,speed=stop]; sneaking reads [axis=x,facing=east]; stone support [axis=x,facing=east]; floor [axis=y,facing=up]; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming observed axis y facing up vs inverted facing down. Red 50466586445 22 passed 6 failed new tests EXIT:101; green 50468168724 (groundbox): 28 passed, clippy 0 warnings, package x2 byte-identical 29,270 B sha256 f524fd5892d674de39e115e15ca23f6fc1b3f7a026ed428286497fa98b57bbd9, check/fits EXIT:0; 2 frames read-open."""
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-17"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "8e5b892800f40f5c0731b1551118cbf3af4918b04511c2c71d49d30f5586b7aa"
+changelog = """Add the crank family: both crank wheels craft from parent items in survival 2x2, turned crank drives its pin speed=fwd with /ccp speed replying rpm=32 class=fwd, control crank stop, release drains, second use re-arms, loot drops itself; 2 read-open frames.
+
+Proven hosted in run 50292297127 at 7ec3f5b: 20 unit tests pass, fmt/clippy clean (0 warnings), two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 24,081 B sha256 8e5b892800f40f5c0731b1551118cbf3af4918b04511c2c71d49d30f5586b7aa."""
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-17"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "35e445ea11fcb168527c258df75f3b36f97867940b6df8296d9328b62792fd04"
+changelog = """Bind every landed create_reborn kinetic block (23 kinetic nodes: 15 axial, 5 facing, 3 belt/chain runs) in parent_axis, excluding the water-wheel frame filler exactly as the parent does.
+
+Re-cut and proven hosted in run 50213841527 at 7ec3f5b: 16 unit tests pass, clippy 0 warnings, two builds byte-identical, cargo horizon-mod check/fits exit 0, default e2e PASS/EXIT:0 and inverted SELFTEST FAIL/EXIT:1. Package 16,354 B sha256 35e445ea11fcb168527c258df75f3b36f97867940b6df8296d9328b62792fd04."""
+
+[[versions]]
+version = "0.1.0"
+published = "2026-12-16"
+game = "26.3"
+file = "createconnected.hmod"
+sha256 = "cf088c961005ac143ed65dcf9409d019603e85b488b457108a217b10d07d3f65"
+changelog = """Create Connected first slice 0.1.0 @7ec3f5b AGPL-3.0-or-later rank1 (Tier G skipped no-repo at slice time local fallback bare cargo+released0.2.110 native-build; repo created owner ruling after): gate jar create_connected-1.3.4 sha3b270005 no LICENSE file mods.toml license GNU AGPL v3 verdict AGPL rank1 publishable-with-source assets regenerated jar-derived0 (3 PNGs vs75 jar textures) ledger added licence0 dispatch0 registry404 census109 blockstates276 recipes ZERO vanilla-only recipes exactly ONE binds landed parent shear pin cut create:shaft->create_reborn:shaft all other families blocked(parent-surface: create_reborn:<id>) precise zinc/brass/andesite_casing/hand_crank/gearbox/mechanical_saw/stress notes parent-binding table wiring correction create_reborn: only never create:/createaddition/create_hypertube. Landed createconnected:shear_pin axis+speed iron_block template pickaxe tag mirroring first coaxial neighbour speed class landed create_reborn shaft/cogwheel/creative_motor recipe+overstress snap blocked precise TDD red11tests Axis::Z::contains real bug caught clippy clean. Proof default PASS pinA mirrors fwd shaft pinB rev cogwheel perpendicular/disconnected stop removal drains /ccp speed exact rpm32 class=fwd survival loot1 (15ticks pickaxe bare-hand301/none tag added) SELFTEST EXIT1 naming speed=fwd control shared-bin PASS unknown screenshot read-opened8752b5f3 verdict notes PNG deleted check-e2e3/3. Package17855B cf088c96 x2 byte-stable deployed root version0.1.0 check0 gates slice0 verify1of1 skills PASS cleanup export273M natives320M+1006M clone deleted report var/migration/slice-createconnected-first.md FIRST PUBLICATION kind native-mod parent create_reborn."""

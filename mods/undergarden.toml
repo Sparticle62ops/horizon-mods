@@ -35,6 +35,187 @@ categories = ["adventure"]
 tags = ["port", "worldgen", "dimension"]
 
 [[versions]]
+version = "0.2.26"
+published = "2026-12-22"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "85f740fc600907ee01e81f3bcce51e2a7ced191fc592c212c4734501645471cd"
+changelog = """The carried recipes (0.2.26): 6 carried recipes proven in game — 5 crafting-table recipes and 1 stonecutting recipe, each crafted with output id/count and ingredients consumed; the smogstem_logs tag (smogstem_planks crafts through it), non-matching control grid crafts nothing; infuser recipes stay blocked(no serializer in pin SDK), other 334 jar recipes not ported. 78 tests (+2); red trail 50843117679 fmt, 50849096880 unit (2 new tests not implemented), 50857997445/50932857771 e2e; green 50941577056 (fmt/clippy EXIT:0, 78 passed, 0 warnings, package x2 identical 353,502 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted). Package sha256 85f740fc600907ee01e81f3bcce51e2a7ced191fc592c212c4734501645471cd.
+"""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "4dbee2f60ad1ef6f7b6f12479d8b7970336d23d288070fe7fb74ad37de13684f"
+changelog = """Depleted mine chest loot: tools/carry.py carries undergarden:chests/depleted_mine/{mound,normal} into the registered pack (668 files, --check green) and fails if any table a carried template names is missing; runtime MINE_CHEST_TABLES + chest_entry_ids with two unit tests; e2e phase E2 (chests empty before open, non-empty after, ids subset of tables' union, data get block agrees with ctl container, both tables exercised) with SELFTEST inversion. In game E2 chests opened 12 filled 12; PASS EXIT:0; inverted SELFTEST FAIL EXIT:1; control leg mod command unknown, player stays in minecraft:overworld. Red hosted 50756479369 (ladder green, e2e red E2 chest read items before [] after []); green 50802959510 (76 tests 0 failed, clippy 0 warnings, package x2 identical 349,690 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 1 frame read-open/deleted). Package sha256 4dbee2f60ad1ef6f7b6f12479d8b7970336d23d288070fe7fb74ad37de13684f."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "c694629b1b3bed8a8b270673e64f7d22a19567006ed593f9f56ac8cc7b689e7e"
+changelog = """Huge puff mushroom and cap/stem blocks: puff_mushroom_cap (oak_planks template, strength 0.2, WOOD sound) and puff_mushroom_stem blocks with assets/loot/lang/tags (BLOCKS 56->58); huge_puff_mushroom carried as vanilla tree (flat 26.3 shape with below_trunk_provider); growth rule grows the mod's huge mushroom (grown_feature + test, 74 tests); block tags mirrored into assets/undergarden/datapack/data/ so worldgen sees mushroom_grow_block (11,546 caps / 1,462 stems); 0 warnings; hosted red 50683699936 (73 passed 1 failed), green 50743811571 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (huge puff mushroom generates 11546; bonemeal grew the mod's huge mushroom) and SELFTEST EXIT:1. Package built twice byte-identical (347,109 B, sha256 c694629b1b3bed8a8b270673e64f7d22a19567006ed593f9f56ac8cc7b689e7e), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "ad8c93fea526c04e9525d4393936bc6959e094c1747dee5cb3f6f18d4e6441a7"
+changelog = """Huge indigo mushroom: can_place_on uses would_survive(undergarden:indigo_mushroom) offset [0,1,0] from jar small-mushroom canSurvive; cap/stem blocks 54->56 with both placed halves carried into indigo_mushroom_bog/smogstem_forest (carry 604->621 files), block_grow_feature rule makes indigo sapling grow mod huge mushroom instead of vanilla template; 73 tests, 0 warnings; hosted red 50652103579 (72 passed 1 failed), green 50675557549 SHOT_GATE=PASS frames=1 (read-open/deleted), default e2e PASS EXIT:0 (natural cap 2673, Overworld 0, growth 45 caps, gourd drop) and SELFTEST EXIT:1 (no cap, found 2397); control leg refused level. Package built twice byte-identical (331,878 B, sha256 ad8c93fea526c04e9525d4393936bc6959e094c1747dee5cb3f6f18d4e6441a7), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "c210c92ed50a1ff2c3f95b9360a84cb5da77aa98bbf989b61ce66c0c10a214b9"
+changelog = """Gloomgourd + patch: undergarden:gloomgourd on minecraft:pumpkin template + item, gloomgourd_patch reshaped to 26.3 placement modifiers in nine carried biomes, GloomgourdPart use_item_on refusing shears carve; blocks 53->54, carry 594->604 files; 72 tests, 0 warnings; hosted red 50634941979 (71 passed 1 failed), green 50644123845 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (smogstem_forest count 12, Overworld 0; template shears carves pumpkin while undergarden:gloomgourd unchanged) and SELFTEST EXIT:1 (8 markers). Package built twice byte-identical (324,003 B, sha256 c210c92ed50a1ff2c3f95b9360a84cb5da77aa98bbf989b61ce66c0c10a214b9), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "c59390d150b76c14c30450eb5e9ca2349fb1c75b461f957e152ad45bace35921"
+changelog = """Remaining patch plants + underbean bush: 5 blocks (shimmerweed, tall_shimmerweed, amorous_bristle, miserabell, underbean_bush age 0-3), underbeans item, 5 patch features into carried biomes (594 carry files; blocks 48->53, items 4->5, patches 8->13), UnderbeanPart growth/bonemeal and ShimmerweedPart tall bonemeal; 71 tests, 0 warnings; hosted red 50615548928 (67 passed 4 failed), green 50622708103 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (dense_forest tall shimmerweed 262; smogstem_forest shimmerweed 168, amorous bristle 39, miserabell 43, underbean 98; Overworld 0; bonemeal tall transform; underbean age 0->3) and SELFTEST EXIT:1. Package built twice byte-identical (318,898 B, sha256 c59390d150b76c14c30450eb5e9ca2349fb1c75b461f957e152ad45bace35921), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "6c8ecd21b81efc0ae4cad17b85cf38c18cfb66945a208ae744c5b480b82d3de0"
+changelog = """Rogdorium grove biome + smogstem blocks/bush: table row 29, POINTS 23->24 BIOMES 19->20, carried log/wood/leaves/sapling and smogstem_bush feature (samogstem_tree/wide blocked(undergarden:smogstem_trunk_placer)), carry 532 files; 66 tests, 0 warnings; hosted run 50610361394 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (smogstem_log 82 in rogdorium_grove, 0 Overworld; rogdorium_grove located 96 -7 -1184 proved 96 -50 -1184; bush 0 recorded; blocks placed/read back) and SELFTEST EXIT:1 (found 82 must fail). Package built twice byte-identical (294,500 B, sha256 6c8ecd21b81efc0ae4cad17b85cf38c18cfb66945a208ae744c5b480b82d3de0), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "d3fdcd7de0fc4b5141da025e5bee1a8472a42d541c2774b8e4abd12dbadf8495"
+changelog = """Gronglegrowth biome + water delta: table row 10 (-0.3,-0.6,0.0,0.2,0.75), POINTS 22->23 BIOMES 18->19, gronglegrowth_delta carried (water + sediment DELTA_STATES 4) at count_on_every_layer 40, carry 495 files; 65 tests, 0 warnings; hosted runs 50600252762/50604675874 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (T droopvine 361 in gronglegrowth, Overworld 0; delta probe counts recorded) and SELFTEST EXIT:1 (found 388 must fail). Package built twice byte-identical (281,419 B, sha256 d3fdcd7de0fc4b5141da025e5bee1a8472a42d541c2774b8e4abd12dbadf8495), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "9d0fa894e8fa20b90708c476d4eb6ddb0df8d23f13387dbe4815d999e1c7b16c"
+changelog = """Wigglewood forest biome (18th biome, 22nd table row): row 16 (-0.2, 0.0, 0.0, 0.0, 0.45, depth 0) with carried features; 64 tests, 0 warnings; hosted run 50593226617 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (execute if biome hits wigglewood_forest at -32 121 -32; droopvine 257 there, 0 Overworld; shiverstone 19328 smoke) and SELFTEST EXIT:1 (found 257 must fail). Package built twice byte-identical (279,454 B, sha256 9d0fa894e8fa20b90708c476d4eb6ddb0df8d23f13387dbe4815d999e1c7b16c), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "a76eac856debac9619fe0ea91d648f4df6488ec8b4654205d7438af5e13593d5"
+changelog = """Infected depths biome: table row 27 (erosion 0.7-1.0, depth -2), step-4 utherium_growth_extra + ceiling_utherium_growth, step-6 utherium_ore, is_depths_biome membership; 63 tests, 0 warnings; hosted run 50586915994 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (R locates infected_depths -576 -28 -352, biome hit, utherium_growth 136, Overworld 0) and SELFTEST EXIT:1 (found 136 must fail). Package built twice byte-identical (278,427 B, sha256 a76eac856debac9619fe0ea91d648f4df6488ec8b4654205d7438af5e13593d5), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "e52a51f7e1e610c6fa6f7bbd8e1f0e4fbc974cad0c95f15cbe0ff985eece76be"
+changelog = """Droopvine feature type: undergarden:droopvine FeatureType (origin air + base stone, 100 attempts, length/plan rules, glowy per segment, aged head), droopvine/droopvine_patch carried into seven biomes; 62 tests, 0 warnings; hosted runs 50576897900/50580379976 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (J droopvine 132, Overworld 0) and SELFTEST EXIT:1 (found 132 must fail). Package built twice byte-identical (276,450 B, sha256 e52a51f7e1e610c6fa6f7bbd8e1f0e4fbc974cad0c95f15cbe0ff985eece76be), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-20"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "0b77e8b9f801d0c89c368fce2c530b94812ee2e25589fe35b6bea21eb815c6f8"
+changelog = """Frosty forest remaining ores: ice_ore and froststeel_ore features, shiverstone_froststeel_ore block and raw_froststeel item carried, mineable tag additions in package data; 54 tests, 0 warnings; hosted run 50567349291 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (packed_ice 13949 shared with pillar, shiverstone_froststeel_ore 398, Overworld 0/0/0; break 17 ticks drops raw_froststeel 1 picked up 1) and SELFTEST EXIT:1 (packed_ice 2952, froststeel 190). Package built twice byte-identical (273,487 B, sha256 0b77e8b9f801d0c89c368fce2c530b94812ee2e25589fe35b6bea21eb815c6f8), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-19"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "4efb05595858f2e113ab1c5b29962b695cadd2b884ea98999027b4f2c546f8d9"
+changelog = """Frosty smogstem forest: carried biome JSON and shiverstone material rule (table row 22 at 0.4/0.0/0.0/0.0/0.85); 54 tests, 0 warnings; hosted run 50547716577 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 and inverted SELFTEST EXIT:1 (338 packed_ice found, must fail). Package built twice byte-identical (260,765 B, sha256 4efb05595858f2e113ab1c5b29962b695cadd2b884ea98999027b4f2c546f8d9), check/fits EXIT:0; PNG deleted.
+"""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-19"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "8c09aa40564f222c698f83f7fd3786478790c666c62629c9bcd703c774a854ca"
+changelog = """Puff mushroom forest biome: carried undergarden biome JSON/data with utherium_growth placed at the Japanese-located forest cell and Overworld control; 53 tests, 0 warnings; hosted run 50538305320 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (forest located, utherium_growth 2 at proved cell, Overworld 0) and SELFTEST EXIT:1. Package built twice byte-identical (259,675 B, sha256 8c09aa40564f222c698f83f7fd3786478790c666c62629c9bcd703c774a854ca), check/fits EXIT:0; 1 frame read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-19"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "2b03e75afa08256650b832f8b3e3c50018570cead11a4836319b82a3f4656366"
+changelog = """Delta family in the ink and veil bogs: ink_mushroom_bog and veil_mushroom_bog carried; POINTS 16->18 in BIOMES 12->14 /undergarden status biomes=14 points=18; both keep undergarden:bog_delta at step 4 so undergarden:delta runs in all three mushroom bogs; 52 tests. In game ink bog virulent_mix 92, veil bog 5, Overworld 0; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming expected no virulent_mix found 92. Red 50479140012 49 passed 3 failed EXIT:101; green 50486779931: 52 passed, clippy 0 warnings, package x2 byte-identical 258,632 B sha256 2b03e75afa08256650b832f8b3e3c50018570cead11a4836319b82a3f4656366, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-19"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "9d68c9d77dca8a41d1d98fc0bc5d86d1f4a799c70aa8e99017f2c3e22330a987"
+changelog = """Glitterkelp family and icy_sea biome: runtime rows 23/25, glitterkelp plan plus 9 tests; features.rs Glitterkelp FeatureType; carry.py icy_sea, two blocks, feature, texture mcmeta; e2e phase N and 12-biome table; 52 tests. In game icy_sea located at 705 -7 576 proved by execute if biome, 2 supported water cells highest 24, glitterkelp 96 (bodies 400) in icy sea and 0 in Overworld, head read back undergarden:glitterkelp[age=20], item in inventory; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming expected no glitterkelp found 104. Red 50469650284 28 E0425/E0433 missing glitterkelp symbols EXIT:101; green 50473972110: 52 passed, clippy 0 warnings, package x2 byte-identical 257,159 B sha256 9d68c9d77dca8a41d1d98fc0bc5d86d1f4a799c70aa8e99017f2c3e22330a987, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-18"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "06702766d3e5296039a09abe5cf3d80168e5727debb4de9ae95df8a61938c0d9"
+changelog = """- Slice: partial landing of `blood_mushroom_bog` (jar row 8; `POINTS` 12, `BIOMES` 9, status `biomes=9 points=12`), the `undergarden:droopvine`/`droopvine_plant` blocks (jar `glowy` state, light 10, shapes, growing-plant pair) and `droopvine_item`, proven in game by locate/`execute if biome` and setblock/give read-backs.
+- Blocked: `undergarden:droopvine` placed feature → `blocked(undergarden:undergarden_cave)` (measured natural count 0 in a located bog, 0/16 nearest depthrock cells with air below, `/place feature undergarden:droopvine` refused: `Can't find element … in registry 'minecraft:worldgen/feature'`). The carver would unblock it.
+- Hosted TDD: red in game 50145752812 (`FAIL: status does not report 9 biomes`, `EXIT:1`) → unit red 50155668388 (`29 passed; 2 failed`) → final green run 50194254562 (`backend=groundbox kind=full runner_label=groundbox-2vcpu-ubuntu-2404`): 27 tests, default e2e PASS `EXIT:0`, inverted SELFTEST `FAIL: SELFTEST expected no droopvine blocks, found undergarden:droopvine…` `EXIT:1`; package x2 `BUILD_CMP=identical` 224,390 B.
+- Delivered package 0.2.7: 224,390 B, sha256 `06702766...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 10/10, skills notes/vision/ci, verify-sdk-package 1/1; 1 frame read-open, verdict recorded, PNGs deleted.
+- Next slice: `undergarden:utherium_growth` (two placed features in the already-carried `depths`, step 4) or the carver unblocking droopvine."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-17"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "453f29405b795f810d5abacbf9dfbfb959e9b95a1a1828649f2df7115f305830"
+changelog = """- Slice: delta family — `undergarden:delta` feature type (rim 0.9 draw, manhattan walk, shifted contents, no-replace + air-ring rules, pure geometry in `runtime.rs` with 4 new tests), `bog_delta` (`count_on_every_layer 40`), biome `undergarden:indigo_mushroom_bog` row 4, and `undergarden:virulent_mix` world fluid on water behaviour (bucket/effect/cauldron recorded gaps).
+- Jar re-derived: `indigo_mushroom_bog` row 4 (continentalness -0.2, erosion 0.85, weirdness -0.65, depth 0); `UGDeltaFeature` vanilla delta with no-replace list.
+- Hosted TDD: red in-game run 50092378250 (`FAIL: locate biome undergarden:indigo_mushroom_bog found no cell` `EXIT:1`); final run 50128833207 SUCCESS (27 unit tests; default `PASS: undergarden — the level exists, generates the mod's surface, and answers its table` `EXIT:0`; inverted SELFTEST `FAIL: expected no virulent_mix, found 223 (selftest, must fail)` `EXIT:1`; bog count 217, Overworld 0, `setblock` read back `undergarden:virulent_mix[level=0]`).
+- Delivered package 0.2.6: 217,244 B, sha256 `453f29405b795f810d5abacbf9dfbfb959e9b95a1a1828649f2df7115f305830`, built twice byte-identical, check/fits `EXIT:0`.
+- All final gates exit 0: check-slice, check-e2e-logs 8/8, check-skills notes/vision/ci, verify-sdk-package 1/1.
+- Next slice: `undergarden:droopvine` in a newly carried bog (`blood_mushroom_bog` or `veil_mushroom_bog`)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-17"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "cadf306e21ce8d39a78ee597def2209e7a41158b92b1a70470af555ab6776bf7"
+changelog = """Undergarden 0.2.5 boulder mod feature-type biomes @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.3 (0.2.4 on PR #2692): shipped one family deep tier undergarden:boulder Rust FeatureType src/features.rs reproducing jar UGBlockBlobFeature pure geometry runtime.rs +4 tests 23 total clippy0; two boulder features carried into dense_forest forgotten_field smogstem_forest 369 carry files --check green; stale manifest description five biomes corrected seven; root-cause carry.py fix 0.2.4 package minecraft:short_grass sound ids fixed only generated output rebuild reverted them game refused pack generator now derives them. Hosted GH ROUTE_DECISION backend=github kind=full six red runs found fixed real problems sound crash control teleport surface tight position assertion 44 control leaks depth -1 band missing SELFTEST marker ditchbulb random-tick flake; final GH run 49978674340 green default PASS undergarden level exists generates mod surface answers table EXIT:0 H shiverstone 9358 in dense_forest 0 in depth-band control inverted FAIL SELFTEST expected no shiverstone found 9358 selftest must fail EXIT:1 control leg refused level; ladder 23 unit tests native-build0. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame(s) sha256 226f1c8190a94b351391c3d458ed977f1fead59c72af0e97b0b2e1de27c20759 verdict recorded PNGs deleted. Package 191,371 B sha cadf306e21ce8d39a78ee597def2209e7a41158b92b1a70470af555ab6776bf7 380 files 0.2.5 x2 byte-identical deployed check/fits0 verify-sdk 1/1; gates slice strict0 e2e8/8 strict skills PASS vision PASS ci PASS carry.py --check. Next undergarden:ancient_root depths biome find-block >0 Undergarden 0 Overworld SELFTEST=1; if depths lacks air pockets take undergarden:delta with carried mushroom-bog biome."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "undergarden.hmod"
+sha256 = "e3810c7753723b1b99966e9da499e308eb6b6926e549eaf6643fe6f42af93281"
+changelog = """Undergarden 0.2.3 recut + dead_sea/barren_abyss biomes + 10 ore features + 16 ore blocks @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49798261825 SUCCESS route github override (route printed circle but probe HTTP401 suspended): gate notes-tail goal verbatim re-gated feature-type registrar present carver registrar absent hosted leg lifts old in-game block licence0 dispatch0 precheck3 manifest0b14f8a retired recut repin-port undergarden --bump patch 0.2.3 at pin mixins unchanged. Product dead_sea 4 rows barren_abyss 1 row climate table POINTS5->10 BIOMES5->7 jar order kept 10 ore features carried 16 ore blocks depthrock/shiverstone/tremblecrust assets loot 5 ore-replaceable tags random_patch half deferred plant blocks 13 mod-feature-type biomes no longer API-blocked each needs own FeatureType. Evidence ladder 16 passed fmt/clippy0 native0 e2e PASS EXIT0 F coal4964 iron214 utherium53 Undergarden vs coal0 Overworld control refuses level inverted SELFTEST FAIL status does not report 8 biomes EXIT1 no screenshots headless no visual claim. Package149598B e3810c77 295entries x2 byte-identical deployed root 0.2.3 at pin. Gates slice strict0 e2e4/4 skills strict PASS verify1of1. Cleanup target888M upstream clone101M tmp deleted hosted-only."""
+
+[[versions]]
 version = "0.2.2"
 published = "2026-11-18"
 game = "26.3"

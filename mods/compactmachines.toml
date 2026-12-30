@@ -1,6 +1,6 @@
 id = "compactmachines"
 kind = "native-mod"
-name = "compactmachines"
+name = "Compact Machines"
 summary = "A Horizon port of compactmachines."
 description = """
 A port of [Compact Machines](https://github.com/CompactMods/CompactMachines) for Horizon.
@@ -38,9 +38,196 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-25"
+game = "26.4.1"
+file = "compactmachines.hmod"
+sha256 = "55decc90a5c5b0919efda592f45cd4a953944ec9b705e7f7f754095c16a46835"
+changelog = """Carry `minecraft:custom_name` through a machine: a `new_machine` (or bound `machine`) item placed with the vanilla `minecraft:custom_name` component saves that text component as its block entity's `"CustomName"` NBT (the jar's `applyImplicitComponents`/`saveAdditional`), keeps it through a room click, rebind or dye, and copies it back onto the machine's drop as `minecraft:custom_name` (the jar's `getCloneItemStack`/`collectImplicitComponents`); an unnamed machine's drop carries no custom name. Hosted proof on 26.4.1 at ee172b7 (run 51707961566, 99 unit tests, fmt/clippy clean, package built twice byte-identically 132481 B sha256 55decc90a5c5b0919efda592f45cd4a953944ec9b705e7f7f754095c16a46835, check/fits exit 0): the e2e gives a named `new_machine`, places it, asserts `data get block 0 100 0 CustomName` reads "Bedroom Vault Machine", breaks it in survival and asserts the drop carries `minecraft:custom_name` with that text while a plain machine's drop carries none (the differential); SELFTEST=1 inverts the named-drop expectation and ends EXIT:1; 7 frames read-open with verdict recorded."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-25"
+game = "26.4.1"
+file = "compactmachines.hmod"
+sha256 = "31851b4d07d76ea2e7dbb4af9e92fa23a4c060703ace29f00b70440c03cd3d4c"
+changelog = """Re-cut to Horizon ee172b7 / game 26.4.1 and the machine's cow-bell note-block instrument (0.2.33): both machine block declarations carry "instrument": "COW_BELL" from the jar's NoteBlockInstrument.COW_BELL, so a note block on a machine plays and displays cow_bell while stone keeps basedrum; 97 tests (+1 red 51676826205 96 passed/1 failed, fmt-red 51674993717), green hosted run 51677414281 (fmt/clippy/package x2 131,069 B byte-identical/CHECK/FITS ee172b7 EXIT:0, e2e PASS EXIT:0 with instrument=cow_bell vs basedrum, SELFTEST EXIT:1, 7 frames read-open/deleted). Package sha256 31851b4d07d76ea2e7dbb4af9e92fa23a4c060703ace29f00b70440c03cd3d4c."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-22"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "774dd56d92fa1d651b09dc9a0670f3fc1641ceda7589f205482627dba9f17380"
+changelog = """Machine block-entity colour renderer (0.2.31): block_entity_update_tag sends machine_color, block_entity_submit draws tint cube in machine colour and white overlay, border-only block model split; 95 tests (+1 red 50988490967 94 passed/1 failed, fmt-red 50987744416, compile-red 50989716949), attempt 50990355167 frame dark fixed with lighting/inventory clear, green 50998794109 Sengi (fmt/clippy/package x2 128,210 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0 red=14566 yellow=13554, SELFTEST EXIT:1, 6 frames read-open/deleted). Package sha256 774dd56d92fa1d651b09dc9a0670f3fc1641ceda7589f205482627dba9f17380.
+"""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-22"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "7604dadd022f63a73ca03d53a5f320947ce0681db510f2d7dda567cda9d0d944"
+changelog = """Dye colours a machine (0.2.30): 16-entry dye_color table from pin DYE_FIREWORK_COLORS; dye_machine/consume_dye + machine_click dye branch + right_click pass-through; in-game red dye consumed exactly one, dyed drop machine_color #B3312C vs undyed control #FBF236; 94 tests (+2); red 50937530153 (92 passed 2 failed EXIT:101), intermediates 50942501589 clippy / 50964420598 e2e held-stack count; green 50976065125 GitHub (fmt/clippy EXIT:0, 94 passed, 0 warnings, package x2 identical 125,023 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, 5 frames read-open/deleted). Package sha256 7604dadd022f63a73ca03d53a5f320947ce0681db510f2d7dda567cda9d0d944.
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-21"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "5d38bdabd520b07d77403b3132787c1e129595b6c707602ba2cb275639bb6c1d"
+changelog = """Unbound machine drop carries colour and template: unbound_drop_components (pending binding template + colour, white default; 3 new tests, 92 total); block_drops writes into the dropped new_machine item (template from file/saved binding, colour from saved compound, #FFFFFF default). In game: unbound drop carries compactmachines:tiny #C95B13; machine with no block data drops plain new_machine #FFFFFF; inverted SELFTEST FAIL EXIT:1 (expected no tiny template but it carries it). Red hosted 50799728736 (89 passed 3 failed EXIT:101); green 50808658297 (92 passed 0 failed, clippy 0 warnings, package x2 identical 123,791 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 5 frames read-open/deleted). Package sha256 5d38bdabd520b07d77403b3132787c1e129595b6c707602ba2cb275639bb6c1d."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-21"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "cc583fac94f73109108f2a1eb3c572d9f293fd0d06efe38097abfde5325ccd23"
+changelog = """Machine drop carries its colour: runtime MACHINE_COLOR_KEY, DEFAULT_MACHINE_COLOR, machine_color (hex #RRGGBB read, normalised uppercase, white default), binding_color (bound room template colour / pending template's, white for unknown room), drop_components (binding + colour); block entity saves machine_color beside its binding (placement from item, clicks from room template, rebind, cleared at unbind); `give existing` writes the room's template colour; block_drops copies both components from the held block-entity compound. 3 new runtime tests (89 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50776352492 (86 passed 3 failed EXIT:101), fmt reds 50772402212/50778956336, green 50781765763 (89 passed, BUILD_CMP=identical 123,010 B, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=5 read-open/deleted; drop carries room A code and colour RQV5-LA9M-VY2X #FBF236, differential room B K3W1-JS1H-4830, rebound machine drop carries B code and colour K3W1-JS1H-4830 #C95B13, plain new_machine for no block data; inverted SELFTEST=1 FAIL EXIT:1). Package sha256 cc583fac94f73109108f2a1eb3c572d9f293fd0d06efe38097abfde5325ccd23."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-21"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "fe940c042661a4b951222fe938170c367d9268d546b2abac688c6d1e6984ef94"
+changelog = """Machine drop reads its block entity: moved the drop from loot_drops (no block entity, never asked for level-side break) into block_drops v2 (carries block_entity, holds saved data through the event; world file read first, block's saved copy second); loot_drops removed; 5 new tests. 86 tests, 0 clippy warnings; hosted red 50724952075 (81 passed 5 failed at todo!() EXIT:101), green 50753301032 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (drop carries room A's code after the file's line was deleted; line-intact differential; plain no-data differential), inverted SELFTEST EXIT:1 on new marker. Package built twice byte-identical (121,318 B, sha256 fe940c042661a4b951222fe938170c367d9268d546b2abac688c6d1e6984ef94), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-21"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "f3adb40a613ea131c458391fd63036ba4317d018384edc3a237caf01109c3297"
+changelog = """Machine block entity as read source beside the world file: binding_from_saved and Store::machine_binding, BE read/write helpers used in placement, click, no-device click, rebind, unbind, find connected_to; world file stays authority, BE consulted only when file names nothing and adopted back into file; 81 tests, 0 warnings; hosted red 50710427584 (79 passed 2 failed), green 50713682870 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (room_code A8VY-ASQT-S6KX; after store line deleted machine bound to 7x7x7 room A8VY-ASQT-S6KX; store adopted block entity binding; no stored code made fresh room WK17-LTJX-3187; pending line deleted template made 3x3x3 room 459J-5N28-PZ6S) and SELFTEST EXIT:1. Package built twice byte-identical (120,177 B, sha256 f3adb40a613ea131c458391fd63036ba4317d018384edc3a237caf01109c3297), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "11afe5ad7bbe3621bb71ddbb254f861e00ef083e2e31b9cb90e9e7e954168f4e"
+changelog = """Machine blocks piston push reaction IGNORE_ENTITY: data/compactmachines/horizon/block/{machine,new_machine}.json set push_reaction IGNORE_ENTITY and support unit declaration test; 79 tests, 0 warnings; hosted red 50683038620 (78 passed 1 failed), green 50684269573 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (stone moved to piston_head, machine at 11,100,10 stayed) and SELFTEST EXIT:1 (expected machine to move, stayed); COW_BELL instrument remains unexpressible (0 hits in content declarations). Package built twice byte-identical (117,100 B, sha256 11afe5ad7bbe3621bb71ddbb254f861e00ef083e2e31b9cb90e9e7e954168f4e), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "cb5a1bf141319943dbc05d4cddc365905e16611785923e2f985f408dd93720b8"
+changelog = """Jar player-target forms of give and teleport: typed player argument branches give <player> new|existing and teleport <player> <room> (argument name room sorts after player to avoid greedy text swallowing selector); 78 tests, 0 warnings; hosted red 50657133230 (77 passed 1 failed), green 50672583578 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (give @s new tiny, give @s existing A, teleport @s into A, unknown room refused, @p[tag=...] No player was found) and SELFTEST EXIT:1 (teleport @s arrived in room 30008 1 30008 instead of staying Overworld). Package built twice byte-identical (116,356 B, sha256 cb5a1bf141319943dbc05d4cddc365905e16611785923e2f985f408dd93720b8), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "3b7f91e1fe31f2772d7af969f49bdba9bba73cad95538916fd4300ab87732da5"
+changelog = """rooms subcommands: summary, find chunk, find connected_to, find player (@s) parse arms + room_in_chunk/room_of_machine rules, usages declared, shared machine_room_line; 77 tests, 0 warnings; hosted red 50642028545 (74 passed 3 failed), green 50647863828 SHOT_GATE=PASS frames=4, default e2e PASS EXIT:0 (two rooms summary 2; find chunk A/B names; connected_to machine names room; player inside names room; unknown/non-machine refused) and SELFTEST EXIT:1. Package built twice byte-identical (114,609 B, sha256 3b7f91e1fe31f2772d7af969f49bdba9bba73cad95538916fd4300ab87732da5), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "11fc9689413421167291056d19c8fd8c05829be7f7d8ba40875d3567804441b3"
+changelog = """Last command words: upgrades add|remove <id> op-2 refusal (No room upgrades are registered; nothing changed, held components untouched) and enable_basic_templates op-2 readout (all 8 room templates built in); upgrade registry/room processing recorded blocked(no-room-upgrade-registry), basic_templates enable branch not ported; 74 tests, 0 warnings; hosted red 50627563352 (73 passed 1 failed), green 50633556367 SHOT_GATE=PASS frames=3, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (112,033 B, sha256 11fc9689413421167291056d19c8fd8c05829be7f7d8ba40875d3567804441b3), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "e9ef57eef763469ea60ac8989336357afe1d49420183a3e333930f930193ad45"
+changelog = """Remaining room commands eject/rebind/unbind ported and proven: machine A opens room A, rebind opens room B mapped to target pos and size, unbind returns new_machine and next click makes fresh room, eject lands at Overworld spawn (entries=0) and at respawn point for eject @s, refusals no-op; 73 tests, 0 warnings; hosted red 50615278459 (70 passed 3 failed), green 50620031035 SHOT_GATE=PASS frames=2, default e2e PASS EXIT:0 and SELFTEST EXIT:1. Package built twice byte-identical (110,776 B, sha256 e9ef57eef763469ea60ac8989336357afe1d49420183a3e333930f930193ad45), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "ede9c4b852fcd645ed1ce1aa2dee5666a867450110f322225d5db25ef574c268"
+changelog = """PSD real item cooldown: PSD_COOLDOWN_TICKS/device_on_cooldown/cooldown_line rules, PlayerRef::set_item_cooldown on item's own group replacing in-memory timer, /compactmachines info prints Cooldown percent/ticks or none; 71 tests, 0 warnings; hosted run 50607792345 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (cooldown 0.96 24/25 after exit; click inside cooldown stays at 2 100 2; after 30 ticks none; same click enters room) and SELFTEST EXIT:1 (expected a move). Package built twice byte-identical (107,941 B, sha256 ede9c4b852fcd645ed1ce1aa2dee5666a867450110f322225d5db25ef574c268), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "31a99cb589e25d8f091a8441b1dc7f033b5c2f4a9047a6be29e81582f37027b8"
+changelog = """PSD after-use on successful room exit: AfterUseEffect + after_use_effect rule, damage_psd_on_exit rule default off, BREAK consumes one PSD via equip_slot/hand write, DAMAGE no-op (PSD has no durability), creative exempt; 69 tests, 0 warnings; hosted run 50598018567 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (rule off keeps PSD; after_use=break consumes -> 0 PSD; do_nothing keeps) and SELFTEST EXIT:1 (expected 1 got 0). Package built twice byte-identical (106,552 B, sha256 31a99cb589e25d8f091a8441b1dc7f033b5c2f4a9047a6be29e81582f37027b8), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "a105455242dd6b87157e17b18bcd561b2a01f24945fca118b1b723db5f12221c"
+changelog = """Pre-spawn veto: Store::spawn_vetoes(pos, dim) finalized via spawn_cancelled in finalize_spawn, mob outside every room cancelled while inside room spawns; 68 tests, 0 warnings; hosted run 50576902496 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (spawner inside room spawned 1 cow, outside every room spawned 0) and SELFTEST EXIT:1 (outside spawned 0 expected 1). Package built twice byte-identical (104,434 B, sha256 a105455242dd6b87157e17b18bcd561b2a01f24945fca118b1b723db5f12221c), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "62fa7c33837351ce2278ff859304fb6d32ab76a3215f37da0e6187cc59c2c55b"
+changelog = """Non-player join veto: Store::join_vetoes and entity_join_level hook cancels non-player joining compact level outside every room; 67 tests, 0 warnings; hosted run 50567463193 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (/summon inside room B: 1 cow allowed; outside every room: 0 cow vetoed) and SELFTEST EXIT:1 (after summon outside expected 1 got 0). Package built twice byte-identical (103,045 B, sha256 62fa7c33837351ce2278ff859304fb6d32ab76a3215f37da0e6187cc59c2c55b), check/fits EXIT:0; PNG deleted."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-20"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "f9394d8190240c753f1b9f0ebfeab712878ec8b720ba087244bbbfa2005e2ae0"
+changelog = """Level-join attachment write: RoomEventHandler.entityJoined equivalent sets CURRENT_ROOM_CODE/debug info attachment on player joining a compact room; 66 tests, 0 warnings; hosted run 50551395712 SHOT_GATE=PASS frames=1, default e2e PASS EXIT:0 (room A W1KD-9RAK-0VBJ, owner uuid, room B NNH0-86QS-9HSM) and SELFTEST EXIT:1. Package built twice byte-identical (101,946 B, sha256 f9394d8190240c753f1b9f0ebfeab712878ec8b720ba087244bbbfa2005e2ae0), check/fits EXIT:0; PNG deleted."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-19"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "dadb3d4ac996aeb1fe0a3d5b65e763654d1da530e6b1ffda7a587b6489f8e249"
+changelog = """Compact machine dimension-change reset: Store::reset_history cleared on player_changed_dimension when leaving the compact level; 65 tests, 0 warnings; hosted run 50499286609 default e2e PASS EXIT:0 (entry history kept inside, entries=0 and no history lines after leaving) and SELFTEST EXIT:1. Package built twice byte-identical (100,931 B, sha256 dadb3d4ac996aeb1fe0a3d5b65e763654d1da530e6b1ffda7a587b6489f8e249), check/fits EXIT:0; 1 frame read-open and deleted."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-19"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "54d00099c0f46d687c0a20f33651510bdd9bac752fbc95267a78721ab856d9c0"
+changelog = """Entry history reset on dimension change: runtime Store::current_room(player) room at top of entry chain plus 1 test; support finish_entry writes CURRENT_ROOM_CODE and LAST_ROOM_ENTRYPOINT and CURRENT_ROOM_DEBUG_INFO on successful entry, leave_room rewrites from parent room after pop or removes on last exit; fresh-world entry/exit phase and SELFTEST inversion on after-first-exit assertion; 64 tests. In game room A KYZW-86PW-4Q1T entered from Overworld attachment named it, nested room B 1SL4-Q4W1-Q370 entered attachment named it, left nested attachment named KYZW-86PW-4Q1T again, left room A no attachment line; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming after leaving nested room attachment named 0000-0000-0000. Red 50475469982 63 passed 1 failed the_attachment_names_the_room_the_entry_chain_is_in EXIT:101; green 50487692700: 64 passed, clippy 0 warnings, package x2 byte-identical 99,923 B sha256 54d00099c0f46d687c0a20f33651510bdd9bac752fbc95267a78721ab856d9c0, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-17"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "f01c516675eaa43a628dfa879c246140699dac4b6e69ebc3e18024dc6fd735b1"
+changelog = """CompactMachines 0.2.7 compact dimension itself @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.3 (0.2.6+0.2.5 on PR #2703): src/support.rs + lib.rs port registers own dimension compactmachines:compact_world void ChunkGenerator + DimensionSettings every new room lives there; room shells written from compact level own tick via level_tick_post hook because pin refuses block writes to level not in place native_set_block_caused native_hooks/shared.rs; level opened from server_tick when nothing visited it yet restart case; site validation relocation never move into unbuilt room invariant unchanged; tools/e2e.sh compact-dimension phase arrival dimension compactmachines:compact_world shell/air probes store line exit back Overworld machine relaunch /compactmachines teleport re-entry earlier phases re-targeted Nether-room phase adapted SELFTEST inversion moved new phase. Hosted run 50077047451 SUCCESS unit 55 passed fmt/clippy0 package check/fits0 e2e default PASS EXIT:0 inverted SELFTEST FAIL expected Overworld but room opened from Overworld machine arrived compactmachines:compact_world EXIT:1; red-first kept run 50050956479 failed new assertion against 0.2.6 before product change; parked-level write stall diagnosed runs 50057426535/50064333300 store built=0 + pin source. CI: backend=github (ROUTE_DECISION backend=github kind=full override=--backend); single backend: no other backend tried. Visual: headless (cannot read exported e2e frame), no visual claim. Package 85,882 B sha f01c516675eaa43a628dfa879c246140699dac4b6e69ebc3e18024dc6fd735b1 x2 byte-identical hosted ladder deployed by mirror sha verified; gates slice strict0 e2e strict skills notes vision ci verify-sdk1/1. Next jar own compact_world data 48-tall machine_void_air layer machine biome fixed time 18000 with room-grid-y ruling."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-15"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "bc31fa3e944c902982cd2fa9400687b316e9a8fc9b1e8db8f9868a5d945c7254"
+changelog = """CompactMachines 0.2.3 recut + per-template recipes @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49668453092 SUCCESS route github/full released0.2.110 (TDD RED49664208942 carried new_machine_tiny did not load Unknown recipe EXIT1 baseline42; harness REGFILTER honor fix run49666048621 vacuous SELFTEST exposed): gate no Next heading notes tail scoped Gaps row quoted per-template craftable machines other seven recipes not carried licence0 dispatch0 manifest0.2.2@0a875da retired recut merge main0.2.2 owners AdLf0208 0.2.3 unused no open PR repo AdLf0208/compact_machines exists resume none. Landed repin 0.2.3@7ec3f5b + seven jar recipes new_machine_{tiny,small,large,giant,colossal,farming,soaryn} 26.3 shape +4 c: tags blocked dimension blocked(no register_dimension/DimensionRegistrar) teleport veto blocked(entity_teleport contract=listen) cooldown blocked(no cooldown helper) note-block/Piston blocked(no content fields). Evidence unit42 fmt/clippy/native0 all8 per-template recipes load ok PASS taken first site relocated before player moved tiny machine 3x3x3 room 5x5x5 shell EXIT0 SELFTEST FAIL asserting tiny reaches31035 observed no tiny wall EXIT1 no e2e-shots text only. Package78639B bc31fa3e x2 identical deployed root version0.2.3 check/fits0 gates slice0 e2e5strict0 verify1of1 skills PASS cleanup target80K deleted report var/migration/slice-compactmachines-topup.md publishable yes Update fresh manual gh (main head0.2.2 checked)."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-21"
+game = "26.3"
+file = "compactmachines.hmod"
+sha256 = "0ce22800355b08221d3f8203e737d4c09db0ce2e547fdad59d95f81b7a80c161"
+changelog = """Carry-dialect repair: four loot tables were in the 1.21.1 dialect, so those blocks dropped nothing. Converted to 26.3's singular `"condition"` and integral rolls. Proven in game: `wall` crafts eight with its polished deepslate consumed (that recipe was already 26.3), and `wall` drops itself beside a vanilla control that drops one."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "compactmachines.hmod"
 sha256 = "3088104a0e02b3a8887cf09b8b7743d8b522fdbf12c554794097c4fa9cb7cc09"
-changelog = "First release"
+changelog = """First release"""

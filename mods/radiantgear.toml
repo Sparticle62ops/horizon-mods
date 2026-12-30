@@ -1,0 +1,46 @@
+id = "radiantgear"
+kind = "native-mod"
+name = "Radiant Gear"
+summary = "Worn trinkets that glow give dynamic light."
+description = """
+Worn trinkets that glow give dynamic light.
+
+**Needs** [trinkets](https://playhorizon.dev/mods/trinkets) 0.4.x installed too (declared as a dependency, so the game names it if it's missing). Its glowing trinkets are the lanterns of [trinketlantern](https://playhorizon.dev/mods/trinketlantern).
+
+**Differences from the original:** Only your own worn light is drawn, not other players'. The light is Horizon Extras' dynamic lights, so it shows only with that option on. In this pack only the Wearable Lantern trinkets (trinketlantern) glow.
+
+A port of [Radiant Gear](https://github.com/illusivesoulworks/radiantgear) 2.1.6 by Illusive Soulworks, published under its licence, LGPL-3.0-or-later. The original copyright and licence notices are kept in the file (COPYING, COPYING.LESSER, LICENSE, NOTICE).
+
+No Minecraft code is included."""
+authors = ["lavoide", "Illusive Soulworks"]
+owners = ["lavoide"]
+owner_ids = [38075742]
+license = "LGPL-3.0-or-later"
+source = "https://github.com/lavoide/horizon-ports/tree/main/radiantgear"
+icon = "icons/radiantgear.png"
+categories = ["equipment"]
+tags = ["homestead", "port"]
+
+[[versions]]
+version = "0.4.3"
+published = "2026-12-28"
+game = "26.4.1"
+file = "radiantgear.hmod"
+sha256 = "41e1f28811170500a335ec907d46d444ddc3d9a5bcd37483d0427ad2bdc4f182"
+changelog = "For Nightly 2026-12-28 (a397cae), Minecraft 26.4.1. No gameplay changes. 0.4.2 stays the version for Nightly 2026-12-25 (0342a42)."
+
+[[versions]]
+version = "0.4.2"
+published = "2026-12-25"
+game = "26.4.1"
+file = "radiantgear.hmod"
+sha256 = "4aa230f548d0db0acb09903096327fe5808f9582af0f346dc353c154ac44683a"
+changelog = "For Minecraft 26.4.1 (Nightly 2026-12-25, 0342a42). No gameplay changes. 0.4.1 stays the version for 26.3."
+
+[[versions]]
+version = "0.4.1"
+published = "2026-11-20"
+game = "26.3"
+file = "radiantgear.hmod"
+sha256 = "b6c343447d93b1e056c978cfc7637814912f47142dd6178641f81c04ded82cbf"
+changelog = "0.4.1: the water-sensitive lantern goes out by the engine's eye-in-water state, so the water level and the player's pose (standing, crouching, swimming) decide it."

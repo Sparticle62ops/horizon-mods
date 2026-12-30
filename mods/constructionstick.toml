@@ -1,6 +1,6 @@
 id = "constructionstick"
 kind = "native-mod"
-name = "constructionstick"
+name = "Construction Sticks"
 summary = "A Horizon port of constructionstick."
 description = """
 A port of [Construction Sticks](https://github.com/Mrbysco/ConstructionSticks) by Mrbysco for Horizon — slice 1, the construction sticks.
@@ -29,9 +29,130 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-24"
+game = "26.4.1"
+file = "constructionstick.hmod"
+sha256 = "0644364dccfadd716a912e8e81927d1da7611ad1b3bf595a9973738a5af738d0"
+changelog = """constructionstick 0.2.34: ee172b7 re-cut and the angel fall guard exact fall distance — angel_air_allowed(creative, fall_distance: Option<f64>, angel_falling) now implements upstream's exact rule !creative && !AngelFalling && fallDistance > 10 (strict > 10.0, None refuses nothing, creative/AngelFalling bypass), with use_in_air passing entity.fall_distance(host) and the config value instead of the old on_ground approximation; tools/e2e.sh phases 36/36b/36c prove falling past ten places 0 blocks and takes damage, ground and short-airborne falls place 1 block, drained 1 stone and take damage, and SELFTEST=angelfall inverts phase 36. Hosted green run 51608198320 (GitHub ubuntu-24.04): 96 tests, package 177,165 B sha256 0644364dccfadd716a912e8e81927d1da7611ad1b3bf595a9973738a5af738d0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 29 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-23"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "88c63c5858e34ce95a1f6f5f50d1813cb6322ca7788ad69385c5f9c00e156f74"
+changelog = """constructionstick 0.2.33: angel's air path placement state — runtime air_click(look, feet) models BlockHitResult.miss(look, fromVector(look), blockPosition()) + test; support PlacementOrigin::of_air and use_in_air now pass the origin so the air path's placement state is vanilla getStateForPlacement from the air hit (source-state base dropped); e2e phases 39a/39b (look north -> facing=north, south -> facing=south) + SELFTEST=angelairstate. Hosted green run 51436789424 (GitHub ubuntu-24.04): 96 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 177,064 B sha256 88c63c5858e34ce95a1f6f5f50d1813cb6322ca7788ad69385c5f9c00e156f74, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 1 frame read-open/deleted, SHOT_GATE=PASS; red 51434913963.
+"""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-23"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "bff2170aba3e9874c87eee81f5ddbee25982210c3cfc20e5357c550de8246dc1"
+changelog = """Orientation and placement survival rules at c666da0: phase 37 (clicked centre stair forced facing=south, player looking north) places minecraft:oak_stairs[facing=north,half=top] and /constructionstick last prints placement=facing=north placed=facing=north survive=true; phase 38 ceiling click places 0 torches (offhand remains 64, survive=false) while floor differential places 3 torches (64->61, survive=true); inverted SELFTEST=orientation fails EXIT:1. c666da0 re-cut and pin workaround: the world-load resolver refuses a carried recipe result naming a mod-native component, so the smithing upgrade list is carried in minecraft:custom_data and read as fallback. Hosted green runs 51391603680 and 51395203926 (GitHub ubuntu-24.04): 95 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 176,216 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=orientation EXIT:1, 31 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 bff2170aba3e9874c87eee81f5ddbee25982210c3cfc20e5357c550de8246dc1.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-21"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "c3ae914b511fdef1dac12ac38c4bf95a24aa36f86b84dc76c3bfb5c116d2d968"
+changelog = """Undo canRestore guard: RestoreWorld/can_restore/UndoAttempt/undo_attempt/settle_last; UndoJob.guarded so placement undo is never refused; UndoWorld queries, guarded restore + entry settle, codec guarded byte (0.2.30 saves decode unguarded), destruction journal guarded; e2e phase 32 (wall 3->0, dirt in cell, undo -> wall 2 + dirt kept, clear + undo -> wall 3); 92 tests, 0 warnings; hosted red 50500010802 (E0405 RestoreWorld/E0425 can_restore), green 50713725460 SHOT_GATE=PASS frames=2 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST=optionundoguard 50715978153 EXIT:1 (guarded undo restored 2 expected 3). Package built twice byte-identical (169,216 B, sha256 c3ae914b511fdef1dac12ac38c4bf95a24aa36f86b84dc76c3bfb5c116d2d968), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-19"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "4a76da61e90e3d77abe56896f276579b6a03795b5f3cae12759ed44ea0671853"
+changelog = """Undo key and one-operation history: runtime UndoCell/UndoJob/UndoStep/undo_journal reverse order skipping unchanged cells/UndoHistory capped with 5 tests; support undo key Z on option payload channel, constructionstick:undo_history player AttachmentType with NBT codec, undo_last restores reverse and returns costs, record_undo capped, record_cell from construction/angel/air placement and destruction; one codec round-trip test; phase 30 e2e; 88 tests. In game undo phase plane stone 0->3 stone 64->61 then after undo plane stone 0 stone 64; default PASS + EXIT:0, inverted SELFTEST=optionundo run 50477785738 EXIT:1 naming undo left 0 plane blocks expected 3. Red 50470963186 17 compile errors on new undo symbols EXIT:101; green 50475443102 / delivered 50477785738: 88 passed, clippy 0 warnings, package x2 byte-identical 165,807 B sha256 4a76da61e90e3d77abe56896f276579b6a03795b5f3cae12759ed44ea0671853, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-17"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "5dbcd212e2d3de0fd520de5e145721e30755fee8bd0b5bb8a9dc6624238d3ba2"
+changelog = """Add the direction option's supporting-block property copy: copy_orientation reads facing/rotation/axis/half/shape/slab-type from the support's block_state via block_state_string/id round-trip for each construction cell; direction=player keeps vanilla base state (deviation recorded).
+
+Proven hosted in runs 50272593649 and 50274293845 at 7ec3f5b: 74 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 with read-open frame and named SELFTEST=direction FAIL/EXIT:1. Package 148,596 B sha256 5dbcd212e2d3de0fd520de5e145721e30755fee8bd0b5bb8a9dc6624238d3ba2."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-17"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "cf77aa07aa0f5ffc83b0905fa8f10a02c18b63fede71f4a0de48e121da9ac07d"
+changelog = """- Slice 18: config file is read — runtime::Config + parse_config (upstream ConstructionConfig: similar groups, MaxRange, AngelFalling, batteryUsage, tier numbers, BEList/BEWhitelist) with similar rule threaded through planners; glue registers constructionstick-common.toml, loads per use and applies to tier lookup, supply pool/support matching, may_write + plan worlds (MaxRange), angel guard, battery drain.
+- Hosted TDD red fmt 50141792673 -> semantic red 50144008875 (E0425 parse_config x4 within_range x4 is_similar_in pool_order_in E0433 Config E0061 angel_air_allowed x3) -> green delivered 50162207171 (backend=github kind=full runner_label=ubuntu-24.04): 68 passed EXIT:0; 22a default config plane cobblestone 0->64; 22b custom group 3 cobblestone 64->61; 22c limit=5 after 5; 22d MaxRange=1 after 9; PASS EXIT:0; inverted SELFTEST=config FAIL custom-group click placed 3 expected 0 EXIT:1.
+- Package 0.2.21: 144,627 B, sha256 cf77aa07aa0f5ffc83b0905fa8f10a02c18b63fede71f4a0de48e121da9ac07d, built x2 identical, check/fits EXIT:0, mirrored; gates check-slice strict0, e2e 36/36, skills notes/vision/ci, verify-sdk-package 1/1; 1 frame read-open verdict recorded PNGs deleted.
+- BEList placement arm stays blocked(no-has-block-entity-query); angel fall guard on_ground approximation (AngelFalling honoured); direction/write side blocked.
+- Next slice: re-gate BEList placement arm at next pin; if type query or BE-type registry appears filter supply sources and prove chest source blocked by default list; otherwise remaining families stay blocked(no-client-to-server-action / no-placement-state-query)."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-17"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "5cd7812186a18c17e34e757ec88314ef560402ff6b1a39ed734593b7296066cb"
+changelog = """ConstructionStick 0.2.20 unbreakable upgrade slice17 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.10 PR #2683 branch head 0.2.19 (0.2.19+0.2.18+... on PR #2683): UNBREAKABLE_UPGRADE/has_unbreakable/UsePool/use_pool/upgrades_incompatible remaining_uses and wear follow upstream order unbreakable->battery->durability unbreakable stick unlimited uses skips wear entirely smithing rule refuses battery+unbreakable pair 62 tests (59+3). TDD hosted red run 50090281412 failed 27 compile errors E0425/E0433 earlier fmt-only red 50088866860; green run 50096010136 success github-hosted ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 ladder 62 passed package x2 byte-identical 137,328 B sha 5cd7812186a18c17e34e757ec88314ef560402ff6b1a39ed734593b7296066cb check0 fits0 e2e 21a plane stone 0->3 stone 64->61 damage none 21b placed 3 damage 58->58 21c battery stick refused beside unbreakable template PASS EXIT:0 SELFTEST=1 EXIT:1; inversion run 50115313427 success selftest must fail SELFTEST=unbreakable FAIL unbreakable stick carries damage none after 3 blocks expected 3 EXIT:1 first sengi dispatch 50100014202 queued 1h11m cancelled. Deviation vanilla minecraft:unbreakable not written ItemPart::inventory_tick exists but slice implements wear skip own path. CI: backend=github (ROUTE_DECISION backend=github kind=full run=50096010136); red TDD groundbox runs 50088866860 50090281412; first inversion sengi 50100014202 cancelled then github 50115313427; no backend failed infrastructure. Visual: headless (this session cannot render image content), no frames, no visual claim. Package 137,328 B 0.2.20 check/fits0 deployed; gates slice strict0 e2e31/31 strict skills notes vision ci verify-sdk1/1 all0. Next config file read ConstructionConfig values instead baking custom SimilarBlocks groups maxRange AngelFalling batteryUsage tier numbers BEList; re-gate config surface first ConfigFiles/ConfigPath stamped record blocked symbol if absent; proof custom similar group makes cobblestone-only inventory pay stone wall while default places nothing SELFTEST=config inverts; logic; direction and option write side stay blocked angel fall guard on_ground approximation until fall-distance read."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-16"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "3d5eb1da659bd0cb82f3618147c39c074069f035545399377d31cbe044c00ac1"
+changelog = """ConstructionStick 0.2.10 #non_placable blacklist tag arm @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49713380522 SUCCESS route github/full (Circle suspended probe; dispatch secondary-limit backoff180s manual gh workflow run fallback; attempt49712300932 scratch dev-mod tag merge failed -> buildinggadgets2 world-data-pack+/reload pattern) released0.2.110: gate Next-slice verbatim licence0 dispatch0 manifest0.2.9@7ec3f5b main0.2.7-at-gate-then-merged PR #2471 carrying0.2.8/0.2.9 0.2.10 unused baseline26 per-part tag expressible TagsHost::block_in_tag stamped ServerHost reachable BE-list blocked(no-has-block-entity-query) no has-BE query surface per-pos wrong shape shipped tag powah optional carried. Landed pure is_non_placable glue filters pool sources block_in_tag per-source skip=upstream snapshot sole blacklisted places/pays nothing TDD red E0425 -> green27 clippy/fmt0. Evidence PASS plane bedrock before0 after0 held64 dirt plane3 same wall offhand EXIT0 SELFTEST EXIT1 no shots text only. Package101206B 3d5eb1da x2 identical deployed root 0.2.10 check/fits0 gates slice0 e2e17strict0 verify1of1 skills PASS cleanup target796M deleted report var/migration/slice-constructionstick-blacklist.md publishable yes Update fresh manual gh (#2471 MERGED checked)."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "59b7bd56390c5587f6e38cacc32453cefad329a3946351214dc6d51d69e6c8e6"
+changelog = """ConstructionStick 0.2.9 similar supply+support @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49707641121 SUCCESS route github/full (attempt49706515930 harness count bug ctl blocks grass_block[snowy=false] behaviour correct fixed id|id[ match) released0.2.110: gate Next-slice verbatim licence0 dispatch0 manifest0.2.8@7ec3f5b main0.2.7 merged PR #2471 OPEN-carrying-0.2.8 0.2.9 unused baseline22 jar-vs-brief discrepancy jar won recorded upstream default similar dirt-family only ConstructionConfig22-24 cobblestone~stone no group positive legs grass_block-for-dirt+support matching cobblestone-for-stone dissimilar control tag queries stamped unused upstream similar=config groups not tags default group baked custom config recorded gap. Landed runtime SIMILAR_GROUPS/is_similar/support_matches/pool_order planner accepts similar supports glue ordered source pool target first similars held offhand override exclusive TDD red E0425 -> green26 clippy/fmt0. Evidence PASS placed grass_block plane grass3 dirt0 cell behind grass support dirt cobblestone after64 0 placed EXIT0 SELFTEST EXIT1 no shots text only. Package100479B 59b7bd56 x2 identical deployed root 0.2.9 check/fits0 gates slice0 e2e15strict0 verify1of1 skills PASS cleanup target798M deleted report var/migration/slice-constructionstick-similar.md publishable yes appended retained #2471 state checked manual gh."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "a28585fb383b29875a8f4e7fa0d03d1ace422563c70524d86ff44c09f7968b86"
+changelog = """ConstructionStick 0.2.8 off-hand BlockItem source override @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49701326494 SUCCESS route github/full auto-probe (Circle suspended recorded) released0.2.110: gate Next-slice FINDINGS6 getSupply45-66 licence0 dispatch0 manifest0.2.7@7ec3f5b no recut delivered97275B 01ab73cc main0.2.6-with-0.2.7-PR2465-open-at-gate merged-by-publish 0.2.8 unused surface item_block BlockStatesHost + block_state_id stamped expressible containers stay blocked(no-item-container-surface) deviation override places default state getStateForPlacement blocked. Landed pure source_choice glue offhand slot40 resolves block+state pays offhand stick-in-offhand Other never self-overrides TDD red E0433/E0425 -> green22 (21+1) clippy/fmt0. Evidence PASS phase9 placed dirt@(0,101,1) plane dirt3 stone0 9b main stone64 override beats stocked main 9c no-source0->0 EXIT0 SELFTEST EXIT1 no shots text only. Package98298B a28585fb x2 identical deployed root 0.2.8 check/fits0 gates slice0 e2e13strict0 verify1of1 skills PASS cleanup target798M tmp deleted report var/migration/slice-constructionstick-next.md publishable yes Update fresh manual gh (#2465 MERGED checked)."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-16"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "01ab73cccc44f008a5c53493ed92f331a26c739c3056addb422f7f0fea4a9fa1"
+changelog = """ConstructionStick 0.2.7 off-hand loose pool pays last @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49698646318 SUCCESS route github/full override (route circle spend-Circle-first 29562, Circle account SUSPENDED 403 watch timeout3630 recorded not bytes failure; attempt49688978671 harness jq null bug fixed .offhand.count//0) released0.2.110: gate tail row re-gated upstream containers=shulker/bundle inventory items not open chest container-items blocked(no-item-container-surface) item_container_slots/extract+bundle 0 hits surface.json internal trait only open-chest stamped not upstream semantics not landed licence0 dispatch0 manifest already7ec3f5b 0.2.6 no recut delivered96455B a0c8d8bf=main head PR #2416 closed 0.2.7 unused repo AdLf0208/construction_sticks. Landed runtime take_split glue counts/pays off hand slot40 after main inventory e2e phase8 SELFTEST=offhand TDD red E0425 take_split x5 -> green21 (20+1) clippy/fmt0. Evidence ladder21 EXIT0x4 PASS stone main0 offhand3 -> plane stone after3 offhand0 EXIT0 SELFTEST EXIT1 no shots text only. Package97275B 01ab73cc x2 identical deployed root 0.2.7 check/fits0 gates slice0 e2e11strict0 verify1of1 skills PASS cleanup target798M tmp deleted report var/migration/slice-constructionstick-topup.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-15"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "a0c8d8bf6abdaad8d3364c7d3ba50f5154afa7944a7eaa2ac2893aa5427142bc"
+changelog = """ConstructionStick 0.2.6 recut + entity obstruction/spawn protection @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49666674136 SUCCESS route github/full GHcore99 Circle29631/30000 released0.2.110 (run1 49665081386 harness string expected-air vs minecraft:air behavior correct cow air/3placed/61stone fixed package bytes unaffected): gate no Next-slice heading notes tail912 scoped coverage row quoted canSurvive/entity obstruction/getStateForPlacement/spawn-protection blocked(gap) 0.2.0 list per-part entity obstruction EXPRESSIBLE LevelRef::entities_in EntityRef::bounding_box/classification/known_uuid EntityTypeKey::id spawn EXPRESSIBLE PlayerRef::may_interact getStateForPlacement blocked(no-placement-state-query) block_transform tool-only canSurvive query blocked(no-can-survive-query) hook:can_survive surface7792 own-blocks only licence0 dispatch0 precheck3 manifest0.2.5@0a875da retired delivered94435B 73c1fd3e=registry main0.2.5 merge only #1994 MERGED no open main owners AdLf0208 head0.2.5 0.2.6 unused repo AdLf0208/construction_sticks exists main-only Tier G resume-check none. Recut repin-port.sh --bump patch --apply 0.2.6@7ec3f5b46c baseline18 intact new pin TDD red E0425 obstructing_entity x4 landed pure runtime::obstructing_entity strict box overlap actor/non-living never + glue LevelWorld::obstructed mob-or-player lively actor excluded UUID wired can_place may_interact!=Some(false) may_write e2e phase7 SELFTEST=obstruct. Evidence unit20 fmt/clippy0 cows before1 cow cell minecraft:air plane stone3 cows1 air kept fill around PASS EXIT0 phases1-6 green SELFTEST FAIL click placed3 expected4 EXIT1 no e2e-shots text only. Package96455B a0c8d8bf x2 identical deployed root version0.2.6 check/fits0 gates slice0 e2e9strict0 verify1of1 skills PASS cleanup target888M tmps deleted report var/migration/slice-constructionstick-topup.md publishable yes Update fresh manual gh (no open PR checked; main head0.2.5)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-11-21"
+game = "26.3"
+file = "constructionstick.hmod"
+sha256 = "73c1fd3e91f0bb0b2ecaa9c34650480dfda8c3cbb71d6bd4ccd54294076e4938"
+changelog = """Slice 2, the sticks' tier durability and stack size, so the wear finally trips, plus every carried recipe proven in a table. The items were on the stick template, so `max_damage` was 0 and nothing ever wore; each now declares its vanilla tier's uses — 59, 131, 250, 1,561 and 2,031 — and stacks one per slot, as upstream's do. Proven in game: all ten recipes craft with their result id and count and their ingredients consumed; two given sticks are two stacks of one; three blocks leave `minecraft:damage: 3` on the stack; and a stick at damage 58 places exactly one block and is gone. The slice also found a 26.3 collision the parity rule exists for: the jar's metal-stick pattern is exactly vanilla's `copper_spear` recipe, so vanilla won the identical grid and the four metal sticks were uncraftable — the tip moves to the centre with the same ingredients and result, recorded under upstream defects fixed. Two harness facts are noted: `worldborder set 60000000` is refused and leaves a narrow border that blocks a table, and `item replace … hotbar.0` overwrites the supply."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "constructionstick.hmod"
 sha256 = "c26a23f8d2883533e7e7ad17cf115df05960d484b91a8ee1d209997bd593e175"
-changelog = "First release"
+changelog = """First release"""

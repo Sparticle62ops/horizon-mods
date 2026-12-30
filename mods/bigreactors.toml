@@ -1,0 +1,277 @@
+id = "bigreactors"
+kind = "native-mod"
+name = "Extreme Reactors"
+summary = "Extreme Reactors' basic reactor and energizer: the mod's own simulation, fuel, waste, heat and FE, ported."
+description = """
+A port of [Extreme Reactors](https://github.com/ZeroNoRyouki/ExtremeReactors2) for Horizon. The project was called *Big Reactors* before 1.9, and the jar's mod id — and the namespace of every block and item it registers, `bigreactors:basic_reactorcasing` — is still `bigreactors`; the registry id keeps that id so it matches the pack and the content namespace, while the listing uses the project's current name.
+
+**Implemented so far**
+
+- The smallest reactor the mod expresses end to end, with the jar's own numbers: a 3×3×3 basic reactor runs the upstream simulation, reaching ≈126.8 FE/t at steady state and burning ≈0.028 mB of fuel per tick (one ingot ≈ 35,700 ticks).
+- The six blocks the reactor is built from, carried from the jar: `basic_reactorcasing` (the shell), `basic_reactorcontroller` (the machine: fuel, waste, heat, energy, on/off), `basic_reactorfuelrod` (the fuel column), `basic_reactorcontrolrod` (the assembly cap) and `basic_reactorsolidaccessport` (where fuel goes in), plus the two items.
+- A declared FE buffer (API 142), a container, the formation check, and the controller's tick.
+- The **energizer**, the fourth multiblock: its 3×3×3 to 32-cubed forms, the cell count and capacity, the controller and its four blocks, on/off with FE in and out.
+- The e2e holds 100 ticks at 8,026 FE ± 60, turns 2 mB of fuel into 2 mB of waste, and reads a housing at ~410 °C.
+
+**Not yet ported**
+
+- **Turbine, reprocessor and fluidizer** — three more multiblocks, each its own machines slice; the reactor's active (steam) mode goes with the turbine.
+- **Fluids** — the 10 fluid blocks, coolants, steam, the fluid ports and the reactor's active cooling mode.
+- **Ores and the metal chain** — yellorite ore (worldgen), the ore blocks, raw yellorium and the reprocessor's cyanite → yellorium loop. The ingots are obtainable by `give` only until then.
+- **The reinforced variant** (1.0 efficiency, 1,000-block maximum, 30,000 FE part capacity), **control-rod insertion**, **solid moderators** and **waste ejection**.
+- **GUIs** — the controller's screen, the port's in/out mode, the redstone port and the computer ports; and the Patchouli guide book.
+- Only `bigreactors:yellorium_ingot` is accepted as fuel; the `c:ingots/yellorium` and `c:ingots/uranium` tag route upstream uses is not read.
+
+MIT: the original copyright and licence travel inside the bundle, not only in the source repository. Pinned to Horizon 0b14f8a and horizon-mixins e59da90.
+"""
+authors = ["ZeroNoRyouki", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MIT"
+source = "https://github.com/AdLf0208/extreme_reactors"
+icon = "icons/bigreactors.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-25"
+game = "26.4.1"
+file = "bigreactors.hmod"
+sha256 = "30fd9d67669f82834bde84677ad8b91c501cd971665b92aa1dc49ad02af125e5"
+changelog = """0.2.38 re-cuts the port to Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c (launcher 0.2.123, game 26.4.1) and lands the reprocessor's four remaining jar fluid rows. All five data/bigreactors/recipe/reprocessor/*.json recipes now run in game: cyanite_to_blutonium (2 cyanite ingots + 1000 mB water -> blutonium ingot), blutonium_to_ludicrite (2 blutonium ingots + 1000 mB cyanite fluid -> ludicrite ingot), ludicrite_to_ridiculite (2 ludicrite ingots + 1000 mB magentite fluid -> ridiculite ingot), ridiculite_to_inanite (2 ridiculite ingots + 1000 mB rossinite fluid -> inanite ingot) and rossinite_to_insanite (16 benitoite crystals + 2000 mB rossinite fluid -> insanite ingot), each 40 ticks at 25 FE/tick (1000 FE) with the 5000 mB tank capped and one fluid at a time. In-game phases T7-T10 prove the four fluid rows from the mod's own buckets with exact tank fill and drain, waste consumption, product id/count, progress reset and 1000 FE spend; SELFTEST=reproc-fluid inverts T7. Glue adapts to the ee172b7 SDK (11 block_capability_offer registrations, removed facing fields), and the runtime grows to 147 tests (182 total). Hosted green run 51670934523 (head 662c944, GitHub Actions): fmt EXIT:0, clippy EXIT:0 with 0 warnings, 182 unit tests passed, 0 failed (EXIT:0), package built twice byte-identical (416,285 B, sha256 30fd9d67669f82834bde84677ad8b91c501cd971665b92aa1dc49ad02af125e5), check EXIT:0, fits EXIT:0 for ee172b7/26.4.1, default in-game e2e PASS + EXIT:0 with all carried families proven, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 9 frames read-open against the parsed assertions, verdict recorded and PNGs deleted. Blocked rows at this pin: the reactor and energizer computer ports stay blocked(computer-peripheral-surface) (no computer/peripheral hook, capability, trait, handle, function or type in the ee172b7 SDK), and the fluidizer's four fluid mixing rows stay not ported (no fluid-container feed for its two fluid injectors). Package: 416,285 B, sha256 30fd9d67669f82834bde84677ad8b91c501cd971665b92aa1dc49ad02af125e5."""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-24"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "3961e9f2d10ce694b244e00f3faeecbb95e480ba44298376d056e5c9bae65e9b"
+changelog = """bigreactors 0.2.37: c666da0 re-cut and computer-port re-gate — src/lib.rs adapts to the c666da0 SDK capability-provider contract (queried BlockSide, CapabilityOffer via offer_when_present, facing: None on the block container/energy declarations); three turbine rotor-shaft parent models carried (basic/rotorshaft_z_4c, reinforced/rotorshaft_z_4c, turbine/rotor_shaft_z_4c) because the c666da0 package builder refuses a missing model parent; src/runtime.rs byte-identical (146 runtime tests, 181 total); README synced; both computer ports re-gated blocked(computer-peripheral-surface) (no computer/peripheral surface in the SDK). Hosted green run 51446575625 (GitHub ubuntu-24.04): 181 tests, clippy 0 warnings, fmt clean, package twice byte-identical 415,248 B sha256 3961e9f2d10ce694b244e00f3faeecbb95e480ba44298376d056e5c9bae65e9b, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 9 frames read-open/deleted, SHOT_GATE=PASS; red 51427771067/51431733408/51434153617/51438713746."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-23"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "6e112eab5992fedf50abed9161448b48c4ff3792e17607c40508694050ca045b"
+changelog = """The ores generate (0.2.36): four ore worldgen families carried via worldgen/feature/ (configured features, placed features, biome modifiers); jar bigreactors:oregen_* modifier types rewritten to neoforge:add_features (underground_ores), c:end_stones/c:netherracks -> block_match end_stone/netherrack, three-anchor height absolute; in game overworld chunk 27 yellorite + 14 deepslate, nether 21 benitoite, end 68 anglesite, placed blob 6 blocks, SELFTEST=worldgen FAIL EXIT:1; 181 tests, red 51022204804 (flaky machine e2e), green 51030368374 GitHub; fmt/clippy/package x2 412,596 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 9 frames read-open/deleted. Package sha256 6e112eab5992fedf50abed9161448b48c4ff3792e17607c40508694050ca045b."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-22"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "10732640496e5b6d84a7f425ef1ec4ed9ef0a3b38879ab12e76d50912ffb161e"
+changelog = """Anglesite/benitoite ores (0.2.35): anglesite_ore + benitoite_ore blocks, models, animated textures, loot alternatives silk_touch->block else crystal with fortune ore_drops, needs_iron_tool/mineable_pickaxe tags, creative tab; in-game read back both + stone control, stone drops cobblestone no crystal, anglesite->anglesite_crystal 1, benitoite->benitoite_crystal 1; 181 tests; red 50950104113 (harness e2e FAIL EXIT:1); green 50963996598 Sengi (fmt/clippy EXIT:0, 181 passed, 0 warnings, package x2 identical 408,299 B CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=ores2 FAIL EXIT:1, 6 frames read-open/deleted). Package sha256 10732640496e5b6d84a7f425ef1ec4ed9ef0a3b38879ab12e76d50912ffb161e.
+"""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-22"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "802821a13862f832369242a0f859156ec49463b39d30ba29b53c46b0b94e9e90"
+changelog = """The yellorite ore blocks (0.2.34): yellorite_ore + deepslate_yellorite_ore carried (10 ore assets, blockstates/models/animated textures, block declarations, loot tables silk->block else raw_yellorium + ore_drops + explosion_decay, cooking recipes, pickaxe + needs_iron_tool tags); e2e phase AC verifies read-back, drops raw_yellorium 1 each with iron pickaxe, stone control cobblestone only (26.3 loot corrected); 181 tests; SELFTEST=ore inversion. Red 50925692731 (e2e FAIL give yellorite_ore); green 50933953922 (181 passed, 0 warnings, package x2 identical 399,825 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=ore FAIL EXIT:1, 5 frames read-open/deleted). Package sha256 802821a13862f832369242a0f859156ec49463b39d30ba29b53c46b0b94e9e90.
+"""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-21"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "6a3716cdc7f1d300daec2547c17b614c23357983f95aae719301a6e5db995bdd"
+changelog = """The mod's own fluid blocks and bucket items: ten world fluids (nine <name>_fluid blockstates + steam) and ten buckets carried; fluid_of_bucket rule and 181-test ladder. In game run 50859580562: fluids family asserted in game, default e2e PASS EXIT:0, inverted SELFTEST=fluids FAIL EXIT:1, 4 frames read-open/deleted. Green hosted 50859580562: 181 tests, 0 clippy warnings, package x2 identical 391,660 B, CHECK/FITS EXIT:0, SHOT_GATE=PASS. Red 50738788996 (unit EXIT:101 fluid_of_bucket not found). Package sha256 6a3716cdc7f1d300daec2547c17b614c23357983f95aae719301a6e5db995bdd."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-21"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "bdffe4751beeec8954398f43ca69fa20a7dbece52a5629f02719af05c6fa2821"
+changelog = """Reactor fluid access ports: reinforced reactor fluid access port (ReactorPartType, fuel/waste fluid handling, fluid_access_ports/pull_fuel_fluid/emit_waste_fluid); README drift fixed and package re-cut; 177 tests, 0 warnings; hosted green 50714915103 SHOT_GATE=PASS frames=3 (read-open/deleted), default e2e PASS EXIT:0 (port fuel pulled) and SELFTEST=accessport EXIT:1. Package built twice byte-identical (384,654 B, sha256 bdffe4751beeec8954398f43ca69fa20a7dbece52a5629f02719af05c6fa2821), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-19"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "98e3e37ea09f32f5518d7344565baa1ab7c2eb0c54c2bf60272968240e83ef43"
+changelog = """Reactor creative water generator: reinforced_reactorcreativewatergenerator carried with jar blockstate/models/texture, block declaration hardness 6.0, item definition, loot, English name, creative tab and pickaxe tag (no recipe jar has none); while reactor on each one adds 1,000 mB water/tick to master coolant tank capped by shared water/steam capacity after simulation; passive-mode fill recorded deviation; 172 tests. In game default PASS + EXIT:0 phases A-Z, inverted SELFTEST=creativewater EXIT:1 naming coolant sensor drove wire power 15. Red 50449797621 16 compile errors naming missing API EXIT:101; green 50465608847: 172 passed, clippy 0 warnings, package x2 byte-identical 378,174 B sha256 98e3e37ea09f32f5518d7344565baa1ab7c2eb0c54c2bf60272968240e83ef43, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-17"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "f127f1f1c920f24b3820730b3031d8cde2759f457331a6c6a4891b9e7acc5749"
+changelog = """BigReactors 0.2.26 turbine and reactor active steam mode respawn @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.24 (0.2.25 on PR #2662): adopted surviving turbine work finish-only fluidizer 0.2.25 evidence untouched; steam-mode dependency re-gated NOT pin-gated fluid conversion port own simulation; fixed while finishing each proven reactor water/steam tanks not saved TDD round-trip red first turbine parts missing proof invalidation one block click dispatched twice toggles once per click measured false->true then true->false held fluid container falls through port own bucket handling. Hosted GH run 50003712856 SUCCESS ROUTE_DECISION backend=github kind=full fmt/clippy0 unit 135 passed native-build0 e2e PASS EXIT:0 inverted SELFTEST EXIT:1 phase V turbine forms 5x5x5 3 shafts 4 blades 4 coils controller on bearing engages inductor active reactor boils twelve water buckets steam 7406 at heat 680.9 port pushes bigreactors:steam 180 mB rotor speed 0->47.5 power tap 222/50000 FE. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: see report Visual line. Package 302,686 B sha f127f1f1c920f24b3820730b3031d8cde2759f457331a6c6a4891b9e7acc5749 0.2.26 x2 byte-identical deployed both port-root names check/fits0 verify-sdk 1/1; gates slice strict0 e2e49/49 strict skills PASS vision PASS ci PASS. Next reinforced turbine variant + remaining turbine parts charging redstone creative steam gap reinforced turbine variant and other turbine parts not ported basic variant set only; form reinforced turbine charge from reinforced reactor tap read higher energy capacity and extraction rate /bigreactors status before/after."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-16"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "3e8df295f88e6c89e1db59214ef438af4d213cf5e76495d12caab2de9df73ce7"
+changelog = """BigReactors 0.2.24 reprocessor machine @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49789963896 SUCCESS route github override (Circle routed first but account suspended HTTP401 documented override @47f8aef; two earlier attempts kept harness quirk ctl container bypasses lazy mod-slot setup fixed /item replace block container.0): gate fluid surface PRESENT every fluid-bearing part block_fluids+ModFluidTanks per-face contents BE compound FLUIDS capability tank readback keys/tags item containers fluid_util interaction world pickup/place move_resources block energy/containers custom crafting-recipe registration no machine audit-closed on fluid gap per machine reprocessor landed smallest complete turbine+fluidizer recorded own machines slices fluid surface proven no false blocked turbine computer port blocked(computer-peripheral-surface) stands. Landed eight reprocessor blocks jar models/textures loot lang tab pickaxe tags eight crafting recipes machine fixed 3x7x3 shell one controller waste injector fluid injector output port power port bottom collector controller on/off 5000 FE input buffer power port 5000mB input tank fluid injector bucket interaction 40 ticks x25 FE operation 5000-slot input/output jar water row 2 cyanite+1000mB water ->1 blutonium exactly1000FE other four rows blocked(fluidizer-fluids) jar cites not carried untested runtime tests10 109 total. Evidence unit109 fmt/clippy/native0 PASS T6 4061->3061 FE exactly40x25 tank1000mB->empty waste emptied output blutonium x1 T5 one ingot no progress no FE phases A-S+T PASS EXIT0 inverted SELFTEST EXIT1 no frames no visual claim. Package225880B 3e8df295 340entries x2 byte-identical both root names no packed lock version0.2.24 check0 fits0 dialect88 0. Gates slice strict ok e2e47/47 skills strict ok verify1of1 cleanup target806M temp copies deleted."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-16"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "a70fe1ef7574cf0cce8109282e8ca54ef596de0f5053f4817fa9dced66f1154b"
+changelog = """BigReactors 0.2.23 crystals + energizer recipes @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49764858863 SUCCESS route github released0.2.110: gate crystals census anglesite/benitoite present ore/worldgen gated separately no invented placement computer blocked stands. Root cause of 2 failed attempts HARNESS DEFECT not mod: carried recipe ARA/EME/ARA ender eye 103/105 magentite 104, craft_check placed swapped ARA/MEM/ARA cannot match; hosted branch recipe bytes via gh api identical local so recipe never discriminator; attempt2 identical bytes timing never explanation. Fix minimal magentite x1 at104 ender eye x2 at103/105 no assertion weakened. Evidence unit99 fmt/clippy/native0 PASS energy core -> energycore slot200 energizer cell -> energizercell slot200 phases A-S EXIT0 SELFTEST FAIL expected graphite_block got energycore EXIT1 no shots parsed text only. Package190996B a70fe1ef 335entries x2 cmp identical both root names no packed lock version0.2.23 check0 fits made-for dialect72 EXIT0 gates slice0 e2e44strict0 skills PASS verify1of1 cleanup target188K tmp deleted report var/migration/slice-bigreactors-crystals.md publishable yes."""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-16"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "6a10447f62c9039d2570fe4fd51e40fadc875e44b8232be4e23a1fa0f9319c5c"
+changelog = """BigReactors 0.2.22 reactant metals ludicrite/ridiculite/inanite/insanite @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49728561048 SUCCESS route github/full (route github Circle suspended; red49722196584 give ludicrite_block failed EXIT1; attempt1 loot reach inanite x148 arena floor ended x146 fills x152 fixed assertions unchanged; attempt2 energizercell break player died mid-floor flake) released0.2.110: gate Next-slice verbatim licence0 dispatch0 manifest0.2.21 bc430738 171643B no recut PR #2498 OPEN-at-gate merged-by-publish main0.2.20 0.2.22 unused per-metal census all PRESENT assets+loot+lang crafting recipes ABSENT all four turbine only computer0/0 blocked stands. Landed content-only four ingot+block pairs diamond items coal-block blocks jar models/textures loot lang tab pickaxe NO recipes invented harness lists + phase-A reactant give SELFTEST flip no fake slot-200 leg no Rust 99 baseline brief 32->36 undercount recorded run log 40ids/30blocks authority. Evidence PASS 40 block+item ids give-able reactant metals ludicrite_ingot gives x1 30 blocks place 30+2 drops 126.71FE/t phases A-S EXIT0 SELFTEST FAIL expected graphite_ingot after giving ludicrite inventory holds ludicrite EXIT1 no shots. Package186172B 6a10447f 321entries x2 identical both root names 0.2.22 check/fits/verify0 gates slice0 e2e40strict0 skills PASS cleanup target tmps deleted report var/migration/slice-bigreactors-reactants.md publishable yes Update fresh manual gh (#2498 MERGED checked not append)."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-16"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "bc430738fedb0269b627432839ef51adb1c26bc33404e4ce9192f43f6ee2c310"
+changelog = """BigReactors 0.2.21 magentite storage pair @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49717909357 SUCCESS route github/full (Circle suspended; red49717114249 give magentite_block failed EXIT1 unit99) released0.2.110 @cb57abb: gate Next-slice verbatim licence0 dispatch0 manifest0.2.20 10c17421 167383B no recut PR #2482 merged main0.2.19 PR #2494 OPEN-at-gate merged-by-publish 0.2.21 unused existence census PRESENT ingot+block assets loot both storage recipes lang ludicrite skip re-quoted no storage recipes computer0/0 blocked stands. Landed content-only magentite_ingot+magentite_block storage9<->1 harness legs SELFTEST=1 flips magentite no Rust 99 baseline. Evidence PASS magentite storage9 ingots->1 block slot200 unpack1->9 consumed 32ids/26blocks/26+2 drops 126.71FE/t blutonium+raw green EXIT0 SELFTEST EXIT1 slot200 no shots. Package171643B bc430738 277entries x2 identical both root names 0.2.21 check/fits/verify0 gates slice0 e2e35strict0 skills PASS cleanup target tmp deleted report var/migration/slice-bigreactors-magentite.md publishable yes Update fresh manual gh (#2494 MERGED checked not append)."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-16"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "10c17421696af35e29c04ee50c8c991c9b9efb66baf42baa7864b89840a76545"
+changelog = """BigReactors 0.2.20 blutonium storage pair @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49713016292 SUCCESS route github (Circle suspended; first dispatch GH API rate-limit403 ls-remote proved branch adopted push red) released0.2.110 (RED49710754577 give blutonium_block failed EXIT1 unit99): gate Next-slice verbatim licence0 dispatch0 manifest0.2.19 1f1f3901 163080B no recut PR #2482 OPEN-at-gate merged-by-publish main0.2.18 0.2.20 unused existence gate jar census PRESENT ingot+block assets loot both storage recipes lang computer short re-gate0/0 blocked stands. Landed content-only blutonium_ingot+blutonium_block storage9<->1 harness legs SELFTEST=1 flips no Rust 99 baseline intact. Evidence fmt/clippy/unit/native0 PASS blutonium storage9->1 block slot200 unpack1->9 consumed 30ids/25blocks/25+2 drops 126.71FE/t raw legs green EXIT0 SELFTEST EXIT1 slot200 no shots. Package167383B 10c17421 264entries x2 identical both root names 0.2.20 check/fits/verify0 gates slice0 e2e32strict0 verify1of1 skills PASS cleanup target tmp deleted report var/migration/slice-bigreactors-blutonium.md publishable yes Update fresh manual gh (#2482 MERGED checked; agent expected append now fresh)."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-16"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "1f1f390107d4a78c7bb28b36865a80f1263a7fcef811fafc4e3ec0d08d233991"
+changelog = """BigReactors 0.2.19 raw yellorium family @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49704216141 SUCCESS route github/full override (route circle, Circle dispatch HTTP401 recorded prev slice404) released0.2.110 (RED49697749125 give raw_yellorium_block failed EXIT1; attempt1 B1 no menu open flake pre-raw; attempt2 phase-O click flake kept): gate Next-slice+gap verbatim licence0 dispatch0 manifest0.2.18 a33fa83b 157724B no recut PR #2451 OPEN-at-gate merged-by-publish main0.2.17 0.2.19 unused jar census raw item/block models+textures loot 2 storage+smelting/blasting computer short re-gate surface0/0 blocked stands. Landed content-only raw_yellorium item+raw_yellorium_block storage9<->1 furnace/blast raw->ingot harness legs SELFTEST=1 flips raw no Rust runtime byte-identical99 baseline. Evidence fmt/clippy/unit99/native0 PASS raw storage9->1 block slot200 unpack1->9 furnace/blast raw->[bucket,yellorium_ingot]200t 28ids/24blocks/24+2 drops 126.71FE/t EXIT0 SELFTEST EXIT1 slot200 no shots. Package163080B 1f1f3901 251entries x2 identical both root names 0.2.19 check/fits0 gates slice0 e2e29strict0 verify1of1 skills PASS cleanup target160K tmps deleted report var/migration/slice-bigreactors-raw.md publishable yes Update fresh manual gh (#2451 MERGED checked)."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-16"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "a33fa83bba9df53f9314bb486b053968bc3fb64f87618f34796d176e0879b217"
+changelog = """BigReactors 0.2.18 yellorium storage block @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49691469167 SUCCESS route github/full override (route said circle spend-Circle-first 29579, Circle dispatch HTTP404 repo unregistered at dispatch recorded) released0.2.110 (RED49688506140 give yellorium_block failed EXIT1 unit99): gate notes-tail Next slice verbatim yellorium storage block licence0 dispatch0 manifest already7ec3f5b no recut main0.2.17 no open PR #2384 merged 0.2.18 unused computer ports re-gated short surface computer0 peripheral0 stay blocked(computer-peripheral-surface) reprocessor not invented. Landed content-only no Rust yellorium_block coal-block template jar cube model/texture loot lang tab pickaxe tag + both shapeless storage recipes 9<->1 harness BLOCKS/craft legs SELFTEST=1 flips yellorium first. Evidence fmt/clippy/unit99/native0 PASS 9 ingots->1 block slot200 unpack1->9 consumed 26ids giveable 23place 23+2 drops insertion0 at126.71FE/t EXIT0 SELFTEST EXIT1 naming slot200 graphite expectation no shots text only. Package157724B a33fa83b 236entries x2 identical deployed both root names version0.2.18 check/fits0 gates slice0 e2e24strict0 verify1of1 skills PASS cleanup target156K tmp deleted report var/migration/slice-bigreactors-topup.md publishable yes Update fresh manual gh (main head0.2.17 checked)."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-15"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "a1300a80694cbbbdf5cd661cc5027dffe9126ad08ac64f3279b030d874d37e46"
+changelog = """BigReactors 0.2.17 cyanite storage block @7ec3f5b MIT rank0 hosted run49649144359 SUCCESS route github/full GHcore89 Circle29631/30000 released0.2.110 (red49647311289 unit99 e2e FAIL give cyanite_block failed EXIT1 vs0.2.16 bytes): gate computer short surface computer0 peripheral0 notes.rs1501 prose blocked(computer-peripheral-surface) stands gap quoted ores+metal chain cyanite->yellorium loop storage half only no reprocessor invented upstream jar2.4.28 Content170 CYANITE_BLOCK registerMetalBlock479-483 577 item shapeless component_to_storage9->1 storage_to_component1->9 loot survives_explosion cube_all landed ingot0.2.16 decl/model/lang/tab lib52 runtime186 phaseS pin PRESENT graphite precedent coal-block template+item:true shapeless string recipes singular loot model/lang/tab/pickaxe no blocked merge #2384 OPEN-at-gate (merged by publish main0.2.16) 0.2.17 unused both. Landed cyanite_block content+recipes runtime byte-identical0.2.16. Evidence fmt/clippy/unit99/native0 e2e PASS cyanite storage 9->1 slot200 unpack1->9 slot200 25ids giveable 22place/readback 22+2drop frozen waste2427->427 2ingots graphite9->1 insertion0 FE126.8=126.71 heat426.0 SELFTEST FAIL expected graphite_block got cyanite_block slot200 EXIT1 phasesA-S waste+graphite+headline green no e2e-shots text only. Package154624B a1300a80 227entries x2 identical both root names version0.2.17 check/fits0 gates slice0 e2e21+66strict0? agent334? records: e2e-logs21/21 check-slice0 verify1of1 skills PASS dialect52 files0 cleanup target154624 deleted test tree0jar report var/migration/slice-bigreactors-next10.md publishable yes Update fresh manual gh (main head0.2.16 checked)."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-15"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "f9b83980c65e20ddf3d1ed55f0498c0c43a43064692c608455c9bfdd3f692e74"
+changelog = """BigReactors 0.2.16 waste ejection @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49619595620 SUCCESS route github/full GHcore98 Circle29631/30000 released0.2.110 direct (resume finish-only after rate-limit death: await conclusion success mirror EXIT0/1 local src/lib/e2e/manifest byte-identical run head262c0d93 packaged sources tree-identical notes/changelog post-push docs only): gate computer re-gate short pin7ec3f5b surface computer0 peripheral0 blocked(computer-peripheral-surface) stands waste gap quoted upstream Content566 CYANITE_INGOT ReactantMappings56 1000mB/item MultiblockReactor259-261,617-619 automatic ejection ReactantHelper110-158 ReactorSolidAccessPort83-87,186ff two inventories full/incompatible0 FuelContainer44 landed 1:1 waste uncapped no ejection 1slot port status parsed all pin PRESENT no blocked. TDD red sdk-test-red101 unit99passed (94+5 waste graphite/headline green126.71FE/t). Evidence blocked burning past2000 waste2420 was2158 fuel181580 FE12960000 frozen blocked fuel181572 waste2428 heat444.3 insertion100% ejecting poll waste428 cyanite x2 AccessPort141,102,20 out cyanite_ingotx2 frozen2428->428 resumed100ticks fuel181562->181417 waste438->583 FE13268317->14018556 PASS tall reinforced no port burns past2000 tank intact frozen insertion100 ejects exactly1000mB/ingot resumes1:1 rising FE buffer EXIT0 SELFTEST FAIL waste fell2000mB 2ingots expected0 flipped EXIT1 no e2e-shots text only. Package151504B f9b83980 both root names identical x2 version0.2.16 gates slice0 e2e66strict0 verify1of1 skills PASS cleanup target803M remote568K deleted report var/migration/slice-bigreactors-waste.md publishable yes Update fresh manual gh (#2367 merged checked; main head0.2.15)."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-15"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "ca63302d308c16f861d304cc0156bdf03b89ae0d64f018bfc6e5f23d47f3c353"
+changelog = """BigReactors 0.2.15 recut + graphite block @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49601675834 SUCCESS route github/full GHcore95 Circle29631/30000 (attempt49598936076 harness PORT derivation repo-root path bug recorded): gate notes-tail quoted re-gate computer ports next pin surface.json computer0 peripheral0 prose notes.rs1501 both STILL blocked(computer-peripheral-surface); next workable row quoted graphite block storage + coal-block recipes not ported ore/metal-chain gap dead recipes dropped; licence0 dispatch0 manifest0.2.14@11cd4438 retired delivered144762B da8c0ca4 merge no open PR extreme_reactors main ours head0.2.14 0.2.15 unused repo AdLf0208/extreme_reactors exists. Landed repin-port.sh --bump patch --apply pin7ec3f5b46c no Rust change + graphite_block coal-block template jar model/texture loot lang/tab/tags 2 shapeless coal-block recipes smelting/blasting coal_block->graphite_block harness PORT fix. Evidence fmt/clippy0 unit94 native0 e2e PASS graphite storage 9ingots->graphite_block x1 slot200 coal furnace/blast consumed first200tick headlines126.72FE/t heat426.1 moderators294.88FE/t x8 reinforced158.46FE/t cap810000 SELFTEST FAIL furnace coal block did not make graphite_ingot observed bucket+graphite_block EXIT1 no e2e-shots parsed only. Package148493B ca63302d x2 identical deployed root bigreactors.hmod+extreme_reactors.hmod version-inside0.2.15 check/fits0 gates slice0 e2e19strict0 verify1of1 skills PASS cleanup tmp148Kx2 brjar52K target148K deleted report var/migration/slice-bigreactors-repop.md publishable yes Update fresh manual gh (main head0.2.14 checked)."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-13"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "da8c0ca4a28b28b0ad3732b4d6e4a47b50452441d580a0a12743ab6a14af487c"
+changelog = """BigReactors 0.2.14 energizer status display: gate first PASS gate-energizerstatus.log jar/upstream tags2.4.9 df6d68c=jar tag and2.4.27 f6cc6514 identical this part clones cited then deleted Content.java:470-471 registers energizerstatus EnergizerPartType.StatusDisplay item:726 same id BE:1219-1220 EnergizerStatusDisplayEntity.java:24-30 empty AbstractEnergizerEntity no tick/container/capability/readout isPartCompatible MultiBlockEnergizer.java:205-208 frame/interior refusal AbstractEnergizerEntity.java:90-104 cells-only interior:358-375 capacity unchanged:240-257 upstream carries no blockstate/model/recipe/tab entry no readout code EnergizerModelBuilder falls back casing pin11cd443 surfaces per part beacon template idle BE part shell scan status path+machine_at membership present 0.2.12/13 precedents nothing blocked. TDD red first8 compile errors TEST_EXIT:101 sdk-test-red.log forwarded to 94 passed clippy/fmt clean forwarded sdk-test-clippy-fmt.log buildsx2 byte-identical sdk-build-final.log check+fits forwarded exit0 sdk-check-fits-final.log dialect44 verify-package1/1 routing BUILD_LOCAL unset forwarded first test/clippy/fmt/build/check/fits e2e scoped-local BUILD_LOCAL=1 only after logged forwarded e2e attempt failed e2e step forwarded-e2e-attempt.log GAME not forwarded EXIT:1. Proved in game phase Q offscreen no screenshot/visual claim formed shell capacity parsed683212743470724 unchanged status displays1 display reads exactly0/683212743470724 FE active false before charge frozen after tap-cut+switch-off exactly controller22360 FE full run18178 FE Q-only17798 FE final-package capacity/active exact all legs wrong-machine reactor charging port not formed (shell has hole) interior display not formed (interior must be filled with energy cells) each restoring SELFTEST=energizerstatus FAIL EXIT:1 real17418 vs flipped0 delivered0.2.13 counterfactual Unknown block type bigreactors:energizerstatus FAIL EXIT:1 phases A-Q green same run e2e-default PASS EXIT:0 harness battery untouched not shipped slice needs none. Gates check-slice exit0 e2e logs64/64 and15/15 exit0 skills PASS gates.log."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-13"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "744076ceb61e39d2b6a4035c56c0e7d882178a2dcd6568a250a564e27a41066d"
+changelog = """BigReactors 0.2.13 energizer charging port: gate first PASS energizerport/gate-chargingports? gate log EnergizerVariant.getChargerMaxRate EnergizerVariant.java:55-57 returns WideAmount.MAX_VALUE.doubleValue byte-identical jar-tag2.4.9 and2.4.27 no discrepancy unlike ReactorVariant reinforced5000vs25000 zero callers upstream port transfer rate also MAX_VALUE port applies saturated u32::MAX. Shell EnergizerPartType.ChargingPortFE exterior shell part MultiBlockEnergizer.java:206-208,212-221,338-375 interior refused capacity unchanged one energizer variant wrong-variant=wrong-machine reactor charging port hole master tick updateServer:312-330 distributes only while active charging active-only. Pin surfaces per part all present 0.2.12 precedents absent chargeable item shipped game blocked(no-item-energy-item-in-port) shipped increments only harness battery copy proves exact fill copy-only never shipped. TDD red sdk-test-red.log TEST_EXIT:101 13 errors to 91 passed clippy/fmt clean buildx2 byte-identical check/fits forwarded exit0 dialect43 verify-package1/1 routing BUILD_LOCAL unset forwarded first test/clippy/fmt/build/check/fits e2e scoped-local only after logged forwarded e2e EXIT:1 no GAME forwarded stated notes/report. Proved in game shipped/full A-P PASS EXIT:0 capacity683212743470724 parsed charging ports1 wrong-machine+interior refusals exact restored stone ejected harness e2e-P-harness battery0/600000 FE while off ejected600000/600000 FE energizer buffer711223->111223 FE exactly-600000 parsed counterfactuals FAIL EXIT:1 SELFTEST=energizerport real+600000 74ticks vs flipped18500 delivered0.2.12 Unknown block type bigreactors:energizerchargingportfe final-package P leg green e2e-P-final PASS EXIT:0 gates check-slice exit0 e2e logs58/58 and15/15 exit0 skills PASS."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-13"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "7af265ca79f2639a80481536e746f2515b0a0692a3202ffe569ec5504bf6ff72"
+changelog = """BigReactors 0.2.12 charging ports: gate jar+pin chargingports/gate-chargingports.log PASS both parts same-variant shell parts Content.java:258-259/309-310 ChargingPortFE handler create(system,this,1,1) validators exterior-any/interior-moderator-only parts count includes ports capacities unchanged216000/810000. Rate discrepancy recorded brief/2.4.27=250/25000 FE/t jar-tag2.4.9 reinforced=5000 (reactor line follows2.4.27 as0.2.10 extraction already does). Two upstream defects fixed variant charger rate zero callers upstream dead MAX_VALUE cap port applies250/25000 per-port cap; ZeroCore deducts offered-not-accepted transfer port spends only actual insert. Pin horizon:item_energy + ItemPlace::BlockEntity + container/BE surfaces present absent chargeable item shipped-only game (upstream ships no FE item) blocked(no-item-energy-item-in-port) for shipped-binary increments only proven harness copy (tools/make_harness_battery.py harness-battery.diff one registration + battery item shipped package neither). Build locality BUILD_LOCAL unset forwarded FIRST test/clippy/fmt/buildx2/check/fits forwarded exit0 e2e scoped-local BUILD_LOCAL=1 only after logged forwarded attempt failed e2e step forwarded-e2e-attempt.log remote reaches script no GAME forwarded EXIT:1. TDD red TEST_EXIT:101 26 errors to 87 passed clippy0 fmt clean buildx2 byte-identical check/fits forwarded Made for 11cd443 dialect41 verify-package1/1. Proved in game phase O parsed shipped both shells formed capacities216000/810000 parsed charging ports1 wrong-variant refused not formed (shell has hole) + restore both variants stone no energy buffer untouched then right-click ejected output. Harness native-11cd443 basic +26500 FE 106 ticks =250x106 exact reinforced +275000 FE 11 ticks=25000x11 exact full battery ejected exactly600000/600000 FE. Counterfactuals FAIL EXIT:1 SELFTEST=chargingports real+26500 vs flipped2650000 delivered0.2.11 Unknown block type bigreactors:basic_reactorchargingportfe. Default full PASS EXIT:0 phases A-O same run J126.7 K124.54 L295.05 M158.46 N114.70/158.46 final-package O leg green attempts recorded pos-pattern click-through-shell 400k overflow lapisx2 craft fix. Gates check-slice exit0 e2e logs47/47 and15/15 exit0 skills PASS gates.log evidence chargingports/ slice report notes section clones deleted target cleaned."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-13"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "0ab118c06c15be9d8df3a29577beb011acfd519f8180c7085f62cfacf2490a2b"
+changelog = """BigReactors 0.2.11 reactor glass blocks: gate first PASS both blocks gate-glass.log — Content.java:234-235,267-268 registers glass as ReactorPartType.Glass. Capacity counts glass like casing (MultiblockReactor.java:834-838 getPartsCount over all connected parts) 27 parts 216000/810000 unchanged. Exterior-only (isBlockGoodForInterior:1090-1105 admits only moderators inside); assembly base Casing-only (validateFuelAssembly:1440); wrong-variant refused by isPartCompatible:714-719. No absent pin symbol per part. TDD red TEST_EXIT:101 (18 errors no Part::Glass) to 82 tests pass (glass panel capacity/steady at predicted 126.796188 and 158.495235 FE/t, interior refusal, assembly-base refusal, glue variant mapping) clippy/fmt clean build x2 byte-identical check/fits forwarded exit0 (no scoped local needed) dialect37 verify-package 1/1. Routing forwarded first unit/clippy/fmt/build/check/fits; scoped-local e2e legs only after forwarded e2e attempt failed e2e step GAME not forwarded EXIT:1 logged forwarded-e2e-attempt.log. Proved in game default full PASS EXIT:0 J/K/L/M/N green one run (K insertion0 back 126.73 FE/t L iron302.64 M reinforced158.46). Phase N parsed exact: basic glass panel formed capacity216000 heats426.2/2084.x steady114.70-121.07 FE/t widened110-134 band (status-gap bias recorded attempts; unit pins126.796188); reinforced glass capacity810000 steady158.47 FE/t; wrong-variant glass not formed (shell has a hole in it); interior glass not formed (inside must be air fuel rods control rods or moderator blocks); both restores re-form. Counterfactuals each FAIL EXIT:1: SELFTEST=glass (119.99 vs flipped band), unmodded control, delivered 0.2.10 (Unknown block type bigreactors:basic_reactorglass). Final-package N leg reran green shipped bytes. Gates check-slice exit0 e2e logs38/38 and15/15 exit0 skills PASS gates.log."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-13"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "de2c11019b35ea065a8d176d462a0520b68e5ebd0086ab96c352c605fafffa38"
+changelog = """BigReactors 0.2.10 reinforced reactor variant: gate PASS no blocked symbol logged — ReactorVariant.java:44-57 30000 FE/part efficiency1.0 extraction50000000/t; config defaults gated first maxReactorSize32 maxReactorHeight48 to Reinforced 32x48x32 Basic 5x5x5. Pin surfaces per part (content registration block_container block_energy block-entity parts controller receive face) all present at 11cd443. TDD red first TEST_EXIT:101 missing ReactorVariant/try_new_variant/check_shape_variant to green 77 passed. Ladder BUILD_LOCAL unset forwarded first per step: test77 clippy/fmt clean build x2 cmp-identical check/fits forwarded green sdk-check-fits-forwarded.log no scoped local compiles dialect31 verify1/1. E2e locality forwarded e2e attempted first failed GAME not forwarded EXIT:1 logged scoped BUILD_LOCAL=1 e2e legs only thereafter. Proved in game phase M --offscreen native-11cd443 no screenshot claim: reinforced 3x3x3 at 4000 mB parsed capacity810000 (30000x27x1.0) variant reinforced tap/50000000 steady158.47 FE/t over114 ticks vs predicted158.495235 (independent transcription pinned before coding) heats426.2/2084.5 vs predicted426.3003/2084.8012 burn3mB/window (3988/12). Basic unchanged same run J126.7 one-simulation K insertion-0 126.72. Full default A-M PASS EXIT:0 17ids 15blocks eleven recipes 15+1 loot L iron295.09 K90.30 G/H/I/F green. Counterfactuals each FAIL EXIT:1: SELFTEST=reinforced real158.47 vs flipped basic band; delivered0.2.9 preserved game Unknown block type reinforced_reactorcasing fuel-rod place fails. Gates check-slice exit0 e2e logs29/29 and15/15 exit0 skills PASS. Deviations recorded notes (reader-filter mixed-shell refusal 47-block unformed reach four steel-gated recipes not carried controller/tap carried and crafted)."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-13"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "b50ad2059ae47cb936194c7c844b52ae4dea903206a50b3058b9d41b87aec6bc"
+changelog = """BigReactors 0.2.9 solid moderators: gate first logged — jar semantics upstream tag 2.4.27 moderators register by c: tag (iron 0.50/0.75/1.40/0.6 diamond 0.55/0.85/1.50/3.0 etc); irradiation walk applies each crossed cell absorption x (1-hardness), hardness /= moderation, heat-efficiency x absorbed x 10; adjacent cell conductivity enters fuel-to-reactor coefficient. Pin surfaces per part present: per-cell block read (block_at), tag membership (TagsHost::block_in_tag) but slice maps vanilla tag members by direct id; fluids stay blocked(fluid-api). Load-bearing deviation: brief literal 3x3x3 moderator arrangement cannot exist (3x3x3 interior is fuel rod alone, crossed shell cells are parts whose packet upstream discards) — proof geometry smallest one-rod arrangement with crossed moderator cells: 5x3x5 4000 mB iron in eight remaining interior cells. Air-only 126.8 FE/t is phases D/J/K same run. Recorded in gate log notes report not faked. TDD red first TEST_EXIT:101 (20 missing-symbol errors) with independent Python transcription before Rust (sanity leg reproduces 126.796188 FE/t exactly; first air pass 4-cell-vs-2-cell bug unit test caught corrected): 5x3x5 air 145.804 FE/t iron fresh 296.269 iron-after-swap window 295.367 FE/t burn 3 mB/100 t both legs. Ladder all forwarded BUILD_LOCAL unset check/fits passed forwarded no scoped local for compiles: 73 tests clippy/fmt clean build x2 cmp identical no packed lock check/fits Made for 11cd443 dialect 23 verify 1/1. E2e legs scoped local after forwarded EXIT:127 attempt (forwarded-e2e-attempt.log kept) local launcher export offscreen. Proved in game phase L parsed status no screenshot claim: default A-L PASS EXIT:0 J one-simulation ~126.8 K insertion50 90.31 to 0 125.61 heat426.1 G/H/I green; L air-only 136.83 FE/t band130-160 heats117.1/1943.1 exact vs predicted117.069/1943.424 iron swap moderators 8 to 292.50 FE/t heats216.4/401.6 vs predicted216.6/402.0 burn3mB/window both legs. Final-package L leg rerun green air139.22 iron289.83. SELFTEST=moderators real iron295.11 vs flipped air band FAIL EXIT:1. Delivered 0.2.8 counterfactual air identical137.98 after swap no moderators field heats stay air117.0/1942.8 FAIL EXIT:1 moderator assertion. Unmodded control FAIL EXIT:1 fuel rod placement. Gates check-slice exit0 e2e logs24/24 and15/15 exit0 skills PASS."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-13"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "d139ca7b5d8779353c77323e2ab005d4e5173482b5ba6abc5c76932cffdde0d3"
+changelog = """BigReactors 0.2.8 control-rod insertion: gate first — jar sha256 recomputed; upstream tag 1.21.1-2.4.27 ReactorLogic.java:364-368 scales BOTH scaled and raw (fuel-use) intensities by (100-insertion)/100; per-fuel-rod link ReactorFuelRodEntity.java:227; set-all clamped setter MultiblockReactor.java:558-562. Pin: register_commands (integer args), run_mod_command, CommandArgumentValue::Integer, block_entity_tick all present, no blocked pin symbol. Differing per-assembly insertions blocked(ReactorFuelRodEntity._controlRod) (aggregated tick has no per-rod link), recorded. TDD red first TEST_EXIT:101 (15 compile errors, no insertion API); predicted before coding by independent transcription: 50% gives 90.291175 FE/t, fuel 3995/waste 5 after 400 t. Implementation Reactor.insertion/set_insertion/insertion_factor in runtime.rs; factor applied to scaled + raw in irradiate(); /bigreactors insertion <pos> <percent> op level 2 writes master insertion; status prints insertion N%. Ladder BUILD_LOCAL unset forwarded test/clippy/fmt/build; scoped local BUILD_LOCAL=1 + local SDK channel only check/fits: 68 tests pass, clippy/fmt clean, package built twice cmp identical, check/fits Made for 11cd443, dialect 23 files, verify-package 1/1. Proved in game --offscreen no screenshot claim, phases A-K same run PASS EXIT:0 phase J 128.7 FE/t one-simulation: 50% 90.30 FE/t over 113 ticks fuel 3996 to 3994 heat 309.4 (predicted 90.3); 100% fuel/waste frozen 3994/6 for 200 ticks stored heat radiated FE 38219 to 43297 heats 30.5/67.1 next-window rate 0.89 FE/t; 0% 126.73 FE/t over 114 ticks heat 426.1 reproduces 126.8. Counterfactuals FAIL EXIT:1: SELFTEST=insertion (90.30 vs flipped window); delivered 0.2.7 (no insertion field, 119.00 FE/t vs 85-96 window); unmodded control. Gates check-slice exit 0 e2e logs 16/16 and 15/15 exit 0 skills PASS."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-13"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "fe5a15dae0a281617ac3b8ccde5b630372e12099b6994b09bffb287190408c0f"
+changelog = """BigReactors 0.2.7 one master per reactor (first attempt died after gate/red/implementation/phase-J harness before packaging or any e2e; this respawn re-verified gate independently, fixed its fmt block and exact-4000 tank assertion (attempt preserved), ran entire ladder/package/every leg fresh; completed 0.2.6 recut not redone). Gate jar-first: jar sha256 recomputed; upstream MultiblockReactor.java one _logic.update() per assembled machine; energizer precedent; pin claim surface already in tree (energizer master_controller); no new surface needed, GATE PASS no blocked symbol. TDD red first on 0.2.6 sources (no controllers field/master_controller/owns_tick); new runtime test two-controller reactor has one master and ticks once asserting master, single-tick rule and 126.796 FE/t one-simulation trajectory. BUILD_LOCAL unset forwarded for test/clippy/fmt/build; scoped local only for check/fits (local SDK channel). Ladder: 63 unit passed, clippy/fmt clean, package built twice cmp identical, check+fits Made for 11cd443, dialect 23/23, verify-package 1/1. Proved in game phase J two controllers energizer-sink accounting: click B both A and B on; click A both off (one control surface, one tank); 124.9 FE/t over 138 ticks (not ~253.6); fuel A 3989 to 3985, B 3988 to 3984 (~0.029 mB/t each, same tank within 1 mB). SELFTEST=master-per-reactor 125.7 FE/t vs flipped window FAIL EXIT:1. Delivered 0.2.6 counterfactual: click B switched only B; 253.5 FE/t FAIL EXIT:1. Unmodded control FAIL EXIT:1. Default full run phases A-I green PASS EXIT:0. No screenshot (--offscreen), no visual claim."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-11-21"
+game = "26.3"
+file = "extreme_reactors.hmod"
+sha256 = "0f5f3698be82cf9f13d745ac0c960d0fc92a152355d80b0825aa6f3e3ac920f2"
+changelog = """The four findings of the review on this pull request, each reproduced against the delivered 0.2.4 before it was fixed. One formation record per machine: the shape is built once and shared through an Arc behind every block that answers for the machine, controllers and ports alike, so four controllers no longer hold four copies of a five-thousand-block shell, which was three hundred and eighty-one mebibytes of duplicated coordinates. Ports are visited once per machine per tick, claimed by a single master controller, and a switched-off machine visits none at all — asserted as a count of visits, not a wall time, so it cannot be satisfied by a faster machine. A port's capability access now re-derives its membership from the world instead of trusting a saved coordinate and a formed bit, so a port left outside after a machine is rebuilt smaller answers nothing; the in-game run shows the detached old port reading not formed while the new one works. And the reactor takes only the fuel its tank has room for, writing the remainder back into the slot, which the access port now shows as three ingots where the old package left it empty."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-11-20"
+game = "26.3"
+file = "extreme_reactors.hmod"
+sha256 = "c0168cedbb2a222886ec053ba0a4c6817956bb13ba5439eda04e9056e771c65b"
+changelog = """Slice 2 (the energizer), the bounded-tick-cost repair, and the budget fix. Adds the energizer, the fourth multiblock — its 3x3x3 to 32-cubed forms, the cell count and capacity, the controller and the four blocks, on/off with FE in and out — with four defects fixed (carried recipes named c: common tags Horizon never resolves; the blocks were missing from minecraft:mineable/pickaxe; the power tap pushed its buffer back into the reactor; two graphite_from_coalblock recipes were dead data). Structure work is bounded: scans are shared per component, invalidation is limited to the affected topology (inside the box always, the one-block ring only when a machine part sits there, another level never), and SCANS_PER_TICK = 4 is paid from a budget refilled at level_tick_post. This version closes the remaining bypass: a capability scan — an energizer tick asking an adjacent machine's capacity — was charged Budget::Once, so every such tick did an unbudgeted scan. The budget now opens at level_tick_pre and closes at level_tick_post, so in-tick capability scans come out of the same share, while clicks, commands and one-off capability calls still cost one scan and a cache hit is free in both. Proven in game: an energizer fills two adjacent reactors (9,253 -> 216,000 FE); one tick that invalidates five machines runs 4 fresh scans and the rest report not-formed; with the old policy the same scenario runs 7 (counterfactual EXIT:1); all five recover once the casings are replaced."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "bigreactors.hmod"
+sha256 = "f0875084ff184a137d337f93af72b57c74916c57f2bf86f639c8bf5da6cf0268"
+changelog = """First release"""

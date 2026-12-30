@@ -1,6 +1,6 @@
 id = "glassential"
 kind = "native-mod"
-name = "glassential"
+name = "Glassential Renewed"
 summary = "A Horizon port of glassential."
 description = """
 A port of [Glassential Renewed](https://github.com/bigenergy/glassential-renewed) by bigenergy (Big_Energy) for Horizon — the glass set plus its two behaviours.
@@ -30,9 +30,231 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.34"
+published = "2026-12-25"
+game = "26.4.1"
+file = "glassential.hmod"
+sha256 = "af1a29d06a01380a3f575f9c25520b1b67da79c10ede89bd63d6f19b80b93766"
+changelog = """0.2.34 - the brush's eyedropper now falls back to a non-colour-able block's map colour. A sneak click on diamond_block stores Color=6085589 (0x5CDBD5) and stone stores Color=7368816 (0x707070), keeping the brush's other settings and area flag, while a MapColor.NONE block (glass) still copies nothing and opens no screen; upstream's client-only BlockColors tint handler remains a recorded gap. Proved in the hosted 26.4.1 game (run 51675136173 default PASS + EXIT:0, generic inversion EXIT:1; named SELFTEST=eyedrop-map-color run 51679033659 exits 1 as required). Package glassential.hmod 686318 B, sha256 af1a29d06a01380a3f575f9c25520b1b67da79c10ede89bd63d6f19b80b93766, two hosted builds byte-identical, check/fits EXIT:0, 140 unit tests, 0 clippy warnings."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-24"
+game = "26.4.1"
+file = "glassential.hmod"
+sha256 = "de63db957bc0baf4c4fa51dd93a390696fcb040a6ed155a9b230e49d944c23fe"
+changelog = """glassential 0.2.33: ee172b7 re-cut, the painter's dark mode and pass-through — Light:"dark" stores dark on the block entity with lit=false and block light 0, Pass:"all" publishes an empty collision via BlockEntityRef::set_shapes while Pass:"none" stays solid (Pass::lets_player pure rule with tests), shapes_from_block_entity moves to the top-level block declaration, gravity's player fall cut moves to player_tick_post for 26.4 fall accumulation; dark-mode and pass-through phases prove the red-painted cube Light=dark/light 0 and the player falling to y=80 vs control y=81, with named SELFTEST=dark-mode EXIT:1. Hosted green run 51632087932 (GitHub ubuntu-24.04, head b30569a): 138 tests, package 685,170 B sha256 de63db957bc0baf4c4fa51dd93a390696fcb040a6ed155a9b230e49d944c23fe, default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 32 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-23"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "43419cbf67763e754207e53d409a40d9070f5612013f310fad3f9af03cb0ed40"
+changelog = """One-way placement default + tinted faces (0.2.31): glass_sprite_block rule (tinted variant uses minecraft:tinted_glass sprite), placement-default phase SELFTEST=oneway-placement and six-face tinted-vs-plain pixel loop; in game looking-down placement opaque_face=up, looking-east west, tinted sums below plain (down 206<322); 137 tests (+1, red 51015362014 fmt, 51016676889 136 passed/1 failed, harness reds 51018773747/51021726570/51024728763, green 51030193066 GitHub 137 passed 0 clippy warnings + named inversion 51041238157 SELFTEST=oneway-placement FAIL EXIT:1; fmt/clippy/package x2 682,864 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 14 frames read-open/deleted). Package sha256 43419cbf67763e754207e53d409a40d9070f5612013f310fad3f9af03cb0ed40."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-22"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "74c53bdf4f68becd9e530165850964df3fa5dfb275b9a62b471ad3ac61a7a90f"
+changelog = """One-way glasses all six faces + click rules (0.2.30): fix empty-hand re-aim firing for off hand/held item (use_hand two-hand loop now use_item_on None on empty stack, use_without_item refuses held item), one-way::Hand/reaims guard; e2e six-face mimic/through panel pixel proof + click rules + SELFTEST=oneway-faces; 136 tests, reds 50990568568 overlay/50993174566/50997718050 (held item re-aim + env flake), green 51003079858 GitHub + inversion 51006486658 EXIT:1; fmt/clippy/package x2 682,713 B/CHECK/FITS EXIT:0, 14 frames read-open/deleted. Package sha256 74c53bdf4f68becd9e530165850964df3fa5dfb275b9a62b471ad3ac61a7a90f.
+"""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-22"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "4567140cfa8192b60b633a0bb783d4eb7ad938c1c45dc9347e3a4465d89efa9a"
+changelog = """Smart-glass panel 1024-cell cap fix (0.2.29): MAX_SCAN corrected 4096->1024 matching upstream SmartGlassBlock MAX_PANEL_SIZE, enforced via pure within_scan; in-game 1024-cell panel frosts end to end (near+far powered=true), 1025-cell panel left alone (near+far false), small panel far cell powered=true; 135 tests +1 red 50969926130 (134 passed / 1 failed), fmt red 50971170912 fixed, e2e red 50973628409 harness restructured, green 50979360333 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 28 frames), named SELFTEST=panel-cap inversion 50982742285 FAIL EXIT:1; 2 frames read-open/deleted. Package sha256 4567140cfa8192b60b633a0bb783d4eb7ad938c1c45dc9347e3a4465d89efa9a.
+"""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-22"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "e67d10e6046d9479603220bc84a83d5e142975170646a627a69a92a7793e73a9"
+changelog = """Four missed dark/ethereal glass conversion recipes (0.2.28): gen_content.py selects every upstream recipe whose result is a carried cube, adding glass_dark_ethereal_from_ethereal, glass_dark_ethereal_from_reverse, glass_dark_ethereal_reverse_from_ethereal_reverse, glass_ethereal_from_reverse (151/151 recipes carried); craft oracle 28 rows loop with two-way family rule and SELFTEST=recipes inversion on amethyst conversion; 134 tests; red 50942766145 e2e FAIL exit 1; green 50953183628 (fmt/clippy EXIT:0, 134 passed, 0 warnings, package x2 identical 681,898 B, CHECK/FITS EXIT:0, crafted 28/28, stick control null, e2e PASS EXIT:0, SHOT_GATE PASS 26 frames, 1 read-open/deleted); named inversion 50957114576 SELFTEST recipes FAIL EXIT:1. Package sha256 e67d10e6046d9479603220bc84a83d5e142975170646a627a69a92a7793e73a9.
+"""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "8fc8d1809cc59b7491c3fe8c99ce2c2b56b4adee181e1d41169587b4b17135ed"
+changelog = """The full template's corner rule in game: src/fusion.rs gained FULL_TILES, EMPTY, full(mask) + 3 tests (a_lone_diagonal_keeps_the_joined_sides_tile, every_full_mask_draws_its_reduced_tile, the_full_template_numbers_its_tiles); e2e corner phase in the same default leg; manifests 0.2.27; re-delivered hmod. In game: default e2e PASS EXIT:0 with Fusion shared-corner patches (+/-7 px): 2x2=140 110 57, L=108 105 95; named inversion SELFTEST=fusion-corner fails EXIT:1 naming the false premise. Red hosted 50822114760 (131 passed 3 failed EXIT:101); green 50847396547 (134 passed 0 failed, clippy 0 warnings, package x2 identical 680,493 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, SHOT_GATE=PASS 25 frames); named inversion 50858475517 EXIT:1; 4 frames read-open/deleted. Package sha256 8fc8d1809cc59b7491c3fe8c99ce2c2b56b4adee181e1d41169587b4b17135ed."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "793f0259f87c74b6c1d897225e9caa322c42c9a14e2f563df909f83292175097"
+changelog = """Fusion pieced layout: quarters rule + 3 tests in src/fusion.rs; gravity/ice/iron glass 5-tile layout asserted in game (run seam=63@29, run outer edge=161@-248, lone edge=192@103; the 2x2 run draws its outer frame with no line at the shared seam while the lone block is framed on all four sides); named inversion SELFTEST=fusion-pieced run 50808520614 FAIL EXIT:1 (seam showed no frame, premise false). Red hosted 50745117440 (128 passed 3 failed EXIT:101; fmt-only 50749194538); green 50788405769 (131 passed 0 failed, clippy 0 warnings, package x2 identical 679,746 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, generic SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 4 frames read-open/deleted). Package sha256 793f0259f87c74b6c1d897225e9caa322c42c9a14e2f563df909f83292175097."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "00ce5a9331881ee9d7ed64fe89523f72a9bb3f7cffc28ec3157a0a95026d10cc"
+changelog = """Fusion full layout sheet cut and corner rule: carried 128x128 full sheets now cut to the 8x6 Fusion grid (gen_content.py::carry_texture shared with gen_shapes.py) so the full layout renders; src/fusion.rs Corner + reduce (corner only beside both sides); stone-glass 2x2/lone phase; 128 tests, 0 warnings; hosted red 50713776165 (126 passed 2 failed), green 50722043585 SHOT_GATE=PASS frames=58 (8 read-open, deleted), default e2e PASS EXIT:0 (seam=58@-9, outer edge=166@-245, lone edge=273@108) and named SELFTEST=fusion-full EXIT:1 (50733111316). Package built twice byte-identical (678,940 B, sha256 00ce5a9331881ee9d7ed64fe89523f72a9bb3f7cffc28ec3157a0a95026d10cc), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "0e81c08580e63cd341f1696ec61f3963a39734851576d6b0206c2ba95847b71c"
+changelog = """Fusion connected textures simple layout: pure fusion.rs tile/frame rule, layout grids, declaration tests reading 20 carried sheets and 22 models; in-game 2x2 glass_ethereal run vs lone block; 126 tests, 0 warnings; hosted red 50670525310 (123 passed 3 failed), green 50682698219 SHOT_GATE=PASS default e2e PASS EXIT:0 (run seam 0 vs outer edge 110, lone edge 103) and SELFTEST=fusion 50689513586 EXIT:1. Package built twice byte-identical (684,283 B, sha256 0e81c08580e63cd341f1696ec61f3963a39734851576d6b0206c2ba95847b71c), check/fits EXIT:0; 91 frames read-open/deleted.
+"""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-20"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "ad67aff41e5b863a714dc63bc103679e9a185d6abed9fd40b66a84c2b6967537"
+changelog = """Painter picker drag: Drag state plus Picker::drag/release and shared field_at/hue_at, PainterUi drag/release wired to screen_mouse_dragged_pre and screen_mouse_button_released_pre so a held click keeps painting hue/field continuously; 119 tests, 0 warnings; hosted red 50654026187 (115 passed 4 failed), green 50654949047 SHOT_GATE=PASS frames=20 (17 + 3 named inversion), default e2e PASS EXIT:0 (hue drag Color=65535, field drag Color=7529957, picked/painted/slab/water/mimic/tooltip legs) and SELFTEST=painter-drag 50658187783 EXIT:1. Package built twice byte-identical (680,315 B, sha256 ad67aff41e5b863a714dc63bc103679e9a185d6abed9fd40b66a84c2b6967537), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-20"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "0152b484a31c750d3bb2d2eca7d9fcbc851563a0c18930971c50c55b7f4e4306"
+changelog = """Painter continuous HSV picker: Hsv conversions, field/hue layout and hit test, Picker state, PainterUi gradient field/hue wheel/markers/preview; 113 tests, 0 warnings; hosted run 50550881089 SHOT_GATE=PASS frames=16 and named inversion 50559910822 SELFTEST=painter-hsv EXIT:1 (default e2e PASS EXIT:0: Color=7529957 Light=light, GUI RGB 97 145 145; inverted Color=16711680). Package built twice byte-identical (678,551 B, sha256 0152b484a31c750d3bb2d2eca7d9fcbc851563a0c18930971c50c55b7f4e4306), check/fits EXIT:0; 32 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-19"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "8ffaf83d3dc80c3482f12f7bed40a0a492c3493d8766c8fc30a16570608ff7d0"
+changelog = """Whole-panel painter: Colorable::use_item_on with Area flag walks face-connected same-colorable panel up to 1024 cells and paints door's other half via pure src/paint.rs panel/with_door_halves; 108 tests, 0 warnings; hosted run 50542122539 default e2e PASS EXIT:0 (Area 1b cells 77/78/79 Color=16711680, Area 0b only clicked cell, door halves both 16711680) and SELFTEST whole-panel EXIT:1. Package built twice byte-identical (675,588 B, sha256 8ffaf83d3dc80c3482f12f7bed40a0a492c3493d8766c8fc30a16570608ff7d0), check/fits EXIT:0; 16 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-19"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "440460ff5b222a9fdff69929813b0e190d0aec95e8857fdcbcdb5dd2a444a21b"
+changelog = """Painter redstone mirror: ColorableGlassBlock hasAnalogOutputSignal/getAnalogOutputSignal over GlassSettings.redstone via BlockPart hooks; Part keeps handle from block_entity_on_load and paint click ColorableRefs, reads live saved data, paint requests OutputSignal neighbor update; pure analog rule 3 tests; 103 tests. In game after painting Redstone:7 block Redstone=7 comparator OutputSignal=7 unpainted control=0; repainting Redstone:3 comparator OutputSignal=3; default PASS + EXIT:0, inverted SELFTEST redstone-mirror EXIT:1 naming unpainted control read 0 not painted 7. Red 50497724968 101 passed 2 failed new analog tests EXIT:101; green 50498670219: 103 passed, clippy 0 warnings, package x2 byte-identical 673,362 B sha256 440460ff5b222a9fdff69929813b0e190d0aec95e8857fdcbcdb5dd2a444a21b, check/fits EXIT:0; 16 frames read-open."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-19"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "b047ca399e1eacee9160c36502b6329e7a72823a64008b0dca51ca3a3bd6308b"
+changelog = """Glass painter brush eyedropper: shift right-click on colour-able glass copies whole GlassSettings into brush keeping wholePanel; painter::eyedropped plus 2 tests; support eyedrop on brush ItemPart use_on server half with backend_of entity_is_shift_key_down, player_level, block entity data, ItemPlace::PlayerHand::edit in transaction, sneak guard in use_item; e2e phase sneak_at inversion; 100 tests. In game after eyedropper Color=255 Light=light Redstone=7 Pass=players Area=1b, after control sneak click Color=255; default PASS + EXIT=0, inverted SELFTEST=eyedropper EXIT:1 naming brush read Color=255 after sneak click. Red 50483884308 98 passed 2 failed new painter tests EXIT:101; green 50492148128: 100 passed, clippy 0 warnings, package x2 byte-identical 670,567 B sha256 b047ca399e1eacee9160c36502b6329e7a72823a64008b0dca51ca3a3bd6308b, check/fits EXIT:0; 16 frames read-open."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-19"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "f660a9e077ea1234f7f52a13c4c55cb82540c3f7f1b8a40cfae858ec617e2f81"
+changelog = """Painter settings GUI: painter.rs pure settings/layout/click/command model with 17 tests; brush screen use_item -> mod_screen_open drawn in screen_render_post clicks screen_mouse_button_pressed_pre Apply client_tick_pre via send_chat; registered /glassential painter command writing held brush via ItemPlace::PlayerHand::edit; full-settings paint patch; client use_on guard; 98 tests. In game GUI brush painted block Color=3949738 Light=light, GUI-painted patch RGB 74 77 119, unclicked control brush Color=16711680 Light=none; default PASS + EXIT:0, inverted SELFTEST=painter-gui run 50475230477 EXIT:1 naming unclicked brush kept Color 16711680. Red 50465821705 87 passed 11 failed new painter tests EXIT:101; green 50475230477: 98 passed, clippy 0 warnings, package x2 byte-identical 669,197 B sha256 f660a9e077ea1234f7f52a13c4c55cb82540c3f7f1b8a40cfae858ec617e2f81, check/fits EXIT:0; 16 frames read-open."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-18"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "8408f09b6eddca44e6c585390f9511eb21a04ab2311c1075a81838775b04b3fc"
+changelog = """- Slice 14: gravity glass's exact fall cut — upstream's `fallDistance * 0.2` is restored at the entity's tick post via `EntityRef::set_fall_distance` for mobs, players and guests (the sweep's fall reset stays for anything the pin writes; item entities keep the reset and are recorded as a gap, `native_entity_motion.rs:285-310`). `Mod` owns the `cuts` table, passed into `declare`, `entity_tick_post` and `player_tick_post`.
+- Hosted proof run 50192603325 (`backend=github kind=full runner_label=ubuntu-24.04`): 70 tests, default e2e PASS `EXIT:0` with cow `0.020000000298` vs air `9.667` and player `0.004311282336711884` vs air `6.593821108341217`; inverted `SELFTEST=gravity-cut` `FAIL: … read 0.004311282336711884, not the reset to 0; the inverted assertion did not observe its false premise` `EXIT:1`; package x2 `BUILD_CMP=identical`, check/fits `EXIT:0`.
+- Delivered package 0.2.13: 639,489 B, sha256 `8408f09b...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 12/12 + glassential-e2e 17/17, skills notes/vision/ci, verify-sdk-package 1/1; 11 frames read-open, verdicts recorded, PNGs deleted.
+- Next slice: the ten colour-able non-cube shapes' `block_entity_submit` tint via `BlockEntityDrawContext::model(ModelRef, tint)`."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-17"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "61f72bfedff3893680345cdbc6fc4500439d93344428ad8aee0c94c04e866b03"
+changelog = """- Slice 13: colour-able painter — hosted green run 50125794003 on ubuntu-24.04 with 69 unit tests, e2e PASS `EXIT:0`, SELFTEST `EXIT:1` with the painter inversion.
+- Delivered package 0.2.12: 637,711 B, sha256 `61f72bfe...66b03`, check/fits `EXIT:0`.
+- verify-sdk-package 1/1 (all 19 checks pass, including `package matches the tree` — README mismatch resolved because the package was rebuilt from the branch carrying the port's README).
+- Gates: check-slice --strict (0 problems), check-e2e-logs --strict, check-skills notes/vision/ci PASS.
+- Hygiene: swept 48 residual PNGs from earlier/superseded runs under evidence, recorded path+sha256+size in `SCREENSHOT-HASHES.txt` and deleted them."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-17"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "42445fe018ce698eb779a41fe5654954c418d5f97a12c6f364c3f6f5f04a2108"
+changelog = """Glassential 0.2.11 clear-fluid fluid-face occlusion @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.8 (0.2.10+0.2.9 on PR #2713): re-gate should_hide_adjacent_fluid_face exists at 7ec3f5b BlockPart method ShouldHideAdjacentFluidFaceEvent state direction fluid hidden; upstream per-position occlusion plates reduce at face fluid draws toward glass to fluid in #glassential:clear_fluid_glass_fluids (water) exactly pin per-state+fluid table verdict sufficient implemented; src/fluid.rs new pure tag water member hides_face 2 tests; carried data/glassential/tags/fluid/clear_fluid_glass_fluids.json upstream datagen tools/gen_content.py; support::FluidMask BlockPart both clear-fluid blocks lib.rs registers module e2e occlusion phase three rigs water/lava control/air baseline patch RGB SELFTEST=1 inversion first; version 0.2.11. Hosted red 50035084899 unit FAILED 62 passed 1 failed fluid tests only_the_tagged_fluid_is_hidden EXIT:101 e2e occlusion patch RGB air 33 32 25 water 30 46 63 lava 163 67 13 FAIL water face beside clear-fluid glass was drawn EXIT:1 earlier red 50022915171 stopped fmt; green 50037735843 63 passed air 34 32 25 water 33 32 25 lava 164 67 12 water hidden lava drawn whole scenario PASS EXIT:0 SELFTEST=1 FAIL occlusion selftest must fail water face was hidden RGB 37 37 37 EXIT:1. Deviation rule matches fluid id carried tag names minecraft:water hook host ClientHost no fluid-tag lookup. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 8 frame(s) sha256 e8d1362d 909bf3d0 b48b59f8 7bc8153a 768d66f7 b7a7b569 7a662c85 5cdc66aa verdict recorded PNGs deleted. Package 631,319 B sha 42445fe018ce698eb779a41fe5654954c418d5f97a12c6f364c3f6f5f04a2108 0.2.11 x2 cmp-identical deployed check/fits0 verify-sdk 1/1; gates brief slice strict0 e2e12 ok strict skills PASS vision PASS ci PASS. Next colour-able painter colorable_glass/colorable_stained_glass shapes machines block entity painter item/menu client tint per REPIN-AUDIT #5 paint colour-able glass read block entity colour /data get block assert frame tint replace second colour unpainted control SELFTEST=1 inverts default-colour EXIT:1."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "b45ef690b2c44820c7fcbd92bc73e4bd509d276464f086729a7bdf737110911f"
+changelog = """Glassential 0.2.8 one-way + tinted one-way glass @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49788499638 SUCCESS route github (Circle401 sanctioned GH override; red49734902911 setblock one_way_glass failed baseline42): gate REPIN-AUDIT#8 verbatim renderer PRESENT block_entity_submit native_draw_cube framedblocks precedent decision production BE renderer static model empty+particle mimic first side sprite collision blocked #44 short-quote last block family licence0 dispatch0 main0.2.5-at-gate merged-by-publish 0.2.8 unused. Product oneway.rs implemented from RED tests placement Direction.orderedByNearest ordering vanilla face parsing mimic refusal camera-side cull both blocks declared opaque_face6 default north ENTITYBLOCK_ANIMATED occludes:false glass/tinted templates empty static model glass particle upstream item models recipes silk loot tags functional tab lang tooltip glue OneWay BlockPart+BlockEntityPart placement default block-item disguise face+mimic one-way refused empty-hand re-aim Mimic update tag sync BE submit cube mimic on opaque face camera culling far side. Evidence red -> accepted 49788499638 success east mimic patch 34 9 7 west through-glass 55 63 55 never mimic Mimic red_wool read back SELFTEST FAIL east centre not cyan-dominant RGB 71 12 16 EXIT1 whole scenario PASS EXIT0 unit49 fmt/clippy0. Three measured findings fixed cube units texels16, centre sample on crosshair, mimic face camera culling double-sided. Package620166B b45ef690 x2 byte-identical version0.2.8 pin7ec3f5b check0 fits made-for0. Gates slice strict0 e2e24/24 skills PASS verify1of1. Cleanup shot PNGs hashes notes tmp hmod shot dirs target800M deleted kept delivered hmod SDK evidence mirrored runs."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-16"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "77bb5df2a39d7a626e07108d81e940ebafb8e8f5a92854d0666bc9b16b5a5888"
+changelog = """Glassential 0.2.7 colorable stairs (last shape family) @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49731345103 SUCCESS route github/full (auto Circle dispatch401 sanctioned GHSLICE_BACKEND=github) released0.2.110: gate licence0 dispatch0 precheck3 manifest at pin7ec3f5b 0.2.6 5a6ba372 re-measured PR #2456 MERGED registry main0.2.5 0.2.7 unused both colorable stairs minecraft:oak_stairs generator byte-copied assets shaped recipes silk loot functional tab upstream no stairs tag none carried registry94->96 declaration tests all96 blocked collision blocked(getEntityInsideCollisionShape #44) painter machines-tier short-quoted. TDD red stub compile-fail + setblock colorable_glass_stairs failed baseline41 -> green42. Evidence PASS both stairs bind shape=straight outer corner shape=outer_right inner corner shape=inner_left (corner rules calibrated in-game 4 probe runs front-clockwise outer_right front-CCW outer_left behind-north inner_left) crafted120/96 shape recipes tabs120 tooltip/lava/wood/shape legs green final tooltip frames read-opened agree lava c9072736 glowstone1a1a8320 stone9e8e0f26 PNGs deleted EXIT0 SELFTEST FAIL straight shape is straight expected inner_left EXIT1. Package606744B 77bb5df2 x2 identical deployed root 0.2.7 check0 gates slice0 e2e23strict0 verify1of1 skills PASS cleanup target596K clones7.3Mx2 tmp PNGs deleted report var/migration/slice-glassential-stairs.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-16"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "5a6ba372864c4d32737c4539d9aebf2d1ceb2b847cbed643659ac09e1bcf3125"
+changelog = """Glassential 0.2.6 wood-glass + dyed doors/trapdoors @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49720379246 SUCCESS route github/full (auto Circle dispatch401 sanctioned GHSLICE_BACKEND=github) released0.2.110: gate licence0 dispatch0 precheck3 manifest at pin7ec3f5b 0.2.5 b93ef4a1 re-measured 0.2.6 unused (PR2456 merged-by-publish main0.2.3-at-agent-gate) 56 blocks landed 12 wood-glass doors+12 wood trapdoors own wood template iron-on-iron +16 dyed colours x door+trapdoor oak templates extended gen_shapes.py byte-copied assets shapeless wood recipes +24 reverse conversions vanilla doors/trapdoors dyed shaped recipes c:dyed + c:dyed/<colour> tags blocks tab registry shapes.rs 38->94 declaration tests all94 blocked collision blocked(getEntityInsideCollisionShape #44) painter machines-tier dyed map colour not carried numeric schema deviation. TDD red37p/4f baseline39 -> green41. Evidence PASS 28/28 wood+dyed doors bind both halves 28/28 trapdoors wood-glass door opens both halves dyed trapdoor opens crafted118/94 shape recipes (94+24 conversions) output+consumption tabs118 tooltip/lava/shape green EXIT0 SELFTEST FAIL red_glass_trapdoor open false expected true EXIT1 frames read-opened agree lava fb5dd66f glowstone89d68111 stone9f2488a PNGs deleted. Package598546B 5a6ba372 x2 identical deployed root 0.2.6 check0 gates slice0 e2e21strict0 verify1of1 skills PASS cleanup target588K clones7.3Mx2 tmp PNGs deleted report var/migration/slice-glassential-woodglass.md publishable yes Update fresh manual gh (#2456 MERGED checked)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "b93ef4a11d246802cca97db312f4f7a56dbc6ac4962b5aa66fc20be74c390117"
+changelog = """Glassential 0.2.5 shapes panes/slabs/doors/trapdoors @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49713738701 SUCCESS route github/full (auto Circle dispatch401 sanctioned GHSLICE_BACKEND=github) released0.2.110: gate licence0 dispatch0 precheck3 manifest already7ec3f5b 0.2.4 b68e036b re-measured PR #2456 OPEN-at-gate merged-by-publish main0.2.3 0.2.5 unused jar census landed subset 11 panes+3 slabs+12 functional doors+12 trapdoors=38 shapes gen_shapes.py byte-copied blockstates/models/textures 26.3 recipes slab/silk loot tags tabs lang pure registry shapes.rs deferred wood-glass doors/trapdoors24+dyed32 next per-shape collision/signal/painter blocked(getEntityInsideCollisionShape #44)/machines-tier. TDD red34p/4f stub baseline32 -> green39. Evidence PASS 11/11 panes bind second pane connects both ways 3/3 slabs bottom+double 12/12 doors both halves opens interact trapdoors opens placed slab bottom crafted38/38 recipes output+consumption tabs62 tooltip/lava legs green final tooltip frames read-opened agree lava99f0f157 glowstone4c5d3b60 stone cbd7aac4 PNGs deleted EXIT0 SELFTEST FAIL glass_light_pane north false expected true EXIT1. Package323924B b93ef4a1 x2 identical deployed root 0.2.5 stars gates slice0 e2e19strict0 verify1of1 skills PASS cleanup target320K clones7.3Mx2 tmp PNGs deleted report var/migration/slice-glassential-panes.md publishable yes Update fresh manual gh (#2456 MERGED checked)."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-16"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "b68e036b8a31f377995595a31e679392ab97e56a9188f34fea55ab31e5474833"
+changelog = """Glassential 0.2.4 item tooltips @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49700384903 SUCCESS route github/full (auto Circle dispatch 403/401 sanctioned GHSLICE_BACKEND=github every run) released0.2.110: gate licence0 dispatch0 precheck3 continuation manifest already7ec3f5b 0.2.3 a5251d92 137916B re-measured PR #2456 OPEN-at-gate merged-by-publish 0.2.4 unused upstream mapping per-class appendHoverText lang124-144. Landed item-scoped tooltip hook data tier+client half TDD red26p/6f stub -> green32 (23+9). Evidence fmt/clippy/unit/package/native0 tooltip phase parsed band counts lava31808>glowstone26489>stone18428 vision read-opened all3 agree lava Natural lantern burns like magma glowstone Emits light stone name only hashes report PNGs deleted headline lava burn20->15 controls9 bubble green PASS EXIT0 SELFTEST FAIL stone band did not exceed lava (stone18428 lava31808) EXIT1. Package141833B b68e036b x2 identical deployed root 0.2.4 check0 gates slice0 e2e17strict0 verify1of1 skills PASS cleanup target140K clone7.3M tmp PNGs deleted report var/migration/slice-glassential-next.md publishable yes Update fresh manual gh (#2456 MERGED checked)."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "a5251d92b9be6ddaebd74cad2309ba706b4958dbfae977528117e36a6972c84b"
+changelog = """Glassential 0.2.3 recut + lava lamp step damage/bubble column @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49695397040 SUCCESS route github/full forced GHSLICE_BACKEND=github (auto Circle dispatch 403 recorded) released0.2.110: gate licence0 dispatch0 precheck3 continuation registry main0.2.2 no open PR 0.2.3 unused repo AdLf0208/glassential_renewed manifest0a875da retired recut repin-port.sh --bump patch --apply 7ec3f5b rows re-gated blocked(should_hide_adjacent_fluid_face no position/level) blocked(getEntityInsideCollisionShape #44) gravity same next workable row verbatim lava lamp step damage hotFloor1.0 unless sneaking + water-above bubble column not ported block_step_on exists pin. Landed both parts unit17->23. Evidence fmt/clippy/unit/package/native0 standing glass_lava_lamp health20->15 tinted15->9 glowstone9->9 stone9->9 above lava minecraft:bubble_column[drag=true] glowstone water stays PASS EXIT0 SELFTEST FAIL NEGATIVE drops=0 EXIT1 no screenshots harness none stated. Package137916B a5251d92 x2 identical deployed root version0.2.3 check0 gates slice0 e2e13strict0 verify1of1 skills PASS cleanup target136K clone7.3M tmp deleted report var/migration/slice-glassential-topup.md publishable yes Update fresh manual gh (no open PR checked)."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-21"
+game = "26.3"
+file = "glassential.hmod"
+sha256 = "2728a87ba5c469623230c137d16e0b1ca9b7e72ab99e1c836f16277e9f44fe92"
+changelog = """Slice 3, the clear-fluid glass's face connections: its six up/down/east/west/north/south booleans are now derived at placement and on every neighbour change, where before all 128 of those states were dead data reachable only by `/setblock`. A face links only to the same block, which is upstream's own rule, and the block owns the state like the smart glass owns its powered flag. Proven in game: an isolated pane connects to nothing; a second pane links both ways; a middle pane links on both sides; a stacked pane links up and down; breaking one clears the end face again; and the differential — a clear *fake* glass beside it — links neither way. The second half of the gap line stays blocked and is recorded as such: fluid-face occlusion needs an occlusion shape that content 0.2 cannot declare, and the hook gives no direction or position. No upstream defect was fixed: the jar's placement sets NORTH twice, but the redundancy changes no behaviour, so it is documented rather than corrected."""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "glassential.hmod"
 sha256 = "ea2478abbcf37e715eacffe89f5a21dcfdc722489fedeb0e8b7ac70b42640b7c"
-changelog = "First release"
+changelog = """First release"""

@@ -1,0 +1,478 @@
+id = "powah"
+kind = "native-mod"
+name = "Powah"
+summary = "The starter Furnator, Energy Cell and Energy Cable: generation, storage and FE transfer, ported."
+description = """
+A port of [Powah](https://github.com/Technici4n/Powah) by owmii, Technici4n and shartte for Horizon. This is the first slice, not a full replacement.
+
+Implemented so far
+
+- `powah:furnator_starter` — burns furnace fuel into a carbon buffer and makes 20 FE/t into a 20,000 FE buffer (48,000 FE per coal), at the mod's 80 FE/t output per side.
+- `powah:energy_cell_starter` — a 1,000,000 FE capacitor that accepts and gives 1,000 FE/t on every side, backed by the engine's energy capability.
+- `powah:energy_cable_starter` — moves up to 500 FE/t between the block entities beside it, storing nothing, with the round-robin start rotating each tick.
+- The blocks' carried blockstates, models, textures, loot tables, recipes, advancements and creative tab; the furnator accepts any `minecraft:cooking_fuel` fuel through its container.
+- `/powah info <x> <y> <z>` and `/powah set <amount> <x> <y> <z>` (harness controls, not upstream gameplay).
+
+Not yet ported
+
+- the other six machine tiers, the creative energy cell, and the ~15 remaining machines (Magmator, Thermo Generator, Solar Panel, reactors, Energizing Orb/Rods, Discharger, Hopper, Player Transmitter);
+- the GUIs, side configuration and redstone modes (the port ships upstream's `ALL`/`IGNORE` defaults);
+- item charging, comparator output, `keepEnergy()` on break, and particle/sound feedback;
+- multi-cable networks — this slice moves FE one cable hop per tick, so a run of two or more cables does not relay;
+- crafting: the carried recipes need later-slice items (`powah:capacitor_basic_tiny`, `powah:dielectric_*`);
+- the Ender Cells/Gates, upgrades, worldgen and the guide book.
+
+Licensed **LGPL-3.0-only**, the original's licence, with the complete corresponding source in this repository: the original copyright and licence notices travel inside the distributed archive (`mixins/powah/LICENSE` and `NOTICE.md`) and are also here. Help with the gaps above is welcome.
+"""
+authors = ["owmii", "Technici4n", "shartte", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "LGPL-3.0-only"
+source = "https://github.com/AdLf0208/powah_rearchitected"
+icon = "icons/powah.png"
+categories = ["technology", "game-mechanics"]
+tags = ["port", "machines", "energy", "power"]
+
+[[versions]]
+version = "0.2.78"
+published = "2026-12-25"
+game = "26.4.1"
+file = "powah.hmod"
+sha256 = "9ef58f9f38b27c3cfcdd762659a700747e87c49cfbf19b5438a87726b69ab4a0"
+changelog = """0.2.78 — the magmator's and the thermo generator's tank and FE gauge hover tooltips, on top of 0.2.77 at Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1. Package powah.hmod, 922,273 B, sha256 9ef58f9f38b27c3cfcdd762659a700747e87c49cfbf19b5438a87726b69ab4a0 (built twice byte-identical, BUILD_CMP=identical; cargo horizon-mod check EXIT:0; fits --build ee172b7 EXIT:0). Hosted Tier G green run 51692684609 (ladder=success e2e=success): fmt EXIT:0, 266 unit tests passed, clippy EXIT:0 with 0 warnings, default tools/e2e.sh PASS + EXIT:0 across every carried recipe and machine family at 26.4.1, inverted SELFTEST=magmatortanktooltip EXIT:1 with the (selftest: must fail) marker (the magmator tank hover drew 1120 text pixels over 587 plain). Hovering the magmator's 14 x 65 lava tank shows Fluid: Lava / Stored: 1,000/4k mB / Gain: 10k FE/100 mb and its 14 x 39 FE gauge shows Stored: 5,000/20k FE / Generates: 20 FE/t / Max Extract: 80 FE/t; the thermo generator's coolant tank shows Coolant: Water / Stored: 1,000/4k mB / Temp: 0 C and its FE gauge the same three lines; a plain-point hover shows none. Tank fluid code and map value travel as two extra menu data slot pairs (data_slots 8 -> 12). 47 frames captured in the same default e2e leg, SHOT_GATE=PASS, all 47 read-open against the parsed assertions, verdict + sha256 hashes recorded at ports/_shared/evidence/powah/shots-51692684609/read-verdict.txt, PNGs deleted locally. Evidence in var/migration/slice-powah-hy4.md."""
+
+[[versions]]
+version = "0.2.77"
+published = "2026-12-24"
+game = "26.4.1"
+file = "powah.hmod"
+sha256 = "c62c2169c1c4a8e1f56ea27bfe35ae51d19adb6cc6e98aa44c4602b14c59f216"
+changelog = """0.2.77 — re-cut at Horizon ee172b7b26ebc080a62d0914363e5e3c4de68c84 + horizon-mixins 4b21053b491513f3991272cca1898e39889de06c, launcher 0.2.123, game 26.4.1. Package powah.hmod, 919,206 B, sha256 c62c2169c1c4a8e1f56ea27bfe35ae51d19adb6cc6e98aa44c4602b14c59f216 (built twice byte-identical, BUILD_CMP=identical; cargo horizon-mod check EXIT:0; fits --build ee172b7 EXIT:0). Hosted Tier G green run 51662607016 (ladder=success e2e=success): fmt EXIT:0, 263 unit tests passed, clippy EXIT:0 with 0 warnings, default tools/e2e.sh PASS + EXIT:0 across every carried recipe and machine family at 26.4.1, inverted SELFTEST=magmatortankclick EXIT:1 with the (selftest: must fail) marker (magmator tank read 1000 mB vs the artefact's 1000). 41 frames captured in the same default e2e leg, SHOT_GATE=PASS, all 41 read-open against the parsed assertions, verdict + sha256 hashes recorded at ports/_shared/evidence/powah/shots-51662607016/read-verdict.txt, PNGs deleted locally. Blocked-family re-gates measured at ee172b7: mod-BE fluid-tank fill surface fluid_util::interact_with_fluid_handler exists (horizon-mod-vocab/src/block/fluid_util.rs:44) and is already used by the port (blocked(mod-fluid-tank) discharged); uraninite configured and placed worldgen features are carried and LevelRef::place_feature/place_placed_feature exist (blocked(uraninite-worldgen) discharged). Evidence in ports/_shared/evidence/powah/recut-ee172b7/blocked-regate.txt and var/migration/slice-powah-recut-ee172b7.md."""
+
+[[versions]]
+version = "0.2.76"
+published = "2026-12-22"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "c73a767f000429e30e103c1761b4c55e6d28748105b2dfad4b62e8bdd8bc95d2"
+changelog = """Magmator + thermo generator tank-area click (0.2.76): shared tank_button rectangles + magmator_tank_button/thermo_tank_button, energy_screen_click handles tank area, tank_capacity, shared machine_menu_button/tile_tank_menu_button; 263 tests (+4 incl 2 runtime at todo, red 51002082667 259 passed/4 failed), green 51009036599 GitHub + SELFTEST=magmatortankclick EXIT:1; earlier green attempts 51003554244/51005782447 disclosed; fmt/clippy/package x2 917,876 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 41 frames read-open/deleted. Package sha256 c73a767f000429e30e103c1761b4c55e6d28748105b2dfad4b62e8bdd8bc95d2."""
+
+[[versions]]
+version = "0.2.75"
+published = "2026-12-22"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "7de2602b4baf06ff0306d6fd9431ece852eb7fc7207b52a6c0a0f92df2e4ae04"
+changelog = """Reactor tank-area click (0.2.75): runtime reactor_tank_button 14x65 hit test (ids 21/22) + reactor_tank_move drain/empty-then-fill; powah.rs first_fluid/ITEM_FLUIDS OneByOne insert_any/extract, scratch/cursor bucket handling, tank saved and menu_button dispatch; 261 tests (2 failed red 50975635938; fix-red 50977989814/50979258934/50980770591/50982676651), green 50983905445 GitHub (fmt/clippy/package x2/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=reactortankclick FAIL EXIT:1, 39 frames read-open/deleted). Package sha256 7de2602b4baf06ff0306d6fd9431ece852eb7fc7207b52a6c0a0f92df2e4ae04.
+"""
+
+[[versions]]
+version = "0.2.74"
+published = "2026-12-22"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "933533a826eb1d5559d1a652c47ef4dfffa4e6127815e604eb0920a79802cfa6"
+changelog = """The reactor screen gen-mode widget icon and background (0.2.74): runtime ReactorSprite/REACTOR_GEN_MODE_OFF/ON/reactor_gen_mode_icon + 2 tests; powah.rs reactor_screen_draw draws 15x16 background at (-15,6) and 8x8 icon at (-11,10); read-reactor-gauge.py gen-mode regions; e2e reactor phase captures off/on and inverts under SELFTEST=reactorgenmodeicon. In game: off genmode_black=24 red=0 grey=40 bg=170; press -> gen mode on; on black=0 red=24 grey=40; inverted selftest fails EXIT:1. Red 50832184511 (257 passed 2 failed EXIT:101); green 50837497560 (259 passed 0 failed, clippy 0 warnings, package x2 identical 912,785 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 35 frames read-open/deleted). Package sha256 933533a826eb1d5559d1a652c47ef4dfffa4e6127815e604eb0920a79802cfa6."""
+
+[[versions]]
+version = "0.2.73"
+published = "2026-12-21"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "5fe31932f24db74b53228415648ca74fa5da4f254ba356831e2d795ec14b3738"
+changelog = """Reactor coolant tank and six gauge tooltips: wide_value sign-extend fix (solid_temp -5 decoded as 4294967291 fixed); reactor tank draws 65 rows for 1000 mB matching readout fluid minecraft:water 1000 mB; six gauge tooltips. Red hosted 50753314896 (254 passed 3 failed EXIT:101); green 50800170292 (257 passed 0 failed, clippy 0 warnings, package x2 identical 911,678 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=reactortank FAIL EXIT:1, SHOT_GATE=PASS 4 frames read-open/deleted). Package sha256 5fe31932f24db74b53228415648ca74fa5da4f254ba356831e2d795ec14b3738."""
+
+[[versions]]
+version = "0.2.72"
+published = "2026-12-21"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "6afb2e54f735d19ca11dbd7731ce0814146c68c92daebc65030c68e200de2d7c"
+changelog = """Reactor screen's six drawn gauges: ReactorScreen.drawBackground gauge rows equal (int)(value/max*extent) for FE, fuel, carbon, redstone, solid, temp; runtime/powah gauge drawing + 3 tests; carried reactor GUI texture 16,836 B; 255 tests, 0 warnings; hosted red 50714854328 (252 passed 3 failed), green 50734419982 SHOT_GATE=PASS frames=31 (3 read-open, deleted), default e2e PASS EXIT:0 (19/37/13/11/16/3 rows at frozen reactor 125000/250000 FE, fuel 783476/1000000, carbon 1382000/1600000, redstone 13000/18000, solid 48000/48000, temp 219000/1000000) and SELFTEST=reactorgauge EXIT:1. Package built twice byte-identical (908,100 B, sha256 6afb2e54f735d19ca11dbd7731ce0814146c68c92daebc65030c68e200de2d7c), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.71"
+published = "2026-12-21"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "a2cd203a5cbc03de3ca82b9cba69d710a37cc718206da7b113e3fe670168495d"
+changelog = """Ender cell screen drawn FE gauge and text: 3 runtime functions/tests, ender cell 139x37 gauge at v=164 of ender_cell.png drawn 69 columns at 2,500,000/5,000,000 FE, two text lines, data_slots 0->6, jar ender_cell.png texture; 252 tests, 0 warnings; hosted red 50686332382 (249 passed 3 failed), green 50687581333 SHOT_GATE=PASS frames=30 (read-open/deleted), default e2e PASS EXIT:0 (frozen 2,500,000/5,000,000 FE; gauge_gui=69, text_px=273) and SELFTEST=endercellgauge EXIT:1. Package built twice byte-identical (888,513 B, sha256 a2cd203a5cbc03de3ca82b9cba69d710a37cc718206da7b113e3fe670168495d), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.70"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "1dbfcecf3a9d73635e22255c4865eb1dfb121807b6bb0ce9aaab9e40d41c77bc"
+changelog = """Player transmitter screen drawn FE gauge/card icon/text: 7 screen constants/functions/tests, transmitter_screen_draw, publish_transmitter_data, TransmitterPart::screen_draw, tick publishes 7 data slots, menu data_slots 0->7, jar player_transmitter.png texture; frozen starter transmitter at 500000/1000000 FE: gauge_gui=69 columns, no-card icon_px=0 vs card icon_px=24, text_px=250; 249 tests, 0 warnings; hosted red 50670582062 (246 passed 3 failed), green 50673497701 SHOT_GATE=PASS frames=29 (read-open/deleted), default e2e PASS EXIT:0 and SELFTEST=transmittergauge EXIT:1. Package built twice byte-identical (885,973 B, sha256 1dbfcecf3a9d73635e22255c4865eb1dfb121807b6bb0ce9aaab9e40d41c77bc), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.69"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "3d9594ae33c842f10dc877934786d3080eae65ba84cc707a16750aedd7fbd637"
+changelog = """Magmator screen drawn gauges: magmator screen constants/data values, magmator_gauge_rows (14x39 FE gauge), magmator_tank_rows (14x65 lava tank), publish_magmator_data, magmator_tick redstone-gated per-tick data publish and MagmatorPart::screen_draw with jar texture; data_slots 0->8; 246 tests, 0 warnings; hosted red 50656970201 (244 passed 2 failed), green 50657617650 SHOT_GATE=PASS frames=27 (read-open/deleted), default e2e PASS EXIT:0 (frozen at 5,000/20,000 FE and 900 mB lava: fe_rows=9 of 39, tank_rows=14 of 65, buffer_px=105) and SELFTEST=magmatorgauge EXIT:1. Package built twice byte-identical (883,088 B, sha256 3d9594ae33c842f10dc877934786d3080eae65ba84cc707a16750aedd7fbd637), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.68"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "228bbe7bc905d9aaa735d9c21ac1456c93c6319ed13510b68ddbd1cc437e2de6"
+changelog = """Thermo generator screen drawn gauge/tank/percent text: FE gauge 14x39 bottom-aligned, coolant tank 14x65, (100*generating)/generation percent line, 8 data slots; 244 tests, 0 warnings; hosted red 50641069396 (241 passed 3 failed), green 50643531899 SHOT_GATE=PASS frames=26, default e2e PASS EXIT:0 (frozen 10,000/20,000 FE -> fe_rows 19 of 39; 1,000 mB -> tank_rows 16 of 65; 80% (16 FE/t) percent_px 123) and SELFTEST=thermogauge EXIT:1. Package built twice byte-identical (879,821 B, sha256 228bbe7bc905d9aaa735d9c21ac1456c93c6319ed13510b68ddbd1cc437e2de6), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.67"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "b508b244d26dd1f39c5aba0b1f9bc717f879b8a4a6e2d5dbd0127d638676c317"
+changelog = """Solar panel screen drawn FE gauge + text: solar constants (tier0 20000 FE capacity, 80 FE/t), solar_gauge_columns/solar_lines/shared energy_lines, solar_screen_draw + data-slot publishing, 164x37 wide gauge and 2 text lines; 241 tests, 0 warnings; hosted red 50626235828 (239 passed 2 failed), green 50627313248 SHOT_GATE=PASS frames=25, default e2e PASS EXIT:0 (10,000/20,000 FE half draws 82 columns and 10,000/20k FE + 80 FE/t lines, gauge_gui=82 text_px=256) and SELFTEST=solargauge EXIT:1. Package built twice byte-identical (876,310 B, sha256 b508b244d26dd1f39c5aba0b1f9bc717f879b8a4a6e2d5dbd0127d638676c317), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.66"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "28ec451f99281c4186c26df47c8ae536b41c25284cd16cb416e5feeeaf73bb09"
+changelog = """Hopper screen drawn FE gauge + text: 164x37 WIDE_ENERGY_GAUGE at panel (6,6) cropped by drawScalableW plus two text lines at (12,13)/(12,27), half-full hopper drew 82/164 columns with both text lines (gauge_gui=82 text_px=253 backdrop_px=83610); 239 tests, 0 warnings; hosted red 50613257722 (237 passed 2 failed), green 50614819882 SHOT_GATE=PASS frames=24, default e2e PASS EXIT:0 and SELFTEST=hoppergauge EXIT:1. Package built twice byte-identical (875,750 B, sha256 28ec451f99281c4186c26df47c8ae536b41c25284cd16cb416e5feeeaf73bb09), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.65"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "b199ddf73312b4a6c3851a0d81064627f6afc556e0b6464b5f5037b2a8a907ad"
+changelog = """Discharger screen drawn FE gauge and text: discharger constants, discharger_gauge_columns/discharger_lines rules, DISCHARGER_SCREEN_SPRITE/discharger_screen_draw routing + data publish (data_slots 0->6), carried 901 B GUI sheet; 237 tests, 0 warnings; hosted run 50603105309 SHOT_GATE=PASS frames=23, default e2e PASS EXIT:0 (half-full discharger 82 of 164 columns, both text lines 500,000/1M FE and 1k FE/t) and SELFTEST=dischargergauge EXIT:1. Package built twice byte-identical (874,425 B, sha256 b199ddf73312b4a6c3851a0d81064627f6afc556e0b6464b5f5037b2a8a907ad), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.64"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "b78c5d092c1a7f768dd92df162a241e3e5410e1efe34713175dce2e1e57e3ab3"
+changelog = """Furnator screen drawn gauges and burning buffer: Furnator.carbon_max + gauge_rows/furnator_data(_values)/furnator_tooltip rules, KEY_CARBON_MAX compound, FURNATOR_SCREEN_SPRITE/gauge_from_bottom/screen_draw/tooltip, carried furnace GUI sheet, data_slots 10; 235 tests, 0 warnings; hosted run 50587701802 SHOT_GATE=PASS frames=22, default e2e PASS EXIT:0 (fe_rows=9 carbon_rows=15 buffer_px=105, tooltip dark pixels hover 15324 vs plain 11999) and SELFTEST=furnatorgauge EXIT:1. Package built twice byte-identical (872,593 B, sha256 b78c5d092c1a7f768dd92df162a241e3e5410e1efe34713175dce2e1e57e3ab3), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.63"
+published = "2026-12-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "be643139fe2637976d4bbb328b9f59d19694502a699013c0c266490062ef971f"
+changelog = """Energy cell screen drawn FE gauge and text: gauge_columns/num_format/add_commas/cell_stored_line/cell_transfer_line/cell_data rules, cell_screen_draw gauge sprite + two text lines, menu data_slots 0->6, carried energy_cell.png; 230 tests, 0 warnings; hosted run 50559848395 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 (cell 500,000/1,000,000 FE -> gauge_gui=69 of 139 columns, text_px=250, backdrop_px=121446; creative Unlimited Powah) and SELFTEST=cellgauge EXIT:1. Package built twice byte-identical (865,967 B, sha256 be643139fe2637976d4bbb328b9f59d19694502a699013c0c266490062ef971f), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.62"
+published = "2026-12-19"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "fa79f69183b9b7d9d939d5acadd307e01ac0be1a3edd12f2145a4cc6c4656654"
+changelog = """Powah extender energy half: extender's held charge absorbed into Channel::extended, first_charge_slot so /powah item targets slot 1 on ender blocks with two-extend assertion; 224 tests, 0 warnings; hosted run 50537753734 default e2e PASS EXIT:0 (before 0/0 -> 0/4000000 -> 100000/4000000 -> 105000/8000000, extender slot empty) and SELFTEST=batteryenergy EXIT:1. Package built twice byte-identical (859,135 B, sha256 fa79f69183b9b7d9d939d5acadd307e01ac0be1a3edd12f2145a4cc6c4656654), check/fits EXIT:0; 18 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.61"
+published = "2026-12-19"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "a06980717490146ded5b2b64e8e8ce215864a7e02ee55d0b060e7b813ff3ebab"
+changelog = """Battery as an ender extender: powah.rs extender_capacity and absorb_extender uses it plus 1 unit test; e2e capacity_of slice-61 phase SELFTEST=batteryextender; 223 tests. In game Ender Cell before 0/0 FE channel 10/12 after 0/4000000 FE channel 10/12 extender slot null: powah:battery_basic added exactly its tier 4,000,000 FE capacity; default PASS + EXIT:0, inverted SELFTEST=batteryextender EXIT:1 naming battery extended channel by 4,000,000 FE as it should. Red 50474480804 222 passed 1 failed every battery and cell item is an extender EXIT:101; green 50486009631: 223 passed, clippy 0 warnings, package x2 byte-identical 858,563 B sha256 a06980717490146ded5b2b64e8e8ce215864a7e02ee55d0b060e7b813ff3ebab, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.60"
+published = "2026-12-19"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "dde65f820b94799bd892935c9d6ff772475de44849a72774f8e5b05744e34228"
+changelog = """Ender cell channel buttons: runtime/powah saved channel button state and button press handling; e2e channel click phase; 222 tests. In game panel origin 125,38 channel after start 0, click channel-0 at 136,99 stays 0, click channel-1 at 150,99 -> 1, click channel-0 -> 0 wrap at tier 2, click third button area at 164,99 unchanged 0; default PASS + EXIT:0, inverted SELFTEST=endercellchannel run 50467500861 EXIT:1 naming channel set to 1. Red 50462543974 218 passed 2 failed new tests EXIT:101; green 50467500861: 222 passed, clippy 0 warnings, package x2 byte-identical 858,152 B sha256 dde65f820b94799bd892935c9d6ff772475de44849a72774f8e5b05744e34228, check/fits EXIT:0; 1 frame read-open."""
+
+[[versions]]
+version = "0.2.54"
+published = "2026-12-18"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "3b5601c9c75ac0401cb4b9e99d214d5b8962e735e6b82681f332bb1c0ef16011"
+changelog = """- Slice 54: the magmator's screen and its buttons (jar v6.2.10 re-derived: `MagmatorScreen` over `Textures.MAGMATOR` 176x166, `MagmatorContainer` one slot at (4,54) + player inventory (8,84), menu id `powah:magmator`; `MagmatorTile` every face present, transfer `EXTRACT`, so each face press toggles `extract <-> none` and the all widget resets disagreeing faces or advances agreeing ones).
+- Shipped `data/powah/horizon/menu/magmator.json` (`slots: 1`, `data_slots: 0`), `MAGMATOR_MENU` on `magmator_container()`, `magmator_screen()` / `magmator_family_screen`, `MagmatorPart` use/screen/menu_button/screen_click, +4 unit tests and the ladder test's menu assertion.
+- Hosted TDD: red run 50155842219 `FAIL: the magmator's use did not open a container screen: screen 'playing'` `EXIT:1`; final green run 50164755233 (`backend=github kind=full override=--backend`): 198 passed, fmt/clippy `EXIT:0`, package x2 `BUILD_CMP=identical` 846,883 B, check/fits `EXIT:0`, e2e PASS `EXIT:0` (title "Magmator (Starter)", 37 slots container `[300]`, slot-300 at 129,91, slot-9 at 133,121, redstone on/off/ignore, down extract->none->extract, up extract->none, all widget mixed->every face all then agreeing->every face none), inverted `SELFTEST=magmatorbuttons` `EXIT:1`.
+- Delivered package 0.2.54: 846,883 B, sha256 `3b5601c9...`, built twice byte-identical, check/fits `EXIT:0`; gates check-slice strict0, check-e2e-logs 242/242, skills notes/vision/ci, verify-sdk-package 1/1; 1 frame read-open, verdict recorded, PNGs deleted.
+- Next slice: the player transmitter's screen (`PlayerTransmitterScreen` over `PlayerTransmitterContainer`)."""
+
+[[versions]]
+version = "0.2.53"
+published = "2026-12-17"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "5896ab2dad7fc4f7eb97647461ec44e6d5368bfeac08775d3fa18b3b62cd432e"
+changelog = """- Slice 53: the thermo generator's screen and its buttons (jar v6.2.10 re-derived: `ThermoTile extends AbstractEnergyProvider`, `isEnergyPresent` all-face default, `getTransferType()` = `EXTRACT`, so each face press toggles `extract <-> none`; all widget over agreeing set steps `all -> none`; `ThermoScreen` 176x166, `ThermoContainer` one slot at (4,54), player inventory at (8,84), menu id `powah:thermo`).
+- Hosted TDD red run 50114529599 (`9a91e2f`): new phase failed `the thermo generator's use did not open a container screen: screen 'playing'` `EXIT:1`.
+- Hosted green run 50142969638 (`a171102`, `ROUTE_DECISION backend=github kind=full override=--backend`): fmt `EXIT:0`, **194 passed, 0 failed**, clippy `EXIT:0`, package x2 `BUILD_CMP=identical` 845,995 B, check/fits `EXIT:0`, e2e PASS `EXIT:0`; inverted `SELFTEST=thermobuttons` `FAIL: the thermo's redstone button set the mode to on, as it should (selftest: must fail)` `EXIT:1`.
+- Parsed in game: title "Thermo Generator (Starter)" 37 slots container `[300]`, slot-300 at 129,91 (= origin 125,37 + 4,54), slot-9 at 133,121 (= + 8,84); redstone on/off/ignore; down extract→none→extract; up extract→none; all widget mixed→every face all, agreeing→every face none.
+- Frame read-open `powah-thermobuttons.png` sha256 `bf3fcbb5…4823`, verdict recorded, PNGs deleted.
+- Delivered package 0.2.53: 845,995 B, sha256 `5896ab2dad7fc4f7eb97647461ec44e6d5368bfeac08775d3fa18b3b62cd432e`, check/fits `EXIT:0`, verify-sdk-package 1/1; all gates exit 0.
+- Next slice: magmator's screen (`MagmatorScreen` over its container), then buttons."""
+
+[[versions]]
+version = "0.2.52"
+published = "2026-12-17"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "c1dedc2c034d51a0e048c20e08f2bf68e90557ed62f31975a9e2f52dd6e36a22"
+changelog = """Powah 0.2.52 solar panel screen and buttons slice 52 @7ec3f5b LGPL-3.0-only rank1 dispatch0 OURS-on-main Update main0.2.42 PR #2666 branch head 0.2.51 (0.2.51+0.2.50+... on PR #2666): upstream SolarScreen/SolarContainer/SolarTile/SideConfig/AbstractEnergyScreen/AbstractTileScreen/Containers; red hosted run 50090376646 a26fde6 Groundbox ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404 FAIL solar panel use did not open container screen screen playing EXIT:1; green run 50097965520 e21fe2e ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04 (queue GH queued 50 active, Sengi 12/8, Groundbox 4/4, BuildPulse HTTP 401, Circle token invalid) fmt0 190 passed0 clippy0 package x2 BUILD_CMP=identical check/fits0 e2e PASS EXIT:0 inverted SELFTEST=solarbuttons EXIT:1; in game use opened screen container title Solar Panel (Starter) slots36 container[] slot-9 at 133,108 panel origin 125,49+8,59 redstone on/off/ignore down face extract->none->extract up refused twice isEnergyPresent down only all widget toggling down; earlier attempt 50095216807 failed fmt gate glued doc comment fixed. CI: backend=github (ROUTE_DECISION backend=github kind=full runner_label=ubuntu-24.04); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 afe7b9fb verdict recorded PNGs deleted. Package 844,985 B sha c1dedc2c034d51a0e048c20e08f2bf68e90557ed62f31975a9e2f52dd6e36a22 x2 byte-identical deployed mirror verify-sdk1/1 190 passed check fits; gates slice strict0 e2e242/242 strict skills notes vision ci verify-sdk1/1 all0. Next thermo generator screen ThermoScreen over its container then buttons gap other machine screens thermo magmator transmitter ender cell reactor not ported one per slice; machines thermo Part owns BE tank saved compound menu one content declaration one container press pair slices 44/46/47/49/51/52 proved storage-like tile with tank every face energy side side press walks four-type cycle; in-game empty-handed use of placed thermo generator opens screen titled by block parsed slots jar bounds redstone widget cycles mode /powah info side widget walks face /powah side read-open frame agrees SELFTEST inverts cycle EXIT:1."""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-16"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "dd1be3fe109bb536f63f97afedf2bc10fa2b01db709bf4646404a7f87e83a0f4"
+changelog = """Powah 0.2.42 slice 42 Energy Cell screen GUI (first screen): player_open_menu route opens the menu, title, 38 slots, ui bounds place slots 300/301 at jar (4,4)/(4,29) and inventory at (8,59), both wired to cell saved charge slots. Hosted run 49820427367 success: 171 tests, fmt/clippy 0, e2e PASS EXIT:0, SELFTEST EXIT:1, new tools/e2e-cellgui.sh PASS EXIT:0 and SELFTEST=cellgui EXIT:1; screenshot read-opened, sha recorded, deleted. Package 834,191 B sha dd1be3fe 1314 entries x2 byte-identical deployed; check/fits 0, verify-sdk 1/1; gates slice strict 0, e2e 236/236 strict, skills PASS."""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-15"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "e454fcfbf454c0d61ab997603fd7a9f3c52bcbe71acd1c639b8301260924a707"
+changelog = """Powah 0.2.41 c-tags completion + recut11cd443to7ec3f5b slice41 LGPL rank1: gate tail Next slice quoted licence0 dispatch0 precheck3 content/machines queue4/5 forwarded-first census jar34 c-tag files carry byte-identical34 exactly16 missing from0.2.40 pin condition_items items1733 run_conditional_terminal execute531 pack_tag_tests verdict all16 IMPLEMENT none blocked 0.2.41 unused GitLab raw. Landed 16 tag files byte-exact carry_slice41 item c:ices+ice/packed/blue c:ores c:storage_blocks+quartz c:ingots c:raw_materials c:gems block c:ices+children c:ores c:storage_blocks unit c_tags_parents_and_children_match_the_jar RED forwarded101 16missing GREEN runtime unchanged manifest ver/pin/desc e2e-ctags.sh notes slice41. Evidence ladder forwarded unit170 clippy fmt(first pipeline FAIL two test lines fixed) buildx2 identical root check0 fits7ec3f5b0 verify1of1. GH FIRST powah_rearchitected branch ecd504f slice06716af final run49521249081 success released0.2.110 direct no override ctags crystal_nitro in c:gems Test passed Count1 stick Test failed ice c:ices passed PASS EXIT:0 SELFTEST=c-tags FAIL EXIT:1 unmodded control FAIL got minecraft:air EXIT:1 wrench+dry-ice regressions PASS same run logs mirrored probes/powah/run-49521249081 + canonical0.2.41 no local e2e no vision parsed stated rate-limit delayed watching only. Package832053B e454fcfb 1313entries gates slice0 e2e236+284strict0 skills0 carry40/41check0 licence/dispatch0 cleanup: no cache existed removed build1.hmod copy target duplicate GH clone slot/Nightly/SDK untouched report var/migration/slice-powah-nextslice.md publishable yes Update."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-14"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "98eb666a14dcda936144a94a2c1a4127ab09414f0424a5016e4aa52602cd40e3"
+changelog = """Powah 0.2.40 c:tools/wrench tag carry slice40: gate first evidence/powah/wrenchtag-slice40/gate.log slot status no orphan leases jar data/c/tags/item/tools/wrench.json re-read byte-exact 40B values [powah:wrench] sha ce48e085 absence re-verified tree+delivered 0.2.39 zip find/grep/unzip exit1 pin c: carry c:ices/dry precedent slices29/39 loader mod_content.rs tag_files tag_entries commands/mod.rs execute if items items.rs condition_items item_predicate.rs tag branch execute.rs Test passed/failed translations all expressible no blocked. TDD carry --check red EXIT:1 forwarded unit red TEST_EXIT:101 missing include green one-file carry 169 tests clippy/fmt/buildx2/check/fits forwarded green fits explicit 11cd4438 hash (--build nightly FITS_EXIT:2 first) dialect+carry checks exit0. Proved in game one lease batch mismatches0 last EXIT captured wrench held chat Test passed Count 1 ok true stick same hand Test failed SELFTEST=wrench-tag FAIL EXIT:1 control FAIL EXIT:1 wrench+dry-ice regressions PASS EXIT:0 uranium sole-form PASS EXIT:0 bounded disclosed cardtooltip PASS EXIT:0 six PNGs read-opened vision agrees Player75527/TooltipOther/bind hint/Diamond. Forwarded-first honoured e2e forwarded EXIT:127 remote path before scoped-local legs. Pin disclosure campaign pin moved7ec3f5b mid-slice in-flight ruling kept11cd443 launcher-game.sh refused exit5 forwarded+local logged launcher0.2.109 refused old SDK index game native-11cd443-6026e49079d8 powah0.2.40 alone built scoped-local replicating script steps launcher0.2.78 fully logged launcher-build-0.2.40.log next touch re-cut7ec3f5b. Gates fresh check-slice strict0 e2e236+279 strict0 skills0 verify-sdk-package1/1 package828102B 98eb666a version0.2.40."""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-14"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "8c77cf2bcbe970fe978f3ed302bb28e3afeeb8139d3f363f36f2221ee51b5c55"
+changelog = """Powah 0.2.39 dry-ice worldgen tag completion slice39: brief premise refuted part measurement dry-ice worldgen already shipped slice29 0.2.29 configured/placed features biome modifier block loot energizing row slice-38 Next-slice claim not ported contradicts slice29 tested coverage one real gated gap authored has_dry_ice biome-tag expansion 8 biomes shipped jar union names20. Per-part gate verdicts logged first evidence/powah/dryiceworldgen-slice39/gate.log+addendum slot status first no orphan powah leases configured feature expressible already carried authored26.3 worldgen/feature/dry_ice.json ore size17 both hosts jar Features.java:54 pin loads worldgen/feature/ mod_content.rs:2681,2702 placed feature expressible already carried byte-for-byte 9 veins y above_bottom0..absolute64 Features.java:34,65 biome modifier expressible already carried byte-for-byte neoforge:add_features #powah:has_dry_ice underground_ores Features.java:107-108 pin own-tag test mod_content_biome_modifier_tests.rs:130,379 has_dry_ice biome tag expressible only authored expansion prepared bundle only minecraft namespace no c:/forge: tags incomplete jar union #c:icy {frozen_peaks,ice_spikes} U c:is_cold/overworld 20 biomes incl NeoForge#1372 five =20 shipped had8 gated subset complete union adds grove jagged_peaks taiga both old-growth taigas windswept hills/forest/gravelly hills stony_shore cold/deep-cold/deep-frozen oceans place feature stone vs air expressible ore tag_match targets only stone/deepslate replaceables stone writes air0 pin place_feature_tests.rs:100-155 proven38/0 fresh-seed band jar Features.java:34,54,65 9x17=1..=153 per chunk 1..=3825 over5x5 5x5 form non-discriminating quart interleave probes kept leg counts one quart-verified pure chunk no blocked symbol upstream defects none product defect fixed slice29 incomplete tag translation. TDD Rust red forwarded new has_dry_ice_names_the_jars_full_cold_biome_union 167 passed1 failed missing minecraft:cold_ocean TEST_EXIT:101 carry --check red EXIT:1 green168 passed clippy0 fmt0 buildsx2 forwarded byte-identical check+fits forwarded green verify-package1/1 dialect+carry_slice29 exit0 384 files launcher native-11cd443-53d3b14ad71c two-mod native-11cd443-e56dc8f346cb mekanism sha drift-checked bc54826f routing BUILD_LOCAL unset forwarded first fits forwarded green uranium form scoped-local only after logged forwarded e2e EXIT:127. Proved in game one scoped-local batch mismatches0 main PASS EXIT:0 pure grove chunk-736,-1616 16 quarts verified seed20261214 count106 band1..=153 find-block in-chunk -735,3,-1604 ctl block powah:dry_ice exact biome grove place feature stone parsed38 air parsed0 exact #c:ices/dry + #minecraft:mineable/pickaxe Test passed SELFTEST=dry-ice-worldgen FAIL EXIT:1 inverts106 count Control setblock parsed Unknown block type powah:dry_ice find-block parsed count0 nearest[] reads0 and refuses EXIT:1 0.2.38 red same pure-chunk leg reads0 FAIL EXIT:1 kept earlier spurious5x5 pass+plains-0/grove-quart probes kept harness lesson regressions same batch green uranium co-install rod200000->170000 exact cardtooltip all six PNGs read-opened Owner Player67276/TooltipOther bind hints Diamond agreeing parsed boxes no discrepancy slice-29 dry-ice uraninite. Gates fresh both forms check-slice exit0 e2e227/227+271/271 exit0 skills PASS package827664B 8c77cf2b 1296 entries 0.2.39 verified unused."""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-14"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "53bebcf25aa5da0fe3a7c13f76a3e2a6607a469a329d457a7b287725b54acaef"
+changelog = """Powah 0.2.38 uranium energizing row slice38 implemented proven: slot status first no orphan powah leases BUILD_LOCAL unset forwarded first scoped-local only after logged forwarded failure exact step e2e EXIT:127 forwarded scoped-local launcher env cardtooltip precedent fits green forwarded FITS_EXIT:0 no local fallback. Gate per part logged uraniumenergizing-slice38/gate.log upstream GREEN jar data/powah/recipe/energizing/uraninite_from_uranium.json energy30000 l.12 one c:ingots/uranium ingredient13-16 resultx1 powah:uraninite18-21 not-tag-empty condition2-10 RecipeProvider.java:1935-1937 ITags.java:61 jar sha0e604a73 mekanism CURRENT tag GREEN verified tree ports/mekanism/data/c/tags/item/ingots/uranium.json:1 values[mekanism:ingot_uranium] byte-identical delivered .hmod unzip -p item decl data/mekanism/horizon/item/ingot_uranium.json package moved concurrently gate384932B2512c3b2 bundle/legs385859B bc54826f 0.2.36 drift-checked per leg pin tag-query+foreign-id GREEN Tags::key/is_in_tag/items world/tags.rs:24-108 host.tags() precedents bibliocraft support.rs:407-414 evilcraft infuser.rs:366-368 rftoolsutility lib.rs:2066 implemented live per-input no cache reload-safe unavailable table=false jar tag-empty refusal two-package loading brief premise REFUTED replaced --dev-mod never selects native packages selection.rs:46 requires !is_native() probe parsed unknown item mekanism:ingot_uranium EXIT:1 replacement one launcher game both delivered packages compiled together tools/build-two-mod.sh mekanismtools precedent native-11cd443-f8a43fd477aa Checking2 mods no blocked symbol mekanism read-only adopted none leases. TDD red166 passed1 failed stub TEST_EXIT:101 green167 passed TEST_EXIT:0 clippy CLIPPY_EXIT:0 fmt FMT_EXIT:0 2 rewraps buildx2 byte-identical BUILD_EXIT:0 check powah0.2.38 native-mod native-1/11cd443/e59da90 CHECK_EXIT:0 fits FITS_EXIT:0 forwarded verify-package1/1 local dialect+21 carry exit0 local launcher native-11cd443-a818b8bc09db. Proved in game main co-install PASS EXIT:0 mekanism sha logged+drift-checked give parsed count1 iron control0/0 FE no recipe kept/null uranium slot count1 mekanism:ingot_uranium info0/30000 FE recipe powah:uraninitex1 inputs1... output count1 powah:uraninite input null rod200000->170000 -30000 exact SELFTEST=uranium-energizing FAIL flipped one mekanism:ingot_uranium energized exactly1 powah:uraninite exactly30000 FE as should EXIT:1 sole-package PASS EXIT:0 give parsed error unknown item mekanism:ingot_uranium count0 no recipe rod kept200000 orb alive clean refusal control unmodded Unknown block type powah:energizing_orb EXIT:1 cardtooltip hover+boundlook nobinding binding-card-dim pane-lens lens-of-ender crystal-blocks charged-snowball dry-ice uraninite reactor thermo magmator link all PASS EXIT:0 same batch mismatches0 six hover frames read-opened vision agrees parsed boxes diamond107518 cards120515/120705/121173/127050/122435 gates fresh final notes edit check-slice exit0 e2e216/216+264/264 exit0 skills PASS package826931B 53bebcf2 0.2.38 verified unused pre-bump."""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-14"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "6c3bf896332ba0236ea2913e51fdddf82f4c7ecaca8648cf57b7add00eba0792"
+changelog = """Powah 0.2.37 binding-card tooltip slice37: gate green all parts no blocked symbol BindingCardItem.appendHoverText:82-90 unbound adds info.powah.click.to.bind (Right click to bind. dark gray) bound adds info.lollipop.owner (Owner: %s gray) with ChatFormatting.YELLOW + boundPlayer.name() stored name no self/other branch one class serves both cards Itms.java:42-45 flag never read pin ItemPart::tooltip exists client collect TooltipEvent{stack,lines} ctl no tooltip-text reply pocketstorage hover route parsed ctl ui bounds + screenshots + box differential + vision licence LGPL-3.0-only rank1 jar re-read. Shipped runtime::card_tooltip + both keys TDD red165/1 green166 passed shared append_card_tooltip on CardPart+DimCardPart typed read raw-patch decode fallback slice-35 trap info.lollipop.owner key carried port lang package824911B 6c3bf896 builds byte-identical. Ladder BUILD_LOCAL unset forwarded first scoped-local only after logged exact-step failures fits FITS_EXIT:2 forwarded pin-local11cd443 made for e2e forwarded EXIT:127 local launcher env unit/clippy/fmt/check *_EXIT:0 verify-sdk1/1 dialect+21 carry checks exit0 launcher native-11cd443-8cd9a09afd8d. Proved in game main PASS EXIT:0 all six hover frames read-opened agreeing other-plain/dim Owner: TooltipOther unbound plain/dim Right click to bind. self-bound Owner: Player30403 exact operator UUID ints diamond name only boxes124492-130911 vs111070 diamond SELFTEST=card-tooltip FAIL EXIT:1 first run inverted flip wording fixed rerun control unmodded EXIT:1 regressions boundlook/nobinding/bindingcarddim/panelens/lensofender/crystalblocks/chargedsnowball/dryice/uraninite/reactor/thermo/magmator/link all PASS EXIT:0 same package one parallel batch socket-collided rerun sequentially recorded notes. Gates check-slice exit0 e2e196/196 and245/245 exit0 skills PASS fresh both forms."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-13"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "9248d293b6d36a9e45f5302fa4f311e302163bba591bb9c47a362d7486aa76ef"
+changelog = """Powah 0.2.36 no-binding chat line slice36: gate first green no blocked symbol upstream item/BindingCardItem.java:57-71 other-player branch :65-68 displayClientMessage(translatable(chat.powah.no.binding,boundPlayer.name()).withStyle(DARK_RED),true)+FAIL same stack component kept self-bound :70 PASS jar lang This Card is already bound to %s! pin parts expressible ItemPart::use_item+InteractionResult::Fail PlayerRef::action_bar overlay SystemChat acting player in-hook ctl messages .actionbar read-back. Licence corrected in-gate from jar LGPLv3/LGPL-3.0-only rank1 brief MIT-rank-0 presumption refuted mods.toml. TDD red forwarded164 passed1 failed TEST_EXIT:101 to green165 passed clippy/fmt exit0 forwarded buildsx2 byte-identical check forwarded CHECK_EXIT:0 0.2.36 scoped-local only after logged forwarded failures exact steps fits forwarded FITS_EXIT:2 no remote target local Made for FITS_EXIT:0 e2e forwarded CTL required EXIT:1 local launcher-env legs verify-package/dialect/carry local precedents exit0 launcher native-11cd443 built. Proved in game main PASS EXIT:0 self-bound control bound name Player23001 UUID ints [167420657,1242378506,-1574359502,-84255916] exactly operator second use PASS component byte-identical no already-bound line6 polls other-player SNBT-written card parsed before use NoBindingOther [I;1,2,3,4] after use-item component parsed exactly unchanged ctl messages .actionbar This Card is already bound to NoBindingOther! verbatim poll1 vision screenshot read green bound gem hand+hotbar held-box-only counts red201/green8321 agree dark-red actionbar faint behind chat settled frame parsed .actionbar is proof. SELFTEST=no-binding FAIL EXIT:1 unmodded control Unknown block type powah:binding_card EXIT:1 regressions same package all PASS EXIT:0 boundlook binding-card-dim pane-lens lens-of-ender crystal-blocks charged-snowball dry-ice uraninite reactor thermo magmator link reactor/thermo legs waited>45min queued local slot completed harness background no duplicates. Gates check-slice exit0 e2e logs179/179 and229/229 exit0 skills PASS verify-package fresh1/1 after final notes edit."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-13"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "3dea9d6d0a2569b24c3e592db2d1d3ddcc9711095404867549f3f789a564a4b3"
+changelog = """Powah 0.2.35 bound look (slice35): gate green all parts logged first upstream registers powah:bound both cards (ItemModelProperties.java:13-20 1.0 iff stack.has(BOUND_PLAYER)) pin stamps hook:item_model_property + ConditionProperty::Custom condition resolution jar carries both bound models/textures (bound swaps only centre gem red->green 14px plain/9px dim vision+pixel diff jar textures agree) component presence expressible no blocked symbol part gate.log. Build forms BUILD_LOCAL unset forwarded FIRST unit/clippy/fmt/build/check remote scoped-local only after logged forwarded failures exact steps fits (forwarded FITS_EXIT:2 no target remote local Powah fits FITS_EXIT:0) e2e (forwarded EXIT:1 CTL required local launcher env slices25-34 form) verify-package local launcher local native-11cd443 built. TDD red first bound_look stub 163 passed 1 failed TEST_EXIT:101 forwarded to green164 passed. Two measured traps fixed in-slice (1) typed component read answers nothing client render snapshot bound card stayed red hand+GUI forced-true probe drew green isolating read fix raw powah:bound_player patch-presence upstream own has test. (2) first pixel counter mistook green chat text for gem while vision showed red stopped localized (672..857,576..599) chat vs card crop leg now counts only held-card box settle-shots. Proved in game vision frames read boundlook-bound-dim.png held dim GREEN centre gem teal trim no red card hotbar green chat Player10861 boundlook-bound-plain.png plain GREEN gem hotbar green unbound frames RED same poses. Final-leg counts agree images both ways dim unbound red7763/green0 -> bound red0/green4741 (bound_player parsed) plain red8321->green6375 PASS EXIT:0. SELFTEST=bound-look FAIL flipped bound dim drew bound green look EXIT:1 control Unknown block type powah:binding_card_dim EXIT:1. Regressions same run/package all PASS EXIT:0 binding-card-dim pane-lens lens-of-ender crystal-blocks charged-snowball dry-ice uraninite reactor thermo magmator link. Ladder clippy/fmt exit0 check powah0.2.35 Made for 11cd443 verify-package1/1 dialect exit0 384 files all21 carry checks exit0. Gates check-slice exit0 e2e logs163/163 and214/214 exit0 skills PASS."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-13"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "4f6f05f6b83979c735d15a28967eb7456e7e44ac477860b6b2010b821eaaed6b"
+changelog = """Powah 0.2.34 dimensional binding card (slice 34): build forms BUILD_LOCAL unset forwarded FIRST per step (unit/fmt/clippy/build/check remote); forwarded e2e attempted first EXIT:126 remote script permission logged scoped-local e2e leases slices 25-33 form; scoped-local also fits local verify-sdk-package local launcher build established precedents. Say-which satisfied per step only e2e/fits/launcher/verify scoped-local. Gate per part logged first in bindingcarddim-slice34/gate.log: card-kind distinct item id isMultiDim is item identity; conversion plain-only item_interact_mob exact EnderMan/Endermite config default true; dim binds by use; transmitter dim test; recipe none in jar. Cross-dimension charge route measured-refuted then replaced: tick_server ticks only levels with players (docs/server-levels.md:29 diagnostic 158 same-level charge lines none after teleport) and BE writes gated to level in place (native_block_entity_write_key). Replacement proven in game: self-registration + player_tick_post poll capped at buffer minus owed own-tick debit of owed. Deviations in notes (in-memory owed lost on break-away/reload; ON/OFF signal reads unpowered cross-dimension). Two measured product fixes: (1) client must answer SUCCESS without converting — server-only None fell through to use and bound converted card same click (red logs kept); (2) poll/shadow-ledger route replacing dead BE-tick route. TDD red 161 passed 2 todo-failed TEST_EXIT:101 to green 163 passed. Ladder unit/clippy/fmt clean build x2 byte-identical check/fits Made for 11cd443 verify 1/1 dialect 384 files carry slices 22-34 checks launcher built. Proved in game final launcher native-11cd443 delivered bytes: bound plain on cow plain1 dim0 cow standing x1 differential; bound plain on summoned enderman survival plain1 to0 dim0 to1 parsed powah:bound_player preserved stack dump enderman gone x0; unbound plain on endermite dim2 slot stack no components parsed endermite gone use then binds dim card; cross-dimension player in minecraft:the_nether both banks preset 400000 item 16000 to 27000 FE (+11000 whole 500-steps) from dim alone drained window 405000 to 405000 FE exact over 40 ticks (plain charges nothing) on return dim bank exactly0 plain bank388500. SELFTEST=binding-card-dim FAIL EXIT:1 flipped charged item by 11000 FE across dimensions; control Unknown block type player_transmitter_starter EXIT:1. Regressions same run all PASS EXIT:0 pane-lens lens-of-ender crystal charged-snowball dry-ice uraninite reactor thermo magmator link. Gates check-slice exit0 e2e logs148/148 and200/200 both forms exit0 skills PASS changelog no backslash escapes verified grep count0."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-13"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "807ce269e2bd8684ae2875b53511e7dbdfb1cbf2908c0dee2c1a5f9261b39651"
+changelog = """Powah 0.2.33 photoelectric pane to lens (slice 33): gate first all parts green no blocked symbol — pane registration Itms.java:48-49 and recipe (jar shaped dld/lpl/dld) already carried; interact route pin hook:item_interact_mob v2 via PearlPart precedent; exact-class target = kind equality minecraft:enderman/minecraft:endermite; give/kill/spend via give_stack/remove(Killed)/hand_slot; config general.lens_of_ender default true (PowahConfig.java:54) carried at default (deviation stated, disabled branch unit-tested), death sound not played (deviation). TDD red 160 passed 1 failed TEST_EXIT:101 to green 161 passed; clippy/fmt/check forwarded BUILD_LOCAL unset exit 0; fits scoped-local Made for 11cd443 exit 0; verify-package 1/1; dialect + carry checks exit 0; launcher native-11cd443 built. Forwarded e2e failed first EXIT:127 logged, legs scoped-local slices 25-32 form. Proved in game: panelens main PASS panes 2 lenses 0 cow x1 to panes 1 lenses 1 enderman x0 to panes 0 lenses 2 endermite x0 EXIT:0; SELFTEST=pane-lens FAIL EXIT:1; control FAIL EXIT:1; lens-of-ender, crystal, charged-snowball, dry-ice, uraninite, reactor, thermo, magmator, link all PASS EXIT:0 same package. Package built twice byte-identical. Gates fresh check-slice exit 0 e2e logs 126/126 and 187/187 both forms exit 0 skills exit 0."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-13"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "d672f389ad8fb72e56698539b4f568e90d9832c24932a3e3b1e63a28d1d5ad69"
+changelog = """Powah 0.2.32 Lens of Ender (slice 32, finish-only respawn: prior agent died after ladder + launcher build before any e2e leg or record; adopted verified artifacts re-checked byte-identical, jar gate re-verified independently, two harness defects in tools/e2e-lensofender.sh fixed, all missing legs run; no product source changed in this respawn). BUILD_LOCAL unset compiles forwarded; scoped-local only fits, verify-sdk-package and launcher build (slices 25-31 form). Forwarded e2e tried first via build-slot e2e and failed remote (relative script path exit 127, log kept), so legs ran local via build-slot run step e2e with launcher env. Gate jar Powah-6.2.10 tag v6.2.10: item registration plain 64-stack no recipe exists expressible; install via use_item_on_block expressible; generation-without-sky expressible (runtime rule already existed, glue now reads saved has_lens_of_ender flag); removal drop via block_drops expressible with stated deviation only break route pops lens (upstream pops on any removal). Pane-to-lens acquisition gated expressible via ItemPart::item_interact_mob but deferred to next slice. Proved in game launcher native-11cd443: main PASS EXIT:0 — roofed starter panel at noon held exactly 5000 FE unfitted while open control rose +180 FE over dt=9 (20 FE/t); fitting lens (2 held to 1 inventory_change -1; second use free) read sky covered day true lens fitted and generated +100 FE over dt=5 at exactly 20 FE/t; survival break dropped panel x1 and lens x1 parsed, unfitted panel dropped no lens. SELFTEST=lens-of-ender FAIL EXIT:1 (120 FE over 6 ticks); unmodded control refuses panel id. All 8 regressions PASS EXIT:0 same bytes (crystal-blocks, charged-snowball, dry-ice, uraninite, reactor, thermo, magmator, link). Harness fixes red logs kept: open column must clear to y250; face-aimed interact refuses 1/16-slab panel so leg point-aims look-at 44.5 100.03 62. Ladder: 160 unit passed (was 157), clippy/fmt clean, package built twice byte-identical, check/fits/dialect/carry green, launcher build green."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-12"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "92cc2d7f6a473d326ea515018895c602472eebf9996551fc33d02b704f35d6ba"
+changelog = """Powah 0.2.31 crystal storage blocks (slice 31, finished by adoption after provider death): four remaining blocks energized_steel_block, niotic/spirited/nitro_crystal_block carried on slice-28 uraninite_block shape (registrations hardness/sounds/tool, blockstate/models/item-def/texture, loot, 9-to-1 + 1-to-9 recipes, tags) via existing generators. uraninite_from_uranium audited blocked(c:ingots/uranium): prepared 26.3 data holds only minecraft, greps for ingots/uranium and uranium both 0 lines, no row in powah data/src — no row written, no craft claimed. Proved in game on exact bytes (re-verified from logs by finisher): per block 9-to-1 craft (result count 1 parsed, inventory 1 block / 0 material), hand-place read back by ctl block own id, mineable/pickaxe tag Test passed, survival iron-pickaxe break drops itself x1, 1-to-9 back to 9 parsed. Regressions same package: charged-snowball, dry-ice, uraninite, reactor, thermo, magmator, link all PASS EXIT:0 (magmator/link logs copied sha-identical into powah-e2e suite). Default PASS EXIT:0; SELFTEST=crystal-blocks FAIL EXIT:1; control Unknown block type EXIT:1. Ladder at pin 11cd443: 157 unit tests pass, clippy/fmt clean, carry checks 22-31 all exit 0, package built twice byte-identical (adopted logs), check/fits/dialect green, verify-package 1/1 fresh at finish, launcher built. BUILD_LOCAL unset at finish (no source changed, no leg rerun)."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-12"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "f1f56c2536b07b0e1a3e125210da14ccf317dc8cba4d8bfb8d0facaba2953e1c"
+changelog = """Powah 0.2.30 charged snowball (slice 30): gate green per part, no blocked parts. Item carry (Itms.java:72 stacks 16), energizing row 13 (RecipeProvider.java:1908, 1 snowball @ 500000 FE), entity registration (authored entity_type decl, snowball template, damage 0), throw (engine throw_item speed 1.5 inaccuracy 1.0), blaze damage (projectile_impact hurt=minecraft:thrown, direct=projectile, causing=thrower), lightning (LevelRef::strike_lightning; deviation recorded: cause is pin mod, not owner player). Key finding recorded: vanilla snowballs deal 3 to blazes in vanilla itself (jar copied rule + lightning); bolt flash-series count makes settled health 15.0/10.0 (both observed and recorded). Proved in game on exact bytes: orb 0/500000 FE (recipe powah:charged_snowball x1 inputs 1), rod 600000->100000; stacks 16+16 of 32; blaze settled 10.0 (17.0 thrown step caught on two runs; one-series run settled 15.0); wither skeleton settled 10.0 bolt-alone; vanilla settled blaze 17.0 min 17.0; wall pig converted, far blaze 17.0. Dry-ice/uraninite/reactor/thermo/magmator/link regressions all PASS same package. Default PASS EXIT:0; SELFTEST=charged-snowball FAIL EXIT:1; control unknown item EXIT:1. Ladder at pin 11cd443: 157 unit tests pass (red-first census+runtime failures), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, dialect + carry checks 30/29/28/25/24/23/22 all 0, launcher built. Compiles forwarded; scoped-local fits/fmt-write/verify/launcher. Harness traps documented with kept logs (dripstone suffocation, bolt-set fire, anchored-selector limit, 1-based ctl select)."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-12"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "fd89e1fec4d905d86065cd8e11834348f4a96cd8a55eec46cf5f2c82716f43b7"
+changelog = """Powah 0.2.29 dry-ice worldgen pair (slice 29): gate green per part, no blocked(symbol). Registration Blcks.java:76 rock 2.0/8.0 authored block declaration (stone template/sounds, requires_tool), slice-24 row. Blockstate/models/item-def/texture, drop-itself loot, placed feature, biome modifier, c:ices/dry tags carried byte-for-byte. Configured feature (Features.java:54, ore size 17, both hosts) authored in pin 26.3 worldgen/feature shape. has_dry_ice jar tag [#c:icy, #forge:is_cold/overworld] (req-false, neither exists at 26.3) authored expansion to 8 vanilla freezing biomes; pickaxe membership appended. Energizing (RecipeProvider.java:1910): TWO c:ices/blue slots to 1 dry ice at 10000 FE (jar corrected brief one-ice guess), runtime row 12, c:ices/blue = minecraft:blue_ice. Proved in game on exact bytes: hunt verified frozen river, natural count 772 over 5x5 chunks (y -64..64) with find-block + ctl block readback at 1672,10,936; /place feature stone 41 vs air 0; both tags pass; survival iron-pickaxe mine drops itself x1; orb 0/10000 FE (recipe powah:dry_ice x1, inputs 2), output x1, rod 200000->190000 exactly. Harness defect found/fixed: tp-grid biome hunt found nothing at seed 20261211 (kept red log); probe showed frozen peaks 212 blocks away but no grid point in icy quart — hunt rewritten to /locate biome + /execute if biome verify, no assertion weakened. Default dry-ice main PASS EXIT:0; SELFTEST=dry-ice FAIL flipped EXIT:1; control Unknown block type EXIT:1. Regressions same package (uraninite incl block, reactor incl carbon/redstone, thermo, magmator, link) all PASS. Ladder at pin 11cd443: 156 unit tests pass, clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, dialect 0 (364 files), carry checks 29/28/25/24/23/22 all 0, launcher built. Compiles forwarded; scoped-local fits + local verify + local launcher; e2e local step-e2e.
+"""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-12"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "e5a3bd5bce1d0fbb3480df3ac693bf0884da741ee281b72520ab04ab83171a65"
+changelog = """Powah 0.2.28 uraninite block + reactor carbon/redstone proof (slices 25-28 consolidated publish): uraninite_block carried from jar Powah-6.2.10 (Blcks.java:63 Properties.metal 2.0/20.0; blockstate/models/item-def/texture/loot drops-itself/advancements x2/c:storage_blocks/uraninite/lang all carried byte-for-byte). Both recipes shapeless in jar (9 uraninite to 1 block; 1 block to 9) — brief 3x3 guess corrected. needs_iron_tool left as jar c:ores/uraninite (ores only, crystal-block precedent); raw_uraninite_block is orphan texture, not carried. Authored block declaration (2.0/20.0, iron_block sounds) via carry_slice28 (13 files). This block is the behaviour change making 0.2.28 differ from published 0.2.27 (entry-diff during slice 25 proved reactor code already shipped in 0.2.27; slices 25-27 re-proved reactors incl. carbon/redstone slot windows mirror-exact on the unpublished re-cut). Proved in game on exact bytes: 9 uraninite crafted 1 block in real table (x1 parsed, 9 consumed), hand-placed/read back, both tags pass, survival iron-pickaxe mine drops itself x1 parsed, 1 block crafted back to 9 uraninite parsed; reactor (incl carbon/redstone mirrors), thermo, magmator, link all PASS same run; SELFTEST=uraninite-block FAIL EXIT:1; unmodded control Unknown block type EXIT:1. Ladder at pin 11cd443: 156 unit tests pass, clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, dialect 0, launcher built. Compiles forwarded; scoped-local only fits + local verify + local launcher build.
+"""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-12"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "fdb6b555ca45c147288b9705edf4cb0b2c33ba61bda1f8c9c125c077fa4a6290"
+changelog = """Fixes the PR 1850 rule-1 server-authorization defect in the wrench LINK path (verified against current code first, review text treated as untrusted). Confirmed at the named site: LINK selection was process-wide with no player/dimension identity, and stored rod data was written via merge_data without checking the acting player at the stored destination. Pin surface measured: PlayerRef::may_use_item_at (players.rs:414, fail-closed None for stale/other-level) and permission_level (:377) exist, so the stored endpoint CAN be authorized and LINK stays enabled (no disable path needed). Fix: selection scoped to (clicking player, click dimension key); may_use_item_at must be Some(true) at BOTH clicked and stored endpoints (recorded face) immediately before merge_data; denial stores/writes/consumes nothing. Same rule-1 class at CONFIG/ROTATE clicked-endpoint writes fixed with the clicked-endpoint gate (hook preempts the vanilla check). Sibling paths audited unchanged with reasons: bucket paths (clicked endpoint only via the game fluid handler, no stored destination), rod_tick placement-search write (machine's own tick, no acting player), Queue/OUTPUTS/ITEMS/ENDER_CHANNELS (level/dimension/registry-keyed, no player-triggered stored destination). Residual deviation unchanged: WRENCH_MODE selector is dispatcher op-2 command only (per-stack mode still impossible at pin). TDD red first (150 passed, 6 LINK todo failures, exit 101), then green 156 passed. Proved in game on the exact bytes: adventure clicks refuse with rod none/orb none while the rod keeps its search orb; creative retry stores and links; an Overworld selection is invisible in the Nether (rod none/orb none) and the Overworld rod is unchanged and still stored after return; SELFTEST=wrench-authz and SELFTEST=link flip to FAIL/EXIT:1, control FAIL/EXIT:1; thermo/magmator/uraninite/reactor mains PASS/EXIT:0 (magmator+reactor each needed one rerun for first-run load flakes on untouched paths, green unchanged — recorded). Ladder: clippy/fmt clean, check + fits green, verify-sdk-package 1/1 local, dialect clean, package built twice byte-identical. Two forwarded unit runs died writing remote objects before any test ran; retry green (remote flake recorded).
+"""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-11-24"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "41c3456e743ad4cf85d68812a086532f1afc0429cb0c1033f1bbcc415f90a225"
+changelog = """This version finishes the side config, the last half of the machine control gap: each face now stores its own transfer type rather than a boolean, with the four types and their order read from the reference. The defaults are not uniform and are carried as the jar has them — cells, hoppers, transmitters and ender machines start at all on every face, while furnators, solar panels and dischargers start at extract, and the orb and cable have no side config at all. Proven on a cell whose north face was set to none: the sink stayed at zero across twenty ticks while the south face delivered exactly five hundred energy a tick, the two stores conserved to a round million, and flipping the face back resumed charging. The full replay reached this slice with every earlier phase green, then false-failed on a harness regex that demanded a space before the comma-separated fields; that run was discarded and the verdict came from bounded legs.
+"""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-11-24"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "f954aa9099f1ab550176602d406c1a71cba78fde765f881a65c75e58206cbd40"
+changelog = """This version finishes the comparator family: the energizing orb now answers with the number of non-empty stacks in its seven slots, capped at fifteen, and a rod answers with its own buffer fraction, which the machine already computed. A cable still answers nothing because it stores nothing, and giving it a signal would only have made the family look complete. The orb's reading is a count, not a charge fraction, which is the part a generic implementation would have got wrong. Proven at the wire rather than at a block, because a comparator has no block entity here: three blaze powder in the orb reads three, a full rod reads fifteen, a half-full rod reads seven, and a cable beside a full chest reads nothing while the chest itself reads one. The inverted orb assertion fails at the count it should have produced, so the leg cannot pass vacuously.
+"""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-11-23"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "c6f1e813acea2b4891f40eebfc1e49e5ee889449715458206939234fb53f0ac2"
+changelog = """This version makes a comparator read a machine's own charge instead of the container behind it. Eight kinds answer it, which is exactly the eight that already print a comparator figure, and the ones that store nothing stay silent rather than reporting zero for the wrong reason. Two things in the brief were simply wrong and the game settled both: a comparator has no block entity here, so its output is read at the redstone wire the game itself drives rather than queried from the block, and a cell half full reads seven rather than eight, because the fraction is taken of fifteen and truncated. Proven at three charges with the wire in front: half full reads seven, full reads fifteen, a quarter reads three, and each change is announced to the neighbours rather than waiting for a read. The differentials are the ones that matter: a stone reads nothing, and a cable beside a full chest reads nothing while a comparator on that same chest reads one.
+"""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-11-23"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "70f218d63974277c44b1d98fe6fd2a90b3fb131e45ecc212972ff532e3d9cf04"
+changelog = """This version gives every machine that has one a redstone mode: ignore the signal, which is the default, or run only while powered, or run only while unpowered. The reference's set is exactly those three and it is followed machine by machine rather than applied wholesale — eleven machines honour it and each gates the same thing the reference gates, so a cable refuses an insertion while a discharger's own item drain stops but its side extraction keeps running. The mode is saved where the reference saves it and not where it does not, so a broken machine's item carries its buffer and never its mode. Proven in game on all three modes and both polarities: a shut gate charges nothing over twenty ticks, the same rig charges again once the block is removed, ignoring the signal charges while the block is still there, and the powered and unpowered cases each behave as their own rule says. Five runs each caught a real defect, and they are recorded rather than smoothed over: a command word that was accepted but sent differently, a clamp that ran before the test item arrived, a foreign block answering a mode it has no field for, a shared channel that made a starter cell look wrong, and a pickup platform that had gone missing.
+"""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-11-23"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "8b264c5d2e9a3da6073c9dc17229cd474d625ed63aabb56d6900922df5be951a"
+changelog = """This version adds the player transmitter and the binding card, so a machine can charge a player's inventory rather than a block beside it. The card is bound by using it, and the transmitter reads the name back and charges the bound player's items through their own energy handler at the tier's rate. Proven in game on the numbers: a card used from the hand binds to the operator and the transmitter names them; ten thousand in the buffer goes onto a cell item in that player's inventory and the transmitter reads exactly zero; a hundred thousand spends exactly five hundred a tick measured on the game clock, with the item gaining whole steps that add up against the same window; a blank card charges nothing and spends nothing; the nitro tier clamps two billion and names a million a tick. The slice also fixes a defect that predates it: a cable network rotated its starting port, so two storages on one cable ping-ponged the same charge and never equalized, which had also been making an older test pass or fail on which parity the harness happened to read.
+"""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-11-23"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "49ba3462341a8460bd020a5e5816113a974be3fee78555d226eab4923b71612f"
+changelog = """This version adds the ender cell and the ender gate in all seven tiers, which are not storage blocks at all: the energy lives in a world-level store keyed by owner and channel, so every block on one channel is the same battery and a fill into one is a fill into all. That is why a broken cell carries nothing on its item and a relaunch loses nothing, which is the opposite of every storage block this port has built so far and is the reason the leg checks it by moving one cell to another channel and reading its peer unchanged. Proven in game on the numbers: two cells on one channel both read a hundred thousand and name their own tier's transfer, the moved cell reads zero on its new channel while its peer stays exactly where it was and finds the energy again when moved back, an extender gives the channel its own capacity, and a gate feeds only the face it faces at the cable's rate while the hopper behind it stays empty. One arithmetic error of my own was caught by the red: an expectation of four million and one against a value of four thousand and one, and the expectation was corrected rather than the code.
+"""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-11-23"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "13f0e7be10390536b39ae315d81878f257e5a5921f2cf7c071b45c60d6cfc9b4"
+changelog = """Slice 10, the solar panel ladder: seven tiers of panel that generate only when they can see the sky, in a dimension that has sky light, and in daylight — three conditions, each read from the game rather than assumed. The proof is built from differentials rather than a single positive: the panel gains one hundred and twenty energy over six ticks measured against its own clock, exactly twenty thousand from twenty of room and never above it, and holds five thousand unchanged for sixty ticks both under a stone and at midnight, which separates the sky from the day. Its buffer extracts through the bottom face only, so the cell underneath reads fourteen hundred and twenty while the cell beside it reads zero and the panel's own buffer stays empty. The nitro tier clamps two billion to forty million and names its two rates. Two defects the legs found are fixed: the shared push read its buffer through a face the panel does not extract on, so it pushed nothing downward, and my own craft-check data put panes in every tier's top row, which the table correctly refused. Every one of the seven drops itself and the pane and its recipes craft.
+"""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-11-23"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "387259ea8a3b6ce0975279cd4f4d67620d8c2fc11d1c634a76cc8113e32045f3"
+changelog = """Slice 9, the energy hopper in all seven tiers: a block with a keep-reserve and no slots of its own, which takes the container on the face it faces and charges the items inside it from its own buffer. The rule that makes it interesting is that the buffer and the per-item charge rate are different numbers, and the game leg proves the rate against the game's own tick counter rather than a sleep: seven ticks take three thousand five hundred from a starter hopper, which is five hundred a tick, and an item in a chest reaches exactly the amount the arithmetic predicts. Four counterfactuals sit in the same run: a hopper facing away leaves its container alone, an item with no energy buffer takes nothing at all, a machine with no mob or no fuel equivalent is irrelevant here because the hopper's own barrel reads zero and then five thousand, and a placed-back hopper keeps its stored charge. The seven tiers are carried with their own capacities and rates, and the tags accept the real blocks while refusing a position where nothing is.
+"""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-11-22"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "d152d396ff809f291b8bee6043f78ac1f1a23771a1b44dcfb6fb00c6f3b43950"
+changelog = """Slice 8, the energy discharger at all seven tiers: the mirror of the charge slot, a storage block that pulls energy out of the items in its seven slots through the item energy capability's extract side, which nothing had driven until now. Our brief had its capacity wrong and the artefact corrected it: a discharger uses the cell's numbers rather than the rod's, so the starter tier holds a million and transfers a thousand a side, and the measured line reads five thousand in the buffer with the item at zero. Proven in game against the block's own tick clock rather than a sleep: seven ticks moved seven thousand into the buffer with the item losing the same, the room arm stopped at a full buffer with four thousand nine hundred and eighty left on the item, a stone in the slot moved nothing, and the nitro tier reads two billion at two million a tick. A charged cell sitting beside one keeps its fifty thousand because the buffer is extract only, and all seven tiers drop themselves. The item draining goes through the item's own capability in a transaction at the end of the level tick, so a failed extract cannot lose or duplicate a charge.
+"""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-11-22"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "8cf04f34e5135e4e07a66a516c42da11c2841e82f82458d63b3ae29a480269d3"
+changelog = """Slice 7, item energy: a machine broken in survival now carries its buffer on its own item and gives it back when placed, and a machine with a charge slot moves energy into the items you put there. Our brief named a symbol that does not exist at this pin and a capacitor that is not chargeable; the artefact corrected both, and the mechanism is the item energy capability, with the machine block items themselves being what charge. Proven in game with the numbers the differential needs: a furnator broken at five thousand places back at five thousand, a doctored item naming two billion clamps to the tier, a plain item places empty, and a cell carries its four thousand. The charge rate is measured against the game's own clock rather than a sleep: six ticks moved four hundred and eighty FE at eighty a tick with the machine losing exactly what the item gained, then the balance arm left the machine at zero with forty on the item, and the room arm stopped at a full item with nine hundred and twenty left over. Two defects in the reference are recorded rather than copied: it keeps an item's charge in one field while the placement reads a different one, so a machine charged in a slot used to give the placed machine nothing, and it believes a saved payload as written and per stack, which is how a two billion FE item was accepted.
+"""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-11-21"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "3ab1b5b46df0285f14f5d8fd47367e1cd053cbf96e671bfe8e3bb2eca30ed358"
+changelog = """Slice 6, the two ladders completed: six more furnator tiers and six more cable tiers, so the furnator now runs from eighty FE a tick to forty thousand and the cable from two thousand to a million. Proven by reading every one of the fourteen numbers in game rather than by trusting the table: each furnator clamps at its own buffer under a request for far more than it can hold, each cable names its own rate in its readout, and the difference is observable through the blocks they feed, where a cell behind a starter cable takes five hundred a tick and the same cell behind a basic one takes a thousand. The nitro furnator is the one worth quoting, because its buffer was given exactly room for one coal so the read can be checked against the fuel rather than the machine: carbon reads eight thousand, not forty-seven thousand nine hundred and eighty. All eighteen new recipes craft with their exact outputs and ingredients consumed, and all twelve new blocks drop themselves. A selftest that demands the old rate fails, and the whole scenario on a game without the package fails at the first placement. Reactors stay recorded as blocked, because their fuel has no source in this pack at all.
+"""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-20"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "9b600446d7457809af1583b3f478881de5b066add4035c0d18ba14ae414bcdf3"
+changelog = """Slice 2: the dielectric and capacitor family — six items and eight recipes — so the three carried machine recipes finally craft. The leg drives a real crafting table through all eleven: paste, rods, casing, both capacitors, the furnator, the energy cell and the cables, asserting each result's id and count and that every ingredient is consumed (the lava bucket leaving its bucket), with an off-pattern grid leaving the result empty.
+"""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-09"
+game = "26.3"
+file = "powah.hmod"
+sha256 = "698b63fb7880f84729dda23d0c9a14ccca091ebd595b97a7c56b977efc981670"
+changelog = """First release: slice 1 of the port, with the full licence and corresponding source in the port repository
+"""

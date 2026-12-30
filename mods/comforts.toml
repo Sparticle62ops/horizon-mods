@@ -1,6 +1,6 @@
 id = "comforts"
 kind = "native-mod"
-name = "comforts"
+name = "Comforts"
 summary = "A Horizon port of comforts."
 description = """
 A port of [Comforts](https://github.com/illusivesoulworks/comforts) by Illusive Soulworks for Horizon — slice 1, a sleeping bag that sleeps through the night and **never sets the respawn point**.
@@ -9,7 +9,7 @@ A port of [Comforts](https://github.com/illusivesoulworks/comforts) by Illusive 
 
 - One block, `comforts:sleeping_bed`, on the `minecraft:white_bed` template (bed class, `facing`/`part`/`occupied`), 3 px high, hardness 0.1, wool sounds, `occludes: false`, head-only self-drop, a 3-white-wool recipe, the `comforts:sleeping_bags` block and item tags, a creative tab and its icon.
 - Sleeping uses the engine's bed path (`AbstractBed` → `PlayerEffect::Sleep` → `try_sleep`): reach, obstruction, the monster check, the sleep list, the stat and the `slept_in_bed` trigger are vanilla's — minus the respawn point, which is the mod's whole point.
-- Upstream's sleeping config keys, and one `.hnmod` that carries and loads its own content.
+- Upstream's sleeping config keys, and one `.hmod` that carries and loads its own content.
 
 **Not yet ported**
 
@@ -28,9 +28,112 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.15"
+published = "2026-12-25"
+game = "26.4.1"
+file = "comforts.hmod"
+sha256 = "e15255f07b9f919859bcc8da44d30438873f7f93d81701cfa1f9af2f4ff837dd"
+changelog = """comforts 0.2.15: the sleepingBagEffects lower clamps proven in game (D16) on the re-cut campaign pin ee172b7 / game 26.4.1. With sleepingBagEffects = ["minecraft:speed;0;0"], a full night in a fresh sleeping bag leaves minecraft:speed at amplifier 0 (power 0 clamped to 1, minus one) with duration_ticks in (0, 20] (0 s clamped to 1 s x 20); SELFTEST=effects-lower-clamp inverts the duration bound and exits 1. The port is re-cut from 7ec3f5b / 26.3 to ee172b7 / 26.4.1 (all 16 dyed bags, 16 hammocks, rope_and_nail and the config family unchanged), and the e2e harness now counts the hammock head drop from floor + inventory (26.4.1 lets the player pick it up while mining), aims every ctl break with look-at-block, and polls the D16 wake up to 240 ticks. No Rust change (48 unit tests, 0 clippy warnings). Hosted green run 51692815407 (GitHub ubuntu-24.04, head 1576744): package 174,949 B sha256 e15255f07b9f919859bcc8da44d30438873f7f93d81701cfa1f9af2f4ff837dd (two builds byte-identical, check EXIT:0, fits EXIT:0 at ee172b7 / game 26.4.1), default e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 21 frames read-open against parsed assertions, sha256 hashes and verdict recorded, PNGs deleted; family inversion run 51698065301 FAIL EXIT:1 with `(17 0)`."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-21"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "0b73e5eccbad6adde39a495b4912257a76c257e0878f32cd6cbe62f48ee7bd0b"
+changelog = """Early-wake phantom restore (D11): WakeDuties/wake_duties(block_id, phantom_before) restore the recorded phantom timer when the pin wakes a sleeper whose bed is gone and player_bed_leave fires with the head position already air; bag wake effects/break roll run only while the bag stands. Red hosted 50762495269 (5x E0425 wake_duties EXIT:101); green 50773363712 (48 passed 0 failed, clippy 0 warnings, package x2 identical 174,807 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST FAIL EXIT:1, SHOT_GATE=PASS 14 frames read-open/deleted; D11 head air, time_since_rest 306->338 delta 32); family inversion 50779972208 (selftest_name=early-wake, inverted leg FAIL EXIT:1, 14 frames read-open/deleted). Package sha256 0b73e5eccbad6adde39a495b4912257a76c257e0878f32cd6cbe62f48ee7bd0b.
+"""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-20"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "77ed2440453b72812d019b78c55dae975f11bcd16adaf30b172f325ed2ac05d8"
+changelog = """Phantom-rest restore fixed: deep_delta = before.saturating_sub(current) exact property current + deep_delta(before,current) == before (prior overshoot +100 ticks); in-game D10 tsr objective proves sleepingBagsStopPhantoms true 7238->10; false restore 312->340 delta 28 (<90); hammocksStopPhantoms false noon hammock 568->598; 47 tests, 0 warnings; hosted red 50624395217 (46 passed 1 failed before 1000 current 0 left 1100), green 50627153412 SHOT_GATE=PASS frames=20 (10+10 deleted), family 50630779027, default e2e PASS EXIT:0 and SELFTEST=phantom-rest EXIT:1. Package built twice byte-identical (174,144 B, sha256 77ed2440453b72812d019b78c55dae975f11bcd16adaf30b172f325ed2ac05d8), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-20"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "f9a05271866c93d16a351341d4256997fa126d79a659029a5da5773e06f67d39"
+changelog = """Wake effects and luck multiplier: sleepingBagEffects parser (effect;duration(secs);power clamped 1..1600s and 1..4 power-1) applied on waking from >500-tick bag sleep, sleepingBagBreakChanceLuckMultiplier clamped -1..1; 46 tests, 0 warnings; hosted run 50563785146 SHOT_GATE=PASS frames=8, default e2e PASS EXIT:0 (speed duration 188 amplifier 0 after wake; luck 1.0; 100% break cancelled at luck1, broke at luck0) and family inversion 50566745229 SELFTEST=wake-effects EXIT:1. Package built twice byte-identical (173,980 B, sha256 f9a05271866c93d16a351341d4256997fa126d79a659029a5da5773e06f67d39), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-19"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "127fcc2378dd3c5378f0ff6d546b299891416190169f84c1e64f2c2b94095257"
+changelog = """restMultiplier server config: tired window timeSlept/restMultiplier with both spellings parsed and clamp 1.0-20.0 (default 2.0), replacing hardcoded REST_MULTIPLIER; 43 tests, 0 warnings; hosted run 50540967069 SHOT_GATE=PASS frames=7, default e2e PASS EXIT:0 and SELFTEST=rest-multiplier run 50544195371 EXIT:1 (at 2.0 click refused, at 20.0 sleeps). Package built twice byte-identical (171,100 B, sha256 127fcc2378dd3c5378f0ff6d546b299891416190169f84c1e64f2c2b94095257), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-19"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "384ba51bac8bfded021d157cb0708c88b905feeb37a9ea642c51535e03ae13dd"
+changelog = """Plain-model rope and nail: jar's plain rope_and_nail model carried and blockstate rotations emitted for both facings (east y=270, west y=90); 41 tests, 0 warnings; hosted run 50496399493 default e2e PASS EXIT:0 and SELFTEST=plain-model run 50500421208 EXIT:1 (fresh west rope reads comforts:block/rope_and_nail y=270, east y=90). Package built twice byte-identical (170,370 B, sha256 384ba51bac8bfded021d157cb0708c88b905feeb37a9ea642c51535e03ae13dd), check/fits EXIT:0; 6 frames read-open and deleted.
+"""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-17"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "4c5995bfbf8392c0d548002e2166f45f2433e5c3699447bb9bc32d9081861fc5"
+changelog = """Supporting rope model rope_and_nail_s carried with its nail texture and blockstate rotations; supporting=true now draws upstream model, released rope keeps plain model; H12 variant proof and SELFTEST=supporting-model inversion; no Rust change, 41 tests. In game rope at -13 variant comforts:block/rope_and_nail_s y=270 (supporting), rope at -10 rope_and_nail y=90; after break rope -13 plain y=90 and -10 y=270; default PASS + EXIT:0, inverted SELFTEST EXIT:1 naming expected supporting model not selected. Red 50468546475 e2e H12 selected rope_and_nail y=90 instead of rope_and_nail_s y=270 EXIT:1; green 50476228967: 41 passed, clippy 0 warnings, package x2 byte-identical 169,925 B sha256 4c5995bfbf8392c0d548002e2166f45f2433e5c3699447bb9bc32d9081861fc5, check/fits EXIT:0; 5 frames read-open."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-17"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "16fc0e0be9d6127b4611f4f5d0133477334e0eb808cb26f5911d8e866308ad41"
+changelog = """Hammock refusal fix (product change): client prediction cancels (InteractionResult::Fail + Flow::Cancel) when hammock_verdict errs so refused click no longer consumes the hammock stack; H11 phase proves missing-partner, no-space head and no-space foot refusals plus clear-pair control. In game missing partner reply ok=true changed=false inventory_change={} with actionbar convoy message, client and server stacks stay 2->2; head/foot stone gives not enough space; control hangs comforts:white_hammock_bed facing east part foot/head consuming one 2->1 and both ropes supporting=true. Red 50283956029 pre-fix missing-partner click consumed comforts:white_hammock_bed -1 EXIT:1; green 50367425953: 41 tests, clippy 0 warnings, package x2 byte-identical 168,458 B sha256 16fc0e0be9d6127b4611f4f5d0133477334e0eb808cb26f5911d8e866308ad41, check/fits EXIT:0; 3 frames read-open."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-17"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "ee663f99d4a5d71a7b0a02b7841297496b1429735c6621948d3629053106320e"
+changelog = """Replace the session-only supporting set on rope_and_nail with the declared `supporting` boolean block state, proven in game with the supporting=true hang readback and the named SELFTEST=supporting inversion; the 15 hammock colours and 32 recipes and vertical-refusal evidence were already in 0.2.4.
+
+Proven hosted in runs 50268915774 and 50273950889 at 7ec3f5b: 41 unit tests pass, fmt/clippy clean, two builds byte-identical, check/fits exit 0, default e2e PASS/EXIT:0 and named SELFTEST=supporting FAIL/EXIT:1, frames read-open and deleted. Package 167,904 B sha256 ee663f99d4a5d71a7b0a02b7841297496b1429735c6621948d3629053106320e."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-17"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "89289c5dfe388611616d1e2bea372bc979cb6d505900df4398e6ee2ce7281648"
+changelog = """Comforts 0.2.6 rope waterlogged state top-up 4 @7ec3f5b LGPL-3.0-or-later rank1 dispatch0 OURS-on-main Update main0.2.3 (0.2.5+0.2.4+0.2.3 on PR #2721): upstream 5ee1465 rope and BaseComfortsBlock bags/hammocks implement SimpleWaterloggedBlock; rope moved minecraft:lever template to minecraft:ladder facing+waterlogged upstream wall-only placement ladder own rule waterlogged real fluid source bucket fill/pickup water tick; server-only RopePart retired 0.2.4 vertical-click refusal in-memory supporting set stay; hammock/bags blocked(no-fluid-state-part) no bed template declares waterlogged self-declared property could never hold/flow water no Part answers getFluidState; gen_hammock.py 8 rope variants --check green e2e phase H7 written first head-break flake fixed mining until head air. Hosted runs GitHub pin 7ec3f5b red 50042362395 kept FAIL H7 rope state carries no waterlogged=false face=wall facing=east powered=false EXIT:1; intermediate 50047748002 head-break flake fixed; green acceptance 50056467042 e2e PASS EXIT:0 water bucket rope A waterlogged=false->true under waterlogged rope minecraft:water under dry rope air inverted SELFTEST EXIT:1 ladder 39 tests clippy0 fmt0 native0; recut 50068543835 redeployed identical package after README alignment. CI: backend=github (ROUTE_DECISION backend=github kind=full run=50056467042); single backend: no other backend tried. Visual: screenshots read-open 2 frame(s) sha256 248562a4…7dd1 262883c7…588 verdict recorded PNGs deleted. Package 166,944 B sha 89289c5dfe388611616d1e2bea372bc979cb6d505900df4398e6ee2ce7281648 x2 identical check fits7ec3f5b made for verify-sdk1/1; gates slice strict0 e2e9/9 strict skills PASS vision PASS ci PASS check_261_dialect 97 files generators --check green. Gaps bag/hammock waterlogged blocked pin rope waterlogged-at-placement/pickup template own only bucket fill exercised hammock BER auto-use item hammocksStopPhantoms blocked/unobservable far rope pop with hammock untested. Next far rope pop with hammock hanging H6 far rope no-hammock control logic; in-game hang red hammock break wall B far side assert wall air rope B air foot/head air exactly one hammock floor differential same wall break no hammock rope drop only inverted SELFTEST EXIT:1."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-12-16"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "1ac1c243cb525455e6eac5b2f63bfc0864c25d3c4c56ea1e7f5c3d1405ed288f"
+changelog = """Comforts 0.2.3 hammocks @7ec3f5b LGPL-3.0-or-later rank1 dispatch0 OURS-on-main Update hosted run49774276396 SUCCESS route github: gate hammock resume dyed bags+continue-sleeping landed not redone, harness-only fixes diagnosed: 49737742061 re-hang click missed wall lever 0.5 box ray eye0.62 fixed aim one cell east look-at-block assert both ropes, 49765291255 rope recipe gave 3 strings upstream AA /AX / A needs 4 slots 100,101,103,108, 49769296761 ceiling click consumed rope no block leg replaced floor-top click OPEN GAP recorded not claimed, G2 red bag given main inventory hotbar full fixed clear @s before G2/H gives, 49734322504 line106 give stick exit1 superseded not redone. Evidence ladder 35 passed clippy -D warnings0 fmt0 native0 e2e PASS EXIT0 SELFTEST FAIL EXIT1. Package110834B 1ac1c243 191entries version0.2.3 at pin check/fits dialect51 files generators --check green gates slice ok evidence repin-7ec3f5b e2e7strict0 skills PASS verify1of1 refreshed sdk logs 0.2.0 copies kept. Shots read-opened hashes cea614e1/34f98ad4 final + 53c9e027/55c12cb4 + f1d666dd/f4c7bf88 earlier runs deleted. Cleanup target798M PNGs temp clones removed."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-21"
+game = "26.3"
+file = "comforts.hmod"
+sha256 = "1bec3751abbdd259ada3e9cc10f1f02b1618209cd971e50b6c5a9e9293196bb9"
+changelog = """Carry-dialect repair: the `sleeping_bed` recipe was in the 1.21.1 object ingredient form 26.3 rejects, so it could not be crafted. Converted to bare ids. Proven in game: `sleeping_bed` crafts with its white wool consumed and the grid emptied. Its loot table was already in the 26.3 shape and is untouched."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
 file = "comforts.hmod"
 sha256 = "b9f3b8963a47e6069a4a94da87b905d396bf278a17445296a8a6b465924d38ef"
-changelog = "First release"
+changelog = """First release"""

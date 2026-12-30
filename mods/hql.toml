@@ -1,0 +1,61 @@
+id = "hql"
+kind = "native-mod"
+name = "Hypixel Quality Life - (HQL)"
+summary = "All-in-one Hypixel SkyBlock helper: items and recipes, search all your storage, bazaar and auction search suggestions, prices, HUD, skill helpers."
+description = '''
+**One mod for your whole SkyBlock day.** Find any item, price anything, and stop digging through your backpacks. `/hql` opens the settings.
+
+### What you get
+
+- **Find your stuff.** Press `O` to search everything you own: backpacks, wardrobe, sacks, island chests, museum.
+- **Know what it is worth.** Prices in tooltips, chests, trades and menus, and the value of a whole chest.
+- **Search faster.** Suggestions with item icons in the bazaar, auction house and museum searches.
+- **Every recipe.** All SkyBlock items beside your inventory: `R` for how to get it, `U` for what it makes.
+- **Your own HUD.** Scoreboard, pet, bars, item log and profit trackers, moved with `/hud`. The mana an ability took shows by the mana bar.
+- **A calmer screen.** Switches to leave out visual effects and particles, and a chat that stays when you change server.
+- **Help for each skill.** Slayers, mining, farming, foraging, fishing, enchanting, Diana and the Rift.
+
+## Multiplayer
+
+**Servers may forbid some of this.** Some features may be disallowed or trigger anticheats on the server you join: read its rules first and turn off what they do not allow. What changes your input, or writes to other players, is off until you turn it on. Nothing is drawn through walls. Not affiliated with Hypixel or Mojang.
+
+## Network
+
+No account, no telemetry. While you are on SkyBlock:
+
+- `hysky.de` and `gitapi.hysky.de`: prices; nothing about you is sent.
+- `api.hypixel.net`: the public page of the mayor, without a key.
+- `api.eliteskyblock.com`: the times of farming contests; and, only if you turn Farming Weight on, your player id, for your weight and rank.
+- `sky.coflnet.com`: the price history of an item, when you open its graph.
+- `/pv` needs a profile server, and none is set: it asks the one you name in `config/hql/server.txt`, which gets the name you look up.
+
+## Credits
+
+Features inspired by NotEnoughUpdates, SkyHanni, Skyblocker and SkyblockOverhaul. Developed with Claude: Opus 5.6.
+
+Items and recipes from the NotEnoughUpdates item repository (MIT, Moulberry), figures from the SkyHanni repository (MIT, hannibal2). The recipes of Minecraft itself are left out. NOTICE has the rest. Their authors do not support this mod.
+'''
+authors = ["Kriby45"]
+owners = ["Kriby45"]
+owner_ids = [357443224]
+license = "MIT"
+source = "https://github.com/Kriby45/hql-horizon"
+icon = "icons/hql.png"
+categories = ["utility"]
+tags = ["skyblock", "hypixel", "hud", "recipes", "bazaar", "auction", "storage", "qol", "mining", "slayer"]
+
+[[versions]]
+version = "1.1.0"
+published = "2026-12-30"
+game = "26.4.1"
+file = "hql-1.1.0.hmod"
+sha256 = "f2b988852cdc7833aa5619a6e30b48a2f6904c097cb47ece2840a939e0f67088"
+changelog = "Switches to leave out visual effects and particles; bazaar, auction and museum search suggestions; the chat stays until /chat clear; mana an ability took shown by the mana bar. Built for Horizon fbf1ec3."
+
+[[versions]]
+version = "1.0.1"
+published = "2026-12-25"
+game = "26.4.1"
+file = "hql-1.0.1.hmod"
+sha256 = "b25df0d385a224e5df867ca22b93090c090f3c368489001ecdfb282459d7f1c2"
+changelog = "First version."

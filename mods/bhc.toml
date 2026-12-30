@@ -1,6 +1,6 @@
 id = "bhc"
 kind = "native-mod"
-name = "bhc"
+name = "Baubley Heart Canisters"
 summary = "A Horizon port of bhc."
 description = """
 A port of [Baubley Heart Canisters](https://github.com/Traverse-Joe/Baubley-Heart-Canisters) for Horizon.
@@ -17,7 +17,7 @@ A port of [Baubley Heart Canisters](https://github.com/Traverse-Joe/Baubley-Hear
 - **Soul canisters count.** `getHeartCount` sums every stored canister, including the soul slot, so soul contributes 2 health each.
 - The amulet, the belt and the soul-heart variants beyond the canister are later slices.
 
-MIT: the original copyright and licence travel inside the bundle, not only in the source repository. Pinned to Horizon 1d63e0a and horizon-mixins 5a64af93.
+MIT: the original copyright and licence travel inside the bundle, not only in the source repository. Pinned to Horizon 0b14f8a and horizon-mixins e59da90.
 """
 authors = ["Traverse-Joe", "AdLf0208"]
 owners = ["AdLf0208"]
@@ -29,9 +29,105 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.12"
+published = "2026-12-25"
+game = "26.4.1"
+file = "bhc.hmod"
+sha256 = "c056313bd11476c37a054736303d47ba3dfd0b91905707e14950ef26f9863039"
+changelog = """bhc 0.2.12 — the Heart Amulet and Soul Amulet land at pin ee172b7 (game 26.4.1). Items bhc:heart_amulet (four canister slots) and bhc:soul_heart_amulet (five: red, yellow, green, blue, soul), carried with the jar's MIT textures, models, lang and the bhc:heart_amulets tag; recipes: heart_amulet from 3 glass (#c:glass_blocks/colorless) + 2 string (#c:strings) + any heart (#c:hearts), and soul_heart_amulet shapeless from heart_amulet + bhc:soul_heart_crystal (upstream's custom bhc:amulet_shapeless carried as vanilla crafting_shapeless). Each amulet is a real 4/5-slot item container whose colour canister slots appear on the survival inventory through the pin's mod inventory-slot surface (MenusRegistrar::inventory_slot + a PlaceProvider over ItemPlace::Nested); while an amulet is carried its container is the authority for the health bonus (2 health per stored canister, the existing bhc:extra_health formula), with the inventory scan as the fallback when none is carried. Also re-cut to Horizon ee172b7 + horizon-mixins 4b21053b, game 26.4.1. Hosted Tier G run 51709218290 (github, success): 69 tests passed, 0 clippy warnings, package built twice byte-identical 83,412 B sha256 c056313bd11476c37a054736303d47ba3dfd0b91905707e14950ef26f9863039, check+fits exit 0, default e2e PASS EXIT:0 (heart amulet with four red canisters in its red slot and an empty inventory -> max health 28; four more carried outside add nothing; soul amulet with four red + one soul -> 30; both recipes crafted), inverted SELFTEST FAIL EXIT:1, two read-open frames."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-12-16"
+game = "26.3"
+file = "bhc.hmod"
+sha256 = "6f4c2586cd5286e5d878a81b67adc15f55480d3a7314bf77efea5f0457716f33"
+changelog = """BaubleyHeartCanisters 0.2.11 audit-close census complete + enchanted golden apple recipe lands: 8 gold blocks around an apple crafts 1 minecraft:enchanted_golden_apple at a crafting table with ingredients consumed; amulet family stays pin-gated blocked(no Registrar API declares a mod equipment/accessory slot at 7ec3f5b). Hosted green run 49764603737 success: 65 tests, clippy/fmt 0, e2e PASS EXIT:0; RED 49735086156 recipe absent FAIL expected; inverted SELFTEST FAIL zombie dropped 2 hearts EXIT:1. Package 74,125 B sha 6f4c2586 135 entries x2 byte-identical deployed; check/fits 0, verify-sdk 1/1; gates slice strict 0, e2e strict green, skills PASS."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-12-16"
+game = "26.3"
+file = "bhc.hmod"
+sha256 = "93d1d46cc88e314f44f2330ec1ecc56bc51054d80f4daf3c5366e49d9b37448b"
+changelog = """BHC 0.2.10 relic food nutrition (weapons blocked on amulet) @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49733023492 SUCCESS route github/full (RED49730699030 drained food14 sat0.0 after eating still14/0.0 expected20 EXIT1 unit101) released0.2.110: gate Next-slice verbatim licence0 dispatch0 manifest0.2.9 4cf680f2 73091B PR #2508 OPEN main0.2.8 0.2.10 unused decision(b) jar blade/bow held-container weapons recipes spend bhc:soul_heart_amulet blocked amulet item parity forbids carrying blocked(bhc:soul_heart_amulet recipe ingredient — amulet blocked(no Registrar slot declaration at 7ec3f5b)) fallback PlayerRef::feed host/players1442 present. Landed relic-apple food nutrition wiring (feed full) TDD red unit101 -> green65 (64+1). Evidence PASS after eating food20 saturation20.0 patch/crystal/drops/starting-health green EXIT0 SELFTEST EXIT1 no shots headless. Package73549B 93d1d46c x2 identical deployed root 0.2.10 check/fits0 gates slice0 e2e25strict0 verify1of1 skills PASS cleanup target1.9G lock compare jar scratch deleted report var/migration/slice-bhc-vitality.md publishable yes appended retained #2508 state checked manual gh."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-12-16"
+game = "26.3"
+file = "bhc.hmod"
+sha256 = "4cf680f2f6a7b8d6f6f25bdb79ffb77386cbf3f8ddbf438189be06f8617f042e"
+changelog = """BHC 0.2.9 soul heart crystal @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49725658566 SUCCESS route github/full (RED49724444165 legs-only package did not provide soul_heart_crystal EXIT1) released0.2.110: gate Next-slice verbatim licence0 dispatch0 manifest0.2.8 9db6ac7e 71375B PR #2501 OPEN-at-gate merged-by-publish main0.2.7 0.2.9 unused amulet re-check short pin unchanged no slot-declaration API SDK parts/ blocked(no Registrar API declares a mod equipment/accessory slot at 7ec3f5b) stands crystal jar plain BaseItem no use recipe #R#/YAG/#B# 4 echo shards+amethyst+4 hearts spends amulet/weapons families not carried. Landed soul_heart_crystal item no src change 64 tests unchanged. Evidence PASS crystal.json -> soul_heart_crystal count1 slot200 grid consumed patch/relic/drops/starting-health green EXIT0 SELFTEST EXIT1 no shots headless. Package73091B 4cf680f2 x2 identical deployed root 0.2.9 check/fits0 gates slice0 e2e23strict0 verify1of1 skills PASS cleanup target695M lock compare jar scratch deleted report var/migration/slice-bhc-soulcrystal.md publishable yes Update fresh manual gh (#2501 MERGED checked)."""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-12-16"
+game = "26.3"
+file = "bhc.hmod"
+sha256 = "9db6ac7e099275e46d3bb68839235a6d04a4c3a0b6307cd98f966a2c44b2e4a0"
+changelog = """BHC 0.2.8 heart patches (amulet blocked) @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49722560289 SUCCESS route github/full (Circle401 recorded; RED49716257267 blue patch max_damage0 expected50 missing minecraft:damage component; harness-only failures leftover relic Resistance + held-click refire cooldown0 taps + recipe flake fixed) released0.2.110: gate Next-slice verbatim licence0 dispatch0 manifest0.2.7 7bfea0c6 61106B PR #2486 open-at-gate merged-by-publish main0.2.6 0.2.8 unused decision(b) amulet Curios necklace+container GUI pin has item-container+menus but NO Registrar API declares mod equipment/accessory slot (mod_slot_will_change/changed notices only) blocked(no Registrar API declares a mod equipment/accessory slot at 7ec3f5b) re-check new pins fallback heart patches all surfaces present use_item Part set_item_cooldown set_damage max_damage+damage components. Landed 4 heart patches heal/durability/cooldown/break-at-zero TDD red unit101 -> green64 (59+5). Evidence PASS all4 patch recipes crafted blue healed20 clamped held damage1of50 cooldown blocks immediate reuse red broke20th use durability20 relic/starting-health/drops green EXIT0 SELFTEST EXIT1 no shots headless. Package71375B 9db6ac7e x2 identical deployed root 0.2.8 check/fits0 gates slice0 e2e21strict0 verify1of1 skills PASS cleanup target1.9G lock compare jar scratch deleted report var/migration/slice-bhc-amulet.md publishable yes Update fresh manual gh (#2486 MERGED checked)."""
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-16"
+game = "26.3"
+file = "bhc.hmod"
+sha256 = "7bfea0c6f20cf976a95a8b1ff2e0427ef5fd603760bd0deaecd4b151f304e10e"
+changelog = """BHC 0.2.7 wither-bone/echo-shard extra drops @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49708798755 SUCCESS route github/full (Circle dispatch HTTP401 recorded; red legs-only49705810938 wither skeleton dropped0 expected1 EXIT1 unit101) released0.2.110: gate Next-slice verbatim licence0 dispatch0 manifest0.2.6 89bc9a7c re-measured PR #2475 OPEN-at-gate merged-by-publish main0.2.5 0.2.7 unused jar bytecode wither skeleton nextDouble<boneDropRate0.18 range0-1 ->1 wither bone warden<echoShardDropRate0.5 ->1 echo shard pin native_living_drops living_drops29 zombie/warden proved reaching loot_drops at pin dragon stays blocked(loot_drops never dispatched dragon death). Landed extra drops in loot_drops event.drops join deviation mob_drops gates not upstream spawnAtLocation bypass TC bone skip vacuous TDD red -> green59 (52+7). Evidence PASS rate1.0 wither skeleton dropped1 bhc:wither_bone zombie control0/0 warden dropped1 echo+2 red hearts rate0 halves0 relic+starting-health green EXIT0 SELFTEST inverted EXIT1 no shots headless. Package61106B 7bfea0c6 x2 identical deployed root 0.2.7 check/fits0 gates slice0 e2e19strict0 verify1of1 skills PASS cleanup target1.9G lock tmps deleted report var/migration/slice-bhc-drops.md publishable yes Update fresh manual gh (#2475 MERGED checked)."""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-16"
+game = "26.3"
+file = "bhc.hmod"
+sha256 = "89bc9a7c15dff5a34fa5b8aa49f4389155022dc152bf9eaf290b68e97f611f56"
+changelog = """BHC 0.2.6 starting-health base tweak path(a) @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49700238992 SUCCESS route github/full (Circle401 recorded; red legs-only49697879864 expected50 got40 EXIT1, unit E0425/E0609) released0.2.110: gate licence0 dispatch0 manifest0.2.5 e709883e re-measured PR #2458 OPEN-at-gate merged-by-publish main0.2.4 0.2.6 unused pin LivingRef::set_attribute_base host/living532-537 + attribute_base read present path(a) no blocked jar javap join-time setBaseValue(startingHealth) allowed&&>0 defaults false/20. Landed base write on difference while enabled unit52 (49+3) deviation upstream join-only port covers joins+reloads dragon stays blocked(loot_drops never dispatched dragon death). Evidence fmt/clippy/unit52/native0 PASS max health50 (base30+12 red canisters+20) parsed base30 base-alone30 clearing persisted30 tweak-off relic legs green EXIT0 SELFTEST inverted EXIT1 no shots headless. Package59489B 89bc9a7c x2 identical deployed root 0.2.6 check/fits0 gates slice0 e2e17strict0 verify1of1 skills PASS cleanup target1.9G lock tmps deleted report var/migration/slice-bhc-startinghealth.md publishable yes Update fresh manual gh (#2458 MERGED checked)."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-16"
+game = "26.3"
+file = "bhc.hmod"
+sha256 = "e709883e3b697d1de929ff4ce6b5327b1940b3645fe2c6aabcd3564a24f6b712"
+changelog = """BHC 0.2.5 relic-apple eating @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49695071535 SUCCESS route github/full override (Circle dispatch HTTP401 + GH secondary limit recorded) released0.2.110 (RED Circle7fb88094 legs-only heal expected36 got16 EXIT1 unit E0425; behaviour-green Circle43153bdb harness quoting bug fixed no src change): gate notes-tail Next slice artefact correction jar bytecode ItemRelicApple1.5.0 all three effects 1200ticks amp1 Resistance/Strength/Haste II heal20 nutrition20 always-edible licence0 dispatch0 manifest already7ec3f5b no recut registry0.2.4=delivered 0.2.5 unused no open PR baseline45 adopted artif. Landed relic-apple eating heal+3 effects1200t/amp1 creative keeps stack use once consumed survival food nutrition/saturation deviation recorded dragon stays blocked(loot_drops never dispatched dragon death). Evidence fmt/clippy/unit49 (45+4)/native0 PASS effect resistance amp1 dur1176 strength/haste likewise creative keeps stick clean EXIT0 SELFTEST EXIT1 no shots headless. Package58182B e709883e 107files x2 identical rebuild reproduces sha deployed root 0.2.5 check/fits0 gates slice0 e2e15strict0 verify1of1 skills PASS cleanup target2.2G lock tmps deleted report var/migration/slice-bhc-topup.md publishable yes Update fresh manual gh."""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-12-15"
+game = "26.3"
+file = "bhc.hmod"
+sha256 = "3735480a017ea236b5947c58c83da1fbcd8576cb144aa3f3dda7421084dcfb19"
+changelog = """BHC 0.2.4 recut + coloured canister chain @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49676813424 SUCCESS route github/full released0.2.110 (RED49666362170 FAIL package did not provide bhc:relic_apple EXIT1 baseline45; harness-fix49664227250 missing package /home/runner/work e2e PORT derivation flat checkout fixed script-relative kept): gate no Next heading scoped Gaps verbatim coloured canister recipes canister+heart+relic_apple+#c:wither_bones not ported needs deferred relic-apple/wither-bone items licence0 dispatch0 precheck3 manifest0.2.3@0a875da retired 49120B 2788a8ae recut repin-port.sh 0.2.4@7ec3f5b46c merge no open PR main0.2.3 sha matches old 0.2.4 unused repo AdLf0208/baubley_heart_canisters resume slice4 evidence adopted baseline45 intact per-part chain LANDED relic_apple+wither_bone items 9recipes incl soul smithing 5 c:tags jar textures byte-for-byte MIT dragon blocked(loot_drops never dispatched ender dragon death tick_dragon_death death.rs orbs/portal only) relic eating/amulet-Curios/starting-health not ported. Evidence fmt/clippy/unit45/warnings0 native0 PASS all16 item ids giveable both relic patterns crafted1 relic_apple 3bones+skull crafted6 wither_bone 1wither bone crafted6 bone meal coloured chain red->yellow->green->blue (red without wither bone crafted nothing) soul smithing blue+totem heart template1 (stick template nothing) EXIT0 SELFTEST FAIL zombie dropped2 hearts alive EXIT1 headline green no e2e-shots headless. Package55994B 3735480a x2 cmp identical deployed root 107files version0.2.4 check native-1/7ec3f5b26.3 fits made-for gates slice0 e2e13strict0(bhc-e2e form) verify1of1 skills PASS cleanup target56K stash92K tmp56K deleted report var/migration/slice-bhc-topup.md publishable yes Update fresh manual gh (main head0.2.3 checked)."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-11-22"
+game = "26.3"
+file = "bhc.hmod"
+sha256 = "2788a8aed2b919abbbdd33278ed31e4629f40f83265af6376ab60457fa2ff3ae"
+changelog = """Slice 4, the melted-heart chain: the items and recipes that turn a dropped heart into a permanent one, which is the mod's actual reward loop. Everything is vanilla data — four plain items, smelting and shaped and shapeless recipes, one tag — so no Rust rule changed and the smelting is served by the engine's own lookup. Verified in game from both sides rather than one: a heart enters the furnace and the read a little later still shows one in and none out, then the pair flips to none in and one out, with the same shape at each of the four cooking times, plus a stick in a lit furnace as the control that must produce nothing. The table legs use a different colour in the recipe's centre, which is what proves the hearts tag rather than one specific heart, and the six tier conversions run both ways with two negatives that consume their grid and yield nothing. Two of our brief's numbers were wrong and the artefact corrected them: the cooking times are a hundred through four hundred ticks rather than a single figure, and there are six conversions rather than three, so carrying three would have invented a one-way chain. One engine fact is recorded with it: the older object-shaped ingredients are dropped silently by the loader, so every carried recipe uses the plain string form."""
+
+[[versions]]
+version = "0.2.2"
+published = "2026-11-21"
+game = "26.3"
+file = "bhc.hmod"
+sha256 = "dc2e679ffa5ce5474caf14a9087806c46599859662dc5fcee4469f86462bf5ad"
+changelog = """The loot hook now reads the mob_drops gamerule itself, so a kill with the rule off adds no heart, and no rule refuses empty loot tables again."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-20"
+game = "26.3"
+file = "bhc.hmod"
+sha256 = "3668bc07a06008cb75401ccf05920e958983edeef098051b67022ce890fda406"
+changelog = """Slice 2 in game: the mob-drop miniature hearts now have a launcher leg — ten heart items giveable, the zombie dropping 2, the cow none and the warden 2/2/2/0, the canister recipe crafted with its ingredients consumed (and an undeclared pattern, plus a heart with no carried recipe, crafting nothing), and the canister's health table. Defect fixed: the loot_drops guard skipped every call with an empty table, which the engine documents as the case where the block or mob has none."""
+
+[[versions]]
 version = "0.2.0"
 published = "2026-11-10"
 game = "26.3"
 file = "bhc.hmod"
 sha256 = "b33bd4b13114f268c580a7c270627dbdcb516721d990cc071e2505e8ad6d5fb1"
-changelog = "First release"
+changelog = """First release"""

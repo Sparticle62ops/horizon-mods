@@ -1,0 +1,108 @@
+id = "papillon_kill"
+kind = "mod"
+name = "Papillon Kill Animations"
+summary = "Kill a player and their body plays one of 44 animations, at random, with sounds and effects."
+description = """
+Kill a player, and their body plays one of **44 animations**, three seconds each: backflip, rocket, disco, puppet, ragdoll, drill, pancake,
+butterfly and more, at random, whatever the weapon: you see them all before one comes again. A totem that saves a player plays nothing.
+
+- The body keeps its skin, armour and items. Once the server has taken it away, a glowing shape of it goes on.
+- Press F5 and type `/papillonkill` to see them one after the other on your own body.
+- Each has its own sounds and particles, all the game's own.
+- Any weapon counts: sword, mace, a block, bare hands, arrows, end crystals and respawn anchors. When you die, your own body plays one too.
+- Settings turn off the sounds, the effects or your own death.
+- Players only: monsters and animals die as ever.
+
+**Multiplayer:** it works on any server and only on your own screen: nothing is sent, and hits, reach and timing stay the
+game's. Some servers disallow mods of any kind: check their rules first.
+
+An original mod: its code, animations and art are its own. A WebAssembly mod: install it from the launcher's Mods page,
+with nothing to build.
+"""
+authors = ["fluxxy33"]
+owners = ["fluxxy33"]
+owner_ids = [217227875]
+license = "MIT"
+source = "https://github.com/fluxxy33/fluxxy-pvp-pack/tree/papillon/papillon_kill"
+icon = "icons/papillon_kill.png"
+key = "RWQnIFtA7/srIncsnAajOFynZXh4zjq4YeCe/WPETz7FaDl6TzCVvf55"
+categories = ["decoration", "utility"]
+tags = ["pvp", "kill", "animation", "death", "emote"]
+
+[[versions]]
+version = "1.1.8"
+published = "2026-12-30"
+game = "26.4.1"
+file = "papillon_kill-1.1.8.hmod"
+sha256 = "1b6254c50d587aa653549afb37beaf2884dd4513e8c6af4b6ef64ae133f8e8be"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIpOl+v6wBy5+EfolXAlqSw9pRPQfr0rZviJOE2VqpHaelB1zHz8cDRJE/XTgamtGdLSw0zc+WtlUi7USlcfMFA8=
+trusted comment: timestamp:1798617836	file:papillon_kill-1.1.8.hmod	hashed
+2LM0rVNWa94yH58Dkp+gmK6qcjQAeOmUY1xNsDN1o8PepdhuUQhF9YjwYWu98Gwk4bZrRWoHvvsdOWxLJ8p0AA=="""
+changelog = "The Discord link is gone from the settings and the page. Nothing else changes: your worlds and settings carry on."
+
+[[versions]]
+version = "1.1.3"
+published = "2026-12-27"
+game = "26.4.1"
+file = "papillon_kill-1.1.3.hmod"
+sha256 = "92ca0824711cf7474265e039b137a53335f9ff67042876cb49dd598cffd4487f"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIgUI2X7r2naBldcFylEkmbKlh36GS4OYqcO+L5lA5ow7eCjOsVyXdaciWbvAMGO8ql7Tt5qugDzE16VgE/eyxww=
+trusted comment: timestamp:1798393175	file:papillon_kill-1.1.3.hmod	hashed
+In6T1jLXtG3UTDCjEdiLMf/UUiGu3hYXephUz4X6rndvgkPp1NXib+0laEr7p7Q7ZX/8Tlprkj2GTHvSo5JBAQ=="""
+changelog = "A swing that misses, or that the server refuses, no longer counts as a hit: no more animation for a player you never touched."
+
+[[versions]]
+version = "1.1.2"
+published = "2026-12-27"
+game = "26.4.1"
+file = "papillon_kill-1.1.2.hmod"
+sha256 = "6007d57600a585c239dc1536a3c93239cce47c4e567899df2ce35ba921e2096a"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIok0LoslZXik0v0JQSQ1YI2Llni8ljhrgn9fon+o3ypvNBXkwP9DvsjKGO8ZayRNWMNedz8zCp2dnKOssZVHTwk=
+trusted comment: timestamp:1798389565	file:papillon_kill-1.1.2.hmod	hashed
+69Gt48RmdaGRtscK+xZDbzUPMPS/t6sFtbfDO0IbhOVaJgQ1GvodGhnMUAj6D+hVdqp70zHrbjBytDNTITq9Cg=="""
+changelog = "Really at random: whatever the weapon, you see all 44 animations before one comes again, from one match to the next too. A totem of undying that saves you or the other player no longer plays an animation."
+
+[[versions]]
+version = "1.1.1"
+published = "2026-12-27"
+game = "26.4.1"
+file = "papillon_kill-1.1.1.hmod"
+sha256 = "17414b4722159dc78d48025550b9cfed5dd27ed42e5902b9d3b4138e5073e231"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIpO08fdKR3OsdT5Xfgotvkv0f+sfFF/6Ocj4pa9/1yu6kiLsKAyKQ2P6Kj8bZI8pub4uv9xfcdSYcaRH2hdaggY=
+trusted comment: timestamp:1798371033	file:papillon_kill-1.1.1.hmod	hashed
+4N9p4R+mLl6WY/aokxw+Cyp/Vr473/wDKkHez4vWdM29EmM0pYW3vITzRSNlmyInIMS6IryII7HdRsjkoWaMCA=="""
+changelog = "Animations last twice as long: three seconds. Kills now play their animation on servers that show no death: when the loser is hidden, made a spectator, taken away, or named with you in the chat. Any weapon counts: sword, mace, a block or bare hands."
+
+[[versions]]
+version = "1.1.0"
+published = "2026-12-26"
+game = "26.4.1"
+file = "papillon_kill-1.1.0.hmod"
+sha256 = "737eecadba7734b4a5e3488df42112893ef6b4d488792717a8a6bcd820857f75"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIvxGr1iAM8Xa7bs90IWB6TUKlCe0ArQDBTpDjsh04voNS1SsFFcGmNlRJxyIeClDZDtV9iVTZvUefIXqVP+PdwQ=
+trusted comment: timestamp:1798280853	file:papillon_kill-1.1.0.hmod	hashed
+pcsZTdXlb/1Gpgsg3RGfsSXd8DAMcQ77uIGEGSzQVfbtCxa1QXMbRim+at/ZeYeEemlsJyJPCyfPivhyd4MWBQ=="""
+changelog = "16 new animations (44 in all), with the game's own sounds and particles for each. Kills by end crystals and respawn anchors count, and your own death is animated too. New settings for each, and the Discord link."
+
+[[versions]]
+version = "1.0.0"
+published = "2026-12-25"
+game = "26.4.1"
+file = "papillon_kill-1.0.0.hmod"
+sha256 = "5211dc740ee82b757f0ac7ca532fa5326cf766084b71fed771746f2e1ae792ca"
+signature = """
+untrusted comment: signature from minisign secret key
+RUQnIFtA7/srIkMZ//C0MYXIRV3tfFTUKVGV+UCTDxcbSLRUW6obmvhC56acC2G4/KeKwTeMV2PAzIjhy0iQeZSvcPhwbIUAOQA=
+trusted comment: timestamp:1798240623	file:papillon_kill-1.0.0.hmod	hashed
+wJcmEZafD2jaCz3ep7urMNCHBi9Rl0a6/T0SmVfEUWD1oVmel5EzqXDwIYM5Y3JWX9A+oi8xkvqqwJx9rykCDQ=="""
+changelog = "First release, for Horizon's 2026-12-25 (0342a42bd8279d6d5ba4b06ef6f3271b797f5667)."

@@ -1,0 +1,154 @@
+id = "voice_chat"
+kind = "native-mod"
+name = "Voice Chat"
+summary = "Simple Voice Chat client for Horizon: proximity voice, private groups, push-to-talk and voice activation."
+description = """
+Talk to nearby players on servers running [Simple Voice Chat](https://github.com/henkelmax/simple-voice-chat). You can speak with other Horizon players and with Java players using the original mod. This is an independent client for the Simple Voice Chat protocol, not the official mod.
+
+## Getting started
+
+1. Install Voice Chat and join a server running Simple Voice Chat.
+2. Press `V` and open **Settings**. Select your microphone and speakers.
+3. Click **Start** next to a device to test it. The microphone test includes your current gain and noise-processing settings.
+4. Choose push-to-talk or voice activation in the main menu. With the default push-to-talk setup, hold `Caps Lock` to speak.
+
+You do not need to install the original Simple Voice Chat client separately.
+
+## Default keys
+
+| Action | Key | Behaviour |
+|---|---|---|
+| Open the voice menu | `V` | Opens connection, microphone and menu controls |
+| Push to talk | `Caps Lock` | Hold to transmit |
+| Mute microphone | `J` | Toggle your microphone |
+| Voice chat off / on | `K` | Toggle all voice chat and close or reopen the audio streams |
+| Whisper | Not bound | Hold to speak quietly; assign a key first |
+| Open settings | Not bound | Go directly to audio settings |
+| Open groups | Not bound | Go directly to the group list |
+| Open player volumes | Not bound | Go directly to individual volume controls |
+| Show / hide the HUD | Not bound | Toggle Voice Chat's on-screen indicators |
+
+Change keys in **Options > Controls > Voice Chat**. The current bindings are also listed in **Settings > Hotkeys**.
+
+## Where to find things
+
+| Menu | What it contains |
+|---|---|
+| Main menu | Connection status, microphone mute, voice chat on/off, activation mode and recording when the server allows it |
+| Settings | Device selection and tests, voice and microphone levels, noise suppression, automatic gain, activation settings and hotkeys |
+| Groups | Your current group, available groups, group creation and player invitations |
+| Player volumes | Volume sliders for individual players and compatible audio sources |
+| Advanced | Output buffering, packet reordering and normal, reduced or disabled spatial audio |
+
+Groups can have an optional password. Their type decides who hears the conversation:
+
+| Group type | Who hears whom |
+|---|---|
+| Normal | You hear nearby players, but they cannot hear the group |
+| Open | Nearby players and group members hear each other |
+| Isolated | Only group members hear each other |
+
+Speaking indicators, player heads and group icons appear in the HUD and next to player names. The menu is available in English, Russian, Ukrainian, German, Spanish, French, Brazilian Portuguese, Simplified Chinese, Polish and Italian.
+
+## Server requirements
+
+- The server must run Simple Voice Chat 2.6.x or 2.7.x.
+- Its voice UDP port must be reachable. A server without Simple Voice Chat cannot provide voice connectivity.
+- Voice Chat is client-only and connects to the voice server named by the game server. It does not use peer-to-peer connections.
+
+## Microphone, recordings and local data
+
+While voice chat is enabled, the microphone stays open for the live level meter, including in push-to-talk mode. In that mode, audio is sent only while PTT or Whisper is held, plus a short release tail. Voice activation sends audio when the selected threshold or speech detector accepts it. Turning Voice Chat off closes the audio streams and clears queued microphone samples.
+
+Audio is written to disk only when you start a recording and the server permits it. Recordings are saved as separate WAV tracks in `voice_chat/recordings/` in the game directory.
+
+The local configuration stores audio and interface preferences, device names, volume overrides and negotiated protocol versions. It does not store audio, group passwords or voice encryption secrets.
+
+Not affiliated with Max Henkel or the Simple Voice Chat project.
+"""
+authors = ["JKearnsl"]
+owners = ["JKearnsl"]
+owner_ids = [76239707]
+license = "MIT"
+source = "https://github.com/JKearnsl/voice-chat"
+key = "RWTft2SHrHvrqYEqt2z/44GMCaGauUzacLX8ngZwjsfnELWyrGRyGQiZ"
+icon = "icons/voice_chat.png"
+categories = ["utility", "social"]
+tags = ["voice", "voicechat", "simple-voice-chat", "proximity-chat", "groups", "opus", "multiplayer", "client-side"]
+screenshots = [
+  "screenshots/voice_chat/1.png",
+  "screenshots/voice_chat/2.png",
+  "screenshots/voice_chat/3.png",
+  "screenshots/voice_chat/4.png",
+  "screenshots/voice_chat/5.png",
+]
+
+[[versions]]
+version = "1.1.4"
+published = "2026-12-30"
+game = "26.3"
+file = "voice_chat.hmod"
+sha256 = "c62b7dcab6c7b1b8a4bd806d746c389498880e9af3125a2dbb8c815d363d1020"
+signature = """
+untrusted comment: Voice Chat 1.1.4 package
+RUTft2SHrHvrqYwi9THRa3Kr5GMtA9sQU0hZnwrjlYAgJnYyhkzdPTQmad+cxVEChWt9VlK7dRXG/b6vo9mqjVLZhQQz7rsOcQc=
+trusted comment: timestamp:1798637244	file:voice_chat.hmod	hashed
+Uy5sD3d8XcNxlRVxO9B0gLTTXjKG1Fpy8GIYtUkQSVqpXf1M+wkvfYF9gBRBAGwH0edYwjrWB554VvZ4tPbvAQ==
+"""
+changelog = "Fixes microphone stuttering on devices that deliver audio in smaller or irregular chunks. Voice Chat now waits for a complete 20 ms audio frame before transmitting it instead of briefly interrupting the voice stream."
+
+[[versions]]
+version = "1.1.3"
+published = "2026-12-26"
+game = "26.3"
+file = "voice_chat.hmod"
+sha256 = "52860f39a2e991f8f80c7618d4959d6c41c058f8b6b9358752cc2f09c394041b"
+signature = """
+untrusted comment: Voice Chat 1.1.3 package
+RUTft2SHrHvrqa8cC31PL7QUmyTKwGxvTibR+fQYRsFz3AR/i6j/mIUAQlnhQ6+mCb+XoItL5ZYMGlDz6x82AkOOIZCpb9F58w4=
+trusted comment: timestamp:1798292320	file:voice_chat.hmod	hashed
+Pe4IakwmdzhRAE0G097+TftEJQhFx0kGQs/x8s4oa2TzYKkcX8I6VNpDPqOENiUhu1E2M+VwFNxlRC4R3yWHDw==
+"""
+changelog = "Rebuilds the package so Horizon Launcher accepts it on current Nightlies. The 1.1.2 package still carried a marker for a removed API type the mod never used, which could block the launcher from building it. Gameplay is unchanged from 1.1.2."
+
+[[versions]]
+version = "1.1.2"
+published = "2026-12-22"
+game = "26.3"
+file = "voice_chat.hmod"
+sha256 = "ee62e95b9c0e41317ffdd18668f30a394762e35c46b8b140f5bda536969f4ec7"
+signature = """
+untrusted comment: Voice Chat 1.1.2 package
+RUTft2SHrHvrqYCENl8xSHs1UX2QkyUq74xsgFTLj2qNW2r9EoGCLuNolhF6mg4e0kV3BmPwDPrQ7znHzv2hoXoyS/e7VQx4bww=
+trusted comment: timestamp:1797961317	file:voice_chat.hmod	hashed
+M2bRbBWV0unE3JVte0RECl4mz2RU+QLcyYIKfnQd/FX7dzPtR8ze6P5AM0fqrGxIe5oh5g2y7KJzY08bzT1lBg==
+"""
+changelog = "Fixes Horizon Launcher failing to build 1.1.1: the bundled dependency versions now match the pinned Horizon SDK. Everything else is the same as 1.1.1."
+
+[[versions]]
+version = "1.1.1"
+published = "2026-12-22"
+game = "26.3"
+file = "voice_chat.hmod"
+sha256 = "6d29e68a202fe13dfcb5ff563c1d11a2a2b0c2318cdceb6f1245daf417b7eaaa"
+signature = """
+untrusted comment: Voice Chat 1.1.1 package
+RUTft2SHrHvrqXyOjtDb70CVPirmVfXSX+p7YixiSY8t1p66S/zBjyQJtcqIzycAfTa4zukCUnIONJ8T0sY7SfF5W0t4hZi1JA4=
+trusted comment: timestamp:1797948276	file:voice_chat.hmod	hashed
+A6Y4+Wnq26Qa7YLjh24FTq1IrjRmst8GCbA6kUSCmuT+90H1yWD8JfZdQeEhTOKbghOUFR9msS/WGum2ZufRDQ==
+"""
+changelog = "Adds RNNoise noise suppression, speech-based voice activation, automatic gain control, device tests, per-player and category volumes, separate-track recording, group invites, dedicated hotkeys and reworked menus. Replaces the remaining native mixins with Horizon SDK hooks so the package stays portable across Horizon Nightlies, adds minisign signatures, and fixes package-check warnings. Targets Horizon Nightly 2026-12-20 (c666da0)."
+
+[[versions]]
+version = "1.0.3"
+published = "2026-11-20"
+game = "26.3"
+file = "voice_chat.hmod"
+sha256 = "09bf106420f68795d0932ec6e58a7914097d53fbdb3ee5d564d1fdc2f5b4d301"
+signature = """
+untrusted comment: Voice Chat 1.0.3 package
+RUTft2SHrHvrqUFxmCtm25KjDC/Yreh9C6aZM+Suv4OVcsP24AivkSC9YS6WYYKC/i+t+AarX+gJSJYOJGJzSHrgrBlIQd3r3wk=
+trusted comment: timestamp:1797949968	file:voice_chat.hmod	hashed
+xeamhVG4MKbX50ujYZIErfggQKODNbFRDSqU+78sRcmraowPiPj81TqXN54JygMonRIju/BLduT7NsYbYerHDg==
+"""
+changelog = "Targets Horizon Nightly 0a875da. Includes the audio lifecycle and documentation fixes from 1.0.2."

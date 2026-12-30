@@ -1,6 +1,6 @@
 id = "createaddition"
 kind = "native-mod"
-name = "createaddition"
+name = "Create Crafts & Additions"
 summary = "A Horizon port of createaddition."
 description = """
 A port of [Create Crafts & Additions](https://github.com/mrh0/createaddition) for Horizon — the electric (FE) half of the mod, with the jar's own transfer rates. Upstream is **MIT**, by **MRH0**.
@@ -29,9 +29,149 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.20"
+published = "2026-12-24"
+game = "26.4.1"
+file = "createaddition.hmod"
+sha256 = "bde3eb9fa1d6cf6032884de43012878469982b156163f2613c0e1e1291f32950"
+changelog = """createaddition 0.2.20: ee172b7 re-cut, tower gauge controller-only and API adaptation — network::gauge_blocks now keeps an accumulator only where tower.controller == pos (lone block = Tower::single), matching the jar's ModularAccumulatorRenderer.renderDial controller-only guard, so a 1x3 tower publishes one gauge at its controller instead of one per block; two unit tests added and the default e2e tower phase asserts 100 <= GT < 300, GS >= 100 and |GT-GS| <= 60 with SELFTEST=gauge-tower counterfactual. ee172b7 adaptations: removed ModEnergyBuffer.facing, neighbor_changed takes &mut dyn LevelTicksHost, block_capability_before_game closures rewritten to the 4-arg form. Hosted green run 51609104023 (GitHub ubuntu-24.04): 122 tests, package 224,640 B sha256 bde3eb9fa1d6cf6032884de43012878469982b156163f2613c0e1e1291f32950, DEFAULT e2e PASS EXIT:0, inverted SELFTEST EXIT:1, SHOT_GATE=PASS with 14 frames read-open against parsed assertions (tower shows one cyan needle on the controller block, single reference same 203 pixels), sha256 hashes and verdict recorded in VERDICT.md, PNGs deleted."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-23"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "d42df61f6b3dc2bc8ba564be6c680d8429df131fe4de4ba4cb5d8b048d62cb22"
+changelog = """createaddition 0.2.19: gauge needle quad corner fix — push_gauge fourth corner was at − along + side but engine fans quad (0,1,2)+(0,2,3), so corners must be one cycle at + (along − side) (old corner drew a wedge twice the jar's length whose visible half flipped with fill); new unit test a_gauges_needle_quad_is_the_jars_rectangle_from_the_pivot; e2e gauge phase (one formed accumulator at 0/1,000,000/2,000,000 FE parsed via /createaddition info plus block-removed differential) and held-wire phase (festive spool, parsed /createaddition signals pending 0/1/0) in same offscreen capture session. Hosted green run 51446614989 (GitHub ubuntu-24.04): 120 tests, fmt/clippy EXIT:0 (0 warnings), package twice byte-identical 223,585 B sha256 d42df61f6b3dc2bc8ba564be6c680d8429df131fe4de4ba4cb5d8b048d62cb22, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 7 frames read-open/deleted, SHOT_GATE=PASS (gauge empty 188 px, half 198 up, full 180 down; held preview 0 -> 206 green -> 5); red 51431495884 (119 passed/1 failed).
+"""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-23"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "f6b72e485d7eb327bb771da1299f1c6454542d05533e3ee1f141a0e2340e6b49"
+changelog = """Wire/gauge renderer migrated from [[native.mixin]] to the stamped RenderPipeline at c666da0: deleted src/mixins/{world_drawn,render_needs}.rs; registered the createaddition:wire RenderPipeline (Translucent, WorldDepth::Tested) with handle resolution in client_setup/client_resources_reloaded and quads submitted from submit_custom_geometry via pipeline_quads, plus assets/createaddition/shaders/pipeline/wire.wgsl; src/render.rs emits world-space PipelineQuads with per-corner brightness in uv.y (lightmap carried, no stated difference); new copper-wire pixel assertion in the default e2e leg: 974 copper-dominant pixels mean rgb(71,33,27) with wire, 0 after /createaddition unlink. Re-cut fixes (capability closure arity, LevelWriteHost, ModEnergyBuffer facing, PlacementSource yaw). Red 51400731391 (112 passed; 7 failed); hosted green run 51409936786 (GitHub ubuntu-24.04): 119 tests, fmt/clippy EXIT:0 (0 warnings), package built twice byte-identical 223,105 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST EXIT:1, 3 frames read-open/deleted, SHOT_GATE=PASS. Package sha256 f6b72e485d7eb327bb771da1299f1c6454542d05533e3ee1f141a0e2340e6b49.
+"""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-18"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "44e0e302fa926fe3cf030354196932fbcf449bef566aaee624b00c3b3229419a"
+changelog = """- Re-cut at pin `7ec3f5b46c2cd06bff377e8080bffef3e7edff19` (0a875da's SDK assets are 404 on the download server; mandatory move) — no Rust source changed, zero breaking-list hits; version/pin updated in `horizon-mod.toml`.
+- Re-gated the four Create-interop families at the current pin: goggles-style readout, mode wrench, `PhysicsBlock`, display-link source all remain `blocked(no-mod-to-mod-api)`; measured pin delta (+105 hooks, +25 traits, +236 handles, +7 functions, +278 types, 0 removed) contains no mod-to-mod/display-source/wrench/kinetic surface, and `Host::block_entity` + `block_entity_data` cannot be proven in a single-package harness.
+- Hosted TDD: red run 50162522290 (old pin SDK fetch `curl: (22) … 404`); final green run 50192809852 (`backend=groundbox kind=full runner_label=groundbox-2vcpu-ubuntu-2404`): 123 tests, clippy/fmt clean, package x2 `BUILD_CMP=identical` 223,527 B, check/fits `EXIT:0`, e2e PASS `EXIT:0`, inverted SELFTEST `FAIL` `EXIT:1`. Two harness defects fixed along the way (hosted port-root computation, SELFTEST acceptance marker).
+- Delivered package 0.2.17: 223,527 B, sha256 `44e0e302...`, deployed by mirror; gates check-slice strict0, e2e 3/3 + createaddition-e2e 76/76, skills notes/vision/ci, verify-sdk-package 1/1; headless, no frames, no visual claim.
+- Next slice: nothing new workable at 7ec3f5b; closes until a newer pin stamps a mod-to-mod surface or Create publishes a Rust contract."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-11-24"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "f3981a6c299c0fa5d46b01ffc8a57a6afb4a2be30a88611e018dfde1c1884df8"
+changelog = """This version adds the brush wire drop, the last level-path family the port can express. A brush on a connector with a connection removes every wire on both ends and drops four items of that wire's own kind — a festive wire drops copper's four, because that is the reference's source drop — while an empty connector does nothing. Proven on the parsed entity list: wired ends go to empty links and exactly four ground copper wires, an empty connector leaves zero. Creative removes the wires without dropping anything. The goggles readout and display-link source remain blocked on Create's mod-to-mod API, so this port closes at the pin."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-11-24"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "fa1558e908a71135c05be3fad0fe7f76312710ff73050d966c44a644932a1f94"
+changelog = """This version draws the held-wire preview from a selected connector to the player's hand, using the selection the mod already publishes and the same mixin pipeline and lightmap as the drawn wires. No second mixin was added. Proven on the wire's own colour rather than a grey panel: a held festive spool shows two hundred and nine green pixels at the reference's hue, the cleared selection shows none, and an inverted run fails at the count it should not have produced. Three deviations are recorded — the hand anchor is the feet plus half a block, the clear frame uses a second click on the same connector so a laid wire cannot masquerade as the preview, and light is sampled at the player and connector as the reference does."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-11-24"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "aee4697fc35b2f788a344805220fcc2ccc30a76ce8674e5d5d361854da12a098"
+changelog = """This version makes a wire dim in the dark. The reference's lightmap is read from its renderer bytecode — two light layers lerped per piece, packed, then run through the game's brightness curve — and that computation is published by the server tick and applied in the same vertex buffer as before, with no second mixin. Proven on two screenshots of one rig with the glowstone near and moved back: the same nineteen hundred green wire pixels in both, but a mean green level of fifty-three in daylight and thirty-three in the dark. The inverted assertion fails on that difference, and a leg with no wire shows no wire pixels at all. A stale port-level instruction file is recorded as stale rather than followed; the brief, ledger and shipped two-mixin package govern."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-11-24"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "c6cbc620b6602c5023dac07ce4a362bc94bbf103699c632d2a65d6c78a878955"
+changelog = """This version draws the accumulator's gauge, which the reference renders on all four horizontal faces with a needle that turns opposite to its fill. The geometry is measured from the jar's model partials rather than eyeballed: the pivot, the axis, the four quads and the cyan needle colour all come from the artefact, and the screenshot box is the gauge's rather than the block's. Proven by counting coloured pixels at two fills: an empty gauge puts most of its needle below the middle row, a full one above it, with the means matching the reference's cyan. A negative run with the accumulator removed found a stale-gauge cache bug in the port and fixed it, so a block that is gone no longer leaves a needle behind. No new mixin was added — the two existing rows are unchanged."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-11-23"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "63062d5fdcd07e7a573b3910727be91444332f42b9bd1b9e05daef0b25d82e4e"
+changelog = """This version makes a connector whose mounting block is taken away disappear with its wires, instead of being left hanging in the air. The reference's own mechanism could not be used as written and the reason is recorded: the engine asks a block whether it can survive only for blocks whose template checks survival, and a connector's template does not, so the rule is answered where the reference answers it — a neighbour changed, plus the level's own pass — and it breaks the block with drops exactly as a player's break would. One measured thing changes the shape of the fix: the reference deliberately allows a connector to be placed floating, so only a connector that had a support and lost it is removed, and every existing rig that floats one is left alone. Proven in game on the drop itself: breaking the far mounting block removes that connector and its four wires with a drop map naming the connector and the wires, its peer's link list ends up empty, and a connector on a support that stays keeps both."""
+
+[[versions]]
+version = "0.2.11"
+published = "2026-11-23"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "0b1b8184af405689c80154aacdc718949f701cc6466d473106e50a2c0705f6fc"
+changelog = """This version answers a review that the port had recorded as a deviation instead of fixing: a comparator answer outlived the block that gave it, the chunk that held it and the session that computed it. Four clears now sit on the four events that matter, and each was chosen from the pin's own declarations rather than guessed: a state change scoped to our block for removal or replacement, a chunk unload told by dimension and column, a level close, and a player leaving for the selection that is keyed to them. A save deliberately does not clear anything, because a save is not an unload and clearing there would blank a live answer; the leg proves that a save keeps them. Proven in game by counting the answers the mod holds: two accumulators, then one after a removal, then two when replaced, then one after a chunk unload with the survivor's own reading intact, then back to two, unchanged across a save, and only what the new session computed after a relaunch. One limit is declared rather than implied: a level close cannot be separated from the chunk unloads that precede it, so it is unit-tested and the relaunch leg covers the session's half."""
+
+[[versions]]
+version = "0.2.10"
+published = "2026-11-23"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "db4306b2ce83cbc58d0ce71919f87741285391ae1dd7f18dc39cdbce1c912f76"
+changelog = """This version gives a broken connector the wires it was carrying, which the port had never done: a wire could be taken out with a spool but never lost, so breaking a connector dropped the block and left the wire in its peer's list. The rules are the reference's and are read per wire kind: four wire items of that kind in one stack, its own order across kinds, the festive wire dropping copper wire rather than a festive item, and a creative break disconnecting without dropping anything. The peer's reciprocal entry goes with it and is not counted twice, which the leg checks by reading the other end's link list as empty. Proven in game on six cases: each of the three wire kinds drops its four items beside the block, the festive kind drops copper, an unlinked connector drops no wire at all, a creative break drops nothing, and the peer's list empties either way. Two harness bugs the leg found in itself are recorded: a bare hand does not drop the connector because its loot needs a tool, which made the no-wire differential vacuous until the player held a pickaxe, and a reply pattern ending in a space never matches. This package carries a mixin, so the compatibility check declines with its own message and the launcher's patch line stands in its place."""
+
+[[versions]]
+version = "0.2.9"
+published = "2026-11-23"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "a9f4dcac05edbb72835f122f94514e034b41848aaa332266311bf8044a0e23e9"
+changelog = """This version draws the wires, which is the first client half in this package and the first thing here that a player sees rather than queries. The route is a native mixin: the render entry point is outside the mod API by design, so the package replaces it at its head and the launcher patches two functions into an existing game in about a second, without a rebuild. The geometry is pure arithmetic with its own tests, taken from the reference: each wire kind is drawn in its own colour, a wire sags below the straight line by the reference's catenary, and the festive kind carries its string of lights while the others do not. Proven by counting pixels in a fixed box on screen: nineteen hundred and one festive-green pixels with a mean colour in the wire's own green, and zero in the same box after the wire is removed, with the negative run inverted and the package-less control failing first. The compatibility check now declines for this package rather than passing or failing it, because a mixin is compiled into one build's own source; the launcher's patch log and the game run replace it as evidence, and the package gate accepts that refusal explicitly.
+"""
+
+[[versions]]
+version = "0.2.8"
+published = "2026-11-23"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "715ce0ea799f9ad7c16d8bbc33df8b6c3fcafa2057ddf03bf60b84620a5025a4"
+changelog = """Slice 8, the festive wire and its spool: the jar's fourth wire kind, which carries copper's current rule and its own spool, with the iron wire carried as an item the reference registers but never lets you lay. The rules were read from the wire type rather than inferred from the names, and the surprise is worth recording: there is no per-kind loss rate at all in this release, so throughput belongs to the connector and the festive wire measures exactly one thousand a tick like copper. The low-current rule is not a field either: copper and festive are refused only between two large connectors, while a large and a small pair take any of the four. Proving the empty spool gives back the right kind found a defect of ours that had been shipping since the first version: the click that lays a wire wrote the changed spool back through an extract and insert, which loses a stack whose components differ, so one spool became three and the copper spool could not be used at all. The selection now belongs to the player rather than the item, and one spool makes one wire and returns exactly one empty spool. The second build check stays red for the reason established two slices ago.
+"""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-11-22"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "854e9d6ac9a8b9af0501310053c8e9c833215694663959501447a15199372b41"
+changelog = """Slice 5, the small light connector: the lamp variant of the small connector, which draws one FE a tick from its network and lights after a period that depends on where it stands, then darkens just as slowly when the energy stops. The period is the reference's own hash of the block's position, ten to twenty-eight ticks, and the counter clamps, so a lamp that has gone dark needs twice its period of energy before it lights again — the game leg waits that long and says why, rather than pretending the first figure was wrong. Proven in game with the numbers: at no energy the lamp is unpowered and its emitted light reads zero; seeded with five thousand and linked it is powered, its light reads fifteen, and the source falls forty-two FE over forty-two ticks, exactly one a tick, with the source, the pool and the lamp's draw adding up. Unlinked, it darkens and the source stops falling. This is also the first slice whose second build check is red, and that is the honest result: the light emission handle this family needs does not exist in the older build, so the pin run is not a tautology. Recorded in the notes for whoever repins next.
+"""
+
+[[versions]]
+version = "0.2.4"
+published = "2026-11-22"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "8b5b1c2250b1d884d0b35fdc90a1cff5d46e3de7354dd95640ed34572783eacd"
+changelog = """Slice 4, the redstone relay: a wire block that passes energy only while it has a redstone signal, with two separate ports so the input pool and the output pool are different networks rather than one, and a thousand FE of in-flight energy that is conserved across the gap. The gate is what the slice is about: unpowered, nothing crosses and the sink stays exactly where it was; powered, twenty-four thousand and twenty FE arrive and the books balance to the last FE, with the block's own `powered` state read back before and after the redstone block is placed. The reference has no energy capability on this block, so none was declared here either — declaring one would let a neighbour bypass the gate entirely, and that is recorded as a deviation from our brief rather than from the mod. A selftest that trips the conservation assertion fails, and a second one that flips the gate fails on its own, so the two claims are independent. One harness defect is recorded with the fix: a local variable shadowed the readout's field name through bash's dynamic scoping, which made a restore branch never run and produced a false no-movement reading.
+"""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-11-21"
+game = "26.3"
+file = "createaddition.hmod"
+sha256 = "1b29b731068bc6a2f21281fc88f60b7643b39f819a4a2f8885d0ad0818fe53d6"
+changelog = """The tower plan is linear in the number of disconnected accumulators, proven by counting set lookups rather than wall time; a saved tower outside the three by five limit is refused before any capacity arithmetic and a controller near the coordinate limit no longer overflows; and the upstream MIT notice travels inside the package verbatim. Credit: a port of Create Crafts & Additions by MRH0, https://github.com/MRH0/createaddition.
+"""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "createaddition.hmod"
 sha256 = "16ce1dec5e002333871794ca3839e837b6d3b04a7b0139d2c1d52ca36926d50c"
-changelog = "First release"
+changelog = """First release
+"""

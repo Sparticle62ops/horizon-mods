@@ -1,0 +1,51 @@
+id = "mekanismcovers"
+kind = "native-mod"
+name = "Mekanism Covers"
+summary = "A Horizon port of mekanismcovers."
+description = """
+A port of [Mekanism Covers](https://github.com/lucaargolo/mekanism-covers) by D4rkness_King, built on [Mekanism](https://github.com/AdLf0208/mekanism) 0.2.2 or later, which it declares as a required dependency.
+
+The first port of Mekanism Covers, two items and a component that let a transmitter wear a block. Right-click a universal cable with a cover to make it look like stone, glass or anything else you can craft a cover from, and the choice is written into the cable's own saved data, so it survives a save and reload and can be replaced by a second cover or stripped back off. Proven in game on a game carrying both this package and the parent, since the cable's block entity is the parent's code: the shaped recipe crafts four empty covers and consumes all nine cells, the special recipe fills one and the held stack's components name the block, the cable has no such key before the click and names the block afterwards while still holding it forty ticks later, a second cover replaces the first, sneaking with an empty cover strips it and returns both the cover and the block, and a plain stone block or a torch is refused by name. The tests count the cover consumed in survival and untouched in creative, which is the difference between the two hands. The appearance half is recorded as blocked with its symbols: the cover is carried but not yet drawn, because the API has no per-position appearance, shape or dynamic-light hook.
+"""
+authors = ["AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "MPL-2.0"
+source = "https://github.com/AdLf0208/mekanismcovers"
+icon = "icons/mekanismcovers.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.2.7"
+published = "2026-12-23"
+game = "26.3"
+file = "mekanismcovers.hmod"
+sha256 = "7e1ba42bb7a0d907dd0cd1732051a491825e285b8fe3487d0fc340c4581f54e6"
+changelog = """c666da0 re-cut and hosted proof of mekanismcovers: manifest pin moved to c666da0/4b21053b with harness on launcher 0.2.114/prepared 26.3; appearance family stays blocked(block_appearance) with exact re-measurement (no appearance hook for foreign blocks; set_shapes/update_shape/light_emission/block_entity_submit are own-block-only), package fixes (nested pair Cargo.toml, SELFTEST marker, no packed Cargo.lock). Hosted green run 51376310329 (GitHub): 19 tests, fmt/clippy EXIT:0, package built twice byte-identical 36,573 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST EXIT:1, 1 frame read-open/deleted, SHOT_GATE=PASS. Package sha256 7e1ba42bb7a0d907dd0cd1732051a491825e285b8fe3487d0fc340c4581f54e6.
+"""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-12-16"
+game = "26.3"
+file = "mekanismcovers.hmod"
+sha256 = "6582ef16e77a300d9c00b3721de9a2bf2721e1e3877a61639f05cac390c9111c"
+changelog = """MekanismCovers 0.2.6 recut @7ec3f5b MPL-2.0 rank0 dispatch0 OURS-on-main Update hosted run49785185376 SUCCESS route github (Circle suspended; first run49782925001 failed phase M shulker block item placed on free clicked face covers handler Pass, M gesture clicks down face into solid floor assertion about mod refusal): gate notes-tail Next slice pin re-check appearance family licence0 dispatch0 manifest11cd443 retired recut repin-port --bump patch 0.2.6 at pin+e59da909 Cargo build-game launcher nightly tag README description main0.2.5 0.2.6 unused src/data/assets untouched. Family re-check 854 hooks cargo horizon-mod hooks appearance no match get_appearance/block_appearance/visual_state/block_model/model_override absent surface 0 api hits blocked(block_appearance) stands siblings shape dynamic light no fake renderer. Evidence ladder EXIT0 19 tests clippy fmt pair build 2 mods mekanism1of2 mekanismcovers2of2 EXIT0 e2e default incl plain-build control PASS every phase EXIT0 inverted SELFTEST FAIL expected replace drop nothing 1->1 EXIT1. Package112104B 6582ef16 24entries no packed lock x2 byte-identical deployed root 0.2.6 check0 fits0. Gates slice strict ok e2e8/8 verify1of1 skills PASS. Cleanup target/horizon-mod112K target/debug364K probe lock clone files deleted shots world-save icon only shas recorded PNGs deleted no game frames. Next block_appearance first pin ships it screenshot-pair assertion bare cable counterfactual."""
+
+[[versions]]
+version = "0.2.5"
+published = "2026-12-10"
+game = "26.3"
+file = "mekanismcovers.hmod"
+sha256 = "344e872d5f586d9dc2ef0247d98fa5dd8931e4ef0decb7cdfc6ba7ec7a7d121b"
+changelog = """Mechanical re-cut at Horizon 11cd4438f756aa5ed1fb90802dfde0cf7a9e38be (0.2.4's 0a875da SDK assets answer 404, so no 0.2.4 package can be rebuilt); no behaviour change (src/data/assets untouched except pin/version sync). Re-measured the block_appearance family at this pin: `cargo horizon-mod hooks appearance` finds no hook, and get_appearance/block_appearance/visual_state/render_state are all absent from the 819-hook surface, so the cover rendering gap stays blocked(no-foreign-block-appearance) and is not claimed here. Existing families re-proved in game on the exact bytes (default PASS/EXIT:0, SELFTEST FAIL/EXIT:1, 19 unit tests, clippy/fmt clean, check + fits green), built twice byte-identical."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-11-23"
+game = "26.3"
+file = "mekanismcovers.hmod"
+sha256 = "c9d4e8705f37f5a10dc8f70bed96c35b3bb1fa4da3d77b2172ace386c33b631f"
+changelog = """This version applies the same rule to the other path a cover can be consumed by. A cover renamed in an anvil carries a component besides its block, and clicking it onto a transmitter used to store only the block, so the name was gone when the cover came back off. The click now refuses such a cover exactly as the crafting grid refuses a stack with components, through the same predicate, and the cover stays in hand with nothing written. Proven in game beside the plain case: a named cover clicked on a cable leaves the transmitter wearing nothing and the cover in the inventory, while a plain cover in the same session writes its block. Three harness faults the legs forced are fixed and recorded: an item given lands in the first free hotbar slot rather than the first, a spawned drop can miss its first sample, and the game's folder is the launching command's working directory, which had been writing worlds into the campaign root instead of the run's scratch directory.
+"""

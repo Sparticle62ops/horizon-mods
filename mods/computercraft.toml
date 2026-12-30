@@ -1,0 +1,588 @@
+id = "computercraft"
+kind = "native-mod"
+name = "CC: Tweaked"
+summary = "A Horizon port of computercraft."
+description = """
+A port of [CC: Tweaked](https://github.com/cc-tweaked/CC-Tweaked) 1.121.0 for Horizon — the **Computer** block, with a terminal that runs a program.
+
+**Implemented in this slice**
+
+- `computercraft:computer_normal` — `facing` × `state` (`off`/`on`/`blinking`) on the stone template, upstream's blockstate model chain (`minecraft:block/orientable` with the computer's own front/side/top textures and the lit screen while running), a block entity declared in code, self-drop loot, the upstream crafting shape with 26.3 ingredients, and a creative tab.
+- A **Lua 5.2 subset** interpreter: `print`, numbers, strings, `..`, arithmetic and comparisons, `and`/`or`/`not`, `#`, `local`, assignment, `if`/`elseif`/`else`, `while`, numeric `for`, comments, `return`, blocks and scopes.
+- The terminal is kept in the block entity's saved compound and drawn on the block's front face with the font atlas; `/computercraft screen` returns it as one line of JSON for machines, `/computercraft load` boots a program, and every `/computercraft` usage is operator-only.
+
+**Not yet ported**
+
+- **The ROM**: 105 Lua files (`bios.lua`, 20 `rom/apis`, 23 `rom/modules`, 60 `rom/programs`) and the shell. That needs a real Lua 5.2 VM, and the pin's lock blocks the engine route (see the port's record), so the engine is the unblocker.
+- **Language features**: tables, functions and closures, `break`, `repeat`, `in`/generic `for`, multiple returns and assignment, metamethods, `pcall`/`error`, the string/table/math/os libraries, `require`/`dofile`, coroutines (the basis of every CC API), varargs, `#` on tables, integer division `//`, `goto`, long strings, hex literals and `\\ddd` escapes.
+- Peripherals, modems/rednet, monitors, disk drives, printers, speakers, turtles, pocket computers, the GUI and the remaining 15 blockstates.
+
+The four upstream CCPL textures are **regenerated** by `tools/gen_textures.py` (documented palette, byte-identical `--check`) because CCPL §7 forbids reusing them in another game — no upstream pixel is carried. Original copyright and licence notices travel in the package. Pinned to Horizon `0b14f8a` and horizon-mixins `e59da90`.
+"""
+authors = ["Daniel Ratcliffe", "Aaron Mills", "SquidDev", "AdLf0208"]
+owners = ["AdLf0208"]
+owner_ids = [107615167]
+license = "CCPL-1.0"
+source = "https://github.com/AdLf0208/cc_tweaked"
+icon = "icons/computercraft.png"
+categories = ["utility"]
+tags = ["port", "horizon"]
+
+[[versions]]
+version = "0.2.88"
+published = "2026-12-25"
+game = "26.4.1"
+file = "computercraft.hmod"
+sha256 = "71124d48afc2f5f7b247ac9549f33f2ba4efe487d7451957113b0460f345bbd2"
+changelog = """0.2.88: follows a metamethod-local alias of a field of the __index function's own first parameter in the Lua subset's assignment-intermediate __index resolution. The first-parameter origin now carries its field path (origin_is_first_parameter no longer requires an empty path); the assignment walk verifies the answered table against get_at_path(&base, &origin.path) and continues the store at origin.path plus the remaining keys, while a live check at return publication drops an origin whose parameter field was replaced during the call. So `local t=setmetatable({v={}},{__index=function(p) local x=p.v return x end}) t.a.b=1 print(t.v.b)` prints exactly 1 as stock Lua 5.5.1 does; an alias chain, a deep parameter field path, a plain-assignment field source and a field return of a field alias all adopt, while an equal-content twin field, a rebound alias, a distinguishable replaced parameter field and a call-local field alias stay copy-local. Hosted proof run 51698125246 (github, ubuntu-24.04): fmt EXIT:0, clippy EXIT:0 (0 warnings), 581 passed / 0 failed, package 369346 B sha256 71124d48afc2f5f7b247ac9549f33f2ba4efe487d7451957113b0460f345bbd2 built twice byte-identical, check EXIT:0, fits EXIT:0 (ee172b7 made for), default e2e PASS + EXIT:0 with phase CZ, inverted SELFTEST=newindexparamfield FAIL + EXIT:1, SHOT_GATE=PASS (17 frames read-open, verdict recorded, PNGs deleted)."""
+
+[[versions]]
+version = "0.2.87"
+published = "2026-12-25"
+game = "26.4.1"
+file = "computercraft.hmod"
+sha256 = "f0224f916981263ecb2e891371f53d94098b21d7d654d2d42e1b03fb96c4ae13"
+changelog = """0.2.87 (re-cut at ee172b7 / game 26.4.1): follows a metamethod-local alias whose source is a field expression in the Lua subset's assignment-intermediate __index resolution. The alias chain now records (frame, root, path) for a plain-name or resolved field source and resolve_alias_slot returns the composed in-tree field path, so `local box={v={}} local t=setmetatable({},{__index=function() local x=box.v return x end}) t.a.b=1 print(box.v.b)` prints exactly 1 as stock Lua 5.5.1 does; an alias chain, a deep field path, a field assignment and a field return of a field alias all adopt, while a rebound alias, an equal-content twin field and a call-local field alias stay copy-local. Hosted proof run 51680788883 (github, ubuntu-24.04): fmt EXIT:0, clippy EXIT:0 (0 warnings), 579 passed / 0 failed, package 368357 B sha256 f0224f916981263ecb2e891371f53d94098b21d7d654d2d42e1b03fb96c4ae13 built twice byte-identical, check EXIT:0, fits EXIT:0 (ee172b7 made for), default e2e PASS + EXIT:0 with phase CY, inverted SELFTEST=newindexaliasfield FAIL + EXIT:1, SHOT_GATE=PASS (16 frames read-open, verdict recorded, PNGs deleted)."""
+
+[[versions]]
+version = "0.2.86"
+published = "2026-12-22"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "c6d65f96c68b575ce794a72665b821bcd21d00d51ee11be20bb87e3b8d8146b3"
+changelog = """__index function returning a call's result (0.2.86): reset_call_return_origin clears captured_return_origin before an exactly-one-call return list is evaluated, capture_return_origins adopts it; 577 tests; red 50951802384 (574 passed, 3 failed EXIT:101); attempts 50957397552 fmt, 50959329567 e2e phase CU; green 50963715501 (fmt/clippy EXIT:0, 577 passed, 0 warnings, package x2 identical 366,977 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, SELFTEST=newindexcallreturn FAIL EXIT:1, phases before CX green, 15 frames read-open/deleted). Package sha256 c6d65f96c68b575ce794a72665b821bcd21d00d51ee11be20bb87e3b8d8146b3.
+"""
+
+[[versions]]
+version = "0.2.85"
+published = "2026-12-22"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "f11a8234c09f701d33d244979e4d28ca3215b70ad567673552a0638e56ba344c"
+changelog = """A metamethod-local alias of a captured table (0.2.85): return-origin alias registry (alias_slots/return_origin_of), cycle/bound-safe provenance resolution, truncation at call exit; e2e phase CW + SELFTEST=newindexalias; 575 tests (+2). Red 50923054767 (573 passed 2 failed EXIT:101); green 50931565541 (fmt/clippy EXIT:0, 575 passed, 0 warnings, package x2 identical 365,974 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST=newindexalias FAIL EXIT:1, 14 frames read-open/deleted). Package sha256 f11a8234c09f701d33d244979e4d28ca3215b70ad567673552a0638e56ba344c.
+"""
+
+[[versions]]
+version = "0.2.84"
+published = "2026-12-21"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "15cb2ad3bc37fa65c021f1c7ca6617ecc8c132518cda43edc84b41e27bc6407a"
+changelog = """An __index function returning its own first parameter: IndexOrigin gained first_parameter; call_function keeps a return origin that is the dispatched function's own first parameter and set_index_value_at redirects: when that parameter still answers the base the walk passed, the remaining keys store at the in-tree entry the walk holds; rebound parameters, parameter paths and other transient origins stay copy-local; recorded precision limits. In game (run 50833773234 phase CV): the __index parameter self-return 1; multi-key 2; rebound parameter stays copy-local nil; third computer unchanged. Red hosted 50816680839 (572 passed 1 failed EXIT:101); green 50833773234 (573 passed 0 failed, clippy 0 warnings, package x2 identical 364,158 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=newindexparameter FAIL EXIT:1, 13 frames read-open/deleted). Package sha256 15cb2ad3bc37fa65c021f1c7ca6617ecc8c132518cda43edc84b41e27bc6407a."""
+
+[[versions]]
+version = "0.2.83"
+published = "2026-12-21"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "e89123315951fe45f353694670db5a6d10ffd2762970696d287b72ebc41bef26"
+changelog = """Assignment through an __index-provided intermediate: set_index_value walks intermediates as reads do (present entry raw, absent entry consults __index; table descended in place inside the root's metatable, function called with (base, key)); new return-origin channel captures the lvalue a return/name or resolved index path answered and PendingIndexWrite/apply_pending_index_write stores there after root write-back with captured-frame filter and apply-time equality guard. Red hosted 50787700293 (567 passed 5 failed EXIT:101); fmt-only 50798274568; green 50801387273 (572 passed 0 failed, clippy 0 warnings, package x2 identical 363,004 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0 phase CU, inverted SELFTEST=newindexintermediate FAIL EXIT:1 expected [false nil] got [true 1], SHOT_GATE=PASS 12 frames read-open/deleted). Package sha256 e89123315951fe45f353694670db5a6d10ffd2762970696d287b72ebc41bef26."""
+
+[[versions]]
+version = "0.2.82"
+published = "2026-12-21"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "22a2d244317d4da208c07651f155f69957f300256110f6d92a178bbd53743909"
+changelog = """Pcall-return field-argument tracked root: pcall_writeback function arm registers protected parameter from protected_argument_tracks — arg_tracks first else argument expression root-snapshot paths via snapshot_field_provenances, deduplicated; 557 tests, 0 warnings; hosted red 50698656638 (555 passed 2 failed), green 50709269605 SHOT_GATE=PASS frames=7 (read-open/deleted), default e2e PASS EXIT:0 (CP: sort true 1 2 3, insert true 4 9, sort-before-error false 1 2 3, bounds true 3 1 2; BH tracked-root line now sorted) and SELFTEST=pcallreturnfieldtracked EXIT:1. Package built twice byte-identical (356,981 B, sha256 22a2d244317d4da208c07651f155f69957f300256110f6d92a178bbd53743909), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.81"
+published = "2026-12-20"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "2751bd014e6051fdd5f5bd29ee6513a5f777900e690fbb3cf9694f38d1be8569"
+changelog = """Pcall-return call-index minted: after local ok2,y = pcall(...), y[1] picks the table and sorts the caller's table; minted by registering expanded value's published field path under receiving local in Stmt::Local and Stmt::Assign; 554 tests, 0 warnings; hosted red 50679790828 (552 passed 2 failed), green 50681506621 SHOT_GATE=PASS frames=6 (read-open/deleted), default e2e PASS EXIT:0 (CO: sort true 1 2 3, insert true 4 9, twin true 3 1 2, fresh true 3 1 2, truncated status false 3 1 2, third computer unchanged) and SELFTEST=pcallreturncallindex EXIT:1. Package built twice byte-identical (355,857 B, sha256 2751bd014e6051fdd5f5bd29ee6513a5f777900e690fbb3cf9694f38d1be8569), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.80"
+published = "2026-12-20"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "0c7093d78b0c9b693191d676e3e64ea8afcd197b052d79438df1b5c68934ba94"
+changelog = """Computed-key receiver arbitrary key expression: record evaluated key of every Expr::Index read by key-expression address (Option<PathKey> Str/Number/Bool, None clears stale) and reuse for every key kind at arming; stored path reused verbatim at write-back; 551 tests, 0 warnings; hosted red 50671906643 (548 passed 3 failed), green 50673777233 SHOT_GATE=PASS frames=5 (read-open/deleted), default e2e PASS EXIT:0 (CN lines 1 2 3|true, insert 3 1 2 9|true, twin field 1 3|true, side-effect key 1 9|true, plain-name 1|true) and SELFTEST=pcallmethodcomputedkey EXIT:1. Package built twice byte-identical (354,464 B, sha256 0c7093d78b0c9b693191d676e3e64ea8afcd197b052d79438df1b5c68934ba94), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.79"
+published = "2026-12-20"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "ac31c1d2d4705f84a7c8b8f35d6ec58992a48f5d98f0d7d7a2e44d3eea640d1b"
+changelog = """Computed-key indexed receiver returning itself: method door captures arming flag at entry and resolves indexed receiver path after read, method_receiver_returns carries BTreeMap<usize, ReceiverTarget> with stored path, write-back uses assign_index_path extracted from assign_target plus registered-field snapshot sync; key rebound inside method/argument call stays copy-local, twin field untouched; 548 tests, 0 warnings; hosted red 50655765005 (546 passed 2 failed), green 50666137839 SHOT_GATE=PASS frames=4 (read-open/deleted), default e2e PASS EXIT:0 (CM lines 1 2 3|true, insert 3 1 2 9|true, twin field 1 3|true, rebound key 1 9|true) and SELFTEST=pcallmethodcomputedreceiver EXIT:1. Package built twice byte-identical (353,349 B, sha256 ac31c1d2d4705f84a7c8b8f35d6ec58992a48f5d98f0d7d7a2e44d3eea640d1b), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.78"
+published = "2026-12-20"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "b2396b14ecfcb5887a4029bcb9725866e0be57976485753de42a4dd95ae91a0e"
+changelog = """pcall table write-back indexed receiver: pcall door arms MethodCall target on Index base too; method door builds track from base shape (plain name slot or indexed literal field path b.o -> (frame,b,[o])), existing method_receiver_returns/writeback_table_arg unchanged; 545 tests, 0 warnings; hosted red 50649330298 (543 passed 2 failed), green 50650262228 SHOT_GATE=PASS frames=3 (CL: 1 2 3 true; insert 3 1 2 9 true; twin 3 1 2 true; twin field 1 3 true; third computer unchanged), default e2e PASS EXIT:0 and SELFTEST=pcallmethodindexreceiver EXIT:1. Package built twice byte-identical (351,364 B, sha256 b2396b14ecfcb5887a4029bcb9725866e0be57976485753de42a4dd95ae91a0e), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.77"
+published = "2026-12-20"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "3b8c6ba6727bb11cb19ea17aabe4a05dee2845a443ea5c77e817d5ff94fecf36"
+changelog = """pcall table write-back method receiver: runtime pcall door records AST address of method-call target when protected callable is statically table.sort/table.insert (Index of library table or stored local); method door arms one receiver track for plain-name base, registers param0, reads first return tracks, proves return self in method_receiver_returns, pops track; builtin write-back writes mutated copy into receiver slot via writeback_table_arg; 542 tests, 0 warnings; hosted red 50638207703 (539 passed 3 failed), green 50642912739 SHOT_GATE=PASS frames=2 (CK lines: sort 1 2 3 true; insert 3 1 2 9 true; twin unchanged; rebound sorts; third computer unchanged) and SELFTEST=pcallmethodreceiverwriteback EXIT:1. Package built twice byte-identical (350,276 B, sha256 3b8c6ba6727bb11cb19ea17aabe4a05dee2845a443ea5c77e817d5ff94fecf36), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.76"
+published = "2026-12-19"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "c005c526ea97d67df2a6a06e2e90a13298e7ee9a46d47c4de690bd499b8e9002"
+changelog = """Pcall table writeback method non-last return: Stmt::Return now forwards TrackedList.snapshot_fields for every call expression so a returned root forwarded through a non-last return slot is consumed correctly; 539 tests, 0 warnings; hosted run 50532472172 default e2e PASS EXIT:0 (true 1 2 3, insert 3 1 2 4, before-error false 1 2 3; twin/rebound/fresh unchanged) and SELFTEST=pcallmethodnonlastreturn EXIT:1. Package built twice byte-identical (348,165 B, sha256 c005c526ea97d67df2a6a06e2e90a13298e7ee9a46d47c4de690bd499b8e9002), check/fits EXIT:0; 1 frame read-open and deleted."""
+
+[[versions]]
+version = "0.2.75"
+published = "2026-12-19"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "78affc41c0a54cdd1848586c83a962d4a41fe52e09c402876c448891b8fad832"
+changelog = """Call result as another calls argument id(id(o)): TrackedList.snapshot_fields captured per expression in evaluate_list_tracked as field channel captures fields (last-slot call aligned/truncated, non-last call first value, empty otherwise); named call door mirrors a Call arguments captured paths onto its parameter through ordinary snapshot registration; 536 tests. In game chained-root sort true 1 2 3, insert true 3 1 2 4, before error false 1 2 3, twin/rebound/fresh true 3 1 2, third computer unchanged; default PASS + EXIT:0, inverted SELFTEST=pcallmethodchainedroot EXIT:1 naming expected [true 3 1 2] got [true 1 2 3]. Red 50483647741 534 passed 2 failed pcall_table_writeback_method_chained_root and suspension_replays EXIT:101; green 50497718008: 536 passed, clippy 0 warnings, package x2 byte-identical 348,095 B sha256 78affc41c0a54cdd1848586c83a962d4a41fe52e09c402876c448891b8fad832, check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.70"
+published = "2026-12-18"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "190791f67779f952161db4be52f72ab93afdca4e1ad956b51b24bd67926c8822"
+changelog = """- Slice 75: a method's non-first multi-return field consumed by a later protected parameter (`table.sort(b.v)`): the pcall function arm now arms `pending_param_fields` from the expanded arguments' field provenances at parameter `index - 1`, and the gate accepts a later argument that carries only a tracked field. Pure `runtime.rs`, no new Horizon API.
+- Manifest trim: collapsed the 0.2.0–0.2.49 history to a pointer line (72,298 → 50,957 B), closing the pre-existing exact-build-only `fits` red.
+- Hosted TDD: red run 50152112904 (`520 passed; 1 failed` at `src/runtime.rs:20818`, left `["true	3	1	2"]` right `["true	1	2	3"]`); final green run 50169520927: 521 passed, fmt/clippy `EXIT:0`, package x2 `BUILD_CMP=identical`, check/fits `EXIT:0`, e2e PASS `EXIT:0` with every phase-CC line, inverted `SELFTEST=pcallmethodsecond` `FAIL: … expected [true 3 1 2], got [true 1 2 3]` `EXIT:1`.
+- Delivered package 0.2.70: 341,337 B, sha256 `190791f6...`, deployed from the hosted artifact; gates check-slice strict0, check-e2e-logs 135/135, skills notes/vision/ci, verify-sdk-package 1/1; headless, no frames, no visual claim.
+- Next slice: a method return's computed key that is a call expression (`return b[pick()]`)."""
+
+[[versions]]
+version = "0.2.69"
+published = "2026-12-17"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "b1009223c9a95042ecb04c1925e3c64d393d995b5b7fa7a7db020953f2999b5a"
+changelog = """ComputerCraft 0.2.69 pcall computed key field slice 74 @7ec3f5b CCPL-1.0 rank1 dispatch0 OURS-on-main Update main0.2.62 (0.2.68+0.2.67+0.2.66+0.2.65+0.2.64+0.2.63 on PR #2661): plain-name computed key local k="v" return b[k] now resolves at named publication and at value-track read so method returning its argument computed-key field carries registered path into protected builtin argument; pure runtime.rs no new Horizon API; two extra shapes helper computed argument method-parameter key positive coverage. TDD probe oracle stock Lua 5.5.1 ORACLE_EXIT:0 decided MINT inventory both halves literal-only; hosted red run 50066910431 515 passed 3 failed EXIT:101; final green run 50084384852 Groundbox unit 518 passed0 fmt/clippy0 package x2 check0 default e2e PASS EXIT:0 every CB line V-CA green inverted SELFTEST=pcallmethodargcomputed FAIL naming values EXIT:1; ladder job red only pre-existing fits EXIT:2 over-64KiB manifest. CI: backend=groundbox (ROUTE_DECISION backend=groundbox kind=full runner_label=groundbox-4vcpu-ubuntu-2404; GH_ACTIVE_JOBS moved 13..32 across wave so queue moved between backends); first tried buildpulse -> failed unit red intermediate revisions 50072719631 516 passed 2 failed and fmt EXIT:1 50076086484; then github -> failed unit red intermediate revision 50078769300 two pre-existing bounds flipped moved to positive coverage; fallback groundbox 50084384852 green. Visual: headless (tools/e2e.sh captures no screenshots text readouts offscreen capture unsupported), no frames, no visual claim. Package local x2 cmp-identical and byte-identical hosted builds 334,933 B sha b1009223c9a95042ecb04c1925e3c64d393d995b5b7fa7a7db020953f2999b5a 0.2.69 deployed replacing 0.2.68; gates slice strict0 e2e strict skills notes vision ci PASS; verify-sdk 0/1 sole FAIL pre-existing fits rows every other row ok. Next non-first multi-return field as builtin argument o:pair() returning {9}, b.v consumed second parameter blocked method-return-field non-first-return explist capture keeps only first; in-game local t={3,1,2} local ok=pcall(function(x) local o={v=x} o.pair=function(self) return {9}, self.v end pcall(function(a,b) table.sort(b) end, o:pair()) end, t) prints true 1 2 3 SELFTEST=pcallmethodsecond phase CC."""
+
+[[versions]]
+version = "0.2.62"
+published = "2026-12-16"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "bec536bd7e438a97adaddb5ea781f4678c2d786aa67b502d6fe7423c6794e235"
+changelog = """ComputerCraft 0.2.62 call-return-into-table-field @7ec3f5b CCPL-1.0 rank1 dispatch0 OURS-on-main Update hosted run49783840994 SUCCESS route github (Circle suspended; red49767212059 499p/2f only new tests left true 3 1 2 right true 1 2 3; two runs failed only pre-existing phase-G facing flake retried unchanged bytes): gate slice66 licence0 dispatch0 manifest already at pin no recut PR #2414 MERGED main0.2.61 0.2.62 unused repo cc_tweaked. Landed call return stored into same-frame table field registers field from call just-published return tracks constructor {v=id(x)} exact candidate field assignment box.v=id(x) insert through field persistence through later error intervening-call precision split suspension replay unit fresh-copy/equal-content/whole-field-rebind still decline computed-key+helper-return-field stay blocked precise symbols implementation TrackedList evaluate_list_tracked + evaluation-time capture evaluate_table. Evidence unit501/0f fmt0 clippy0 package0 PASS phase BU true1 2 3 sort true1 2 3 field-assignment true3 1 2 4 insert false1 2 3 persistence fresh/rebound bounds copy-local EXIT0 inverted SELFTEST=pcallcallintofield FAIL expected true3 1 2 got true1 2 3 EXIT1. Package327004B bec536bd x2 cmp identical deployed root 0.2.62 check0 fits EXIT2 pre-existing published0.2.61 identical. Gates slice strict0 e2e119logs strict0 skills strict PASS cleanup target/horizon-mod320K scratch640K deleted report var/migration/slice-computercraft-topup.md next helper-return-field phase BV."""
+
+[[versions]]
+version = "0.2.61"
+published = "2026-12-15"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "9b1a79805f58448820b287a73838c3f846c3603cd7a4f14e7354a7e9dd8deb1d"
+changelog = """ComputerCraft 0.2.61 deep named field return @7ec3f5b CCPL-1.0 rank1 hosted runs49657551966+49660506409 SUCCESS route github/full GHcore88 Circle29631/30000 released0.2.110 direct (49646933977 499passed BT green first-try no-red gate proved mechanism pre-existed; two prior attempts phase-G facing flake only also49555524540/49558306661/49601099678): gate slice62 gap quoted get().v + constructor-field-through-call slice63 deep get().w.v stay-blocked claim + one-field-hop note stale landed design returnframes parallel stacks Return snapshot shift remap Index publication slice63 snapshot/adoption inventory frames4110-4140 literal_index_path unlimited8319-8339 constructor tracks recurse8470-8507 named_field_provenances rebases8530-8554 call_index_tracks4859-4886 candidate unit-asserted slice63 BS19911 hosted497 mechanism pre-existed NO new runtime code blocked(pcall...deep-path) NOT used licence0 dispatch0 merge #2385 OPEN-at-gate merged by publish main0.2.60 0.2.61 unused. Landed BT unit tests (candidate insert helper persistence assignment-built x2 depth3 wrap().b.w.v fresh/wrong/computed/rebound bounds suspension) e2e phase BT (+settle wait ctl look phase-G flake assertion unchanged) version bump NO production runtime change. Evidence fmt/clippy/package/native0 499passed BT true1 2 3 helper same insert3124 persistence false123 bounds312 third nil PASS EXIT0 V-BS green SELFTEST=pcalldeepfieldreturn FAIL expected312 got123 observed true-tab-123 EXIT1 BT named-token rerun workflow test-branch-only commit SELFTEST token branch restored re-prepare no e2e-shots text only. Package324528B 9b1a7980 bare x2 cmp identical root replaced no stale check/fits0 gates slice0 e2e117strict0 verify1of1 skills0 cleanup target320K tmp320K deleted final sparse gh403 recorded report var/migration/slice-computercraft-next10.md publishable yes Update fresh manual gh (#2385 merged checked; main head0.2.60)."""
+
+[[versions]]
+version = "0.2.60"
+published = "2026-12-15"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "807bc7aa5089ce0cedec17a389e63f0ddf05a61030abaccf0db4278b09ce3cc5"
+changelog = """ComputerCraft 0.2.60 named-table field return minted @7ec3f5b CCPL-1.0 rank1 hosted runs49605264166+49621034196 SUCCESS route github/full GHcore88/96 released0.2.110 direct (red49598309753 495passed2failed field-return sort expected123 got312 EXIT101; 49601099678 failure watch superseded unchanged bytes): resume finish-only no Rust changed this session await/mirror EXIT0. Landed get().v prints true 1 2 3 helper same insert true3124 persistence false123 fresh/computed bounds true312 copy-local BM/BN/BO/BQ/BR green recipes PASS 497tests fmt/clippy/package/native0 SELFTEST=pcallfieldreturn FAIL expected312 got123 observed true-tab-1-2-3 EXIT1 no e2e-shots text only. Package336508B 807bc7aa x2 identical deployed root version-inside0.2.60 gates slice0 e2e115strict0 verify0 skills0 licence0 dispatch0 merge #2351 merged main0.2.59 0.2.60 unused cleanup target/horizon-mod332K scratch deleted hosted-only report var/migration/slice-computercraft-repop.md publishable yes Update fresh manual gh (main head0.2.59 checked)."""
+
+[[versions]]
+version = "0.2.59"
+published = "2026-12-15"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "14f50e507ef426f5c36b6910cc9bff376f3b48539ba77d2a956169982b18f4b2"
+changelog = """ComputerCraft 0.2.59 return-frame extension BR @7ec3f5b CCPL rank1 GH-primary route github full run49569720311 SUCCESS released0.2.110 direct (red49565792631 493passed2BRfailed): design inventory three slot-track frames return_track_stack/call_return_frames/last_call_return_tracks Vec<Vec<usize>> FieldProvenances exists constructor_field_tracks Local only literal_index_path name-rooted inline shift remap bounded subset parallel provenance stacks mirroring three frames no existing type changes snapshot tracked Return constructor returns only Index-arm publication call bases literal keys shift remap extracted remap_track_list both named-table field returns deferred bound unit-pinned. Landed provenance frames + constructor snapshot + Index publication + adoption Index targets BR tests suspension debug adoption Index gap fixed red49565792631->495passed fmt/clippy0 package portable0 native Compiling EXIT0 BR true123 helper-return true123 insert true3124 persistence false123 fresh/computed bounds true312 PASS EXIT0 BM/BN/BO/BQ green SELFTEST FAIL pcall call-index sort expected true312 got123 EXIT1 BR logs mirrored run-49569720311 local buildx2 cmp check/fits0 manifest trimmed65467 uses limit cleanup debug1.6G+horizon-mod328K deleted remote unreachable recorded gates slice0 e2e113strict0 verify1of1 skills PASS package335320B 14f50e50 report var/migration/slice-computercraft-returnframes.md design returnframes-design-0.2.59.md publishable yes Update appended retained #2323 if open else fresh manual gh checked at publish."""
+
+[[versions]]
+version = "0.2.58"
+published = "2026-12-15"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "8624d52f60dfd186f4cd1046e50e02cfecc607e4898eefbbcfb7ed0eac7b1cb5"
+changelog = """ComputerCraft 0.2.58 pick-into-locals BQ @7ec3f5b CCPL rank1 GH-primary gh-slice runs49558306661 BQ green phaseG flake kept -> retry49560724628 SUCCESS released0.2.110 direct: gate licence0 dispatch0 oracle S1-S13 stock Lua both assignment doors evaluated explist provenance registered only Call/MethodCall/Index never Expr::Vararg picked locals never joined BN S17 verdict mint both doors add Vararg origin alignment safe non-last ... trackless flawed S10 two-targets/one-return corrected S11 predeclared recorded probe. Landed Expr::Vararg origin Local+Assign doors BN/BO pick bounds flipped unit+e2e BQ tests suspension replay TDD red hosted489passed4failed GREEN493 fmt/clippy0 package portable0 native Compiling EXIT0 BQ pick true123 plain pick true123 insert true3124 persistence false123 bounds fresh/rebound true312 PASS EXIT0 BM/BN/BO green SELFTEST FAIL pcall pick sort expected true312 got123 EXIT1 BQ logs mirrored run-49560724628 local buildx2 cmp check/fits0 manifest trimmed65145 uses limit. Package333778B 8624d52f gates slice0 e2e111strict0 verify1of1 skills PASS cleanup debug1.6G+horizon-mod328K deleted remote unreachable recorded report var/migration/slice-computercraft-pcallpicklocals.md publishable yes Update appended retained #2323 if open manifest checked at publish manual gh."""
+
+[[versions]]
+version = "0.2.57"
+published = "2026-12-15"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "899ceffd1aa7a18a854daf989a91c571d9eba08ed6fce36b729b585c618fed92"
+changelog = """ComputerCraft 0.2.57 plain-door vararg identity BO @7ec3f5b CCPL rank1 GH-primary gh-slice runs49544334556 RED (484passed7failed flipped pins+BO tests designed) -> 49547651786 failed only BN helper-forward bound kept fixed -> 49550415401 SUCCESS final bytes released0.2.110 direct (prepare ee0aa93 + SELFTEST patch fdb3ffd): gate licence0 dispatch0 oracle S1-S20 stock Lua5.4.9 plain/computed/protected doors pending_param_tracks tail dropped vararg verdict mint per door pack tracks from registrations call_function content fallback named-only trackless no prediction correction BN S2 flips mint S17 pick bound. Landed pack tracks pending registrations every tracked door pins flipped direct-statement local-y field-arg protected nested-protected direct-arg BN plain+helper-forward bounds copy-local fresh/equal/status-first/no-return/truncation/errors/pick TDD red hosted101 implied green491 fmt/clippy0 package portable0 native Compiling EXIT0 BO sort true123 helper-forward true123 insert true3124 persistence false123 bounds true312 PASS EXIT0 BM+BN green SELFTEST FAIL pcall vararg-direct sort expected true312 got123 EXIT1 BO logs mirrored probes/computercraft/run-49550415401 no screenshots headless local buildx2 cmp check/fits0 manifest trimmed65191 uses limit. Package333327B 899ceffd gates slice0 e2e109strict0 verify1of1 skills PASS cleanup debug1.6G+horizon-mod328K deleted remote unreachable recorded report var/migration/slice-computercraft-pcallvarargdirect.md publishable yes Update (0.2.56 #2323 state checked at publish manual gh)."""
+
+[[versions]]
+version = "0.2.56"
+published = "2026-12-15"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "ac71b4963e168613b12c4317a05dd971b8eac7e2a976f7958e7308023f91d8f1"
+changelog = """ComputerCraft 0.2.56 vararg method builtin BN slice @7ec3f5b GH-primary run49536195232 SUCCESS released-direct (49530992877 cancelled fmt, 49533455652 fmt fixed, both kept): gate tail quoted vararg method identity true123 BN licence0 dispatch0 oracle S1-S18 stock Lua5.4.9 ORACLE0 packs values-only vararg_stack runtime4047 BM adoption9696 verdict mint narrowly method-door pack tracks two predictions corrected red helper-forward S2 + pick-into-locals S17 stay copy-local recorded probe not dropped. Landed VarargPack alias pending_vararg_tracks method door only consumed slicing params.len.. tracked Vararg arm emits pack tracks BN tests + suspension BM vararg pin flipped TDD red101 3failed GREEN489 (487+BN+suspension) clippy type_complexity alias fmt applied. Evidence GH FIRST cc_tweaked test/github-actions-computercraft final run49536195232 fmt/clippy0 489passed package portable0 native-build Compiling computercraft EXIT0 BN sort true123 helper-receives true123 insert true3124 persistence false123 bounds/fresh/equal/helper-forward/pick true312 PASS EXIT0 SELFTEST FAIL expected true312 got true123 EXIT1 BN logs mirrored probes/computercraft/run-49536195232 no screenshots headless local slots/launcher exit77 stubs disclosed no local e2e local buildx2 cmp check/fits0 after manifest trim65533B (initial66582 dropped uses.json fits2 fixed run3 trimmed bytes). Package332859B ac71b496 gates slice0 e2e107strict0 verify1of1 skills PASS cleanup local277M+debug241M+horizon-mod328K deleted remote unreachable recorded report var/migration/slice-computercraft-pcallmethodvararg.md publishable yes Update (0.2.55 #2302 merged, fresh branch manual gh publish)."""
+
+[[versions]]
+version = "0.2.55"
+published = "2026-12-15"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "38c6e67f03a2879952318cb58dffccf116bbdf33fb238e2c4653e4264b754071"
+changelog = """ComputerCraft 0.2.55 method-builtin slice56 adoption @7ec3f5b: gate tail Next slice quoted method call as protected builtin argument probe first then mint or keep direct-call-arg symbol candidate pcall(table.sort, obj:id(x)) true123 SELFTEST=pcallmethodbuiltin phase BM bounds receiver registration computed receiver fresh/equal-content status-first suspension error persistence licence0 dispatch0 precheck3 ledger content/deep CCPL-1.0 rank1 manifest0.2.55@7ec3f5b. Adoption STOPPED slice56 implemented probe/red/green/ladder/build/check-fits/launcher stopped mid-e2e AX BM never reached runtime sha1173d6ca matched no product change no0.2.56 bump0.2.55 landing version append-only notes EOF mid-file untouched. Landed slice53 builtin-arm extended Expr::MethodCall runtime9696 tests18874/19117 e2e BM tools/e2e2728 fully proven recorded. Evidence ladder forwarded queue4/5 unit487 clippy fmt buildx2 check fits verify0 remote computercraft-pipeline/20261215-111602. GH FIRST cc_tweaked branch test/github-actions-computercraft run49505779517 default PASS SELFTEST invalid clone-export adaptation defect kept fixed bf120ff run49511237932 success released native-build Compiling computercraft EXIT:0 BM true123 helper true123 insert true3124 error false123 bounds true312 PASS EXIT:0 inverted FAIL expected true312 got true123 EXIT:1 logs mirrored probes/computercraft/run-49511237932-forwarded leased FAIL phaseE mining0 kept scoped-local licensed scoped-local released0.2.110 direct default PASS A-BM,G SELFTEST FAIL@BM EXIT:1 gates slice0 e2e105strict0 truncated0.2.14 fragment renamed.log.txt content preserved verify1of1 skills PASS. Package331133B 38c6e67f unchanged publishable yes Update route. Headless print leg no screenshots no vision claim."""
+
+[[versions]]
+version = "0.2.54"
+published = "2026-12-14"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "d42c956da98643ac666d1089606238244e2111ed917fc9b598aa16a85e5fc574"
+changelog = """ComputerCraft 0.2.54 pcall method-call nested protected argument slice55 @7ec3f5b: recut first horizon-mod.toml native horizon11cd443->7ec3f5b46c only pin site Cargo none .horizon/sdk restaged runtime untouched43d34a0c before/after runtime green new pin483 forwarded recut-0.2.53-test89c7efbb first --locked exit101 no Cargo.lock rerun forwarded recut pkg327312B 1ed1c6b0 186 entries phase BK green recut bytes recut-0.2.53-e2e-default54c53418 PASS EXIT:0 true/1/2/3 no signature adaptation. Oracle first stock Lua5.4.9 ORACLE_EXIT0 lua346979a5 log e27a533a 26 shapes pcallmethodarg-probe-0.2.54 f324ffff mechanism evaluate_list_tracked expands last-slot Expr::MethodCall publishes per-value return tracks runtime4750-4766 method door captures receiver tracks base before lookup/args5104 passes base own param0 written args shifted5106-5111,5140-5149 colon self never shifts outer arg_tracks alignment obj:two(x) frame[[],[outer]] arg_tracks2=[outer] exactly slice52/54 tracked receiver returning self publishes[outer] S23 fresh returning self none S24 bound oracle agrees b is receiver mintable extended slice52/54 arm to Expr::MethodCall bounds precise status-first/nil-first table gate chunk non-last non-first-slot vararg-return builtin-arm method target fresh/equal/wrong-param/rebind/error-inside. Implementation one-line arm extension pcall_writeback+doc comments runtime c3a50808 red forwarded483 passed2 failed TEST101 red-0.2.54-6f09a422 green485 forwarded pcallmethodarg-green1 f77b7e28 ladder forwarded first try FMT0 CLIPPY0 TEST0 ladder f4aefe86 buildx2 forwarded cmp identical build d5ee7259 check/fits forwarded CHECK0/FITS0 full7ec3f5b check-fits e6deef59 first attempt CHECK1 unsynced target path logged rerun delivered root bump0.2.54 verified unused Cargo+manifest. Phase BL candidate byte-exact real tabs true/1/2/3 bounds true/3/1/2 receiver/helper-return true/1/2/3 insert true/4/3/1/2/9 error-persistence false/1/2/3 phases V-BK green PASS EXIT:0 e2e-default759954ad SELFTEST=pcallmethodarg parent-exported port dir FAIL expected[true 3 1 2] got[true 1 2 3] EXIT:1 at BL V-BK green e2e-selftest e6eeeee6 no flakes no screenshot offscreen readouts no visual claim. Placement slot status5/5 9 waiting re-read every step saturated7-18 waiting compiles forwarded bare PATH scoped-local fresh logged failures launcher tool build forwarded link101 missing -lxkbcommon/-lxcb local0 superseded campaign pinbuilt60c56907 via OVERRIDE launcher builds forwarded7 local Compiling computercraft0.2.54 exit0 ce9c5bd6 e2e forwarded missing GAME EXIT1 b16f9f78 local parent-shell env stale Dec10 truncated launch log renamed default-truncated-launch-0.2.14 2ac36189 strict counts completed only. Verify1/1 5de039cd tests line stale95 slices28-54 fresh485 ladder gates check-slice0 e2e103/103 strict0 skills PASS package329260B d42c956d version0.2.54 186 entries no Cargo.lock 7ec3f5b/e59da909 recut0.2.53 superseded."""
+
+[[versions]]
+version = "0.2.53"
+published = "2026-12-14"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "0b9ca696e20c70dae346fe0acba8de3fb6deb7ff81594d9e3c70a6a1c6dc34e6"
+changelog = """ComputerCraft 0.2.53 pcall nested tracked-second-value slice54: probe first stock Lua5.4.9 oracle24 shapes ORACLE_EXIT:0 mechanism arg_tracks[1]=[] fresh {9} arg_tracks[2]=[outer] two(x) return {9} y slice52 arm registered only parameter0 probe pcallnestedsecond-probe-0.2.53.md sha cf2ac8c0 status-first/chunk/nil-first/vararg/non-last/non-first-slot kept precise bounds standing rows untouched. Implementation slice52 call arm registers parameter j-1 from arg_tracks[j] every expanded table value nested call sole protected slot first expanded value table otherwise unchanged. TDD red forwarded480 passed3 failed TEST_EXIT:101 green483 forwarded ladder fmt0 clippy0 buildx2 cmp-identical forwarded bump0.2.53 verified unused. In game phase BK candidate byte-exact true/1/2/3 tabs bounds true/3/1/2 wrong/fresh/equal phases V-BJ green PASS EXIT:0 SELFTEST=pcallnestedsecond parent-exported FAIL expected [true 3 1 2] got [true 1 2 3] EXIT:1 at BK earlier default flake AW jq parse kept named identical bytes reran green forwarded test/build/check/fits launcher forwarded127/5 e2e forwarded missing-GAME scoped-local only after logged pin moved7ec3f5b mid-slice finished11cd443 via pin-pinned launcher copy0.2.92. Gates check-slice0 e2e101/101 strict0 verify1/1 package327258B 0b9ca696 version0.2.53."""
+
+[[versions]]
+version = "0.2.52"
+published = "2026-12-14"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "b3ad1f48c23e7896035c38fac7acfe67007e7af426249c5d8bbf911bfd4ba353"
+changelog = """ComputerCraft 0.2.52 direct-call-arg pcall-argument slice53 finish-only adoption: probe verdict mint oracle exit0 ORACLE_DONE pcall builtin arm adopts mutated copy onto arg_tracks[index+1] direct-call target direct-call-arg:pcall-argument discharged tracked call-target shapes proper standing rows untouched call-index vararg-return field-argument:tracked-root table-field computed-key/call-return-into-field/helper-return-field nested tracked-second/status-first/chunk-level method-call target slot status first no orphan lease nothing duplicated adopted vs redone adopted probe/oracle TDD red479 passed2 failed TEST_EXIT:101 implementation runtime.rs48331efb green/ladder481 passed fmt/clippy0 forwarded buildx2 cmp-identical forwarded check/fits0/0 forwarded launcher forwarded127 path->forwarded10 ALSA/udev->scoped-local exit0 e2e default+SELFTEST forwarded missing-GAME scoped-local parent-shell/port-dir SELFTEST exported parent shell adopted+fresh adopter rerun verify-package exit0 byte-identical predecessor log redone adopter Step0/skills slot status notes Slice53 anchored appends+Verification Current slice report gates after cleanup ports/computercraft/target cleanup only that port. Proved in game adopted logs re-read adopter phase BJ default the pcall direct-call-argument sort:1<TAB>2<TAB>3 log bytes real tabs bounds copy-local probed phases V-BI green PASS EXIT:0 sha9c5e2b84 SELFTEST=pcalldirectarg FAIL EXIT:1 BJ sha0bb225b1 both evidence copies V-BI green before no untouched-phase flake single passing default run disk no rerun needed. Gates fresh after cleanup check-slice exit0 e2e98/98 exit0 skills PASS package325044B b3ad1f48 186 entries re-measured disk runtime48331efb."""
+
+[[versions]]
+version = "0.2.51"
+published = "2026-12-14"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "32f6b726b2f94be689c97e5f51889a4ccebed3fec81016a6c19026d401e99073"
+changelog = """ComputerCraft 0.2.51 nested-call-arg pcall-argument MINTED slice52: probe first pcallnestedarg-probe-0.2.51.md aa43a886 + stock Lua5.4.9 oracle exit0 pcallnestedarg-oracle logs 26 shapes S1-S26 double/triple nest helper return helper receiving multi-return picks tracked-first truncation-first-fresh tracked-second-value fresh/equal/rebind bounds error persistence non-last computed callee status-first nested pcall plain-assignment aliased argument chunk-level varargs suspensionx4 verdict mint arg_tracks[1] slice-48 tracked evaluation already names outer track one call arm registering inner parameter in those tracks + verbatim shift slice-51 field-arm shape tracked-second-value status-first chunk-level stay copy-local bounds call-index vararg-return direct-call-arg:pcall-argument field-argument:tracked-root three table-field parts untouched. TDD red forwarded477 passed2 failed TEST_EXIT:101 red-0.2.51-pcallnestedarg.log green479 passed TEST_EXIT:0 first try ladder forwarded fmt0 clippy -D warnings0 479 passed buildx2 forwarded BUILD1/2_EXIT:0 CMP_IDENTICAL check/fits forwarded HORIZON_SDK_BASE pin channel CHECK_EXIT:0 FITS_EXIT:0 launcher forwarded failures logged127 path +10 ALSA/udev scoped-local Compiling computercraft computercraft0.2.51 LAUNCHER_BUILD_EXIT:0 e2e forwarded missing-GAME EXIT:1 logged scoped-local legs port dir parent-shell launcher env/exported SELFTEST verify-package exit0 1/1. Proved in game default PASS EXIT:0 phaseBI candidate re-read log bytes real tabs b' the pcall nested-call-argument sort: 1<TAB>2<TAB>3' phases V-BH green same run first post-clause attempt untouched phase-G yaw flake after BI green identical-bytes rerun passed named notes SELFTEST FAIL expected[3<TAB>2<TAB>1] got[1<TAB>2<TAB>3] EXIT:1 BI V-BH green gates after cleaning only computercraft target check-slice CHECK_SLICE_EXIT:0 e2e96/96 CHECK_E2E_EXIT:0 skills PASS runtime f2af7c9c package322380B 32f6b726 186 entries no packed lock 0.2.51 verified unused before bump slot status first no orphan leases."""
+
+[[versions]]
+version = "0.2.50"
+published = "2026-12-14"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "abad265604aa37be8c36aca6539d2b309e9fa885a6f90b541af8c84eb2c35403"
+changelog = """ComputerCraft 0.2.50 pcall-return through a registered field argument slice51: probe first pcallfieldarg-probe-0.2.50.md + stock-Lua oracle exit0 S1-S24 decision one new field arm in pcall_writeback function callee whose first protected argument is literal index path with non-empty arg_tracks registers first parameter in those outer tracks only shifts returns verbatim via shift_pcall_return_frame(None,&[]) minted constructor field candidate field assignment positional nested path field-read alias direct sort inside inner multi-return picks insert helper sort error persistence suspension x3 bounds unsorted wrong field equal-content fresh assignment whole-field rebind fresh-copy rebind blocked precisely table-field:computed-key table-field:call-return-into-field pcall-return:field-argument:tracked-root chunk-level under parent field-argument plus standing call-index vararg-return nested-call-arg:pcall-argument direct-call-arg:pcall-argument. TDD red 475 passed2 failed TEST_EXIT:101 candidate unsorted green477 passed TEST_EXIT:0 first try ladder2 clean FMT_EXIT:0 CLIPPY_EXIT:0 TEST_EXIT:0 477 passed first ladder FMT_EXIT:1 one line-join fixed flagged line no scoped-local fmt needed scoped-local only after logged forwarded failure exact step launcher forwarded LAUNCHER_BUILD_EXIT:127 path then :10 ALSA/udev slices40-50 precedent local Compiling computercraft computercraft0.2.50 exit0 e2e forwarded missing-GAME EXIT:1 parent-shell/port-dir precedent local launcher env SELFTEST exported parent shell from port dir first port-dir default attempt failed phaseG hand-place yaw untouched code BH already green rerun PASS packagex2 forwarded cmp-identical CHECK_EXIT:0 FITS_EXIT:0 verify-package exit0 stale sdk-test.log95 reading noted fresh477 runtime.rs sha45da166e. Proved in game default PASS EXIT:0 phases A-BH G BH re-read log bytes real tabs pcall field-argument sort 1<TAB>2<TAB>3 wrong-field left copy-local true<TAB>3<TAB>1<TAB>2 equal-content left copy-local true<TAB>3<TAB>1<TAB>2 tracked-root left copy-local true<TAB>3<TAB>1<TAB>2 SELFTEST=pcallfieldarg FAIL expected [3<TAB>2<TAB>1] got [1<TAB>2<TAB>3] EXIT:1 BH V-BG green before no screenshot no visual claim gates check-slice exit0 e2e94/94 exit0 skills PASS notes anchored appends only Slice51 coverage changelog0.2.50 no backslashes Verification Current->0.2.50 only this port target cleaned."""
+
+[[versions]]
+version = "0.2.49"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "29d2eb3eadbd5a6f1b8dc8d7ad47eff5744616e01b8ec614546627258d424015"
+changelog = """ComputerCraft 0.2.49 pcall-return alias slice50: probe first oracle stock Lua5.4 pcallreturn-oracle-0.2.49.log exit0 over30 shapes verdicts pcallreturn-probe-0.2.49.md implemented shift_pcall_return_frame at two function doors only write-back arm translates own armed track into first argument arriving tracks plain door shifts only no-argument function callee error answers never carry tracks. Remaining precise blocks unit-pinned unsorted pcall-return:field-argument pcall-return:call-index plus standing vararg direct/nested-call-arg:pcall-argument three table-field parts. TDD red forwarded471 passed4 failed TEST_EXIT:101 (3 minted tests + call-index pin corrected true->oracle false) to green475 passed forwarded ladder clean fmt0 clippy0 first ladder FMT:1/CLIPPY:101 fixed flagged lines no scoped-local fmt needed buildsx2 forwarded cmp-identical CHECK/FITS forwarded0 Made for 11cd4438/e59da909 verify-package exit0 1/1 runtime byte-identical launcher forwarded EXIT:10 missing ALSA/udev exit10-lock retry succeeded Compiling computercraft0.2.49 e2e forwarded missing-GAME EXIT:1 scoped-local parent-shell launcher env port dir forwarded-first everywhere available. Proved in game phase BG V-BF green same run candidate re-read log bytes exactly1 TAB2 TAB3 real tabs bounds re-read parsed true TAB3 TAB1 TAB2 SELFTEST=pcallreturn FAIL EXIT:1 BG no screenshot offscreen only no visual claim. Gates check-slice exit0 e2e logs92/92 exit0 skills PASS all rerun after cleaning only port target notes anchored appends only."""
+
+[[versions]]
+version = "0.2.48"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "7369c953a636087aeb4d92712caacb3e4d8f811d559079cea3ce829ef3b84c26"
+changelog = """ComputerCraft 0.2.48 pcall direct call argument slice49: probe first 26 oracle shapes stock Lua5.4.9 minted direct-call subset three mutating-builtin intercept doors (named computed colon) now adopt mutated copy onto target argument own returned tracks via sync_track_snapshot. Equal-content fresh-copy truncation-first-fresh rebind-helper vararg bounds adopt nothing refused builtins adopt nothing mid-sort comparator errors keep slice-28 atomic-clone deviation. blocked(pcall-table-writeback: call-return-alias: direct-call-arg: pcall-argument) stands for pcall(table.sort,id(t)) vararg-return nested-call-arg:pcall-argument pcall-return three table-field parts unchanged. TDD red forwarded470 passed2 failed TEST_EXIT:101 exactly two new tests to green472 passed fmt0 after scoped-local fmt fixing forwarded FMT_EXIT:1 clippy0 buildsx2 cmp-identical check/fits forwarded0 Made for 11cd4438/e59da909 verify-package exit0 1/1 runtime byte-identical launcher forwarded127 scoped-local Compiling computercraft0.2.48 EXIT:0 e2e forwarded missing-GAME EXIT:1 scoped-local parent-shell legs forwarded-first BUILD_WAIT_MAX21600 every lease queue saturated5/5 14waiting. Proved in game phase BF candidate re-read log bytes exactly1 TAB2 TAB3 real tabs bounds parsed unsorted phases V-BE green same run PASS EXIT:0 SELFTEST=pcalldirect FAIL EXIT:1 BF expected unsorted got sorted V-BE green before. Gates check-slice exit0 e2e logs90/90 exit0 skills PASS all rerun after cleaning only port target notes anchored appends only."""
+
+[[versions]]
+version = "0.2.47"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "bccc448f5c1acdce73a9dbf3ad69d24d2abe3d048e4527308fbc91d62d112e4a"
+changelog = """ComputerCraft 0.2.47 pcall nested call argument slice48: probe first stock Lua5.4 oracle exit0 pcallnested-probe-0.2.47.md sha c508d246 oracle lua/log ec97d548/aca8674a minted double nest candidate triple nest nested-through-helper s(id(id(x))) helper returning id(id(y)) helper sorting nested alias multi-return expansion/truncation computed callee method nested arg nested-call receiver nested call field read plain-assignment receive read-back insert error-after-mutation direct+sorted suspension after alias and inside nested call. Slot-precise bounds mint as oracle equal-content inner fresh-copy inner/outer truncation all unsorted. Blocked precisely blocked(pcall-table-writeback: call-return-alias: nested-call-arg: pcall-argument) for pcall(f,id(id(t))) direct-call-arg vararg-return keep slice46 symbols table-field parts/pcall-return stand. Mechanism named/computed/method doors evaluate args evaluate_list_tracked register params per-value return tracks (pending_tracks_from_values static pending_tracks_for_args removed) method receiver tracks before lookup no content match. TDD red forwarded468 passed2 failed TEST_EXIT:101 exactly2 new tests to green470 passed first try ladder first forwarded FMT_EXIT:1/clippy0/470 scoped-local fmt port dir FMT_APPLY_EXIT:0 slices40-47 forwarded clean FMT0 CLIPPY0 470 passed runtime d961f32f buildsx2 forwarded cmp-identical CHECK/FITS forwarded0 11cd4438/e59da909 verify-package fresh1/1 runtime byte-identical. Launcher forwarded LAUNCHER_BUILD_EXIT:127 remote cwd scoped-local exit10 lock refusal another slice native-build recorded scoped-local clean Compiling computercraft0.2.47 e2e forwarded missing-GAME EXIT:1 scoped-local parent-shell env precedent. Proved in game default PASS EXIT:0 V-BE green BE candidate re-read bytes real tabs sort1-2-3 equal-content/fresh-copy/pcall-argument lines parsed unsorted true3 1 2 SELFTEST first attempt exit75 queue timeout7200 never granted rerun BUILD_WAIT_MAX21600 FAIL BE expected3-2-1 got1-2-3 EXIT:1 V-BD green both copies. Gates check-slice exit0 e2e logs88/88 exit0 skills PASS all rerun after cleaning only port target notes anchored appends only heading counts1 each."""
+
+[[versions]]
+version = "0.2.46"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "5c6451acf484bf1593eb56ff993ac617c7f97639109d3666aac95107185220b1"
+changelog = """ComputerCraft 0.2.46 pcall table-field (slice47): probe first stock Lua5.4.9 oracle exit0 pcallfield-probe-0.2.46.md sha25b34c5b candidate+17 minted shapes oracle-sort wrong-field/rebind/equal-content stay unsorted. Blocked precisely table-field:call-return-into-field table-field:computed-key table-field:helper-return-field nested-call/direct-call/vararg/pcall-return blocks stand. Implemented proven subset constructor-field and field-assignment provenance nested paths field-through-helper field-read aliases direct index mutations error persistence suspension replay. TDD red forwarded 466 passed 2 failed TEST_EXIT:101 to green468 passed first try ladder forwarded after scoped-local fmt (forwarded FMT_EXIT:1 logged slices40-46) CLIPPY_EXIT:101 first ladder unused variable dead helper complex type fixed clean rerun fmt0 clippy0 468 passed runtime d068b470. Routing forwarded first everywhere BUILD_LOCAL unset scoped-local only after logged forwarded failures exact steps fmt inside port launcher LAUNCHER_BUILD_EXIT:127 remote cwd scoped-local0 e2e forwarded missing GAME EXIT:1 scoped-local launcher env + SELFTEST parent shell port dir. One fmt lease queued past shell timeout harness background resumed lease never abandoned. Proved in game default PASS EXIT:0 phases A-BD+G V-BC green earlier phase BD candidate re-read log bytes real tabs sort1 TAB2 TAB3 nested true1 2 3 field-through-helper true1 2 3 direct field mutation true9 1 2 partial false x9 1 2 insert-through-field true3 1 2 4 call-return-into-field left copy-local true3 1 2 third computer nil. SELFTEST=pcallfield V-BC green FAIL EXIT:1 BD expected3 TAB2 TAB1 got1 TAB2 TAB3 both evidence copies. No screenshot offscreen only. Gates check-slice exit0 e2e logs86/86 exit0 skills PASS all rerun green after cleaning only port target verify-package fresh1/1 buildsx2 cmp-identical check/fits forwarded0."""
+
+[[versions]]
+version = "0.2.45"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "f89b732c19e46faf220fd55d236f0e6e810a1c84684d671e1aafe882d1d11f9e"
+changelog = """ComputerCraft 0.2.45 pcall call-return alias (slice 46): probe first (pcallcallret-probe-0.2.45.md + Lua 5.4.9 oracle exit0): minted identity return, aliased-argument helper, return-of-call, plain-assignment receive, helper chain, multi-return picks, error-after-mutation, suspension replay (plus oracle-unchanged bounds wrong/swap picks equal-content distinct fresh-copy return). Blocked precisely unit-pinned unsorted table-field nested-call-arg direct-call-arg vararg-return pcall-return each blocked(pcall-table-writeback: call-return-alias: part). TDD red forwarded 463 passed 3 failed TEST_EXIT:101 (two new tests + flipped slice-45 pin) to green 466 passed first try. Mechanism slot-precise per-value return tracks (evaluate_list_tracked return_track_stack call_return_frames) registered at local/assignment doors builtin/coroutine/pcall doors clear frame no content match anywhere. Routing BUILD_LOCAL unset forwarded first red/green/ladder/buildsx2/check/fits forwarded green; scoped-local only after logged forwarded failures exact steps fmt after FMT_EXIT:1 applied inside port dir launcher after EXIT:127 e2e after missing-GAME EXIT:1 parent-shell launcher env + parent-exported SELFTEST. Proved in game candidate prints exactly 1 TAB 2 TAB 3 re-read log bytes real tabs. Phase BC multi-return pick helper chain true 1 2 3 partial mutation false x 9 1 2 blocked table-field asserted unsorted true 3 1 2 third computer nil. Default PASS EXIT:0 phases A-BC V-BB green earlier. SELFTEST=pcallcallret inverts unsorted FAIL EXIT:1 BC V-BB green same run. No screenshot offscreen only no visual claim. Gates check-slice exit0 e2e logs84/84 exit0 both rerun green after per-port target cleanup verify-package exit0. Notes anchored appends only."""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "4166531aab12df6cb22e4ca9d725f5a010c7bc4ba51cb25b60fa8a9531f3c727"
+changelog = """ComputerCraft 0.2.44 pcall intermediate-local + helper-param writeback (slice 45): probe first 19 shapes vs stock Lua 5.4.9 oracle (script sha 56bdecab log 909f23f7 exit0 probe md 0d2daabd). Minted candidate alias chain assign-alias helper (1/2-level helper-local 2nd-parameter) alias-then-helper (1 2 9) partial errors nested alias suspension replay rebind timings at oracle readings (slice-44 rebind deviation FIXED) unrelated helper args (incl equal-content slot-precise pending registration). Blocked call-return alias (local y=id(x)) pinned unsorted. Implementation tracked-slot registry. TDD red forwarded 458 passed 5 failed TEST_EXIT:101 to green 463 passed TEST_EXIT:0 first try. Routing forwarded first BUILD_LOCAL unset red/green tests both ladders both package builds check/fits; scoped-local only after logged forwarded failures exact steps: fmt (forwarded FMT_EXIT:1 scoped fmt 0 first scoped attempt campaign root corrected into port), launcher (forwarded EXIT:127 remote cwd scoped-local clean after one cache-contention retry), e2e (forwarded EXIT:1 missing GAME scoped-local parent-shell launcher env first scoped 127 wrapper cwd rerun port dir). Ladder fmt0 clippy0 463 tests builds x2 cmp-identical CHECK/FITS exit0 verify-package fresh exit0 runtime byte-identical. Proved in game phase BB default PASS EXIT:0 candidate re-read byte-exact real tabs: pcall intermediate-local sort 1 TAB 2 TAB 3; helper-parameter sort write-back true TAB 1 TAB 2 TAB 3; intermediate-local partial mutation before error false TAB x TAB 9 TAB 1 TAB 2; parameter rebind left unadopted true TAB 3 TAB 1 TAB 2. SELFTEST=pcallalias BA green then FAIL EXIT:1 at BB both evidence copies. Phases V-BA green both runs. No screenshot leg no visual claim. Gates check-slice exit0 e2e logs82/82 exit0 skills PASS both gates rerun exit0 after per-port target cleanup. Notes anchored appends only."""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "5057b378f7943f2db990dc7fef8508176c036cc08d25bbdcf8d36a3d951d9bf5"
+changelog = """ComputerCraft 0.2.43 table mutation through pcall (slice 44): probe-first verdicts oracle Lua 5.4.9 exit0 (script sha 345bbf84 log f7b2162a): closure-capture already landed 0.2.42 shared frames; minted now pcall(table.sort,t) direct builtin, stored builtin pcall(s,t), pcall(table.insert,t,9), parameter-alias sort, error-after-partial-mutation (closure+parameter), nested parameter chains, suspension replay (no adoption suspended pass exactly one after replay). Kept precisely blocked: blocked(pcall-table-writeback: intermediate-local) and blocked(pcall-table-writeback: helper-param) both unit-pinned unsorted. Recorded deviation: first-parameter rebind adopts (upstream doesnt); comparator error after successful comparisons stays atomic (slice-28 clone). Implementation pcall intercept in call_multi (undefined pcall only) table-builtin callee maps write-back tuple onto pcall argument expression; function callee arms slice-32 first-parameter bridge for plain-name table argument adopting on success and error never suspension. TDD red forwarded 455 passed 4 failed TEST_EXIT:101 to green 459 passed clean rerun FMT/CLIPPY/TEST exit0 ladder; fmt scoped-local after forwarded FMT_EXIT:1 clean forwarded ladder after. Build x2 forwarded cmp-identical check/fits forwarded Made for 11cd443 verify-package 1/1 runtime 83c30f71. Launcher forwarded LAUNCHER_BUILD_EXIT:127 remote cwd scoped-local clean Compiling computercraft 0.2.43. E2e forwarded missing-GAME EXIT:1 scoped-local both legs. Proved in game default PASS EXIT:0 phase BA candidate re-read log bytes exactly 1 TAB 2 TAB 3 real tabs, direct/parameter sorts true TAB 1 TAB 2 TAB 3, partial false TAB x TAB 9 TAB 1 TAB 2, nested sorted, V-AZ green same run. SELFTEST=pcallwriteback FAIL EXIT:1 expected 3 TAB 2 TAB 1 got 1 TAB 2 TAB 3 at BA V-AZ green before. Gates check-slice exit0 e2e logs80/80 exit0 skills PASS after target cleanup. Notes anchored appends only."""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "f22e82382c7c32ee8b8bf14068f7510a2c756ed36705aa74d8b0b8b32c7dbe9c"
+changelog = """ComputerCraft 0.2.42 Lua 5.2 goto and labels (slice 43): probe first (goto-probe-0.2.42.md sha d1d30c07 + Lua 5.4.9 oracle exit 0 two passes): minted forward/backward jumps, out-of-block/loop jumps, end-of-block labels (with/without semicolon chunk end continue idiom), function-internal jumps, jumping over scopes that ended, backward-over-local (stale entry dropped), goto-out-of-repeat skipping until, suspension replay both sides. Refusals minted in Lua wording: no visible label (undefined/into nested/sibling/across function), duplicate label, jumps-into-a-local-scope naming the local under measured active-set rule (equal-count different-locals names b). No shape left blocked(goto: part) — oracle refusals minted as syntax errors. TDD red forwarded 442 passed 13 failed TEST_EXIT:101 to green 455 passed intermediate focused-green + ladder corrections (fmt scoped-local after forwarded FMT_EXIT:1 precedent clean forwarded ladder after). Build coordinates forwarded first BUILD_LOCAL unset red/green tests final ladder both package builds cmp-identical check/fits forwarded Made for 11cd443 verify-package 1/1 runtime byte-identical; scoped-local only after logged forwarded failure exact step: fmt (forwarded FMT_EXIT:1), launcher build (forwarded LAUNCHER_BUILD_EXIT:127 remote cwd clean local Compiling computercraft 0.2.42), e2e both legs (forwarded EXIT:1 missing-GAME launcher env + SELFTEST exported parent shell). Proved in game default PASS EXIT:0 phases A-AZ G phase AZ verbatim: forward goto skip ok, backward goto loop 3, end-of-block label continue idiom 1|3|done, function-label ok, out-of-loop ok, third computer nil. Phases V-AY green earlier same run. One recorded phase-G yaw flake earlier attempt (AZ already green) clean rerun. SELFTEST=goto FAIL EXIT:1 expected bad got ok at AZ V-AY green before. No screenshot leg (offscreen readouts only no visual claim). Gates check-slice exit0 e2e logs78/78 exit0 skills PASS both gates rerun green after cleaning only this port target. Notes anchored appends only."""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "2f96d65c98538163821985f6b779184c7cd28357f5c2c5a8e2f49c2cbb5f6be2"
+changelog = """ComputerCraft 0.2.41 remaining bare library names as values (slice 42): probe first (libvalues2-probe-0.2.41.md sha 5302e265 + Lua 5.4.9 oracle exit 0; term/rednet modelled with CC field names CC answers pinned slices 34/15/21 from slice 41) whole proven subset implemented no shape left blocked(libvalues2). Mint: term bare/store/dot/field over existing Term* builtins (29 fields incl both colour spellings redirect/current/native refusing on call as dotted reads do); coroutine 6 fields stored-table c.resume(co) write-back through slice-33 resolved_callee intercept (unit-pinned two resumes answer 42 then 7 not 42 twice); rednet mint new variants nine Rednet* builtins routed invoke_multi dotted-read door channel constants 65535/65533/65500 numbers stored receive suspends/replays identically unit-pinned. Colon calls pass table as self refused by first-argument checks (term:getSize answers no-argument reads ignore self). Calling table itself attempt-to-call-a-table. Enumeration 29/6/12 shadowing/materialisation follow slice 41. Alias mutation stays blocked(libvalues: alias-mutation) slice-13 owned-copy rule probe proves no new aliasing unit-pinned. TDD red forwarded 430 passed 6 failed RED_EXIT:101 to green 442 passed (436+6) intermediate compile E0308 let-else restructured + library-table call wording fix. Build coordinates forwarded first BUILD_LOCAL unset red/green tests final ladder both package builds cmp-identical check/fits green forwarded; scoped-local only after logged forwarded failure exact step: fmt (forwarded FMT_EXIT:1 slice-41 precedent clean forwarded ladder after), launcher build (forwarded LAUNCHER_BUILD_EXIT:127 remote cwd), e2e both legs (forwarded EXIT:1 missing GAME launcher env + SELFTEST exported parent shell). Package built twice cmp-identical forwarded check/fits Made for 11cd443 verify-package 1/1 runtime byte-identical. Proved in game default PASS EXIT:0 phases A-AX G phase AX verbatim (real TAB): stored term size 16/10 named term size 16/10 stored term write hi bare term/coroutine/rednet reads table|table|table stored coroutine resumes true/42|true/7|suspended rednet constant 65535 term enumeration 29 stored rednet receiver print 7/stored stored rednet sender send+constant true|65535. Phases V-AW green earlier same run. SELFTEST=libvalues2 FAIL EXIT:1 inverts first element expected 16/11 got 16/10 at AY V-AW green before. No screenshot leg (offscreen readouts only no visual claim). Gates check-slice exit0 e2e logs76/76 exit0 skills PASS notes anchored appends only."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "39bf9a6ed8bca5875d0fc1e8db075ffde599b5416067ffd10e997c6930ecea8e"
+changelog = """ComputerCraft 0.2.40 library tables as values (slice 41): probe first (libvalues-probe-0.2.40.md sha 65218a6a + stock Lua 5.4.9 oracle exit 0) pinned verbatim local s=string print(s.upper(hi)) exactly HI and print(string.upper(hi)) still exactly HI. Mint: bare read store+dot call field values enumeration (13/7/28/20/9) unknown-field nil shadowing for string/table/math/os/peripheral (existing builtins + math pi/huge; new Os*/Peripheral* variants routed through invoke_multi). Colon call on library mint — table passes as self, field builtin refuses it; discharges slice-39 blocked(colon-call: library-receiver). Field assignment on bare library mint by materialisation into globals frame per pass. Mutation through stored alias blocked(libvalues: alias-mutation) (slice-13 owned-copy rule unit-pinned). Stock-only extra fields stay absent; bare term/coroutine/rednet stay nil (next slice). TDD red forwarded 430 passed 6 failed RED_EXIT:101 to green 436 passed (430+6) intermediate compile E0308 let-else restructured + one wording fix. Build coordinates forwarded first BUILD_LOCAL unset red/green tests final ladder both package builds cmp-identical check/fits green forwarded; scoped-local only after logged forwarded failure exact step: fmt (forwarded FMT_EXIT:1), launcher build (forwarded LAUNCHER_BUILD_EXIT:127 remote cwd), e2e both legs (forwarded EXIT:1 missing GAME launcher env + SELFTEST exported parent shell). Package built twice cmp-identical forwarded check/fits Made for 11cd443 verify-package 1/1 runtime byte-identical. Proved in game default PASS EXIT:0 phases A-AX G phase AX verbatim: stored string library upper HI named string library upper HI bare string library read table stored math floor/max 3/9 stored table sort 1/2/3 stored os version CraftOS 1.9 stored peripheral getType computercraft:monitor string enumeration count 13 library colon self refusal false/true third computer nil. Phases V-AW green earlier same run. SELFTEST=libvalues FAIL EXIT:1 expected HO got HI at AX V-AW green before. No screenshot leg (offscreen readouts only no visual claim). Gates check-slice exit0 e2e logs74/74 exit0 skills PASS notes anchored appends only."""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "0b980a988c1c13b6b5463ba09d6b2dc577316df4ddf2f9c804fa0cb7966558bc"
+changelog = """ComputerCraft 0.2.39 parenthesis-free call arguments (slice 40): probe first (Lua 5.4.9 oracle exit 0, probe callsugar-probe-0.2.39.md sha b0f70791) pinned verbatim print(s:match %d+) exactly 42 and print(t:m{x=9}) exactly 9. Minted: plain string sugar (named/local/dotted/computed/paren/call-result callees; single double long-bracket empty escaped spellings), plain table sugar, colon string and table sugar, precedence/chaining/last-slot expansion/statement form/generic-for, all ambiguity readings (newline/space/semicolon/block/return/table-field/parens), once-evaluation, suspension replay. Stays refused (oracle load errors pinned): number argument f 42, argument-less colon s:match. Recorded superset: bare-literal callee sugar ("hi" "x"), same postfix family as slice 39. TDD red 424 passed 6 failed RED_EXIT:101 to green 430 passed (intermediate: own test #{x=1} expectation wrong border 0 test shape alone fixed; first forwarded ladder FMT_EXIT:1 + clippy single_element_loop in edited slice-39 test, fmt scoped-local that exact step loop rewritten without allow, clean forwarded ladder fmt/clippy/430). Build coordinates forwarded-first BUILD_LOCAL unset red/green leases ladder leases package builds check/fits all green forwarded; scoped-local only after logged forwarded failure exact step: fmt after FMT_EXIT:1, launcher after forwarded exit 127 (first local concurrent native-build lock exit 10 retry clean), e2e after forwarded EXIT:1 missing-GAME parent-shell launcher env SELFTEST exported parent shell (one scoped attempt wrong path tools/e2e.sh EXIT:127 retried correctly; default leg waited ~1h head of slot queue then ran). Package built twice cmp-identical forwarded check/fits Made for 11cd443 verify-package exit 0 runtime byte-identical. Proved in game default PASS EXIT:0 phases V-AV green earlier same run phase AW verbatim: sugar colon match 42, sugar colon table 9, plain named sugar hi, plain sugar table 9, suffix chained after sugar 2, sugar statement form 1, third computer nil. SELFTEST=callsugar FAIL EXIT:1 expected 43 got 42 at AW V-AV green before. No screenshot leg (offscreen readouts only no visual claim). Gates check-slice exit 0 e2e logs 72/72 exit 0 skills PASS notes anchored appends only headings once each."""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "01fb4c65eeeae56821e5ba6aaf7e81186735b12a151c86ec6195b462f0378102"
+changelog = """ComputerCraft 0.2.38 method-call colon syntax (slice 39): probe first (coloncall-probe-0.2.38.md + Lua 5.4 oracle log recorded before any test/code; Lua 5.2 3.4.10 a:b(...) = a.b(a,...) cited): pinned local s = hello 42; print(s:match(%d+)) exactly 42. Mintable: variable/paren-literal/table/index-chain/call-result/chained receivers, __index both forms, __call methods, precedence vs unary/binary and later suffixes, last-slot expansion + statement form, method definitions, table-builtin write-back lst:sort(). Blocked precisely: blocked(colon-call: library-receiver) (bare string has no value, slice 27) and blocked(colon-call: bare-args) (parenthesis-free args, as for plain calls). Bare literal receivers accepted as recorded superset (parser precedent; Lua grammar refuses them). Base evaluated once via dedicated Expr::MethodCall, oracle counting-maker shape unit-pinned. TDD red 418 passed 6 failed RED_EXIT:101 all found Colon to green ladder forwarded fmt/clippy clean 424 passed. Build coordinates forwarded-first BUILD_LOCAL unset test/ladder/package builds/check/fits all green forwarded; scoped-local only after logged forwarded failure exact step: fmt forwarded FMT_EXIT:1, launcher build forwarded exit 127 first local concurrent native-build lock exit 10 retry Compiling computercraft exit 0, e2e forwarded exit 127 parent-shell launcher env precedent. Package built twice cmp-identical check/fits/verify 1/1 green runtime byte-identical. Proved in game default PASS EXIT:0 phases V-AU green earlier same run phase AV: colon match 42, upper/chained HELLO 42 tab 2, gmatch a1|b22, method definition T!, index-chain 42, pair expansion 1 tab 2, statement form 1, third computer nil. SELFTEST=coloncall FAIL EXIT:1 expected 43 got 42 at AV V-AU green before. No screenshot leg (offscreen readouts only, no visual claim). Gates check-slice exit 0 e2e logs 70/70 exit 0 skills PASS notes anchored appends only headings once each."""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-13"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "a41efb3b5f952e1e4c9e58a799b64abd8ca3dbd4ab2fb09a2801631afb69bf89"
+changelog = """ComputerCraft 0.2.37 string pattern functions (slice 38): probe first (patterns-probe-0.2.37.md, Lua-oracle semantics per part) — all four functions mintable, none blocked: find/match (classes, sets, quantifiers, anchors, captures, backrefs, %b balanced, %f frontier, init/plain), gmatch (closure iterator; anchored ^ quirk and empty-adjacency skip pinned), gsub (string/table/function replacements, count limit). Slice-27 blocked(pattern-engine) arm replaced whole by backtracking engine in runtime.rs. TDD red 403 passed 15 failed TEST_EXIT:101 (all on absent surface) with intermediate runs honestly recorded (one real pattern_from(0) bug fixed; four test-expectation corrections) to ladder green fmt/clippy 0, 418 passed (was 404). Package built twice cmp-identical, check/fits/launcher build/verify-package all exit 0 (runtime byte-identical). Proved in game phase AU: print(string.match hello 42 %d+) prints exactly 42 parsed, captures key/val, find 3/4, gmatch a1|b22|c333, gsub hello [42] count 1, backref/balanced abc/(a(b)c); PASS EXIT:0 with V-AT green (AJ updated from slice-27 blocked leg — first default run failed exactly there proving fail-capability). SELFTEST=patterns expected 43 got 42 FAIL EXIT:1 at AU. Gates fresh check-slice exit 0 e2e logs 68/68 exit 0 skills PASS heading counts 1 each. BUILD_LOCAL scoped BUILD_LOCAL=1 on every slot lease as slices 34-37 measured (pre-tightening dispatch)."""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "47096ef8f05087ab34e36563114c8d3cf7e15659549b89de06f18b0e85865927"
+changelog = """ComputerCraft 0.2.36 peripheral library remainder (slice 37, finished by adoption after provider deaths): prior probe/red/implementation/ladder/build adopted after on-disk verification (slice37-computercraft leases already released, nothing duplicated); this session ran launcher+verify, both e2e legs, a fresh ladder lease, notes and gates. Scoped BUILD_LOCAL=1 leases for launcher+verify, both e2e legs and the fresh test lease (slices 34-36 measured); BUILD_LOCAL otherwise unset. TDD red adopted (400 passed, 4 failed, TEST_EXIT:101); ladder fresh re-run: fmt clean, clippy clean, 404 passed, package built twice cmp-identical, check and fits green, launcher build and verify-package 1/1 green. Proved in game on exact bytes: default phases A-AT,G PASS EXIT:0 (AT prints peripheral names back/right, back monitor hi, write|nil|write, modem left computercraft:modem parsed); SELFTEST=peripheral-find FAIL EXIT:1 at phase AT with V-AS green before it. Gates: check-slice exit 0, e2e logs 66/66 exit 0, skills PASS."""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "6d5d099f30098c5aad6f2d1a4e9f0ef722c83cae59176b7307e2b5b935ffcd2c"
+changelog = """ComputerCraft 0.2.35 wrapped monitors + term.redirect/current (slice 36): probe first (peripheral.wrap present/absent/bad-arg, term.redirect to wrapped/custom targets incl restore via returned previous target and dispatch-time missing-method stubs, term.current minted; term.native stays blocked(term-redirect) no native-table value sentinel deviation recorded). Scope precisely: slice-34 blocked(term-redirect) moves for redirect/current only, stands for native. Routed print runs bios write over target; routed writes replay exactly once through slice-35 snapshot (verified in game). Proved in game on exact bytes (phase AS, default PASS EXIT:0 phases V-AR green same run): identities true|true|1,2; monitor exactly hi; routed answers 16,10,false; monitor ha; timer replay exactly once -> monitor haonce; nil/false term.native blocked(term-redirect) wrapped text; stub wording false Redirect object is missing method write.; back monitor empty; third computer nil. SELFTEST=monitor-redirect FAIL EXIT:1 at AS. Ladder at pin 11cd443: 400 unit tests pass (was 392; red-first 392 passed 7 failed exit 101), clippy/fmt clean, package built twice cmp-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 scoped leases as slices 34-35; launcher env in parent shell, SELFTEST parent-exported."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "e87d8dda76fa3924f6eb1694ca95f5031c58178954ecde1e229286d0586626cf"
+changelog = """ComputerCraft 0.2.34 monitors term surface (slice 35): probe first (javap: MonitorPeripheral extends TermMethods, getType monitor; setTextScale quantises trunc(scale*2) halves 1..10 refusing otherwise; MonitorBlockEntity saves only multiblock geometry). First element pinned before minting (clear, setCursorPos(1,1), write hi -> monitor hi cursor (3,1)). Minted over per-monitor MonitorState (new monitor BE type; invocation snapshot in computer compound so replay lands writes exactly once): write/clear/clearLine/setCursorPos/getCursorPos/getSize/scroll via peripheral.call with new multi-value door, isColor (advanced flag), stored getTextScale/setTextScale. Blocked per part: colour family + blit blocked(term-colour-screen), blink pair blocked(term-cursor-blink). Deviations recorded (fixed 16x10 any scale, no multiblock grouping, persistence where upstream saves neither). Proved in game on exact bytes (phase AR, default PASS EXIT:0, phases A-AQ green same run): receiver cursor 3,1; right monitor hi then hahello; size 16x10 false 2; wrapped blocked refusal; back monitor true 1,1 + empty (isolation); timer replay cursor 4,1 monitor haxello (snapshot exactly-once proof); third computer nil. SELFTEST=monitor-term FAIL EXIT:1 at AR. Ladder at pin 11cd443: 392 unit tests pass (red-first 380 passed 11 failed exit 101), clippy/fmt clean, package built twice cmp-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 scoped leases as slice 34; launcher env in parent, SELFTEST parent-exported."""
+
+[[versions]]
+version = "0.2.33"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "1616e4a64b65a8e0976b2c96e43683ab02af36ca5fc87dd260ccadd9d90e6ba3"
+changelog = """ComputerCraft 0.2.33 the term library (slice 34): probe first (term-probe notes, javap -c semantics recorded before code): unclamped cursor stored 0-based, write clips at width with no wrap/newline/scroll and advances cursor by full length even off-grid, clear/clearLine/scroll never move cursor, blit refuses unequal lengths. First element pinned (term.clear, setCursorPos(1,1), write hi -> screen hi, cursor (3,1)) before minting. Minted: write, clear, clearLine, setCursorPos, getCursorPos, getSize, scroll, isColor/isColour (false, owned monochrome terminal). Blocked whole on call: colour family + blit blocked(term-colour-screen) (plain-text lines one ink, no parsed colour proof), blink blocked(term-cursor-blink), redirect/current/native blocked(term-redirect); term_resize not minted. Deviation recorded: print keeps append/wrap and ignores cursor. Proved in game on exact bytes (phase AQ, screen readouts only, no screenshot claim): clear/cursor/write screen hi; overwrite hallo cursor 3,1; scroll+clearLine two/x; size 16x10, colour flags false, blocked text wrapped as expected; third computer unchanged nil. Phases V-AP green same run, default PASS EXIT:0; SELFTEST=term FAIL EXIT:1 at AQ. Ladder at pin 11cd443: 381 unit tests pass (red-first 366 passed 15 failed exit 101), clippy/fmt clean, package built twice cmp-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 scoped leases for red/ladder/package/check/fits/verify/launcher/both e2e legs."""
+
+[[versions]]
+version = "0.2.32"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "01f80c74eb864f5a66c15a714f46250f28572a6f995d62b8704aa607a2afb8d0"
+changelog = """ComputerCraft 0.2.32 coroutines (slice 33): probe first recorded before code (per-form verdicts with empirical lua5.4/luajit measurements); first element pinned — first resume of yield(42) prints exactly true TAB 42. Minted: create/resume/yield/wrap/status/running as resume-log replay over slices 12/16/20 (later resumes restore first-resume snapshot and re-execute body; prefix yields answer logged args, prints suppressed). Blocked by symbol: blocked(coroutine-host-suspend) for suspend escaping a prefix segment (live-segment suspensions replay whole-pass and are carried, unit-tested); blocked(coroutine-prefix-effect) for world-mutating calls in prefix replay; blocked(coroutine-builtin-body); threads join blocked(function-snapshot). Patterns remain blocked(pattern-engine). Proved in game on exact bytes (phase AP, offscreen screen readouts only): true TAB 42; true TAB 1|true TAB 2|suspended; true TAB 7|true TAB 50|true TAB 101; wrap 1|2|3; false TAB boom|dead; false|dead; segment prints A|B|C once each. Default PASS EXIT:0 phases V-AO green; SELFTEST=coroutines FAIL EXIT:1 at AP. Ladder at pin 11cd443: 366 unit tests pass (red-first 349 passed 17 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 scoped leases exactly for red, ladder, package, check/fits, verify, launcher and both e2e leases (slices 25-32 pattern)."""
+
+[[versions]]
+version = "0.2.31"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "6a38bd0bed1241c97f354d73d8251266e8548be4c8c6f2c0e97730a540f41a95"
+changelog = """ComputerCraft 0.2.31 remaining metamethods (slice 32): probe first, recorded before code (per-metamethod verdicts with empirical lua5.4/luajit measurements); __len pinned as first element (answers 42). Minted: __len + rawlen, __unm, __concat, comparisons __lt/__le/__eq under Lua 5.2 shared-metamethod rule (also unblocks table.sort — slice 28 blocked(metamethod-lt) closed), __tostring via one helper shared by tostring/print/error/string.format, rawget/rawset/rawlen, and __newindex in both forms (proxy entries-equal write-back; first-parameter adoption bridge so the canonical rawset idiom stores; assignment now atomic clone-out/write-back). Blocked by symbol: blocked(no-newindex-intermediate-index), blocked(newindex-helper-rawset). Patterns remain blocked(pattern-engine). Proved in game on exact bytes (phases A-AO, V-AN green both runs): __len prints 42; __unm prints 7; __concat prints L TAB R; __lt/__le prints true TAB true | false TAB false; __eq true TAB false; __tostring TS|TS; rawget/rawset/rawlen 30 TAB 30|3 TAB 42; __newindex table-form 9 TAB nil; function-form print(t.x) 9; table.sort __lt 1 TAB 2 TAB 3. Default PASS EXIT:0; SELFTEST=metamethods2 FAIL EXIT:1 at AO. No screenshot leg (offscreen screen readouts only). Ladder at pin 11cd443: 349 unit tests pass (red-first 339 passed 10 failed exit 101), clippy/fmt clean, package built twice byte-identical, check/fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 scoped leases exactly for red, ladder, package, check/fits, verify, launcher and both e2e leases (slices 25-31 pattern)."""
+
+[[versions]]
+version = "0.2.30"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "b34d249da21646762c9cc416b226d08b0ee6d911944ea64edaf04d4614bcdd82"
+changelog = """ComputerCraft 0.2.30 os library (slice 31): probe first, recorded before code (jar bios.lua/rom/help/os.txt vs javap OSAPI/ServerComputer vs current builtins, per-function verdicts). Minted: os.version, os.computerID alias, os.pullEventRaw + pullEvent terminate rule, os.queueEvent, os.sleep/global sleep, label pair + computerLabel alias, os.clock, ingame os.time/os.day/os.epoch, os.shutdown/os.reboot. Clock-shaped reads use recorded-by-call-order samples (new src/clock.rs, slice-16 timers pattern) — a host-sampled read cannot re-derive identically on replay, so samples are recorded per pass. Blocked: fs-loadfile (run/loadAPI/unloadAPI), lua-date-format (os.date), host-clock (utc/local), lua-date-table (os.time(table)); patterns remain blocked(pattern-engine). Proved in game on the exact bytes: phase AN screens exactly true; CraftOS 1.9; osprobe label round-trip (set, read, alias after reload); true TAB true TAB true; osprobe TAB 42; rawprobe TAB 7; before|after around sleep/queue; third computer nil; shutdown shutting + powered false; reboot booting. Default PASS EXIT:0 phases V-AM green in the same run; SELFTEST=os FAIL at AN EXIT:1. No screenshot leg (screen readouts only). Ladder at pin 11cd443: 339 unit tests pass (324+15; red-first 324 passed 14 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green, verify-package 1/1, launcher built. BUILD_LOCAL=1 scoped leases exactly for red, ladder, package, check/fits, verify, launcher and both e2e leases (slices 25-30 pattern)."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-12"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "16e9bf67d7848d77399cf7929106e83cfe9105c2b1aa823bd0323bbf12066a6a"
+changelog = """ComputerCraft 0.2.29 operator semantics (slice 30): floor-modulo for % (Lua 5.2 a - floor(a/b)*b, sign follows divisor; -5%3=1, 5%-3=-1, -5%-3=-2, measured identical in lua5.4 and luajit) implemented as truncating remainder adjusted by the divisor when signs differ, identical for every finite nonzero divisor; boundary divergence stated (finite dividend with infinite divisor reads the dividend per lua5.4 floatmod where the literal PUC 5.2 formula gives NaN). Integer-division operator // added under the one-number-type model as floor(a/b) adopted from Lua 5.3 (CC 5.2 runtime has no such token; nothing shipped can contain it), precedence (11,11) beside */%, left-associative, __idiv consulted left-then-right like __mod. Probe verdicts recorded before code: % has exactly two number sites (fast path and fallback), both now floor-modulo; binary() routes through arithmetic(__mod) so metamethod consultation composes unchanged; // lexer rule (slash immediately followed by slash yields one SlashSlash token) cannot collide with -- comments which are skipped before tokenising, and a / b / c still lexes as two Slash tokens. Zero divisors ride IEEE exactly as / already did (5%0=nan, 1//0=inf, -1//0=-inf, 0//0=nan); no blocked pieces. Proved in game on the exact bytes: operators program prints 1 TAB -4, zero-divisor program prints nan TAB inf, third computer unchanged nil; default PASS EXIT:0 phases A-AM green; SELFTEST=operators FAIL EXIT:1 asserting the truncating value. Ladder at pin 11cd443: 324 unit tests pass (red-first 320 passed 4 failed exit 101), clippy and fmt clean, package built twice byte-identical, check and fits green."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "322115bf7d4cefc8a378477adeaa8020abb664f03761d4f7dfbd7e4dc52d6d24"
+changelog = """Slice 29 adds the math library. Probe verdicts per function, recorded before coding: adopted floor/ceil/abs; variadic min/max with Lua's comparison loop (NaN never replaces an earlier value, a leading NaN stays); sqrt, exp, log (natural plus optional base); sin/cos/tan, asin/acos/atan, atan2, sinh/cosh/tanh, deg/rad; modf, frexp, ldexp; fmod under its own truncating-remainder definition; pi/huge as field reads (bare math table stays nil). math.random rides replay and was adopted, not blocked: generator state is a per-pass Machine field, deterministically seeded and re-seeded only by the program's own randomseed, and replay re-derives the identical sequence (unit-proven across an os.pullEvent suspension, draws 55 then 78 on both passes; stream values computed independently with xorshift64* seed 42 giving 55, 78, 43 before coding). Recorded deviation: the unseeded stream starts from a fixed seed every run. Not ported: the // token yet (next slice), 5.3 integer functions (one f64 number type). One deviation found and left unchanged this slice: the % operator is Rust truncating remainder (-5 % 3 reads -2; Lua floor-modulo reads 1) — recorded as the next slice, since math.fmod is correct under the truncating definition it names. Typed errors are callee-named; non-finite inputs ride through via a math-specific argument helper. Proved in game on the exact bytes: print(math.floor(3.7), math.max(1, 9, 4)) prints exactly 3 TAB 9; ceil/abs/min leg prints 1 TAB 9 TAB 2; seeded random leg prints 55 TAB 78; third computer unchanged nil; phases V-AK green in the same run; SELFTEST=mathlib ends FAIL/EXIT:1 at phase AL (first selftest attempt died at phase X on a pre-existing jq harness flake untouched by this slice and green in the default run; recorded leg is the rerun). Ladder at Horizon 11cd443: 320 unit tests pass (red-first 14 nil-call failures), clippy/fmt clean, check + fits green, package built twice byte-identical. BUILD_LOCAL scoped to ladder/build/check/fits/launcher/e2e leases for the env-forwarding reasons recorded in slice 28."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "f9775156948aca50dd5364cbcc217ab254d14a857f886eead6aa9486ee821c98"
+changelog = """Slice 28 adds the table library. Probe-first verdicts per function over slice-14 owned value tables: insert, remove, concat, pack, unpack, move and sort are mintable as minted builtin values under the table table (no snapshot form, replay re-mints); array-part semantics with holes, pack n-field nil-hole rules, unpack defaults and budgets, move overlap and sort ordering across types with an optional comparator (including suspension replay inside a comparator) were decided and pinned in the probe log. Statement-form calls on locals write back (slice-26 lesson applied). Proved in game on the exact bytes: local t = {3, 1, 2} table.sort(t) print(t[1], t[2], t[3]) prints exactly 1 TAB 2 TAB 3; an insert/remove/concat sequence prints exactly 3 TAB 1-9-2; third computer unchanged nil; phases V-AJ green in the same run; SELFTEST=tablelib ends FAIL/EXIT:1 at phase AK. Ladder at Horizon 11cd443: 306 unit tests pass (red-first 12 failed), clippy/fmt clean, check + fits green, package built twice byte-identical. Finish note: the slice agent died twice on provider rate limits; the respawn proved delivered==tree (verify-sdk-package fresh exit 0, zip census byte-identical except generated uses.json), ran only the missing SELFTEST leg plus notes/report, and restored both e2e-default.log copies byte-exact after a forwarded attempt pull-back clobbered them with stale stubs (recorded; worth a campaign look at pull_port overwriting newer local evidence). Local BUILD_LOCAL was scoped to the one e2e lease because forwarded attempts failed pre-assertion (relative path in remote port cwd; GAME/SELFTEST env not forwarded; no cached computercraft game or jq on remote)."""
+
+[[versions]]
+version = "0.2.26"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "543c4f53aa0659e68c2002b20baf3005c3d596a960a0e82f6274fb3829a81477"
+changelog = """Slice 27 adds the string library. Probe verdicts per function, with the indexing decision stated before coding: len and the length operator count bytes (existing behaviour pinned); sub, byte and reverse count Unicode chars, char takes codepoints, upper/lower use Unicode case mapping. ASCII is identical to Lua byte positions; non-ASCII deviations are pinned (len of he-acute-llo is 6, sub at 2,2 is the accented char, byte at 2 is 233, upper of sharp-s is SS). Adopted: upper, lower, len, sub, rep (size budget-checked before allocating), reverse, byte, char, and a format subset covering %s %d %i %f %x %X %o %c and %% with flags/width/precision (other conversions refused as invalid options, blocked(format-conversion)). Blocked per function: find, match, gmatch and gsub raise string.<name> is blocked(pattern-engine) in game (no pattern engine in the subset; own slice later). String method values (paren-hi dot upper and string.upper) are adopted as minted BuiltinFunction values with no snapshot form (encode nil, rednet refuses, replay re-mints), following the slice-25 iterator precedent. Not ported: colon suffix calls (parser has none), string.dump (no bytecode form), printing the bare string table stays nil like peripheral. Proved in game on the exact bytes: print(string.upper(hi), string.sub(hello, 2, 3)) prints exactly HI TAB el; the format/len/rep program prints n=00042 TAB 5 TAB abab; string.find errors blocked(pattern-engine) in game; third computer unchanged nil; phases V-AI green in the same run; SELFTEST=strings ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 294 unit tests pass (red-first 13 failed; intermediates included a real dotted_index string-base fix), clippy/fmt clean, check + fits green, package built twice byte-identical, notes edited by anchored appends only."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "22f05ffabacf1d5f6e7903d78afc7fbc854e50d112714a53aac9b9f837714f16"
+changelog = """Slice 26 adds metamethods. Probe verdicts per piece: a table is an owned BTreeMap value and the snapshot walks entries only (functions encode nil), so a metatable field makes attachment mintable; sharing-by-identity and true cycles stay blocked(owned-value), unit-pinned and consistent with slice 14; the __index function form is mintable via call_value_multi; the __index table form is mintable with a 100-step chain bound; __add is mintable at binary()'s one typed-error point (left operand first, then right); __call is mintable at call_value_multi; suspension inside a metamethod replays identically (transient re-mint proven); protected metatables were cheap and are adopted. Snapshot rule: data-only metatables ride a new m companion compound deterministically, while function metamethods stay blocked(function-snapshot) and transient (contains_function now walks metatables so rednet refuses them). One intermediate failure was a statement-form setmetatable(t, nil) discarding its copy under value semantics — fixed with a plain-name write-back. Proved in game on the exact bytes: print(t.x) prints exactly x, the __add leg prints exactly 7 (left metamethod), the __call leg prints exactly 42, third computer nil, phases V-AH green earlier in the run; SELFTEST=metamethods ends FAIL/EXIT:1 at phase AI. Ladder at Horizon 11cd443: 281 unit tests pass (red-first 13 failed, all attempt-to-call-nil on setmetatable), clippy/fmt clean, check + fits green, package built twice byte-identical. Harness note recorded by the agent: the shared build-slot wrapper printed a line-791 syntax error while being concurrently edited (orchestrator cache-whitelist edit) and exited 2 after releasing the slot; the scenario PASS/EXIT:0 stands and both gates read it green."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "9a4509eece34d83abc651169a5f00164f1bd6e41fa5477514316bd23689ab8c6"
+changelog = """Slice 25 adds generic for to the Lua subset. Probe verdict per piece (recorded unit-level): pairs/ipairs/next were absent (next answered attempt-to-call-nil), function values are callable owned closures (slice 17), custom iterators were already callable with evaluated state/control, table order is deterministic BTreeMap key order, and suspension replay re-mints any transient pass state identically — so generic for is mintable with one new piece: a callable builtin iterator value (LuaValue::Builtin with Next/IpairsNext variants), minted only by the pairs/ipairs triples, with no snapshot form, called through call_value_multi. Semantics: the explist is evaluated left to right (last-slot call expands, so pairs(t) mints its triple), adjusted to (iterator, state, control) with nil padding/discarded extras; per iteration the iterator is called with (state, control) and a first nil answer ends the loop; loop names are scoped to one loop frame with the body in a fresh frame per pass; break exits the loop, return unwinds the function; numeric for unchanged. Proved in game on the exact bytes: the pairs program prints exactly a TAB 1, ipairs prints 1 TAB 10 / 2 TAB 20, a custom iterator prints 1 TAB v1 / 2 TAB v2, third computer unchanged nil; SELFTEST=generic-for ends FAIL/EXIT:1; phases V/W/X/Y/Z/AA/AB/AC/AD/AE/AF/AG green in the same run. Ladder at Horizon 11cd443: 266 unit tests pass (red-first 15 failed; one intermediate failure was a wrong test expectation of the agent's, print(next(t)) correctly expands to key+value — test fixed, not code), clippy/fmt clean, check + fits green, package built twice byte-identical. Notes edits were anchored appends only (headings verified once each, 2630 -> 2795 lines), per the slice-24 splice incident."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "489e6c5c66ee94152c07d9df45072f009ec55ba96cd52f8d7710313d3a98afc1"
+changelog = """Slice 24 extends the lexer with the remaining literal forms: levelled long-bracket strings (`[==[...]==]` closes only at its level, first LF/CRLF skipped, no escapes inside, `unfinished long string` on EOF), hex integers and hex floats (`0xff`=255, `0XFF`, `0x1.8p1`=3; bare `0x1.8`=1.5 is wider than Lua and recorded, dot only before a hex digit so `0xff..x` concatenates, malformed -> `malformed number near '…'`), and decimal escapes (backslash plus 1-3 digits = one byte, buffer UTF-8-validated: bytes 195/169 = é, lone >=0x80 -> `string is not UTF-8`, >255 -> too-large decimal escape error, unknown escapes unchanged `invalid escape`). Proved in game on the exact bytes: `print([[hi]], 0xff, "065/066 escapes")` prints exactly hi<TAB>255<TAB>AB (plus levelled-string and hex-float legs), SELFTEST=literals ends FAIL/EXIT:1; phases V/W/X/Y/Z/AA/AB/AC/AD/AE/AF green in the same run. Ladder at Horizon 11cd443: 251 unit tests pass (red-first 11 failed), clippy/fmt clean, check + fits green, package built twice byte-identical. (Respawn note: the delivered .hmod was still 0.2.22 at respawn because horizon-mod.toml had unescaped `065/066 escapes` in its description breaking the build — fixed that one line; a notes splice error during the respawn replaced Slices 14-23 text and was restored same-session from the remote-synced verbatim Slice 14, in-context Slice 15 head + Slice 23, and Slices 16-22 reconstructed from their var/migration reports with numbers cross-checked — headings verified once each, disclosed in the slice report.)"""
+
+[[versions]]
+version = "0.2.22"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "8a29d675ff6896bfc6c38379f7fbb0a2e18421a13440b2dd52b9db9baaf7e7aa"
+changelog = """Slice 23 adds `pcall`/`error` to the Lua subset: `pcall` catches only `Abort::Error` at the pcall call boundary (scopes/depth/vararg stack already restored by call_function), returning `true` + every value through slice-21 last-slot expansion on success and `false` + the LuaError message byte-for-byte (no `line N:` prefix — that belongs only to the uncaught display) on error; nested pcall catches innermost-first. `error(msg)` raises through the same LuaError::runtime construction every builtin uses, so uncaught behaviour is unchanged; non-string arguments raise as their tostring text (42, true, missing -> nil), extras ignored. Suspension (`Abort::Suspend`) propagates out of pcall uncatchably — the pass is abandoned whole and deterministic replay re-derives the identical call/answer; caught errors likewise replay identically (never snapshotted). Non-function pcall returns false + `attempt to call a <type> value`; program-defined pcall/error shadow the builtins. Proved in game on the exact bytes: `pcall(function() error("boom") end)` prints exactly false<TAB>boom, success prints true<TAB>2, multi-return prints true<TAB>1<TAB>2, uncaught error still stops the program with its message; SELFTEST=pcall ends FAIL/EXIT:1; phases V/W/X/Y/Z/AA/AB/AC/AD/AE green in the same run. Ladder at Horizon 11cd443: 240 unit tests pass (red-first 8 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.21"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "3135c230a9b9662a5a1d058c1b78e5f1bcf13cbd73a82bce69f79cec18f39006"
+changelog = """Slice 22 adds varargs (`...`) to the Lua subset: a transient per-call pack held on the machine's vararg stack for exactly that call (never stored in a frame, encoded, or snapshotted; suspension abandons the pass whole and replay re-derives it identically). `...` expands whole only in the last explist position (return/local/assignment/call args and a trailing table field), truncates to first-or-nil elsewhere, and re-expands when forwarded (`return ...`, `f(...)`, `print(...)`); zero varargs expand to nothing and pad nil. Outside a vararg function it is a parse error (`cannot use '...' outside a vararg function`, tracked by innermost-function parser context, with a runtime refusal backing it); a parameter after `...` is refused. `g(a, ...)` binds named params first, as Lua requires. Proved in game on the exact bytes: `local a, b = f(1, 2)` prints exactly 1<TAB>2, forwarding prints 1<TAB>2, truncation 1, non-last 1<TAB>3, zero pads nil<TAB>nil, `g(a, ...)` prints 9<TAB>1<TAB>2; SELFTEST=varargs ends FAIL/EXIT:1; phases V/W/X/Y/Z/AA/AB/AC/AD green in the same run. Ladder at Horizon 11cd443: 231 unit tests pass (red-first 8 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.20"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "d5f516ea4c3a9911b85b428d3ce36fca5b3a1ce2ec1ccf7d4fc478caf820f2bc"
+changelog = """Slice 21 adds multiple return values from user functions to the Lua subset: `Flow::Return` now carries a transient value list (never snapshotted raw; consumed by the raising call), and expansion happens only in the last slot of a list context — assignment RHS, return lists, call arguments (`print(pair())`), and a table constructor's last positional field — for named and computed callees alike. Lua arity rules apply elsewhere: non-last and single-value contexts truncate to the first value, zero returns truncate to nil singly, pad assignment targets with nil, and expand to zero values in last position (one pre-existing test corrected to this rule). Suspension inside a multi-return function abandons the pass whole and replay re-derives identical values. Proved in game on the exact bytes: `local a, b = pair() print(a, b)` prints exactly 1<TAB>2, truncation prints 1, non-last `pair(), 3` prints 1<TAB>3, zero-return pads nil<TAB>nil; SELFTEST=returns ends FAIL/EXIT:1; phases V/W/X/Y/Z/AA/AB/AC green in the same run. Ladder at Horizon 11cd443: 223 unit tests pass (red-first 6 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.19"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "c58d1416f2ae77b2ca09375395459a74942c96e67fc45d800b6a558834f7745a"
+changelog = """Slice 20 adds multiple assignment to the Lua subset: the whole RHS list is evaluated in order into one value vector, then targets are written in order, so `a, b = b, a` swaps old values. Arity follows Lua (missing RHS pads nil, extras are evaluated then discarded). Scope recorded honestly: locals, globals and table-index targets (dotted/bracketed/nested, mixed) supported with index keys evaluated at write time in target order (the subset's existing single-assignment timing, not Lua's pre-RHS timing); call-RHS expansion only for a named call in the last RHS slot (shared evaluate_list extracted from `local`); computed/user calls contribute their single return — multiple returns from user functions remain a gap. Mid-RHS suspension/error propagates before any write; replay re-derives the assignment identically. Proved in game on the exact bytes: swap prints exactly 2<TAB>1, fewer-RHS pads to 9<TAB>nil, extras discard to 7<TAB>8, table-index swap prints 2<TAB>1; SELFTEST=assignment inverts to FAIL/EXIT:1; phases V/W/X/Y/Z/AA/AB stay green. Ladder at Horizon 11cd443: 216 unit tests pass (red-first 7 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.18"
+published = "2026-12-11"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "36bf258f0b55dcd2aa3bd45bdaf8a662f081da18d6c481de0d84caef4dc78500"
+changelog = """Slice 19 adds repeat/until to the Lua subset under the same replay model: each pass pushes a fresh body frame (the while model) and evaluates `until` in that body scope before popping it (next pass gets a fresh frame), so body locals are visible to the condition; Break pops and exits without evaluating `until`; Return pops and propagates to the function boundary, never just the loop. The frame is popped on every path including suspension, so deterministic replay re-derives identical passes. Proved in game on the exact bytes: the repeat counter prints exactly 1|2|3; a body-local-driven until prints 1|2|3; a break on the second pass prints exactly 1 with no error line (its condition would have errored at n==2 if evaluated, proving until was skipped); third computer unchanged; SELFTEST=repeat inverts to FAIL/EXIT:1; phases V/W/X/Y/Z/AA stay green. Ladder at Horizon 11cd443: 209 unit tests pass (red-first 6 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.17"
+published = "2026-12-10"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "1a2d9c81fee7de2ae04ffa93b763a272a485f8981ff2c066e7e213deda1311c6"
+changelog = """Slice 18 adds `break` to the Lua subset: block flow is now Flow { Normal, Return(Value), Break } — Break is a signal distinct from Return, unwinding only to the innermost loop (while/numeric for catch it and continue as Normal; if/do propagate either unchanged), refused with the typed error `<break> outside loop` when it escapes a function body or the chunk, so it never unwinds into a caller's loop. Replay/suspend safety: Flow is transient to one pass (suspension abandons the pass whole; no yield point exists between break and its catching loop, so replay re-derives the identical break from the AST — unit-tested past a pullEvent). Proved in game on the exact bytes: for-break prints exactly 1|2|3, while-break prints 1|2, nested break exits only the inner loop, break inside a function called from a loop is refused, third computer unchanged; SELFTEST=break inverts to FAIL/EXIT:1; phases V/W/X/Y/Z stay green. Ladder at Horizon 11cd443: 203 unit tests pass (red-first 7 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.16"
+published = "2026-12-10"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "a017d78070a04b42829f802d07c3afd755c1c446d3ec5369958719932c74b6fd"
+changelog = """Slice 17 adds functions and closures to the Lua subset, replay-safe by design: a function is an owned value (cloned AST plus the defining scope chain as shared frames, so upvalue assignment is visible across calls and deterministic replay rebuilds frames/cells/ids identically); calls swap in captured frames under a fresh parameter frame (depth bound 256), restore caller scopes, and a suspension inside a function propagates as Abort::Suspend and replays. Recorded blocks: blocked(function-snapshot) — no saved-event form (encoding safety-nets to nil; rednet send/broadcast refuse function messages incl. nested; tables cannot be keyed by functions) and blocked(coroutine-yield) — suspension stays the event queue's alone. Varargs, method definitions and multiple returns from user functions are refused/not ported; live-frame capture deviation recorded. Proved in game on the exact bytes: twice(21) prints exactly 42, a closure counter prints exactly 1<TAB>2 across two calls in one run, third computer unchanged; SELFTEST=functions inverts to FAIL/EXIT:1; phases V/W/X/Y stay green. Ladder at Horizon 11cd443: 196 unit tests pass (red-first 13 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.15"
+published = "2026-12-10"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "a1da40dcde3d76d6c0a0a3a458c8d2822bcc2d72f4b0a5c9cff50e5e97d63f70"
+changelog = """Slice 16 adds timers, unblocking timed rednet: os.startTimer/os.cancelTimer with timer events and os.setAlarm/os.cancelAlarm, designed replay/snapshot-safe — deadlines are remaining ticks in the saved compound (src/timers.rs, pure), decremented once per powered BE tick before the resume gate, so no tick-counter persistence is needed; replay is by call order (the n-th startTimer answers the n-th started id; cancel answers true once per run). Timed rednet.receive starts its own timer first (artefact order), answers the message (timer cancelled) or timer->nil in queue order, waking on its timer id; timed lookup answers at once for a host and suspends to empty/nil with no host. Proved in game on the exact bytes: print(e, t==id) reads timer<TAB>true after due ticks; a cancelled timer never fires while its sentinel does; timed receive answers nil at timeout instead of wedging; timed lookup empty table + nil with no host, immediate host answer with one; alarm event delivered; SELFTEST=timer inverts to FAIL/EXIT:1; phases V/W/X green in-run. Ladder at Horizon 11cd443: 183 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Recorded deviations: untimed lookup stays immediate; alarms are not retargeted by later /time set."""
+
+[[versions]]
+version = "0.2.14"
+published = "2026-12-10"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "1f58b630553ea1a8f16f83ff57f498546d4f9a1d155ac447c2eb4b6dd7b27249"
+changelog = """Slice 15 adds the rednet surface over the modem network and event queue: persistent per-computer ids allocated from the per-world counter file on first powered tick and stored in each computer's saved compound (survives relaunch — sender 7, receiver 8, third 9 before and after), rednet.send delivering rednet_message events over the existing modem kinds/range scan, suspending rednet.receive on the slice-12 queue (discarding other protocols), lookup/host answered from the peer scan (no wire DNS), and broadcast reaching the third computer. Recorded blocks: timed receive/lookup blocked(no-timer), repeater/cable-graph blocked(cable-graph), Lua-visible rednet.CHANNEL_* constants not ported. Proved in game on the exact bytes: receiver prints exactly 7<TAB>hello, lookup table contains the receiver id with hostname answers, third computer silent at the unicast then prints the broadcast, isOpen flips false after close; SELFTEST=rednet inverts the payload to FAIL/EXIT:1; phases V/W stay green. Ladder at Horizon 11cd443: 162 unit tests pass (red-first 12 failed), clippy/fmt clean, check + fits green, package built twice byte-identical."""
+
+[[versions]]
+version = "0.2.13"
+published = "2026-12-10"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "aa4df3e35cc3f97293137a6203b5ce34a3fc2d6351d7f85ab42106361e7fe6a9"
+changelog = """Slice 14 adds Lua tables to the subset, unblocking table-valued APIs: LuaValue::Table over an owned ordered map (bool/number-by-ordered-bits/string keys; nil/NaN/table keys refused), value (deep-copy) semantics chosen for deterministic replay and saved-event snapshots, structural ==, #t as the contiguous prefix from [1], nested assignment in place without autovivification (nil assignment removes), deterministic `table` print, bounded at 10,000 entries. Saved events encode tables recursively (scalar shapes unchanged, decode depth <= 64); peripheral.getNames now returns a real array table (tab-string deviation closed; monitor getSize stays a tab string per upstream multi-return, recorded). Proved in game on the exact bytes: phase W prints exactly 3<TAB>2 for t[1], #t over {3,4}, nested t[1][2]=9 reads back 9, harness echo returns the table 3<TAB>2, phase V event queue stays green; SELFTEST=tables inverts to FAIL/EXIT:1. Ladder at Horizon 11cd443: 149 unit tests pass (red-first), clippy/fmt clean, check + fits green, package built twice byte-identical. Rednet re-gated: tables no longer block it — remaining gap is blocked(no-rednet-surface) (rednet.* itself, computer ids, suspending receive)."""
+
+[[versions]]
+version = "0.2.12"
+published = "2026-12-10"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "c98a50194e864e2fe4f0159a2fdeab8a66a9e27593f04575f3eb54ddbe4e4aa6"
+changelog = """Adds the event queue: os.pullEvent with deterministic-replay suspension (per-tick resume bounded by RUN_STEP_LIMIT; a waiting program whose queue has not grown does not run, so an unanswered pull cannot wedge the tick). Proved in game on the exact bytes: the receiver suspends at os.pullEvent('modem_message') with an empty terminal, modemsend wakes it printing exactly 65536<TAB>hello after the next tick, a third computer keeps its boot lines undisturbed, and SELFTEST=event inverting the payload ends FAIL/EXIT:1. Ladder at Horizon 11cd443: 136 unit tests pass (red-first compile failure on the missing API), clippy/fmt clean, check + fits green, package built twice byte-identical, launcher confirms Compiling computercraft (1 of 1). Recorded: the eleven older SELFTEST legs were not re-run at 0.2.12 (their logs are 0.2.11 runs, stated in notes)."""
+
+[[versions]]
+version = "0.2.3"
+published = "2026-11-21"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "0eab52fc8434915257eb5c74c1a9d853c41d429311f85139c4ac49fb5fcfdfe2"
+changelog = """Slice 3, the peripheral surface: a computer can now ask a block beside it what it is and call a method on it. A capability key of this package's own, a peripheral trait with a type name, a method list and one call at a time, the six-side geometry relative to the computer's facing, and the three interpreter builtins getType, getNames and call, with a harness block shipped as the probe. Proven in game with three neighbours at once: a harness on the right answers its type and its methods and round-trips a string and adds two numbers, while a plain stone on the left and air above answer nil for every call, and an unknown method is a named error rather than silence. The stone neighbour is asserted present before the call, so nil cannot be an empty side. A second carriage-return-shaped trap is recorded with it: the one-block terminal is sixteen columns, so the type wraps mid-name and the assertion compares the exact bytes rather than a substring. This is the surface a whole family of add-ons was waiting on; three deviations are stated rather than hidden, including that getNames answers one tab-separated line because the interpreter has no tables yet."""
+
+[[versions]]
+version = "0.2.1"
+published = "2026-11-10"
+game = "26.3"
+file = "computercraft.hmod"
+sha256 = "a92fc5ff2338dd3530049360b84b41f68eec37b40fbd3333a29b0058b3ecf4ff"
+changelog = """First release"""

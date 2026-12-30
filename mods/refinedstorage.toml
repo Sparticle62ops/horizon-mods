@@ -1,6 +1,6 @@
 id = "refinedstorage"
 kind = "native-mod"
-name = "refinedstorage"
+name = "Refined Storage"
 summary = "A Horizon port of refinedstorage."
 description = """
 A port of [Refined Storage 2](https://github.com/refinedmods/refinedstorage2) by Refined Mods for Horizon — slice 1, the item network.
@@ -32,9 +32,224 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
+version = "0.2.50"
+published = "2026-12-23"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "4a01b32981c9ca83eb2ba00b5bfad4932a36141b9d1eabbd634e84a9cc5c97cb"
+changelog = """Grid redstone mode (0.2.50): grid redstone mode setting high/low/ignore gating the grid's work, comparator dust line and view parsed differentials; in game HIGH/LOW/IGNORE modes + dust line power 15->14 and the command refuses an unknown mode by name; 238 tests (+1, red 51023160751 237 passed/1 failed a_grid_setting_writes_its_redstone_mode, fmt red 51025001388, harness flake 51025912915, green 51033576029 GitHub 238 passed 0 clippy warnings + SELFTEST=gridredstone FAIL EXIT:1; fmt/clippy/package x2 818,003 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, SHOT_GATE=PASS 29 frames read-open/deleted). Package sha256 4a01b32981c9ca83eb2ba00b5bfad4932a36141b9d1eabbd634e84a9cc5c97cb. Gaps: wired on drive and grid only; state_property pin gap; comparator reads last tick."""
+
+[[versions]]
+version = "0.2.49"
+published = "2026-12-22"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "23eef34f974012a68d23825fd23aaf81a6ca1fa02b16bacbd4a41eec6bc11b22"
+changelog = """Drive redstone mode (0.2.49): RedstoneMode IGNORE/HIGH/LOW with saved ints and is_active; DriveConfig.redstone + with_setting redstone; drive_tick gated by has_neighbor_signal (flush pending write/drop mirror/comparator 0/no charge), detector powered via state_string workaround for missing state_property host; 237 tests (+2, red 50953830858 235 passed/2 failed incl fmt-only first red, green 50995454779 GitHub + SELFTEST=driveredstone EXIT:1; fmt/clippy/package x2 817,045 B/CHECK/FITS EXIT:0, e2e PASS EXIT:0, 28 frames read-open/deleted; intermediate flakes disclosed). Package sha256 23eef34f974012a68d23825fd23aaf81a6ca1fa02b16bacbd4a41eec6bc11b22.
+"""
+
+[[versions]]
+version = "0.2.48"
+published = "2026-12-22"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "8e6a3e4de63243d0efe4b92d8848dc34f9b925b4197538226bbe5229d88139f5"
+changelog = """The drive's and grid's comparator output (0.2.48): runtime fullness_signal over summed storages (0, 1+floor(stored/capacity*14), 15 for uncapped/full); support Core.comparators notify_comparator/analog_output/update_neighbors, drive_tick/grid_tick compute; e2e comparator phase (empty power 0, half-seeded disk 8, full 15, creative 15, drive and grid) + SELFTEST=drivecomparator; 235 tests (+4). Documented extension (upstream has no comparator output on drive/grid). Red 50928479703 (231 passed 4 failed EXIT:101); green 50930468134 (fmt/clippy EXIT:0, 235 passed, 0 warnings, package x2 identical 814,775 B, CHECK/FITS EXIT:0, default e2e PASS EXIT:0, inverted SELFTEST FAIL EXIT:1, 27 frames read-open/deleted). Package sha256 8e6a3e4de63243d0efe4b92d8848dc34f9b925b4197538226bbe5229d88139f5.
+"""
+
+[[versions]]
+version = "0.2.47"
+published = "2026-12-22"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "19d337ae04b1b41110ef13cc36411586cf85fa021b8cff56ffa971ad2fb33e5e"
+changelog = """The grid's view type and autocraftable filter (0.2.47): runtime 4 new view/filter tests; support.rs filter autocraftable on/off parsing fix; e2e grid-view phase; manifests 0.2.47. In game: view all and view storable list both resources; view craftable and filter autocraftable on answer blocked(no-autocrafting-system); filter off reads back; view nope refused naming it; view all restored. Red 50838385274 (227 passed 4 failed EXIT:101; fmt 50834302216); green 50855946023 (231 passed 0 failed, clippy 0 warnings, package x2 identical 812,455 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=gridview FAIL EXIT:1, 26 frames read-open/deleted). Package sha256 19d337ae04b1b41110ef13cc36411586cf85fa021b8cff56ffa971ad2fb33e5e."""
+
+[[versions]]
+version = "0.2.46"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "83d32c92333dd28c6f9dca71539b58f5e6d80356a71f3d70f7f5c2da2fe49823"
+changelog = """Grid paging past its 54 entries: runtime Page/PagedView/view_paged_with; Core.pages/page_totals, grid_tick windowing, ", page N of M" readout, /refinedstorage grid <pos> page <n> (operator; non-number and out-of-range refused naming the count); 60-resource in-game phase with gridscroll inversion and grid-scroll frame. Red hosted 50797158988 (224 passed, exactly 3 new tests failed, EXIT:101); green 50802191882 (227 passed 0 failed, clippy 0 warnings, package x2 identical 809,756 B, CHECK/FITS EXIT:0, e2e PASS EXIT:0, inverted SELFTEST=gridscroll FAIL EXIT:1, SHOT_GATE=PASS 25 frames read-open/deleted). Package sha256 83d32c92333dd28c6f9dca71539b58f5e6d80356a71f3d70f7f5c2da2fe49823."""
+
+[[versions]]
+version = "0.2.45"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "72ecd1746983a17259dc2c4999f7885479e8f6c7fa3c5dc849d999566b1c6907"
+changelog = """Grid last-modified tracking: each insert/extract on a disk stamps the resource's last change (persistent game time) into a `times` list saved beside the disk's stacks in refinedstorage:storage, read back on load and aggregated across disks by maximum (upstream CompositeStorageImpl rule); /refinedstorage grid <pos> sort last_modified [asc|desc] orders the view by it; old disks without times read all-zero times, sort stable by id, never refused; Times keeps clock out of equality; stamp sets it from LevelRef::game_time on every mutating path; storage payload carries RefinedStorageStorageTimes; in-place upgrade and portable grid carry times. 6 new runtime tests (224 total), fmt/clippy EXIT:0 (0 warnings); hosted red 50760299531 (218 passed 6 failed), iterations 50745799333/50749020312, green 50764697401 (224 passed, BUILD_CMP=identical, CHECK_EXIT=0, FITS_EXIT=0, e2e PASS EXIT:0, SHOT_GATE=PASS frames=24 read-open/deleted; 3 gold then 5 diamonds listed diamonds first, ascending gold first, fresh gold deposit moved gold first, old no-times disk [coal, iron, diamond, gold] ascending, relaunch read back saved times; inverted SELFTEST=gridlastmodified FAIL EXIT:1). Package 807,757 B sha256 72ecd1746983a17259dc2c4999f7885479e8f6c7fa3c5dc849d999566b1c6907."""
+
+[[versions]]
+version = "0.2.44"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "028a57557e8735e8998fb1af9b7d209935e98464ca20d712da1420d9ba7c1307"
+changelog = """Grid sort order through the command: SortField/SortDirection/SortOrder/SortError + view_sorted_with (default quantity ascending, tie by id, direction over both); per-grid Core.sorts, /refinedstorage grid <pos> readout and sort <field> [asc|desc] write, view uses it; 218 tests, 0 warnings; hosted red 50714645237 (216 passed 2 failed), green 50717826704 SHOT_GATE=PASS frames=23 (read-open/deleted), default e2e PASS EXIT:0 (diamond 5, gold 3 default; sort flips order) and SELFTEST=gridsort EXIT:1. Package built twice byte-identical (804,569 B, sha256 028a57557e8735e8998fb1af9b7d209935e98464ca20d712da1420d9ba7c1307), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.43"
+published = "2026-12-21"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "21302daa67548e122f35f77df748cb481f1d4f0691854244289ffbffd9069cf8"
+changelog = """Drive filter entries through command: StorageFilter with_entry/without_entry/cleared (duplicate collapses, tenth refused naming 9-entry cap, empty refused, clear keeps mode+fuzzy); DriveConfig::with_setting routes filter add|remove <resource> / filter clear; readout entries [...]; 216 tests, 0 warnings; hosted red 50670321117 (212 passed 4 failed), green 50675668817 SHOT_GATE=PASS frames=22 (read-open/deleted), default e2e PASS EXIT:0 (allow mode filter add emerald stores emerald refuses gold; clear still refuses under allow; block mode stores gold; 9 entries listed, tenth refused) and SELFTEST=drivefilter EXIT:1. Package built twice byte-identical (801,639 B, sha256 21302daa67548e122f35f77df748cb481f1d4f0691854244289ffbffd9069cf8), check/fits EXIT:0."""
+
+[[versions]]
+version = "0.2.42"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "dd3a96f273212300d45258c8558b720ffa2e7deca80344263d2a0cb09ff9ea4a"
+changelog = """Drive priorities and filter mode through the command: StorageFilter::with_mode and DriveConfig::with_setting for access/void/fuzzy/priority/filter; /refinedstorage drive <pos> priority <i> [e]|filter <allow|block> applies and writes am/ve/pri/epri/fm + StorageFilterMode, readout names both priorities and filter mode; 212 tests, 0 warnings; hosted red 50641992524 (211 passed 1 failed), green 50653217063 SHOT_GATE=PASS frames=21, default e2e PASS EXIT:0 (two drives priority 5/0 deposit A, reversed 0/10 deposit B, withdrawal empties A first; filter block refuses emerald stored by allow drive) and SELFTEST=drivepriority EXIT:1. Package built twice byte-identical (800,085 B, sha256 dd3a96f273212300d45258c8558b720ffa2e7deca80344263d2a0cb09ff9ea4a), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.41"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "e6264505226d05785b24ac7b3b65d96248ce9fb878d9f393957f772cf3e3be19"
+changelog = """Disk drive configuration: DriveConfig (StorageConfig + StorageFilter) applies filter first so saved fuzzy flag governs entries, shared storage_filter_of/drive_config_of loaded from saved am/ve/pri/epri/fm + filter, applied to every disk in live_disks and grid deposit/withdraw, /refinedstorage drive <pos> [access|void|fuzzy <value>] with Disk drive readout; 211 tests, 0 warnings; hosted red 50624603721 (210 passed 1 failed), green 50630209134 SHOT_GATE=PASS frames=20, default e2e PASS EXIT:0 (access extract refuses deposit; void on destroys excess; fuzzy on accepts damaged sword) and SELFTEST=driveconfig EXIT:1. Package built twice byte-identical (798,603 B, sha256 e6264505226d05785b24ac7b3b65d96248ce9fb878d9f393957f772cf3e3be19), check/fits EXIT:0; PNGs deleted."""
+
+[[versions]]
+version = "0.2.40"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "f68385f2678b9f22ec79f64bfd8410d8010a0df5d3669367ae34861f96520ba1"
+changelog = """Detector fuzzy mode: fuzzy button toggles detector match between exact resource and fuzzy stack compare (damage matches only when fuzzy on); 210 tests, 0 warnings; hosted red 50605095111 (209 passed 1 failed), green 50610234720 SHOT_GATE=PASS frames=19, default e2e PASS EXIT:0 (network 0 unpowered fuzzy off -> 1 powered fuzzy on -> 0 fuzzy off) and SELFTEST=fuzzydetector EXIT:1. Package built twice byte-identical (796,527 B, sha256 f68385f2678b9f22ec79f64bfd8410d8010a0df5d3669367ae34861f96520ba1), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.39"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "6e3468ea9473fe5567064dab49e963c27f1210a1d1b7908cc87e03552bfd1fea"
+changelog = """Detector menu and screen: content menu detector.json with filter slot 300, amount field (typed digits + Set, +1/+10/+64/-1/-10/-64 increments), mode button UNDER/EQUAL/ABOVE cycle stored in data slots, own open_menu from use_item_on/use_without_item; 208 tests, 0 warnings; hosted run 50589416966 SHOT_GATE=PASS frames=18, default e2e PASS EXIT:0 (filter slot diamond -> resource diamond 4 under network 5 unpowered; mode button walk with lamp lit only ABOVE; typed 10 Set; increments 10/20/10/0) and SELFTEST=detectormenu EXIT:1. Package built twice byte-identical (795,220 B, sha256 6e3468ea9473fe5567064dab49e963c27f1210a1d1b7908cc87e03552bfd1fea), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.38"
+published = "2026-12-20"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "4124475075bf2f666d2ae60d8ad6300c1502b99a6417de000f1f2548e64016b8"
+changelog = """Detector redstone signal: DetectorRedstone rule (always signal source, weak/analog 15 while powered, strong 0), Network Part wiring for detector family; 201 tests, 0 warnings; hosted run 50567242133 SHOT_GATE=PASS frames=16, default e2e PASS EXIT:0 (powered detector dust power=15, lamp lit, comparator powered, ABOVE 10 zeroes) and SELFTEST=detectorsignal EXIT:1. Package built twice byte-identical (786,068 B, sha256 4124475075bf2f666d2ae60d8ad6300c1502b99a6417de000f1f2548e64016b8), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.37"
+published = "2026-12-19"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "d57d61414f0eb065cd8eda0c1ccf2819a534631d3cdff24f3ca6b1be53f016a0"
+changelog = """Detector direction and waterlogged states: declared direction/waterlogged beside powered on 16 detector blocks (384 state variants), jar directional models and textures, detector_node connection rule (back face opposite direction refused) and placement direction=clickedFace.opposite(); 200 tests, 0 warnings; hosted run 50542552146 SHOT_GATE=PASS frames=14, default e2e PASS EXIT:0 (east direction joins east, refuses west, rotated white detector 3/1 vs base 2, waterlogged=true, placed north reads direction=south) and SELFTEST=detectordirection EXIT:1. Package built twice byte-identical (783,598 B, sha256 d57d61414f0eb065cd8eda0c1ccf2819a534631d3cdff24f3ca6b1be53f016a0), check/fits EXIT:0; PNGs deleted.
+"""
+
+[[versions]]
+version = "0.2.36"
+published = "2026-12-19"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "a974338ab3c243a7bd9220b75abaf4a17488be899efd8f6dc01cb5fa2c8bf829"
+changelog = """Dyed detectors: 15 dyed detector blocks/items generated from the jar palette and tags, with the detector rule reading the dye color and the network; 199 tests, 0 clippy warnings; hosted run 50502245990 default e2e PASS EXIT:0 (147/147 recipes, 144 controls) and SELFTEST=dyeddetector EXIT:1; package built twice byte-identical (746,495 B, sha256 a974338ab3c243a7bd9220b75abaf4a17488be899efd8f6dc01cb5fa2c8bf829), check/fits EXIT:0.
+"""
+
+[[versions]]
+version = "0.2.35"
+published = "2026-12-19"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "0c88bd3b2c3bcf5a0b634ed23d33fcddde15bd513b195416d89f5c8de4c55b48"
+changelog = """Dyed controllers: runtime DYED_CONTROLLERS 15 ids, Kind::from_block maps dyed controllers to Controller, energy_property(current, stored, capacity) plus 2 tests; support Keys.dyed_controllers kind_of branch block-entity block list controller energy buffer on all 16 controller blocks and controller_tick reading block property instead of position cache; gen_dyed_controllers.py generates 92 JSON files 15 block declarations/blockstates/item models/definitions/loot tables, 16 coloring recipes, #refinedstorage:controllers tag, 15 jar block models and 15 cutout textures; creative tab pickaxe tag en_us names; e2e dyed-controller phase; 198 tests. In game White Controller on network beside cable grid and storage charges 1000/1000 FE was 0, grid menu emerald x2 at slot 300, cable grid gold x3, white grid diamond x2, crafting/pattern/processing/portable legs; default PASS + EXIT:0 (131/131 recipes, 128 controls), inverted SELFTEST=dyedcontroller EXIT:1. Red 50459819414 196 passed 2 failed new tests EXIT:101; green final 50482422101 after README commit: 198 passed, clippy 0 warnings, package x2 byte-identical 717,959 B sha256 0c88bd3b2c3bcf5a0b634ed23d33fcddde15bd513b195416d89f5c8de4c55b48, check/fits EXIT:0; 11 frames read-open."""
+
+[[versions]]
+version = "0.2.34"
+published = "2026-12-19"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "015ea1a14eff0b834b64a99568b02c1392b9571233485b2137b60568aec97d8a"
+changelog = """Dyed cables: 15 dyed cable blocks + base cable read back, colour as separate blocks per jar inventory (#refinedstorage:cables 16 members); DYED_CABLES/cable_color/from_block/Node.color/colored/colour rule in links + 2 tests; cable connection cache removed (position-only cache defect) and bits now from same links network fill uses; 137 content files, creative tab, lang. In game 15 dyed cables read back, white cable between controller/drive carried same six bits and 54-slot grid view, emerald deposited/listed/taken through it, black cable beside refused on both sides, second white then default joined (5 nodes 1 grid), survival break dropped white cable. Red 50444469718 failed 194 passed 1 failed exactly a_dyed_cable_is_a_cable; green 50449327416: 196 tests, clippy 0 warnings, package x2 byte-identical 628,336 B sha256 015ea1a14eff0b834b64a99568b02c1392b9571233485b2137b60568aec97d8a, check/fits EXIT:0; default PASS + EXIT:0, inverted SELFTEST EXIT:1; 9 frames read-open."""
+
+[[versions]]
+version = "0.2.29"
+published = "2026-12-18"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "5e199c51cb8a24088c28adfa4be2d485fa5f0c4ff6a7734e64846a3f3c5f9d53"
+changelog = """- Slice 29: the pattern grid's **processing type** — the autocrafting gate re-derived (`autocraft`, `pattern_provider`, `crafting_task`, `task_queue`, `crafting_monitor`, `pattern_type` = 0 hits in the pin SDK), so `blocked(no-autocrafting-system)` stands; the next workable row is upstream `PatternType.PROCESSING` (9 `ResourceAmount` inputs + 9 outputs, encoded only when both are non-empty). The pin draws no buttons, so `/refinedstorage pattern <pos> [type]` carries the type.
+- Hosted TDD: red run 50160752208 (`173 passed; 5 failed`, baseline intact); green run 50168696243: 178 passed, fmt/clippy `EXIT:0`, package x2 byte-identical 365,587 B, check/fits `EXIT:0`, e2e PASS `EXIT:0` (51/51 recipes, 48 wrong-ingredient controls), generic `SELFTEST=1` `EXIT:1`; family inversion run 50192210635 (`selftest_name=processing`): `FAIL: the pattern grid encoded the processing cells (… processing|0=minecraft:string:8;4=minecraft:slime_ball:1|0=refinedstorage:processor_binding:8 …)`, `EXIT:1`.
+- In game (parsed): type read crafting, written processing and read back; processing menu showed 9 input + 9 output cells, a pattern input/output and a 34-entry view; 8 string + 1 slime ball in and 8 bindings out encoded the processing string, consumed the blank, `/refinedstorage info` read it back; take-back kept the cells; no output encoded nothing; view deposit raised the network total.
+- Delivered package 0.2.29: 365,587 B, sha256 `5e199c51...`, deployed by mirror; gates check-slice strict0, check-e2e-logs 140/140, skills notes/vision/ci, verify-sdk-package 1/1; 5 frames read-open, verdicts recorded, PNGs deleted. Deviations: 34 view entries (six-row menu), type switch is a command, processing only, no ingredient alternatives, no decode (`blocked(no-item-id-lookup)`), coloured variants unported.
+- Next slice: the storage-block filter menu (gap line "the storage block's filter menu and fluid storage are the port's gap list"; slice 18 row "the storage-block screen is a nine-slot filter GUI the pin cannot draw") — content/deep machines shape, seed filter via saved compound, gold insert refused while diamond accepted, `SELFTEST=storagefilter` inversion; alternative dyed grid variants if the pin cannot carry a filter write."""
+
+[[versions]]
+version = "0.2.28"
+published = "2026-12-17"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "8aa88319c6176d169fc69a72ca53bca9cebc20411c148c02e0e0b0e4031555e1"
+changelog = """- Slice 28: the pattern grid's own half (autocrafting stays `blocked(no-autocrafting-system)`; pin re-checked: no pattern type/task queue/pattern provider/crafting monitor).
+- `runtime.rs`: `Kind::PatternGrid`, `PATTERN_GRID_USAGE = 14`, menu slot map (matrix 9, result 9, input 10, output 11, view 42), `EncodedPattern` encode/decode/summary/to_state/from_state, `pattern_action`, `Place::PatternGrid`.
+- `support.rs`: 12-slot block container, 9×6 chest menu, encode rule (blank pattern → encoded pattern, consumed), network view with promises, 14 FE/tick tick, `active` state, info line, census, right-click open.
+- Content from jar: block declaration, 24 blockstate variants, models/textures, item definitions, loot (26.3 shape), `pattern` item + both recipes (26.3 string form), `#refinedstorage:pattern_grids` tag, pickaxe tag, lang, creative tab.
+- Hosted evidence: red run 50109269624 (`168 passed; 5 failed`); green full run 50120814026 (173 passed, fmt/clippy 0, e2e PASS `EXIT:0` 51/51 recipes, package x2 identical); inverted `SELFTEST=patterngrid` run 50128344608 `EXIT:1` naming the encoded pattern.
+- Delivered package 0.2.28: 361,716 B, sha256 `8aa88319c6176d169fc69a72ca53bca9cebc20411c148c02e0e0b0e4031555e1`, check/fits green, verify-sdk-package 1/1.
+- Recorded gaps: decode into matrix `blocked(no-item-id-lookup)`; autocrafting `blocked(no-autocrafting-system)`; processing/stonecutter/smithing types and fuzzy mode not carried; coloured variants not ported."""
+
+[[versions]]
+version = "0.2.27"
+published = "2026-12-17"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "9d5166ce11717a8ad15ff7b9279519181ec8c47bb587211218c6917e1b4bdf21"
+changelog = """RefinedStorage 0.2.27 crafting grid slice 27 @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update main0.2.16 (0.2.26+0.2.25+0.2.24 on PR #2723): refinedstorage:crafting_grid network block 9x6 menu 3x3 matrix 0..8 result matched through engine LevelRef::recipe_for slot 9 44-entry network view 10..53 taking result consumes one item per occupied cell cell itself or network when cell holds one and network has it single-item templates craft straight out of network stay recipe template 14 FE/tick node charge active state matrix kept across menu closes jar content block/model/textures/loot/tag/recipe. TDD hosted red run 50033734394 163 passed 5 failed EXIT:101; green run 50091908138 SUCCESS ROUTE_DECISION backend=github kind=full 168 passed 163 baseline+5 new fmt/clippy/native0 package x2 byte-identical 343,416 B sha 9d5166ce11717a8ad15ff7b9279519181ec8c47bb587211218c6917e1b4bdf21 CHECK/FITS0 e2e PASS EXIT:0 49 of 49 carried recipes 46 controls inverted SELFTEST=craftinggrid EXIT:1 FAIL crafting grid took 3 ingredients from network total 4->1 old empty-matrix answer gone. Measured jar 1.21.1 recipe uses item object ingredients not load 26.3 migrated string form proven recipe driver c:player_workstations/crafting_tables tag not ours recipe names minecraft:crafting_table directly recorded deviations 44 view slots no GUI extras view gated last tick remainder refusal. CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried. Visual: screenshots read-open 1 frame sha256 bb90af55…fe5 verdict recorded offscreen capture shows End around grid no GUI layer no visible disagreement parsed assertions PNGs deleted. Gates slice strict0 e2e134/134 strict skills notes vision ci verify-sdk1/1 brief PASS. Next pattern grid refinedstorage:pattern_grid encoded pattern saved on block opened at network inverted SELFTEST honest half while blocked(no-autocrafting-system) stands; if shut dyed grids content-only or grid filter/sort GUI next workable rows."""
+
+[[versions]]
+version = "0.2.25"
+published = "2026-12-16"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "01b7cefedc899f21fe96dad8b92eb03d0ba256fce6a6ccfbf8ec933952a2f6ff"
+changelog = """RefinedStorage 0.2.25 grid query language @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update hosted run49813878347 SUCCESS route github (reds49803977781 155p/1f EXIT101 baseline intact, rename compile error Circle attempt68dd9c0b, wrong assertion mine 49812562054; probe49818438196 SELFTEST=search inversion EXIT1): gate notes-tail autocrafting repin audit re-gated fresh 0 pattern type task queue autocrafter pattern provider fluid repository regulator upgrade_with_enchanted_book destructor only TLS comments blocked(no-autocrafting-system) stands next workable gap row quoted search plain case-insensitive id substring upstream query language not carried licence0 dispatch0 precheck3 no open PR main0.2.24 003956bb 0.2.25 unused repo exists manifest at pin no recut. Slice upstream grid query language literals/quotes implicit AND && || upstream precedence ! parens @mod namespace #tag real item tags Tags::item_tags/name amount comparisons $tooltip blocked(no-server-tooltip) client-only read. Evidence fmt0 clippy0 156 passed native fb4bef7a2523 0 package0 e2e PASS EXIT0 full new phase inverted SELFTEST EXIT1 new phase own inversion SELFTEST=search FAIL grid view silicon expected gold EXIT1 branch restored. Package306660B 01b7cefe x2 byte-identical equal hosted package digest version0.2.25 inside check0 fits --build0. Gates slice strict0 e2e13/13 strict skills PASS no screenshot frames exported headless no visual claim. Cleanup target1.1G Cargo.lock probe tmp hmod deleted no horizon-e2e cache. Next portable grid family machines shape 54-slot view + deposit raising network total then placed block same view. Report var/migration/slice-refinedstorage-topup.md."""
+
+[[versions]]
+version = "0.2.24"
+published = "2026-12-15"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "003956bbd2852131203b07bb93ff77ac7200f9422c9ffc1cc7e456323c08de7e"
+changelog = """RefinedStorage 0.2.24 recut @7ec3f5b MIT rank0 dispatch0 OURS-on-main Update route GH-primary run49580047025 SUCCESS route github/full GHcore99 Circle29859/30000 (first run49578840273 failed only gh-slice package detector $hmod path quoted, fixed $PORT/refinedstorage.hmod): gate licence0 dispatch0 precheck3 already ported continue; notes-tail Next slice quoted repin audit autocrafting gate before behaviour (blocked no-autocrafting-system/no-regulator-configuration/no-destructor/no-recipe-type upgrade_with_enchanted_book/no-network-fluid-repository) headline ctl chat /refinedstorage info parsing queued task + ctl container output 1tick red vs0.2.23 SELFTEST1; before pin11cd4438 0.2.23 delivered301915B f654e391 retired; merge-state open PR [] main head0.2.23 f654e391 0.2.24 unused; repo AdLf0208/refined_storage exists Tier G. Processor re-gate all dated blocked stand 0 hits each: force_place_mushroom0 fill_end_portal0 noise_replace0 block_removal_post0 structure_surface0 SpawnerMobs0 tick_blocks only level_should_tick_blocks_at510+hook:tick_block end_gateway only travel-cause/hook:player_teleport_end_gateway Java structure generic no processor; autocrafting PatternLayout/CraftingTask/autocrafter/pattern_provider/fluid/regulator/upgrade_book 0/0 blocked(no-autocrafting-system) stands nothing inert. Crafting surface RSQA: crafting_grid item ABSENT (grid support46 wireless_grid59) #refinedstorage:crafting_grids ABSENT (grids.json=[grid] only) crafting-grid menu ABSENT (generic_9x6:124 only) network_bound ABSENT (network_location:110) item_energy_buffer string ABSENT mechanism present ITEM_ENERGY wireless_grid only:355. Recut repin-port.sh --bump patch --apply pin7ec3f5b46c mixins e59da909 unchanged 0.2.24 Cargo aligned one fix e2e package path detector, no behaviour change. Evidence fmt/clippy/unit155 native0 package0 e2e PASS recipe47/47 44 wrong-ingredient controls EXIT0 SELFTEST EXIT1 no unmodded-control hosted stated no shots headless text only local==hosted check743items fits 7ec3f5b EXIT0 default fits gap recorded. Package301977B 003956bb gates slice0 e2e10strict0 verify1of1 skills PASS cleanup target1.1G+Cargo.lock deleted report var/migration/slice-refinedstorage-recut.md publishable yes Update fresh manual gh (no open PR, main head0.2.23 checked). Next slice standing: repin audit autocrafting at NEXT pin before behaviour work."""
+
+[[versions]]
+version = "0.2.23"
+published = "2026-12-12"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "f654e3917d8a60d1d0024c4da88c558003a13ed105e49becb084c9ee1f6fd62f"
+changelog = """
+Refined Storage 0.2.23 command authorisation fix (PR #1666 item 1): verified current state first — monitor insert/extract, relay on/off, filter set/clear were all Command::new level 0 with no handler check; energy/charge already op-gated (slice 13) untouched. Fix: mutating forms operator level 2 via Command::op usage registration split by form (pin merges usages, each keeps its own level) PLUS body re-check via new pure rule runtime::may_mutate_network; bare monitor/relay readouts stay level 0; every filter form (set and clear both write) is operator usage. No reach/gamemode requirement for operators (reviewer and/or; operators trusted admins; remote named-coordinate commands are this port's established harness shape) — deviation recorded; non-mutating reads stay level 0 at any coordinates as info always was; menu/block paths unchanged. Proved in game on exact bytes: guest readouts answered, all four mutations refused (Incorrect argument for command), afterwards network 4097 items, monitor 1 gold, relay pass_storage=true, grid view gold-only, guest gold 5->5 all unchanged; operator relay off/on and search clear parsed working; carried monitor insert/extract legs green earlier in same run. Default PASS EXIT:0 (47/47 recipes); SELFTEST=authz FAIL EXIT:1; unmodded control FAIL EXIT:1. Ladder at pin 11cd443: 155 unit tests pass (red-first 154 passed 1 failed exit 101), clippy/fmt clean, package built twice byte-identical, check and fits green (other-build fits correctly refused), verify-package 1/1, launcher built. Followed port AGENTS.md routing as recorded in report.
+"""
+
+[[versions]]
+version = "0.2.6"
+published = "2026-11-21"
+game = "26.3"
+file = "refinedstorage.hmod"
+sha256 = "5aa7faa89f85979a6347dc23b5982f9b993c895f0e3f8efdda34c8adab729743"
+changelog = """
+Slice 6, the upgrade items: the transmitter's four upgrade slots and the range upgrade that makes the sixteen-block rule a starting point rather than a ceiling. Only the range half is real here and the other eight upgrades are refused rather than shipped, because speed, stack, regulator and autocrafting bind to importers, exporters, destructors and the crafting grid, none of which this port has, and the four enchantment upgrades need a recipe type the pin does not offer. The numbers are read from the reference rather than guessed: eight blocks per upgrade, four slots, and the creative variant at the top of the priority chain. Proven in game with the differential the brief asked for: a use at seventeen blocks is refused at sixteen and accepted at twenty-four once one range upgrade sits in a slot, the creative upgrade takes the same transmitter to unlimited, the transmitter's own menu shows four slots, and a diamond shift-clicked into that menu does not enter an upgrade slot. The dimension rule is unaffected and still refuses a use from another dimension with an unlimited range in place. This version also fixes a port defect: the transmitter's template could never open a menu, because the game posts the open only for a container class, so the block keeps its nub shape and collision through declared shapes while carrying a container template, and the binding moved to the block's own click hook because the container's click runs first.
+"""
+
+[[versions]]
 version = "0.2.1"
 published = "2026-11-10"
 game = "26.3"
 file = "refinedstorage.hmod"
 sha256 = "7be4a4152b9d5ecab139b8c4f9ae87208788f4e9f6842c9d167fb4316830fd38"
-changelog = "First release"
+changelog = """
+First release
+"""

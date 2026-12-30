@@ -1,0 +1,81 @@
+id = "client_seed_loader"
+kind = "native-mod"
+name = "Client Seed Loader"
+summary = "Far terrain (LODs) on multiplayer servers, generated locally from a seed you know."
+description = """
+Horizon's far terrain on servers only shows chunks you've already visited. Client Seed Loader fills in the rest from a seed you know, using Horizon's own world generator.
+
+**Use**
+
+- `/lodseed set <seed> [dimension]` saves a seed for current server.
+- `/lodseed clear [dimension]` forgets it.
+- `/lodseed radius <chunks>` limits generation around you.
+- `/lodseed status` shows seed, checks and chunk count.
+
+Far terrain must be on in Video Settings.
+
+**What it does**
+
+- Real chunks from server always win over generated ones.
+- Checks your seed against server's seed hash. On a mismatch, it compares a few generated chunks with real ones and tells you if terrain matches.
+- Caches generated chunks on disk, so they load instantly next time.
+
+**What it doesn't do**
+
+- Sends nothing to server and makes no network requests.
+- Builds and other changes to world only show once server sends those chunks.
+- Writes only to `config/client_seed_loader.toml` and `horizon-mod-data/client_seed_loader/`."""
+authors = ["Daniel Tsivkovski"]
+owners = ["dtsivkovski"]
+owner_ids = [89223402]
+license = "MIT"
+source = "https://github.com/dtsivkovski/horizon-client-seedloader"
+icon = "icons/client_seed_loader.png"
+# minisign public key. Every later version must be signed with matching secret key.
+key = "RWRT3SlabG4f0WdIqSEuwySN5kOKvBX2P0owbMDtXJwk/YbmKOOr60wq"
+categories = ["utility", "worldgen"]
+tags = ["lod", "far-terrain", "seed", "multiplayer", "client-side"]
+
+[[versions]]
+version = "0.1.2"
+published = "2026-12-24"
+game = "26.4.1"
+file = "client_seed_loader.hmod"
+sha256 = "b4a66ad182eb278e9fd958352e86ed8e615a26e7cc830e06cdbf2087d94b1405"
+signature = """
+untrusted comment: signature from minisign secret key
+RURT3SlabG4f0RiySQkkw8R2PX5cvOewSquQVeNx7Z8Xheomkkmfqj9YHCBbu4qOw8akWGbrjuAqh3IenO1k8f0YUvm2SDiq2QQ=
+trusted comment: timestamp:1798087421	file:client_seed_loader.hmod	hashed
+mh8SpBumTv2jRP/bDt4ljJv+epLVR4GkTTav6V0WrPi4xaalLeiMXcS40gmHBCpmIULoIUMdp7Kw5DlixSEwAQ==
+"""
+changelog = "Updated for Nightly 2026-12-23. Old stored server chunks are checked against the server before far terrain uses them. Built with exact-build SDK fe2aeab for game 26.4.1."
+
+[[versions]]
+version = "0.1.1"
+published = "2026-12-23"
+game = "26.3"
+file = "client_seed_loader.hmod"
+sha256 = "6d106001e73f1a092fff252a6984fda939e03027987ba81066210cbfe4ca69f9"
+signature = """
+untrusted comment: signature from minisign secret key
+RURT3SlabG4f0YbbmdJ3cEZYzviEXnV/MR+mPSUYdSqf7Xqki6GAMMQifALAyM+4hwPS8fUqHtINgVQKFtjIZnb2BYSTwulkcAM=
+trusted comment: timestamp:1798016029	file:client_seed_loader.hmod	hashed
+H8VBObXhaZNfjJq6xbwzNnVIXf7jBPJk9rVgiADMi1uW4Dh4sNLbIVvsTcLQbZmoVfX7b6Xqu9NdhwPq8JJvBA==
+"""
+changelog = "Updated for Nightly 2026-12-20. Seed messages only show in chat when something is wrong. Built with exact-build SDK c666da0 for game 26.3."
+
+[[versions]]
+version = "0.1.0"
+published = "2026-11-24"
+game = "26.3"
+file = "client_seed_loader.hmod"
+# sha256sum of release asset, not a local rebuild.
+sha256 = "8c23d5e86ecc6b6e81cf2eb1ebd9f0d2fed7fed8da7567adae9ae98c19f7647d"
+# Whole client_seed_loader.hmod.minisig.
+signature = """
+untrusted comment: signature from minisign secret key
+RURT3SlabG4f0QD85R3pas9FMY+OkFYqoubJDlr/Qn/aPq7BDAPxnqxRFQGNffzDvGA1nl3sCUlr7mmlMsv0KvE+adNxrxYDKAc=
+trusted comment: timestamp:1795507600	file:client_seed_loader.hmod	hashed
+CGfZ8UpXtHbwExEDElOb0eut1zeMeqwv2o0kyyHXZgkD4IzmWAB5BorKcTx5Ik/nWgs88KSiKWsTavHuGDd0Bg==
+"""
+changelog = "First release. Built with exact-build SDK f1bb66f for game 26.3."
