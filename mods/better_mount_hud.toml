@@ -37,9 +37,9 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "1.0.1"
+version = "1.0.0"
 published = "2026-11-19"
 game = "26.3"
-file = "better_mount_hud-1.0.1.hmod"
+file = "better_mount_hud-1.0.0.hmod"
 sha256 = "c17fe9e7c911fdba1b84ee7439f01faf1e87afb35635296022bd24e57b30dcd3"
 changelog = "Retired [[native.module]] row stripped from the manifest (mod API 0.2 format); asset repackaged from the repo head."
