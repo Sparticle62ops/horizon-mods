@@ -7,6 +7,8 @@ description = """Exact 1:1 Rust translation of [CommandKeys](https://github.com/
 
 Ported for the Horizon client by sparticle.
 
+**Multiplayer warning** — Some servers prohibit chat macros or flag repeated messages as cheating. Check the server rules before using macros.
+
 Client-side chat macros on hotkeys: profiles of macros, each macro a list of
 messages with a primary and optional alternate keybind, per-message delays
 (`delayTicks`), send modes (SEND, TYPE, EDIT, CYCLE, RANDOM, REPEAT with
