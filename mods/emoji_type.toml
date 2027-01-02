@@ -36,9 +36,9 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "1.0.0"
-published = "2026-11-19"
+version = "1.0.1"
+published = "2027-01-02"
 game = "26.4.1"
 file = "emoji_type.hmod"
-sha256 = "cb6c7df3de0aa6bda02ff9e7530b3a09ab7eec2aa85d84d3e95294460f8e758b"
-changelog = "Rebuilt on the mod API: the replacement rides its own client_chat subscriber (works standalone), the packs system and the config with the v2 legacy migration are ported 1:1, upstream credit now includes CyborgCabbage, licence aligned to GPL-3.0-only"
+sha256 = "1dc13579404aed2c5a40c6db53160b897f3bfbab3107d6a43bb98992e465dc3e"
+changelog = "Review fix: the chat replacement is now a saved setting (replaceOnSend in config/emoji_type/config.json) that defaults to off; client_chat only transforms outgoing messages when it is enabled"
