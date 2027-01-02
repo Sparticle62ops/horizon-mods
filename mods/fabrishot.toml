@@ -26,9 +26,7 @@ modded resolution (the 4K upscale waits for a surface), no world-name read
 (the timestamp is UTC), the chat line's underline and click-to-open and the
 narrator line.
 
-Pinned to Horizon f00125f61f794aaa3d4e950d301f353b35b6ee3d and
-horizon-mixins e59da9094f0c2fdda6c627fe9eff22dec6a906f0, mod api 0.2; exact
-1:1 Rust port tested against those revisions (8 tests).
+Built for Horizon 26.4.1 (SDK 66610a21).
 
 Licence: MIT (LICENSE carries the upstream text). Source:
 https://github.com/Sparticle62ops/horizon-fabrishot
@@ -45,7 +43,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "1.0.2"
 published = "2026-11-21"
-game = "26.3"
-file = "fabrishot-1.0.2.hmod"
+game = "26.4.1"
+file = "fabrishot.hmod"
 sha256 = "b1c5f664e15243640c3998e416120b04ed857b1a0dffd63037792ec5867bf6b1"
 changelog = "Full 1:1 rebuild on the current SDK: the CaptureTask state machine driven from the F9 key and the render frame post hook, the F2 override path (override_screenshot_key), the seven config entries as settings with upstream labels and defaults, and the writer encoding real frames in the original's four formats. 1.0.2: package rebuilt from the tested tree (the 1.0.1 archive carried a broken src/tests.rs; fixed and verified under cargo test, 8 green)."
