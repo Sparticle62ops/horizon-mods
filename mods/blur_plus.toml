@@ -1,17 +1,10 @@
 id = "blur_plus"
 kind = "native-mod"
 name = "Blur+"
-summary = "Port of Motschen's Blur: the screens blur behind a gradient background with the fade and easing the original config has."
-description = """Horizon port of Motschen/Blur (commit 7f57397, MIT, (c) 2017 tterrag): the full
-blur menu experience as a native Rust mod. 1:1 logic core: config + v3
-migration, the ten easing curves, the animation state machine (blur radius,
-background alpha, gradient), the HSB/hex color math, the render-pass flow
-(onRender / renderBackground / onRenderEnd), the screen gates from every
-upstream mixin, the options coefficient, and the debug HUD renderer.
+summary = "A port of Motschen's Blur with configurable gradients and transitions. Only the settings are active in this version."
+description = """A Horizon port of [Blur](https://github.com/Motschen/Blur) by Motschen (MIT, © 2017 tterrag).
 
-Port by sparticle. Upstream: https://github.com/Motschen/Blur
-
-Source-only .hmod built on the current SDK (Horizon f00125f). The config is wired as mod settings on Horizon's Options > Mods page (which screens blur, the gradient colors and alphas, the fade times, the ten animation curves). The blurred draw itself waits on horizon#19349, the screen-render hook.
+Version 1.0.0 registers menu blur settings including gradient colors, fade times and easing curves. The screen blur itself is not connected to the renderer in this build.
 
 Licence: MIT. Source: https://github.com/Sparticle62ops/horizon-blur-plus
 """
@@ -27,7 +20,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "1.0.0"
 published = "2026-11-19"
-game = "26.3"
-file = "blur_plus-1.0.0.hmod"
+game = "26.4.1"
+file = "blur_plus.hmod"
 sha256 = "ef29d090ad9580cabca2d4075dadd72c7e4767d60352ac9b498e8d9460183bca"
-changelog = "Retired [[native.module]] row stripped from the manifest (mod API 0.2 format); asset repackaged from the repo head."
+changelog = "Rebuilt for Horizon 26.4.1 (66610a21, mixins 4b21053b). Restored the upstream MIT notice."
