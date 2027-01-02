@@ -18,7 +18,7 @@ the mixin carrier splice, ConfigManager serialized config load, EventHooks/ModLo
 backend resolution and `PresetLoader.ALL_PRESETS` resource population wire in at
 engine stage.
 
-Source-only .hmod built on the current SDK (Horizon f00125f)
+Source-only .hmod built on the 26.4.1 SDK pin (Horizon 66610a21)
 
 Licence: MPL-2.0. Source: https://github.com/Sparticle62ops/horizon-better-clouds
 """
@@ -32,9 +32,9 @@ categories = ["utility"]
 tags = ["port", "horizon"]
 
 [[versions]]
-version = "1.0.0"
-published = "2026-11-19"
-game = "26.3"
-file = "better_clouds-1.0.0.hmod"
-sha256 = "cc9266a968368e66b2cf0ea6b1e0a74549a591ceb4780d7c167526ba8aa4434e"
-changelog = "Mod API entry added to src/lib.rs and the retired [[native.module]] row stripped (mod API 0.2 format); asset repackaged from the repo head (4097fc2)."
+version = "1.0.1"
+published = "2027-01-02"
+game = "26.4.1"
+file = "better_clouds.hmod"
+sha256 = "cddd7b4d270975acb2632670ab3ca69b8c6a1c8578c1e6731070c9727c3cca38"
+changelog = "Review fix: the cloud path bytes ship inside the mod as a Rust constant (src/generator/path_bytes.rs), replacing the include_bytes! on src/generator/path.bin that the source archive omitted; repo repinned to Horizon 26.4.1 (66610a21)"
