@@ -2,16 +2,13 @@ id = "simple_voice_chat"
 kind = "native-mod"
 name = "simple_voice_chat"
 summary = "An unofficial, independent Simple Voice Chat client for Horizon."
-description = """
-Unofficial, independent Simple Voice Chat CLIENT for Horizon (MIT (c) 2026 sparticle). Not affiliated with Max Henkel (henkelmax), the author of Simple Voice Chat; it speaks the documented Simple Voice Chat wire protocol (compatibility version 20) so it interops with Java servers running the original mod. No code, assets, textures or lang files from the original Java mod are included.
+description = """An unofficial, independent client for [Simple Voice Chat](https://modrinth.com/mod/simple-voice-chat) by Max Henkel. This project is unaffiliated with Max Henkel and includes no code or assets from the Java mod.
 
-The mod core: the config model (ptt key, mute, volume), the Simple Voice Chat 2.6.x protocol client (handshake, state, voice packets, AES-128-GCM), the session state machine, push-to-talk and mute keys, positional mixing by server distance, groups, the Opus codec at 48 kHz mono / 20 ms frames (vendored libopus 1.4, Xiph.Org, BSD), and the audio device layer (cpal) behind the optional "audio" feature.
+Version 1.1.0 includes voice protocol, UDP session, microphone, playback and push-to-talk code. It registers no game callbacks, so voice chat and commands are inactive in this build. The package does not bundle libopus.
 
-Attribution: the protocol module is derived from the voicechat-server native mod in this registry (MIT, Ludovic Marie and the Horizon contributors); its MIT notice is carried in the package LICENSE.
+The protocol module derives from [voicechat-server](https://github.com/horizon-rust/horizon-mods/tree/main/native/voicechat-server) by Ludovic Marie and the Horizon contributors. The package includes their MIT notice.
 
-Honest status: nothing in game yet - the client mod API has no net-channel, key/input, world-lifecycle, tick or command hook surface, so no voice happens in game and the /svc and /vcgroup gate has nothing to run in.
-
-Full-source .hmod built on the current SDK (Horizon f00125f61f, mixins e59da909, mod api 0.2): the package ships src/ with the real mod API entry (#[mod_api::horizon_mod] impl Hooks), build.rs and the vendored libopus tree, with a Cargo.lock. New version 1.1.0 (not the archived 1.0.0).
+Some servers may disallow these features or flag them with anticheat. Check server rules before playing.
 
 Licence: MIT. Source: https://github.com/Sparticle62ops/horizon-simple-voice-chat
 """
@@ -27,7 +24,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "1.1.0"
 published = "2026-11-21"
-game = "26.3"
-file = "simple_voice_chat-1.1.0.hmod"
+game = "26.4.1"
+file = "simple_voice_chat.hmod"
 sha256 = "25fd0acd84dc112319a91a624178f12756a7eace479d87f7b1811603c82af230"
-changelog = "Full-source rebuild on the current SDK (f00125f61f / e59da909 / api 0.2): real mod API entry, /svc and /vcgroup-only command gate, capped mic queue, protocol MIT notice, original icon"
+changelog = "Rebuilt for Horizon 26.4.1 (66610a21, mixins 4b21053b)."
