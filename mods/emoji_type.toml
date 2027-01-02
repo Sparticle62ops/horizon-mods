@@ -20,7 +20,9 @@ also replaces codes in the edit box as they are typed and shows code suggestions
 that in-field stage, plus the pack config UI, lands as a later phase on the screen
 hooks.
 
-Source-only .hmod built on the exact SDK pin (Horizon f00125f)
+Multiplayer: Some servers may disallow automatic chat replacement or flag it with anticheat. Check server rules before using it.
+
+Source-only .hmod built on the exact SDK pin (Horizon 66610a21)
 
 Licence: GPL-3.0-only. Source: https://github.com/Sparticle62ops/horizon-emoji-type
 """
@@ -36,7 +38,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "1.0.0"
 published = "2026-11-19"
-game = "26.3"
-file = "emoji_type-1.0.0.hmod"
+game = "26.4.1"
+file = "emoji_type.hmod"
 sha256 = "cb6c7df3de0aa6bda02ff9e7530b3a09ab7eec2aa85d84d3e95294460f8e758b"
 changelog = "Rebuilt on the mod API: the replacement rides its own client_chat subscriber (works standalone), the packs system and the config with the v2 legacy migration are ported 1:1, upstream credit now includes CyborgCabbage, licence aligned to GPL-3.0-only"
