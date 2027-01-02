@@ -2,28 +2,11 @@ id = "better_mount_hud"
 kind = "native-mod"
 name = "better_mount_hud"
 summary = "A Horizon port of Better Mount HUD."
-description = """Exact 1:1 Rust translation of [better-mount-hud](https://github.com/Lortseam/better-mount-hud)
-(Lortseam, GPL-3.0) for Horizon.
+description = """A Horizon port of [Better Mount HUD](https://github.com/Lortseam/better-mount-hud) by Lortseam (GPL-3.0-or-later). The original changes the position of mount health and keeps food and experience information visible while riding.
 
-Upstream logic: `mixin/HudMixin.java` (62 lines), carried 1:1 in
-`src/hud_mixin.rs` on the current mod API. The mixin's five injections into
-`Hud` (extractVehicleHealth / extractPlayerHealth / getAirBubbleYLine /
-nextContextualInfoState / extractHotbarAndDecorations) run their exact handler
-bodies against a `HudMixinEnv` seam that supplies the shadowed `Hud` state
-(`minecraft`, `getPlayerVehicleWithHealth`, `getVehicleMaxHearts`) and the
-player/game-mode surface the handlers read.
+Version 1.0.0 includes the five HUD handlers but does not connect them to the game. The riding HUD remains unchanged in this build.
 
-Upstream has no config and no client entrypoints, so the registration is
-empty, matching the original.
-
-Ported by sparticle.
-
-The handlers are HUD injections into vanilla's `Hud` extraction pipeline and
-wait on a HUD-injection surface in the mod API (tracked on
-horizon-rust/horizon).
-
-Source-only .hmod built on the current SDK (Horizon f00125f,
-horizon-mixins e59da909). Full GPL-3.0 licence text verbatim from upstream.
+Some servers may disallow these features or flag them with anticheat. Check server rules before playing.
 
 Licence: GPL-3.0-or-later. Source: https://github.com/Sparticle62ops/horizon-better-mount-hud
 """
@@ -39,7 +22,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "1.0.0"
 published = "2026-11-19"
-game = "26.3"
-file = "better_mount_hud-1.0.0.hmod"
+game = "26.4.1"
+file = "better_mount_hud.hmod"
 sha256 = "3c807887a261c6ab94319b3c5ad947e9efabbf8a34022b22842771067f519ca5"
-changelog = "Retired [[native.module]] row stripped from the manifest (mod API 0.2 format); asset repackaged from the repo head."
+changelog = "Rebuilt for Horizon 26.4.1 (66610a21, mixins 4b21053b)."
