@@ -13,6 +13,11 @@ iamcal/emoji-data with the :swear: alias and text emoticons, all indexed into th
 flow are ported whole; the nine config toggles register as settings with the upstream lang
 labels and defaults, and the replacement string stays in config/emojiful.json.
 
+At startup the client downloads custom emoji lists from InnovativeOnlineIndustries/emojiful-assets
+and Twemoji metadata from iamcal/emoji-data by default. Enabling the profanity filter also
+downloads the word list from RobertJGabriel/Google-profanity-words. All requests use HTTPS
+via raw.githubusercontent.com.
+
 The font-renderer swap, emoji quad rendering, texture/GIF upload and the chat-screen
 autocomplete, selector and keybinds are the tracked seams: the pinned mod API (api 0.2) has no
 font, dynamic-texture or chat-GUI hook yet, so installing the package leaves chat unchanged
