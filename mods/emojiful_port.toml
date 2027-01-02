@@ -22,9 +22,7 @@ Listed under a fresh id: the upstream `emojiful` id is a live registry entry own
 publisher (their 0.4.0 record stands), so this port lists under `emojiful_port`; the package
 id carries it so the mod's settings scope to the installed package.
 
-Source-only .hmod built on the current SDK (Horizon f00125f61f794aaa3d4e950d301f353b35b6ee3d,
-mixins e59da9094f0c2fdda6c627fe9eff22dec6a906f0, mod api 0.2). 12 cargo tests green (regex
-builders, renderer scan, category YAML, Twemoji mapping, indexing, profanity, datapack flow).
+Source-only .hmod built for Horizon 26.4.1 (SDK 66610a21).
 
 Licence: MIT (upstream text). Source: https://github.com/Sparticle62ops/horizon-emojiful
 """
@@ -40,7 +38,7 @@ tags = ["chat", "emoji", "port", "horizon"]
 [[versions]]
 version = "1.0.1"
 published = "2026-11-21"
-game = "26.3"
-file = "emojiful_port-1.0.1.hmod"
+game = "26.4.1"
+file = "emojiful_port.hmod"
 sha256 = "2731394ec09c5dd35c313d120d474695143d11ffe2e7df4b2d7bed33ed2db3a5"
 changelog = "Full 1:1 mod-API rebuild of the port; fresh id (the upstream emojiful id is a live entry owned by another publisher)."
