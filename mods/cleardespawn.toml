@@ -11,7 +11,9 @@ flash schedule, and when urgentFlash is on the blink period shrinks with the rem
 time so the flashing accelerates toward despawn. Port by sparticle.
 Upstream: https://github.com/StrikerRockers-Mods/ClearDespawn (MIT).
 
-Source-only .hmod built on the current SDK (Horizon f00125f, mixins e59da909, mod api 0.2).
+Multiplayer: Some servers may disallow this visual aid or flag it with anticheat. Check server rules before using it.
+
+Source-only .hmod built on the SDK (Horizon 66610a21, mixins 4b21053b, mod api 0.2).
 
 Licence: MIT. Source: https://github.com/Sparticle62ops/horizon-cleardespawn
 """
@@ -27,7 +29,7 @@ tags = ["port", "horizon"]
 [[versions]]
 version = "1.0.0"
 published = "2026-11-21"
-game = "26.3"
-file = "cleardespawn-1.0.0.hmod"
+game = "26.4.1"
+file = "cleardespawn.hmod"
 sha256 = "06ae48cfe25588d467ca087b230e401bb5f8a8ddeb8ffbb44b2927fc05284fcf"
 changelog = "Rebuilt as the exact 1:1 port on the current SDK: full module tree (constants, config, config_helper, services, render_item_entity_extended, clear_despawn, mod_menu, seams), the original's three config entries as settings with upstream's lang keys, the despawn-flash renderer entry wired on client setup, MIT notices carried in the repo and package."
