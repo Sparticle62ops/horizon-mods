@@ -28,7 +28,7 @@ library (LGPL-3.0) to Horizon's native mod API. Goal: real ReplayMod
   speed colour blend with its exponential easing, keyframe points.
 - **Timeline players**: AbstractTimelinePlayer + RealtimeTimeline
 
-Source-only .hmod built on SDK api 0.2 (Horizon f00125f, mixins e59da909)
+Source-only .hmod built on SDK api 0.2 (Horizon 66610a21, mixins 4b21053b)
 
 Licence: GPL-3.0-or-later. Source: https://github.com/Sparticle62ops/horizon-replaymod
 """
