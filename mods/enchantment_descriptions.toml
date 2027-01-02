@@ -27,8 +27,9 @@ Known seams (tracked):
 - onlyDisplayInEnchantingTable needs a current-screen query the mod API does
   not expose; it stays file-held at upstream's default (false).
 
-Source-only .hmod built from the source repo on the current SDK
-(Horizon f00125f, mixins e59da909). 9 cargo tests.
+**Multiplayer warning** — Some servers restrict tooltip mods. Check the server rules before using this mod.
+
+Source-only .hmod built for Horizon 26.4.1 (SDK 66610a21). 9 cargo tests.
 
 Upstream licence: LGPL-2.1-only (Modrinth); the port carries the upstream
 licence and credit. Source: https://github.com/Sparticle62ops/horizon-enchantment-descriptions"""
